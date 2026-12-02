@@ -161,6 +161,7 @@ If a step's `package.json` defines different scripts, follow that file. When you
   - **Queues** (step 12 on): many independent pieces of background work or fan-out. Delivery is at least once, so every consumer write must be idempotent, with a dead-letter queue for repeated failures.
   - **Workflows** (step 13 on): one job with ordered steps, waits (`step.sleep`, `step.waitForEvent`), per-step retries and a status the model can check.
 - Scope every data access to the authenticated user and their company (from step 4 onward). Business rows in Neon carry an `org_id`, and row-level security enforces it per transaction from step 6.
+- **Architecture is the control.** When coding agents write most of the code, nobody reads every line, so the learner governs the shape of the server instead (book lesson 15.10). From step 17, each step keeps an `ARCHITECTURE.md` of the server's boundaries (for example, only the tenant module opens a transaction or sets the tenant; tools never import the database driver) and a `scripts/check-architecture.sh` that CI runs and that fails any change crossing one. Never change a rule and the code it governs in the same change.
 - Keep responses small enough for a model's context: paginate and summarize.
 - Widgets (step 9+) are React, bundled into self-contained `ui://` resources. Respect host theming and keep payloads small.
 - Prefer clarity over cleverness. This is teaching code, so a learner should be able to read every file. Add short comments that explain *why*, not *what*.

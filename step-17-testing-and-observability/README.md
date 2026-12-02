@@ -1,6 +1,6 @@
 # Step 17: Testing, Evals and Observability
 
-Prove the server works, keep proving it on every change, and see what it does once real users arrive. You add automated tests that run the Worker the way Cloudflare does, integration tests that call the server over MCP, an **eval set** that checks the model picks the right tool and widget for realistic requests in Claude and ChatGPT, and structured logs, traces and metrics on Cloudflare.
+Prove the server works, keep proving it on every change, and see what it does once real users arrive. You add automated tests that run the Worker the way Cloudflare does, integration tests that call the server over MCP, an **eval set** that checks the model picks the right tool and widget for realistic requests in Claude and ChatGPT, and structured logs, traces and metrics on Cloudflare. You also write down the server's architecture, the few boundaries every change must stay inside, and add a check that blocks any change that crosses one, because from here on coding agents write most of your changes and nobody can read every line.
 
 > 🏬 **Stockroom's ask:** Stockroom ships changes every week and can't afford a reworded tool description that silently breaks a customer's workflow. It wants tests, evals and logs that catch it first.
 
@@ -14,6 +14,7 @@ This bootcamp is the hands-on companion to [The AI Agent Factory](https://agentf
 - [18.13 How do you prove companies stay apart?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/proving-the-sign-in-keeps-companies-apart/). Tests that prove isolation, not just assume it.
 - [18.16 Who did what, for which company?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/watching-who-did-what/). Logs that answer "who did this?".
 - [MCP Apps field guide F1, Testing a page](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/field-guide-mcp-apps/#f1-testing-a-page). Testing widgets.
+- [15.10 Architecture is the control](https://agentfactory.panaversity.org/building-ai-workers/code-review/architecture-is-the-control/). When agents write most of the code, you govern the shape of the system with boundaries and checks that block.
 - *Optional:* [16.8 Watching it run: telemetry](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/watching-it-run/). Telemetry for skills.
 
 **Official docs.** Keep these open while you build:
@@ -45,11 +46,12 @@ By now the server has many moving parts, and a change to one tool description ca
 - Build an eval set of realistic prompts with expected tools and widgets, run it automatically through the Claude API's MCP connector, and run a manual pass in Claude and ChatGPT
 - Log every tool call as structured data, without secrets or full personal data
 - Trace a tool call across Neon, queues and workflows, and read metrics
+- Write the server's boundaries in `ARCHITECTURE.md` and enforce them with an architecture check that blocks a change
 - Run tests in CI on every push
 
 ## What you will build
 
-A test suite (unit, integration and isolation tests), an `evals/` folder with 30 prompts and their expected tools and widgets plus a results table per client, structured logging and tracing for every tool call, a CI workflow that runs the tests, and a short `OBSERVABILITY.md` on where to look when something breaks.
+A test suite (unit, integration and isolation tests), an `evals/` folder with 30 prompts and their expected tools and widgets plus a results table per client, structured logging and tracing for every tool call, an `ARCHITECTURE.md` with the server's boundaries and a check that enforces them, a CI workflow that runs the tests and the check, and a short `OBSERVABILITY.md` on where to look when something breaks.
 
 ## Key concepts
 
@@ -58,6 +60,7 @@ A test suite (unit, integration and isolation tests), an `evals/` folder with 30
 - **Eval**: A realistic prompt with the expected tool or widget, run against a real model to check behaviour.
 - **Structured log**: A log line as data (tool, user, duration, result) that you can search and count.
 - **Trace**: The path of one request through every service it touched.
+- **Architecture check**: A script in CI that fails any change crossing a boundary in `ARCHITECTURE.md`, such as a tool that imports the database driver directly.
 
 ## Outline
 
@@ -66,7 +69,8 @@ A test suite (unit, integration and isolation tests), an `evals/` folder with 30
 3. Integration and isolation tests over MCP
 4. Evals for tool and widget selection
 5. Structured logs, traces and metrics
-6. CI on every push
+6. Architecture rules as checks
+7. CI on every push
 
 ## Prerequisites
 
@@ -109,10 +113,18 @@ Create evals/ with 30 realistic prompts from a sales manager and staff, each wit
 Log every tool call as structured JSON (tool, user ID, duration, result, error type, never secrets or full personal data), enable Workers Logs and traces, add custom spans around database, queue and workflow calls, and write OBSERVABILITY.md explaining where to look when something breaks.
 ```
 
-**6. Run it in CI and deploy.**
+**6. Write down the architecture and check it on every change.**
 
 ```text
-Add a CI workflow that runs the tests on every push. Deploy, trigger a few tool calls from Claude and ChatGPT, and show me the logs, a trace and the metrics for them in the Cloudflare dashboard.
+Help me write ARCHITECTURE.md for this server. Ask me, one at a time, which module alone may open a database transaction and set the tenant, which may build KV keys and Durable Object names, which may read secrets from env, and which folders may import which. Propose rules from what the code does today, for example: only the tenant module opens a transaction or calls set_config; tools, resources and widgets never import the database driver; KV keys and Durable Object names are built only by the tenant helpers; no tool input schema has an orgId or userId field. I decide each rule. Then write scripts/check-architecture.sh, which searches the source for each rule that a search can check and fails, naming the rule, file and line, when it finds the thing outside the files the rule allows. It must fail, not pass, if a folder is missing or a search fails, and its top comment must say what it cannot catch. Run it and show me the output. If it fails on code I have not changed, stop and help me decide whether the rule or the code is wrong. Then, on purpose, add a direct import of the database driver to one tool without committing it, run the check to show it fails, and undo that edit.
+```
+
+Write the failure the check printed in `NOTES.md`. If it did not fail, the check does not enforce that rule yet. `ARCHITECTURE.md` and the check are yours: an agent may propose a change to a rule, but never change a rule and the code it governs in one commit.
+
+**7. Run it in CI and deploy.**
+
+```text
+Add a CI workflow that runs the tests and scripts/check-architecture.sh on every push. Deploy, trigger a few tool calls from Claude and ChatGPT, and show me the logs, a trace and the metrics for them in the Cloudflare dashboard.
 ```
 
 ## Testing targets
@@ -131,6 +143,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] The server is deployed to your own Cloudflare account and the `/mcp` URL works
 - [ ] Tests pass in CI, and evals/ has results from the automated run and from the manual pass in both clients
 - [ ] Tenant isolation: the cross-tenant suite runs in CI on every push
+- [ ] `ARCHITECTURE.md` lists the server's boundaries, the architecture check runs in CI, and `NOTES.md` shows the failure it printed for your deliberate driver import
 - [ ] It works in claude.ai or Claude Desktop
 - [ ] It works in ChatGPT (custom MCP server)
 - [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing passing CI, your eval results, and a trace of a tool call from **Claude** or **ChatGPT**
