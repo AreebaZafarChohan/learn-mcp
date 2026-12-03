@@ -77,7 +77,7 @@ Every step is built with **Claude in a thread of your bootcamp's Claude project*
 **1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 14 code into `step-15-events/`.**
 
 ```text
-Copy my step-14 code into step-15-events/ so I can build on it. Copy only the source and config files: skip README.md (this folder already has the bootcamp's README, which must not change), NOTES.md, node_modules/, .wrangler/, dist/ and .dev.vars. Then rename the Worker in the wrangler config to learn-mcp-step-15 so it deploys alongside my earlier steps instead of replacing them, run npm install, and confirm the project still builds. Then create a Neon branch named step-15 from my step-14 branch and point this step's database settings (the connection string in .dev.vars and as a secret, and Hyperdrive once the server uses it) at the new branch, so my earlier steps keep working while they are graded.
+Copy my step-14 code into step-15-events/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-15 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
 ```
 
 **2. Check the Events extension's current client support, then plan.**
@@ -95,7 +95,7 @@ Define two events, order.created and sales.threshold_reached, with small, action
 **4. Emit them.**
 
 ```text
-Emit order.created whenever create_order succeeds, and sales.threshold_reached when monthly sales cross a configurable threshold. Publish events through a queue like the one from step 12 so a slow client never blocks a tool call, and keep each user's subscriptions and threshold state in their UserState Durable Object from step 11. Carry the step 7 tenant envelope on every event, and deliver it only to subscribers in the same company.
+Emit order.created whenever create_order succeeds, and sales.threshold_reached when monthly sales cross a configurable threshold. Write each event to an outbox table in the same transaction as the change that caused it (the transactional outbox pattern), then publish from the outbox through a queue like the one from step 12, so a slow client never blocks a tool call, a failed send after the commit never loses an event, and a rolled-back order never sends one. Decide where subscriptions and threshold state live, and explain the trade-off in NOTES.md: per user in their UserState Durable Object from step 11 (simple, but a company-wide event such as sales.threshold_reached must then find every subscribed user), or one Durable Object per company named from the company ID (one place to fan out, but it holds every member's subscriptions). Carry the step 7 tenant envelope on every event, and deliver it only to subscribers in the same company. If you deliver by webhook, check each URL yourself (https only, a host that isn't a private or local address, and no redirects followed) rather than relying on the platform to block internal addresses.
 ```
 
 **5. Connect to tasks and widgets.**
@@ -107,7 +107,7 @@ Show how an event can lead the model to start a report task or show a widget, an
 **6. Test it.**
 
 ```text
-Add list_recent_events as the fallback, and tests that one company never receives another company's events and that a duplicate delivery is ignored. Then deploy and give me a way to trigger each event and confirm the client received it, using the MCP Inspector where a client doesn't support Events yet.
+Add list_recent_events as the fallback, and tests that one company never receives another company's events and that a duplicate delivery is ignored. Then deploy and give me a way to trigger each event and confirm it arrived.
 ```
 
 ## Testing targets

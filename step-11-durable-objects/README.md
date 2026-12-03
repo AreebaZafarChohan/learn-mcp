@@ -18,7 +18,7 @@ This bootcamp is the hands-on companion to [The AI Agent Factory](https://agentf
 **Official docs.** Keep these open while you build:
 
 - [Cloudflare Durable Objects](https://developers.cloudflare.com/durable-objects/). Naming, storage, consistency and alarms.
-- [Cloudflare: rate limiting binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/). Cloudflare's built-in alternative for simple rate limits, to compare with your own.
+- [Cloudflare: rate limiting binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/). Cloudflare's built-in alternative for simple rate limits, to compare with your own. Its counts are approximate and kept per location, so it can't give an exact per-user limit.
 - [Cloudflare: MCP handler API](https://developers.cloudflare.com/agents/model-context-protocol/apis/handler-api/). Why the stateless handler keeps no session, and where cross-request data should live instead (a Durable Object is one of the answers).
 
 ## Why this step matters
@@ -30,7 +30,7 @@ Client servers need limits and multi-call flows: "no more than 20 orders a minut
 - **What it is.** A Durable Object is a named instance of a class, such as one per user, with its own storage. Every request for that name reaches the same object, so its reads and writes are strongly consistent, and it can set alarms.
 - **Why an MCP server uses it.** The Worker is stateless and KV can be briefly out of date, but some MCP state must be exact: a draft order built over several tool calls, a rate limit, a user's event subscriptions. A Durable Object gives each user that exact state right next to your server. Cloudflare's handler docs point to Durable Objects for exactly this: durable data behind an authenticated handle, while the MCP handler itself stays stateless.
 - **What it solves.** Lost or conflicting state across tool calls, and limits that two parallel calls could both slip past.
-- **Alternatives.** Rows in Postgres with locking (slower and adds database load), an external store such as Redis, or Cloudflare's built-in rate-limiting binding for simple limits.
+- **Alternatives.** Rows in Postgres with locking (slower and adds database load), an external store such as Redis, or Cloudflare's built-in rate-limiting binding for simple limits (approximate and counted per location, not exact).
 
 **In the Agent Factory Stack.** Durable Objects are one of the Cloudflare services the stack adds only when a step needs them, and one of the parts that ties you to Cloudflare. See [Cloudflare services, one at a time](../docs/agent-factory-stack.md#cloudflare-services-one-at-a-time) in the stack guide.
 
@@ -80,7 +80,7 @@ Every step is built with **Claude in a thread of your bootcamp's Claude project*
 **1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 10 code into `step-11-durable-objects/`.**
 
 ```text
-Copy my step-10 code into step-11-durable-objects/ so I can build on it. Copy only the source and config files: skip README.md (this folder already has the bootcamp's README, which must not change), NOTES.md, node_modules/, .wrangler/, dist/ and .dev.vars. Then rename the Worker in the wrangler config to learn-mcp-step-11 so it deploys alongside my earlier steps instead of replacing them, run npm install, and confirm the project still builds. Then create a Neon branch named step-11 from my step-10 branch and point this step's database settings (the connection string in .dev.vars and as a secret, and Hyperdrive once the server uses it) at the new branch, so my earlier steps keep working while they are graded.
+Copy my step-10 code into step-11-durable-objects/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-11 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
 ```
 
 **2. Switch to plan mode and plan the Durable Object.**
@@ -116,7 +116,7 @@ Set an alarm in UserState that clears a draft left untouched for 24 hours. Expla
 **7. Deploy and test.**
 
 ```text
-Deploy, then give me prompts to try in Claude and ChatGPT that build a draft order over several messages, submit it, and trigger the rate limit. Show me where to see the Durable Object in the Cloudflare dashboard.
+Deploy, then give me prompts to try in Claude and ChatGPT that build a draft order over several messages, submit it, and trigger the rate limit. Some clients run "parallel" calls one after another while the limit refills, so ask for enough calls to pass it at that pace, and prove the limit in a unit test with truly simultaneous calls. Show me where to see the Durable Object in the Cloudflare dashboard.
 ```
 
 ## Testing targets

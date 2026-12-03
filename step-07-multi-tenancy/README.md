@@ -62,7 +62,7 @@ The step 6 sales server, made multi-tenant by design:
 - A tenant router: shared-tier companies go through the shared Hyperdrive config with row-level security, and an enterprise company goes through its own Hyperdrive config to its own Neon database, with the same migrations applied to both.
 - Company tools: `list_my_companies`, `get_company_settings`, `update_company_settings` (admin only, cached in KV under `org:<orgId>:settings`), `invite_member` and `remove_member` (admin only).
 - Optional: per-company single sign-on, linking one company's OIDC provider to its organization.
-- `tests/tenancy/`: a cross-tenant suite with two companies (one shared, one dedicated) that tries guessed order IDs, resource URIs, KV keys, a tool with its `WHERE` clause removed, switching to a company you don't belong to, and access after removal. Every attempt must fail.
+- `test/tenancy/`: a cross-tenant suite with two companies (one shared, one dedicated) that tries guessed order IDs, resource URIs, KV keys, a tool with its `WHERE` clause removed, switching to a company you don't belong to, and access after removal. Every attempt must fail.
 
 ## Key concepts
 
@@ -101,7 +101,7 @@ Every step is built with **Claude in a thread of your bootcamp's Claude project*
 **1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 6 code into `step-07-multi-tenancy/`.**
 
 ```text
-Copy my step-06 code into step-07-multi-tenancy/ so I can build on it. Copy only the source and config files: skip README.md (this folder already has the bootcamp's README, which must not change), NOTES.md, node_modules/, .wrangler/, dist/ and .dev.vars. Then rename the Worker in the wrangler config to learn-mcp-step-07 so it deploys alongside my earlier steps instead of replacing them, run npm install, and confirm the project still builds. Then create a Neon branch named step-07 from my step-06 branch and point this step's database settings (the connection string in .dev.vars and as a secret, and Hyperdrive once the server uses it) at the new branch, so my earlier steps keep working while they are graded.
+Copy my step-06 code into step-07-multi-tenancy/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-07 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
 ```
 
 **2. Switch to plan mode and write the tenancy decision record.**
@@ -125,7 +125,7 @@ Add a tenants table (org_id, tier, database binding name) and a tenant router th
 **5. Company settings, members and switching.**
 
 ```text
-Add list_my_companies (which tells the user to reconnect to work in another company; no tool changes the company a token speaks for), get_company_settings and an admin-only update_company_settings (currency, fiscal year start, sales threshold), stored in Neon with RLS and cached in Workers KV under tenantKey(ctx, "settings"), with the cache cleared on update. Add admin-only invite_member and remove_member using Better Auth's organization plugin, and make a removed member lose access on their next call. Set the right annotations and return clear 403-style errors for members.
+Add list_my_companies (which tells the user to reconnect to work in another company; no tool changes the company a token speaks for), get_company_settings and an admin-only update_company_settings (currency, fiscal year start, sales threshold), stored in Neon with RLS and cached in Workers KV under tenantKey(ctx, "settings"), with the cache cleared on update. Add admin-only invite_member and remove_member using Better Auth's organization plugin, and make a removed member lose access on their next call. The plugin's endpoints expect a signed-in browser session, not the connector's OAuth token, so the tools write through Better Auth's database adapter inside the tenant context, checking the caller's admin role themselves, and the invitee accepts on a signed-in page of the server. The server sends no email, so accept an invitation only for a signed-in user whose verified email matches it, and write that limit down in TENANCY.md. Set the right annotations and return clear 403-style errors for members.
 ```
 
 **6. Optional: per-company single sign-on.**
@@ -137,20 +137,20 @@ Using Better Auth's SSO plugin, link one company's OIDC identity provider to its
 **7. Prove isolation.**
 
 ```text
-Create tests/tenancy/ with two companies, one shared-tier and one dedicated, and tests that act as company A and try to reach company B through every tool, resource and prompt: guessed order IDs, note and resource URIs, KV keys, a query with its WHERE clause removed (RLS must still block it), switching to a company the user doesn't belong to, and access after removal. Every attempt must fail, and the suite must run with npm test. Record the results in TENANCY.md.
+Create test/tenancy/ (inside the existing test/ folder, so the copied Vitest config runs it) with two companies, one shared-tier and one dedicated, and tests that act as company A and try to reach company B through every tool, resource and prompt: guessed order IDs, note and resource URIs, KV keys, a query with its WHERE clause removed (RLS must still block it), switching to a company the user doesn't belong to, and access after removal. Every attempt must fail, and the suite must run with npm test. Record the results in TENANCY.md.
 ```
 
 **8. Deploy and test.**
 
 ```text
-Deploy, then give me prompts to try in Claude and ChatGPT as two users in different companies: list orders, change settings as a member (refused) and as an admin, reconnect as a different company, and ask for another company's order by ID (refused). Show me how to confirm which database each company's queries reached.
+Deploy, then give me prompts to try in Claude and ChatGPT as two users in different companies: list orders, change settings as a member (refused) and as an admin, reconnect as a different company, and ask for another company's order by ID (refused). Include a user in two companies who picks each in turn on the deployed server, because a company picker that works locally can loop once deployed. Show me how to confirm which database each company's queries reached.
 ```
 
 ## Testing targets
 
 - claude.ai and Claude Desktop (primary)
 - ChatGPT (custom MCP server)
-- The cross-tenant suite in `tests/tenancy/`
+- The cross-tenant suite in `test/tenancy/`
 
 ## Submission checklist
 

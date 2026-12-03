@@ -45,7 +45,7 @@ Clients often arrive with data to load: a spreadsheet of last year's orders, a p
 
 ## What you will build
 
-A `bulk_import_orders` tool that accepts CSV data, validates its header, splits the rows into batches and puts them on an `order-imports` queue, then returns an import ID. The Worker's queue consumer inserts each batch into Neon for the signed-in user, keyed by import ID and row number so retries are safe. A `get_import_status` tool reports rows done, rows failed and why, read from an `imports` table in Neon.
+A `bulk_import_orders` tool that accepts CSV data, validates its header, splits the rows into batches and puts them on a `learn-mcp-step-12-order-imports` queue, then returns an import ID. The Worker's queue consumer inserts each batch into Neon for the signed-in user, keyed by import ID and row number so retries are safe. A `get_import_status` tool reports rows done, rows failed and why, read from an `imports` table in Neon.
 
 > **Looking ahead: file uploads.** In this step the CSV travels as text inside the tool call, so it passes through the model's context and has to stay small. MCP's [File Uploads extension](https://github.com/modelcontextprotocol/experimental-ext-file-uploads) is an experimental draft (November 2026) in which the server gives the client an upload target, typically a pre-signed URL, and the client sends the file there directly over HTTPS, so the bytes never pass through the model. Anthropic has said Claude will support it soon, first with a few launch partners. Keep this step's size limit, and note in NOTES.md how `bulk_import_orders` would change once clients support uploads, for example a pre-signed upload to Cloudflare R2 under an `org:<orgId>:` key.
 
@@ -82,7 +82,7 @@ Every step is built with **Claude in a thread of your bootcamp's Claude project*
 **1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 11 code into `step-12-queues/`.**
 
 ```text
-Copy my step-11 code into step-12-queues/ so I can build on it. Copy only the source and config files: skip README.md (this folder already has the bootcamp's README, which must not change), NOTES.md, node_modules/, .wrangler/, dist/ and .dev.vars. Then rename the Worker in the wrangler config to learn-mcp-step-12 so it deploys alongside my earlier steps instead of replacing them, run npm install, and confirm the project still builds. Then create a Neon branch named step-12 from my step-11 branch and point this step's database settings (the connection string in .dev.vars and as a secret, and Hyperdrive once the server uses it) at the new branch, so my earlier steps keep working while they are graded.
+Copy my step-11 code into step-12-queues/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-12 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
 ```
 
 **2. Switch to plan mode and plan the import.**
@@ -94,7 +94,7 @@ Read the Cloudflare Queues docs (https://developers.cloudflare.com/queues/) and 
 **3. Create and bind the queues.**
 
 ```text
-Give me the Wrangler commands to create an order-imports queue and an order-imports-dlq dead-letter queue. Bind order-imports to this Worker as both producer and consumer, with sensible batch size, retries and the dead-letter queue, and explain each setting.
+Give me the Wrangler commands to create a learn-mcp-step-12-order-imports queue and a learn-mcp-step-12-order-imports-dlq dead-letter queue. The step number in the names keeps later steps, which copy this config, from taking this step's messages. Bind the order-imports queue to this Worker as both producer and consumer, with sensible batch size, retries and the dead-letter queue, and explain each setting.
 ```
 
 **4. Send work from a tool.**
@@ -106,7 +106,7 @@ Add bulk_import_orders. It takes CSV text, checks the header and size limits, re
 **5. Consume it safely.**
 
 ```text
-Add the Worker's queue consumer. For each batch, validate the rows, read the company and user from the message's tenant envelope, check that the import belongs to that company, re-check in the database that the user who started it is still a member of that company with a role that may import orders (stop the import and mark it refused, with a reason, if not), insert valid orders through the step 7 tenant router (so row-level security applies), and record failed rows with a reason. Use the import ID and row number so a retried message never creates a duplicate order. Explain which errors should retry the message and which should not.
+Add the Worker's queue consumer. For each batch, validate the rows, read the company and user from the message's tenant envelope, check that the import belongs to that company, re-check in the database that the user who started it is still a member of that company with a role that may import orders (stop the import and mark it refused, with a reason, if not), insert valid orders through the step 7 tenant router (so row-level security applies), and record failed rows with a reason. Use the import ID and row number so a retried message never creates a duplicate order. Explain which errors should retry the message and which should not. Then add a consumer for the dead-letter queue that marks each of its messages' rows failed with a reason, so an import whose messages ran out of retries still finishes instead of waiting forever (a dead-letter queue with no consumer keeps messages for four days, then deletes them).
 ```
 
 **6. Report status.**

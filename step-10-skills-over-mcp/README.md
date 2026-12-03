@@ -87,7 +87,7 @@ Every step is built with **Claude in a thread of your bootcamp's Claude project*
 **1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 9 code into `step-10-skills-over-mcp/`.**
 
 ```text
-Copy my step-09 code into step-10-skills-over-mcp/ so I can build on it. Copy only the source and config files: skip README.md (this folder already has the bootcamp's README, which must not change), NOTES.md, node_modules/, .wrangler/, dist/ and .dev.vars. Then rename the Worker in the wrangler config to learn-mcp-step-10 so it deploys alongside my earlier steps instead of replacing them, run npm install, and confirm the project still builds. Then create a Neon branch named step-10 from my step-09 branch and point this step's database settings (the connection string in .dev.vars and as a secret, and Hyperdrive once the server uses it) at the new branch, so my earlier steps keep working while they are graded.
+Copy my step-09 code into step-10-skills-over-mcp/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-10 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
 ```
 
 **2. Check the extension's current client support (see the note at the top of this page), then plan.**
@@ -105,19 +105,19 @@ Create a monthly-sales-review skill. It should guide the model to pull the right
 **4. Serve it.**
 
 ```text
-Expose the skill from the server using the Skills over MCP extension, and keep it in a versioned folder next to the tools it uses.
+Expose the skill from the server using the Skills over MCP extension, and keep it in a versioned folder next to the tools it uses. MCP SDK v2 already ships the extension as @modelcontextprotocol/server/ext/skills, so use it rather than writing the skills/list and skills/get handlers yourself, and explain what it does for us and what we still decide (which skills each caller may see, and the cache scope).
 ```
 
 **5. Add a per-company skill.**
 
 ```text
-Add a company-playbook skill that the server builds for the caller's company from its settings in Neon (sales targets, product terms and sign-off steps), using the step 7 tenant context and never a company ID from input. Add an admin-only update_company_playbook tool with tight length limits that stores those settings as plain data, and render them into the skill as quoted data under a clear heading, never as instructions to the model. Return per-company skill lists and contents with cacheScope private, and make the skill's version change whenever its settings change, so the client asks for approval again. Add tests that one company never sees another company's playbook through skills/list, skills/get or resources/read, and that a member can't call the admin tool.
+Add a company-playbook skill that the server builds for the caller's company from its settings in Neon (sales targets, product terms and sign-off steps), using the step 7 tenant context and never a company ID from input. Add an admin-only update_company_playbook tool with tight length limits that stores those settings as plain data, and render them into the skill as quoted data under a clear heading, never as instructions to the model. Return per-company skill lists and contents with cacheScope private, and make the skill's file digests change whenever its settings change (the extension has no version field), so the client sees new content and asks for approval again. Add tests that one company never sees another company's playbook through skills/list, skills/get or resources/read, and that a member can't call the admin tool.
 ```
 
 **6. Refine tools vs. skills.**
 
 ```text
-Review the tool descriptions and the skill together. Move procedural how-to guidance out of tool descriptions and into the skill, and keep tool descriptions about what each tool does.
+Review the tool descriptions and the skill together. Move procedures that span several tools into the skill. Keep in each tool description what the tool does and any rule that must hold on every call (limits, units, when to confirm), because a client that doesn't load the skill still sees the descriptions. Explain each move.
 ```
 
 **7. Test it.**

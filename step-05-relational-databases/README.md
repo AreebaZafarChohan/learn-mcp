@@ -22,6 +22,7 @@ This bootcamp is the hands-on companion to [The AI Agent Factory](https://agentf
 - [Neon: architecture overview](https://neon.com/docs/introduction/architecture-overview). What serverless Postgres is.
 - [Neon: branching](https://neon.com/docs/introduction/branching). A throwaway copy of your database for trying designs and migrations.
 - [Neon: roles](https://neon.com/docs/manage/roles). The database users the server connects as.
+- [Neon: connect from Cloudflare Workers](https://neon.com/docs/guides/cloudflare-workers). Why node-postgres with Hyperdrive is the recommended way to reach Neon from a Worker.
 - [Cloudflare Workers: secrets](https://developers.cloudflare.com/workers/configuration/secrets/). Keeping the Neon connection string out of git.
 - [PostgreSQL: data definition](https://www.postgresql.org/docs/current/ddl.html). Tables, constraints and keys in Postgres itself.
 - [PostgreSQL: queries](https://www.postgresql.org/docs/current/queries.html). `SELECT`, joins and grouping.
@@ -94,19 +95,19 @@ Every step is built with **Claude in a thread of your bootcamp's Claude project*
 **1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 4 code into `step-05-relational-databases/`.**
 
 ```text
-Copy my step-04 code into step-05-relational-databases/ so I can build on it. Copy only the source and config files: skip README.md (this folder already has the bootcamp's README, which must not change), NOTES.md, node_modules/, .wrangler/, dist/ and .dev.vars. Then rename the Worker in the wrangler config to learn-mcp-step-05 so it deploys alongside my earlier steps instead of replacing them, run npm install, and confirm the project still builds.
+Copy my step-04 code into step-05-relational-databases/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-05 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
 ```
 
-**2. Create a Neon project in the Neon console, then switch to plan mode and plan the change.**
+**2. In the Neon console (or with the [`neonctl`](https://neon.com/docs/reference/neon-cli) command-line tool), create a Neon project, a branch named `step-05` and a dev branch from it, then switch to plan mode and plan the change.** Claude may not have access to your Neon account, so you make the branches yourself.
 
 ```text
-Plan how to add Neon Postgres to this MCP server as its business database, keeping D1 for auth only and replacing the KV notes tools (and the NOTES binding) with sales data. Recommend a Postgres driver that works on Cloudflare Workers and a simple migration runner that lives in this project, and explain why. Create a Neon branch named step-05 for this step, and a dev branch from it to experiment on, so each later step can get its own branch and never break this one while it is graded.
+Plan how to add Neon Postgres to this MCP server as its business database, keeping D1 for auth only and replacing the KV notes tools (and the NOTES binding) with sales data. Use node-postgres (pg), the driver Neon recommends with Hyperdrive, which step 6 adds, and plan a simple migration runner that lives in this project; explain why. I have created a Neon branch named step-05 for this step and a dev branch from it to experiment on, so each later step can get its own branch and never break this one while it is graded. Plan tests that run against a test database the test run owns (a local Postgres or a Neon branch made for the run), not a mock, because a mock can't catch a wrong SQL statement.
 ```
 
 **3. Connect the server to Neon.**
 
 ```text
-Store the Neon connection string as a Wrangler secret (and in .dev.vars for local runs), connect to Neon from the Worker, and add an npm script that applies the numbered SQL files in db/migrations/ in order and records which ones ran. Explain tables, rows, primary keys and foreign keys using what we create.
+Store the Neon connection string as a Wrangler secret (and in .dev.vars for local runs), connect to Neon from the Worker with pg (attach an error listener to every Client, so a dropped connection is logged instead of crashing the request as an unhandled error), and add an npm script that applies the numbered SQL files in db/migrations/ in order and records which ones ran. Explain tables, rows, primary keys and foreign keys using what we create.
 ```
 
 **4. Load the flat spreadsheet.**

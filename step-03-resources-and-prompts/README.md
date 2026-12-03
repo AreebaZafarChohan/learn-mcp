@@ -77,7 +77,7 @@ Every step is built with **Claude in a thread of your bootcamp's Claude project*
 **1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 2 code into `step-03-resources-and-prompts/`.**
 
 ```text
-Copy my step-02 code into step-03-resources-and-prompts/ so I can build on it. Copy only the source and config files: skip README.md (this folder already has the bootcamp's README, which must not change), NOTES.md, node_modules/, .wrangler/, dist/ and .dev.vars. Then rename the Worker in the wrangler config to learn-mcp-step-03 so it deploys alongside my earlier steps instead of replacing them, run npm install, and confirm the project still builds.
+Copy my step-02 code into step-03-resources-and-prompts/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-03 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
 ```
 
 **2. Switch to plan mode and plan the change.**
@@ -89,7 +89,7 @@ Read the build-mcp-server skill's resources-and-prompts reference and the MCP re
 **3. Publish notes as resources.**
 
 ```text
-Expose each note as a resource with a note://{id} resource template, list them with resources/list, return the note text from resources/read, and send a list-changed notification (through the handler's notify controls) when a note is created or deleted. Explain why the notification only reaches clients with an open subscriptions/listen stream on the same handler, and why that is fine for this step.
+Expose each note as a resource with a note://{id} resource template, list them with resources/list, return the note text from resources/read, and send a list-changed notification (through the handler's notify controls) when a note is created or deleted. Explain why the notification only reaches clients with an open subscriptions/listen stream on the same handler, and why that is fine for this step. Then show me how to watch the notification arrive with two curl commands against npm run dev: one that holds a subscriptions/listen stream open, and one that creates a note while it is open.
 ```
 
 **4. Add a prompt.**

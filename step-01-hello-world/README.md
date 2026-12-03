@@ -48,7 +48,7 @@ Everything else in this bootcamp builds on a server that is reachable over the i
 - Define your first tools, each with a name, description and typed input schema
 - Run the server locally and inspect it with the MCP Inspector
 - Deploy it to Cloudflare and get a public `/mcp` URL
-- Add the server as a custom connector in claude.ai and Claude Desktop, then in ChatGPT as a custom MCP server, and call the tool from a chat
+- Add the server once as a custom connector on your Claude account (it then works in claude.ai, Claude Desktop and the mobile apps), then in ChatGPT as a custom MCP server, and call the tool from a chat
 
 ## What you will build
 
@@ -60,7 +60,7 @@ A server with a `greet` tool and a second `get_time` tool (so you see the model 
 - **Transports**: Remote servers speak Streamable HTTP. Local servers usually use stdio.
 - **Tools**: Functions the model can call, each described by a name, a description and a JSON Schema for its inputs.
 - **Capabilities on every request**: Since the 2026-07-28 spec there is no handshake when a client connects. Each request carries the protocol version and the client's capabilities in its `_meta`, and a client can ask the server what it supports with `server/discover`. New features, such as MCP Apps, Skills, Tasks and Events, arrive as optional *extensions* that both sides must declare.
-- **A stateless server**: We serve `/mcp` with Cloudflare's `createMcpHandler` and MCP SDK v2. Two things have different lifetimes here. The handler is created once, when the Worker starts. For every request, the handler calls your factory function, which builds a fresh MCP server, registers the tools and answers that one request. The MCP spec (2026-07-28) removed protocol sessions and the `Mcp-Session-Id` header altogether, so no session is kept and any copy of the Worker can answer any request, just like an ordinary web service behind a load balancer. Anything that must last between calls goes in a store (KV, D1, Neon or a Durable Object), never in memory.
+- **A stateless server**: We serve `/mcp` with Cloudflare's `createMcpHandler` and MCP SDK v2. Two things have different lifetimes here. The handler is created once, when the Worker starts. For every request, the handler calls your factory function, which builds a fresh MCP server, registers the tools and answers that one request. The MCP spec (2026-07-28) removed protocol sessions and the `Mcp-Session-Id` header altogether, so no session is kept and any copy of the Worker can answer any request, just like an ordinary web service behind a load balancer. Anything that must last between calls goes in a store (KV, D1, Neon or a Durable Object), never in memory. Some of Cloudflare's examples build the handler inside `fetch`; that works too, but we build it once because it holds no request data.
 
 ## Outline
 
@@ -87,13 +87,13 @@ Every step is built with **Claude in a thread of your bootcamp's Claude project*
 **1. Start a new thread for this step in your bootcamp's Claude project, and make sure Claude plans before it writes code (the prompt asks it to). All code for this step goes in `step-01-hello-world/`.**
 
 ```text
-Use the build-mcp-server skill. I want a minimal remote MCP server in TypeScript, deployed to Cloudflare Workers over Streamable HTTP, with no auth yet. Serve /mcp with Cloudflare's stateless createMcpHandler (from agents/mcp/server) and MCP SDK v2, following the handler API docs linked in this step, not the deprecated McpAgent class. Create the handler once at module level, and give it a factory that builds a new McpServer and registers the tools on every request. Nothing about a request may be kept in module scope. Ask me any questions you need, then propose a plan and a file layout before writing code.
+Use the build-mcp-server skill. I want a minimal remote MCP server in TypeScript, deployed to Cloudflare Workers over Streamable HTTP, with no auth yet. Serve /mcp with Cloudflare's stateless createMcpHandler (from agents/mcp/server) and MCP SDK v2, which is the @modelcontextprotocol/server package at the version agents lists as its peer dependency (never @modelcontextprotocol/sdk, which is v1), following the handler API docs linked in this step, not the deprecated McpAgent class. Create the handler once at module level, and give it a factory that builds a new McpServer and registers the tools on every request. Nothing about a request may be kept in module scope. Ask me any questions you need, then propose a plan and a file layout before writing code.
 ```
 
 **2. Approve the plan, then let Claude scaffold the project.**
 
 ```text
-Scaffold the project in step-01-hello-world/: package.json, tsconfig, wrangler config and the server entry point. Name the Worker learn-mcp-step-01 and expose the MCP endpoint at /mcp. Pin TypeScript 7 and use it only to type-check (noEmit), because Wrangler bundles the code. In tsconfig, use moduleResolution "bundler" and isolatedModules, and list ./worker-configuration.d.ts and node in types (install @types/node). Set compatibility_date in the wrangler config to today's date, with no nodejs_compat flag, because Node.js compatibility is on by default for dates from 2026-08-04. Add a typecheck script that runs wrangler types && tsc. Leave the existing README.md in that folder unchanged, because it belongs to the bootcamp. Explain each file in one or two sentences.
+Scaffold the project in step-01-hello-world/: package.json, tsconfig, wrangler config and the server entry point. Name the Worker learn-mcp-step-01 and expose the MCP endpoint at /mcp. Pin TypeScript 7 and use it only to type-check (noEmit), because Wrangler bundles the code. In tsconfig, use moduleResolution "bundler" and isolatedModules, and list ./worker-configuration.d.ts and node in types (install @types/node). Set compatibility_date in the wrangler config to today's date in UTC, with no nodejs_compat flag, because Node.js compatibility is on by default for dates from 2026-08-04. Add a typecheck script that runs wrangler types && tsc. Leave the existing README.md in that folder unchanged, because it belongs to the bootcamp. Explain each file in one or two sentences.
 ```
 
 **3. Add the first tools.**
@@ -111,7 +111,7 @@ Start the server locally and tell me how to open the MCP Inspector against it. T
 **5. Prove the server keeps no state between requests.**
 
 ```text
-Add a test with Vitest and the Workers test pool that sends 20 concurrent tools/call requests with different names to greet and checks that each response has its own name. Then explain what would break if the McpServer were created once at module level instead of inside the factory.
+Add a test with Vitest and Cloudflare's Vitest plugin (@cloudflare/vitest-plugin) that sends 20 concurrent tools/call requests with different names to greet and checks that each response has its own name. Then explain what would break if the McpServer were created once at module level instead of inside the factory.
 ```
 
 **6. Deploy to Cloudflare.**
@@ -122,8 +122,10 @@ Walk me through logging in to Wrangler and deploying this Worker. After deployin
 
 **7. Connect from Claude and ChatGPT. This part happens in their settings, not in Claude Code.**
 
+In Claude you add the server once, under **Customize → Connectors**, and it then works in claude.ai, Claude Desktop and the mobile apps. Every step has a new URL, so you add one connector per step: the Free plan allows only one custom connector, so remove the previous step's first; on a paid plan, turn on only the step you are testing in each chat so the model doesn't call an older server's tools ([Anthropic: custom connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)).
+
 ```text
-Give me step-by-step instructions to add this server as a custom connector in claude.ai, Claude Desktop and ChatGPT (as a custom MCP server), and a test prompt for each that should make the model call `greet`.
+Give me step-by-step instructions to add this server as a custom connector on my Claude account (once, under Customize → Connectors) and in ChatGPT (as a custom MCP server), and a test prompt for each that should make the model call `greet`. Check the steps against Anthropic's and OpenAI's current docs, because both menus change.
 ```
 
 **8. Review, then commit in GitHub Desktop.**

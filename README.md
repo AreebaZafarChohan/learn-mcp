@@ -112,7 +112,7 @@ These choices form one stack, which we call **the Agent Factory Stack**: **TypeS
 
 - **TypeScript everywhere.** Most of the work is harness engineering, the software that puts a model to work, not model engineering, so the default language is TypeScript from the widget to the database, with Zod checking every piece of data that comes in. Python stays the language of training models, which this bootcamp doesn't do ([why](docs/why-typescript-and-workers.md#most-of-the-work-is-harness-engineering)).
 - **Serverless-first.** Your server is a Cloudflare Worker that runs per request, and Neon runs Postgres the same way. There is no machine to size or keep running.
-- **Inexpensive to start.** Cloudflare's free plan needs no credit card, every step fits Cloudflare's and Neon's free plans, and the user's AI client pays for the model, so you can build and demo for a client before you pay for hosting (see [Costs and cleanup](docs/costs-and-cleanup.md)).
+- **Inexpensive to start.** Cloudflare's free plan needs no credit card, every step fits Cloudflare's and Neon's free plans (with cleanup between steps), and the user's AI client pays for the model, so you can build and demo for a client before you pay for hosting (see [Costs and cleanup](docs/costs-and-cleanup.md)).
 - **Scales on demand.** The same code serves ten users or ten thousand. The database is the part you plan for, in steps 6 and 7.
 - **No servers to manage.** No virtual machines, patching or load balancers: `wrangler deploy` publishes your app, and Cloudflare and Neon run the infrastructure.
 
@@ -134,7 +134,7 @@ Read **[The Agent Factory Stack](docs/agent-factory-stack.md)** for how an MCP a
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) 24 or later (an LTS release) and npm
+- [Node.js](https://nodejs.org/), the current Node 24 LTS (24.22.1 or later, which the MCP Inspector needs), and npm
 - [GitHub Desktop](https://desktop.github.com/download/), signed in to your GitHub account. You'll use it to clone, commit, tag and push, beside Claude Code (which may also run git itself, with your approval). Install [Git](https://git-scm.com/downloads) too, because Claude Code uses it.
 - [Claude Desktop](https://claude.com/download), signed in with a Pro plan or higher, which includes Claude Code and Claude projects. You'll work in a Claude project with your local folder added (see [How we work](#how-we-work-local-first-human-in-the-loop)).
 - A [Cloudflare](https://dash.cloudflare.com/sign-up) account
@@ -146,7 +146,7 @@ Read **[The Agent Factory Stack](docs/agent-factory-stack.md)** for how an MCP a
 
 - **Claude:** Claude Code in Claude Desktop needs a paid Claude plan (Pro or higher).
 - **ChatGPT:** adding a custom MCP server depends on your ChatGPT plan and, on a work account, your workspace's policies. Check [OpenAI's page](https://developers.openai.com/api/docs/guides/custom-mcp-server) before you start.
-- **Cloudflare and Neon:** every step fits the free plans. Neon's Free plan allows 10 branches per project and the bootcamp uses one per step from step 5, so delete a step's branch once it is graded. The **[Costs and cleanup](docs/costs-and-cleanup.md)** guide lists every service, what could cost money and what you may delete after grading.
+- **Cloudflare and Neon:** every step fits the free plans. Neon's Free plan allows 10 branches per project and Cloudflare's allows 10 D1 databases per account, and the bootcamp uses a branch per step from step 5 and a D1 database per step from step 4, so delete (or export, then delete) a step's branch and database once it is graded. The **[Costs and cleanup](docs/costs-and-cleanup.md)** guide lists every service, what could cost money and what you may delete after grading.
 - **Workers AI:** step 8's embeddings fit the daily free allowance for small documents.
 - **Anthropic API:** from step 17, the automated eval script calls the Claude API, which costs a little per run.
 - **Stripe:** test mode (step 20) is free.
@@ -197,6 +197,8 @@ The bootcamp's prompts use Anthropic's MCP server development skills:
 - **`build-mcp-server`**: the starting point. It helps you choose a deployment model and design your tools.
 - **`build-mcp-app`**: adds interactive UI (forms, pickers, dashboards) that renders in the chat.
 - **`build-mcpb`**: packages a local MCP server as an installable bundle.
+
+Parts of these skills predate the 2026-07-28 spec and MCP SDK v2, so **where a skill and a step prompt disagree, follow the step.**
 
 They live in [`.claude/skills/`](.claude/skills/). In the **Code** tab of Claude Desktop they load automatically when you open the repo root. A thread in a Claude project doesn't load a repo's skills (book lesson [12.8](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/both-ai-vendors/#the-details-tool-by-tool)), so add them to your Claude account once.
 

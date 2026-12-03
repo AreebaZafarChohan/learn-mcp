@@ -86,7 +86,7 @@ Every step is built with **Claude in a thread of your bootcamp's Claude project*
 **1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 16 code into `step-17-testing-and-observability/`.**
 
 ```text
-Copy my step-16 code into step-17-testing-and-observability/ so I can build on it. Copy only the source and config files: skip README.md (this folder already has the bootcamp's README, which must not change), NOTES.md, node_modules/, .wrangler/, dist/ and .dev.vars. Then rename the Worker in the wrangler config to learn-mcp-step-17 so it deploys alongside my earlier steps instead of replacing them, run npm install, and confirm the project still builds. Then create a Neon branch named step-17 from my step-16 branch and point this step's database settings (the connection string in .dev.vars and as a secret, and Hyperdrive once the server uses it) at the new branch, so my earlier steps keep working while they are graded.
+Copy my step-16 code into step-17-testing-and-observability/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-17 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
 ```
 
 **2. Switch to plan mode and plan the testing.**
@@ -98,13 +98,13 @@ List what this server needs tested: each tool, resource, prompt, widget, Durable
 **3. Add unit and integration tests.**
 
 ```text
-Set up Vitest with Cloudflare's Workers integration so tests run in the Workers runtime with our bindings. Write unit tests for the core logic and integration tests that call the server over MCP as two test users, including tests that prove one user can't see the other's data.
+Set up Vitest with Cloudflare's Vitest plugin so tests run in the Workers runtime with our bindings. Write unit tests for the core logic and integration tests that call the server over MCP as two test users, including tests that prove one user can't see the other's data.
 ```
 
 **4. Build the eval set.**
 
 ```text
-Create evals/ with 30 realistic prompts from a sales manager and staff, each with the expected tool, arguments and widget. Write an npm run evals script that sends each prompt to the Claude API with my staging server attached through the MCP connector, checks which tool the model called, and writes a results table (it needs an Anthropic API key in .dev.vars and costs a little per run). Then help me run a manual pass in claude.ai, Claude Desktop and ChatGPT, record pass or fail per client, and suggest description changes for any that fail.
+Create evals/ with 30 realistic prompts from a sales manager and staff, each with the expected tool, arguments and widget. Write an npm run evals script in two parts. First, a choice-only eval: read the tool definitions from my staging server's tools/list, send each prompt to the Claude API with those definitions, and check which tool and arguments the model chooses, without running anything. Second, a short run of read-only prompts with my staging server attached through the MCP connector, which really runs the tools it calls and returns no widgets, so keep write tools out of it and check widgets in the manual pass. Write a results table (it needs an Anthropic API key in .dev.vars and costs a little per run). Then use the results to review the whole tool set, not one tool at a time: list tools that overlap or that the model confuses (for example several tools that could each answer "what's new?"), propose merging, renaming or removing them, and let me decide each change. Then help me run a manual pass in claude.ai, Claude Desktop and ChatGPT, record pass or fail per client, and suggest description changes for any that fail.
 ```
 
 **5. Add observability.**
