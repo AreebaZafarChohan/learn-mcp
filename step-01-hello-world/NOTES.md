@@ -115,10 +115,10 @@ A `405` or a protocol error is expected for a bare curl request; it proves the e
 
 ## Submission checklist
 
-Status at the end of this session. Items marked **pending** still need you to do them.
+Status at the end of this session. The bootcamp form submission is the only item still pending.
 
-- [ ] Fork synced with the bootcamp repository — **pending**: confirm in GitHub Desktop before tagging.
-- [x] All Step 01 code is inside `step-01-hello-world/` and ready to commit (the files are currently untracked).
+- [x] Fork synced with the bootcamp repository.
+- [x] All Step 01 code is inside `step-01-hello-world/`, committed and pushed to your fork.
 - [x] `npm run typecheck` and `npm test` pass (5 tests, exit code 0).
 - [x] No secrets are included in the project files: there is no `.dev.vars`, and `wrangler.jsonc` declares no vars or secrets.
 - [x] Worker deployed to your Cloudflare account as `learn-mcp-step-01` (version `44dece26-fddb-47cf-9dce-e24ddeca4621`).
@@ -128,7 +128,7 @@ Status at the end of this session. Items marked **pending** still need you to do
 - [x] Submission screenshots saved as `claude.png` and `chatgpt.png` in this folder; the full-size originals remain in `assets/img/`.
 - [x] This file starts with the actual live `/mcp` URL.
 - [x] Reflection answers added below as suggested wording for your review.
-- [ ] Tag `step-01-done` and push your fork — **pending** (GitHub Desktop: **History**, right-click the commit, **Create Tag…**, then **Push origin**).
+- [x] Tag `step-01-done` created and pushed to your fork.
 - [ ] Submit or update the bootcamp form with your fork URL, the last step completed and its live server URL — **pending**.
 
 ## Reflection
