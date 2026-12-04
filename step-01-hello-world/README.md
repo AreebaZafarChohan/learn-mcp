@@ -139,6 +139,107 @@ Review the code for anything unclear or unnecessary. Then write a short NOTES.md
 - claude.ai and Claude Desktop (primary)
 - ChatGPT (custom MCP server)
 
+## Practice questions
+
+> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain.
+
+**1.** A developer builds a remote MCP server on Cloudflare Workers with `createMcpHandler`. To save time, they create one `McpServer` at module level and register the tools there, instead of inside the handler's factory. Under load tests with many concurrent users, some responses contain another user's greeting. What is the cause? *Choose one.*
+
+- **A.** The Worker's free plan limits concurrent requests, so the runtime batches several users' calls into one reply
+- **B.** Objects at module level live as long as the isolate, so concurrent requests share the server and its request state
+- **C.** Streamable HTTP reuses one connection for all clients, so replies are matched to the wrong request ID at random
+- **D.** The tools were registered without an output schema, so the client cannot tell which response belongs to which call
+
+**2.** A team wants its sales assistant to work in claude.ai on the web, in Claude Desktop and in ChatGPT, for every employee of a client company, with nothing installed on their laptops. Which design fits? *Choose one.*
+
+- **A.** A local MCPB bundle pushed to every laptop by IT through device management, so nobody installs it by hand
+- **B.** A remote server on the legacy HTTP+SSE transport, so older Claude Desktop builds connect without changes
+- **C.** A remote server that ChatGPT reaches by URL, with an MCPB bundle for Claude Desktop and claude.ai users
+- **D.** A remote server reached over Streamable HTTP at an HTTPS `/mcp` URL, added once as a connector in each AI app
+
+**3.** A developer has just deployed a new MCP server, and Claude can't use its tools. They don't yet know whether the fault is in the server or in the connector setup. What should they do first? *Choose one.*
+
+- **A.** Call the deployed `/mcp` URL with the MCP Inspector, list the tools and call one, to test the server on its own
+- **B.** Remove the connector from Claude and add it again, because a fresh connection usually clears a failed setup
+- **C.** Rewrite the tool descriptions so that Claude is more likely to call them when the user asks for something
+- **D.** Redeploy the Worker with a newer compatibility date, so the runtime picks up the latest MCP support
+
+**4.** A tutorial shows an MCP client that sends `initialize`, stores an `Mcp-Session-Id` header and reuses it on every call. A developer is building a server to the 2026-07-28 specification. What should the server do about sessions? *Choose one.*
+
+- **A.** Store each session ID in Workers KV, so that any copy of the Worker can look up the client's capabilities
+- **B.** Keep a map of session IDs in module scope, and clear entries that have not been used for an hour
+- **C.** Keep no session: each request carries its protocol version and client capabilities, and any copy can answer it
+- **D.** Pin each session to one Durable Object, so every request from that client reaches the same instance
+
+**5.** A server has two tools, `greet` and `get_time`. When users ask "what time is it in Lahore?", the model often calls `greet`. Both tools work when called directly. Which change most directly fixes the choice? *Choose one.*
+
+- **A.** Rewrite each tool's description to say plainly what it does and when to use it, and name `get_time`'s timezone input
+- **B.** Add a server instruction listing example questions for each tool, while leaving both tool descriptions unchanged
+- **C.** Set `readOnlyHint` on `get_time` only, so that the model prefers it for any question that just reads information
+- **D.** Add a `category` field to each tool's output schema, so that the model learns which tool answers time questions
+
+**6.** A learner asks Claude Code to scaffold a Worker. The first deploy fails with an error saying the `compatibility_date` is in the future. The learner works in Karachi, and it is 2 a.m. local time. What went wrong? *Choose one.*
+
+- **A.** Wrangler rejects every date that is less than seven days old, so the date must be set to last week
+- **B.** Compatibility dates must match the date in the account's region, which Cloudflare sets when the account is created
+- **C.** The date was set from the local calendar, which is ahead of UTC, so set `compatibility_date` to today's date in UTC
+- **D.** The date must be the release date of the installed Wrangler version, which the project's lockfile pins
+
+**7.** A developer gives Claude Code a large first task in an unfamiliar repository: "build the MCP server and deploy it". Which way of working best limits the damage a wrong assumption could do? *Choose one.*
+
+- **A.** Run it in auto mode inside a sandboxed container, then review the full diff and the deploy log once it finishes
+- **B.** Ask for a plan first, read it against the step's requirements, and approve edits before they are made
+- **C.** Let it edit and test freely, but require approval for the final `wrangler deploy` command only
+- **D.** Split it into small prompts run one after another, and accept each result as soon as its tests pass
+
+**8.** A learner opens the Code tab in Claude Desktop to build step 1. They want Claude to edit the files in their local fork and run `wrangler dev` on their own machine. What should they choose before sending the first message? *Choose one.*
+
+- **A.** A Cloud environment, then pick their fork as the repository the session works on
+- **B.** An SSH environment that points at the Cloudflare account which will host the Worker
+- **C.** Nothing, because every Code tab session works on whichever folder was opened last
+- **D.** The Local environment, then the fork's folder through the project folder control
+
+**9.** A student must prove that their stateless server never mixes users' data. Which test gives the strongest evidence? *Choose one.*
+
+- **A.** Calling `greet` once in Claude and once in ChatGPT, and checking that each reply looks correct
+- **B.** Sending 20 concurrent `tools/call` requests with different names, and checking each reply has its own name
+- **C.** Running the tests against `wrangler dev` with one test user, and checking every tool returns the right shape
+- **D.** Turning on Workers logs, and confirming that each request in the traces carries a different request ID
+
+**10.** A client asks why its MCP server should run on Cloudflare Workers rather than on one always-on virtual machine. The server will get a few calls a day at first and may grow fast. Which reason best fits this client? *Choose one.*
+
+- **A.** Workers are the only platform that MCP clients accept, because the protocol requires Cloudflare's network
+- **B.** Workers keep each user's data in memory between calls, so the server can skip a database entirely
+- **C.** Workers start instantly, scale with demand and cost nothing when idle, with no server for the client to run
+- **D.** Workers run Python and TypeScript side by side, so the client can use any language for each tool
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. B.** One isolate serves many requests, so anything at module level is shared between them. The factory must build a fresh server per request. (A) and (C) invent transport behaviour that doesn't exist, and (D) confuses output validation with request routing. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
+
+**2. D.** claude.ai, Claude Desktop connectors and ChatGPT reach remote servers by an HTTPS URL, so one deployment serves every user. (A) still installs a local server on every laptop, only automatically, (B) uses the deprecated HTTP+SSE transport, and (C) splits the build and leaves claude.ai on the web, which can't run a bundle, unserved. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [17.1 How does an AI app ask a connector for help?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/mcp-in-one-picture/)
+
+**3. A.** The Inspector tests the server without any AI app, which tells you which half is broken. (B) and (D) are guesses that change things before you know the cause, and (C) assumes a tool-choice problem that hasn't been shown. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [Field guide F2, The MCP Inspector](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#f2-the-mcp-inspector)
+
+**4. C.** The 2026-07-28 spec removed protocol sessions and the `initialize` handshake; each request is self-describing. (A) and (D) rebuild a mechanism the spec dropped, and (B) also keeps state in memory, which breaks on a stateless platform. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
+
+**5. A.** The model picks tools from their names, descriptions and input schemas, so the fix belongs there. (B) adds guidance elsewhere while the vague descriptions still mislead, (C) uses an annotation that describes side effects rather than purpose, and (D) changes the output, which the model sees only after it has chosen. *Domain 8, Tools and MCP (8.1 Tool Design and Response Shaping). Read:* [17.2 How does the model pick the right tool?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/a-tool-is-its-description/)
+
+**6. C.** Cloudflare reads the date in UTC, and a local date ahead of UTC is rejected. (A), (B) and (D) describe rules that don't exist. *Domain 2, Applications and Integration (2.3 Configuration and SDLC Integration). Read:* [Field guide F6, Deploying to Cloudflare Workers](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#f6-deploying-to-cloudflare-workers)
+
+**7. B.** A plan shows a wrong assumption before any code exists, and approvals match the agent's freedom to the blast radius. (A) contains the agent but finds the mistake only after it is built and deployed, (C) guards only the deploy, after the wrong assumption is built in, and (D) trusts tests the agent wrote from the same assumption, without ever seeing a plan. *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/)
+
+**8. D.** A Local session runs on the learner's machine with direct access to the folder they pick. (A) runs in Anthropic's cloud on a copy from GitHub, not the local folder, (B) is for a remote machine you can log in to, not a hosting account, and (C) is false: the environment and folder are chosen for each session. *These app details were checked against Anthropic's docs in December 2026, and the app's names may change.* *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.2 The workspace: folder, session and where it runs](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/the-workspace/)
+
+**9. B.** Concurrency is where shared state shows up, so a test that runs many calls at once and checks each one is real evidence. (A) is one call at a time, (C) uses a single user so shared state can't show up, and (D) proves the requests are separate, not that their data stays separate. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [13.11 Tests first: the TDG loop](https://agentfactory.panaversity.org/building-ai-workers/programming-fundamentals/tests-first/)
+
+**10. C.** Serverless Workers suit traffic that starts small and may grow, with nothing to manage. (B) is wrong, because Workers keep nothing between calls, (A) is false, and (D) is not why the bootcamp chose Workers. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the bootcamp repo.

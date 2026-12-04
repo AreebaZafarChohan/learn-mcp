@@ -124,6 +124,107 @@ Deploy, then give me prompts to try in Claude and ChatGPT that build a draft ord
 - claude.ai and Claude Desktop (primary)
 - ChatGPT (custom MCP server)
 
+## Practice questions
+
+> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain.
+
+**1.** Two write calls from the same user arrive at the same moment, and a per-user rate limit stored in Workers KV lets both through when only one should pass. What change fixes it? *Choose one.*
+
+- **A.** Keep the count in a Durable Object named for the user, which takes calls in turn
+- **B.** Lower the KV expiry for the count to one second, so the stored value is always fresh
+- **C.** Check the rate limit twice in a row before allowing the write, so stale reads are caught
+- **D.** Keep the count in a module-level variable, because each user always reaches the same Worker
+
+**2.** A developer names each user's Durable Object from a `userId` argument that the model passes to `add_to_draft`. What is the risk, and what is the fix? *Choose one.*
+
+- **A.** None, because the model always copies the user ID correctly from the earlier tool results
+- **B.** The object may not exist yet; create it first in a separate tool call made by the model
+- **C.** The names may clash; add a random suffix to every object name so two users never collide
+- **D.** The model could reach another user's draft; name it from the verified company and user
+
+**3.** A user builds a draft order over several messages, then disappears. Drafts pile up for months. Which Durable Object feature handles this? *Choose one.*
+
+- **A.** A cron job in a separate Worker that lists every object in the namespace and deletes old ones
+- **B.** An alarm the object sets for itself, which clears the draft if it hasn't been touched for a day
+- **C.** A KV expiry on the draft's key, so storage forgets it automatically after twenty-four hours
+- **D.** A tool the model calls at the end of each conversation, telling the object to clear itself
+
+**4.** A team proposes storing all orders in Durable Objects, one per user, instead of Neon. Why does the bootcamp keep orders in Neon? *Choose one.*
+
+- **A.** Durable Object storage has no transactions, so an order and its lines could be half saved
+- **B.** Each Durable Object can hold only 10 GB, which a busy user's orders would fill
+- **C.** Orders are business records, queried across users under row-level security, in Neon
+- **D.** Durable Objects can't run SQL, so orders couldn't be filtered or sorted
+
+**5.** When a user hits the write limit, the tool returns `{"error":"429"}`. The model keeps retrying immediately. What should the tool say? *Choose one.*
+
+- **A.** A named error code such as `RATE_LIMITED`, which the model already knows means it should wait
+- **B.** That the limit is reached, when the user can try again, and that retrying sooner won't work
+- **C.** An HTTP 429 status with a `Retry-After` header, so the client's own retry logic backs off first
+- **D.** The current usage count and the limit, so the model can work out for itself what to do
+
+**6.** `submit_draft` writes the draft to Neon through `create_order` and then clears the draft. A network error happens after the order is saved but before the draft is cleared. The user retries. What should the design guarantee? *Choose one.*
+
+- **A.** That the retry creates a second order, because the user asked to submit the draft again
+- **B.** That the retry fails until an admin clears the draft by hand, to avoid double orders
+- **C.** That the draft is cleared before the order is written, so a failure never leaves a draft behind
+- **D.** That the retry sees the order already exists for that draft and doesn't create it twice
+
+**7.** A learner wants Claude to try two designs for the draft-order Durable Object at once, in two Code tab sessions on the same repository, without one session's edits touching the other's files. What should they turn on? *Choose one.*
+
+- **A.** Worktree for each session, so each one works on its own branch in its own folder
+- **B.** Plan mode in both sessions, so neither one writes until the learner has approved it
+- **C.** Split view, so the learner can watch both sessions edit the same folder side by side
+- **D.** Accept edits in only one session, so the other one asks before it changes any file
+
+**8.** A Durable Object's `fetch` handler awaits a slow call to an external API before updating the draft. Other calls for the same user now wait. Why? *Choose one.*
+
+- **A.** The Worker's free plan allows only one outbound request per user at a time
+- **B.** One object handles a user's requests in turn, so slow work delays them
+- **C.** The external API rate-limits by object name, so the other calls are rejected
+- **D.** Durable Objects retry every request until the external call succeeds
+
+**9.** A repository has two similar files, `draft-order.ts` and `draft-orders.ts`. Asked to fix the draft limit, Claude Code edits the wrong one. How should the developer prompt to avoid this? *Choose one.*
+
+- **A.** Describe the draft limit in more detail, so the agent can find the right code
+- **B.** Raise the effort level, so the agent spends longer searching for the right file to edit
+- **C.** Name the exact file with an @ reference, and ask for a plan before any change is made
+- **D.** Ask Claude to search the repo for every file mentioning the draft limit first
+
+**10.** A test of the draft tools passes alone but fails when run with the rate-limit tests. Both use the same test user. What is the most likely cause? *Choose one.*
+
+- **A.** The test framework runs tests in a random order, which Durable Objects don't support
+- **B.** Vitest can't run Durable Objects, so every test that uses them is unreliable
+- **C.** The tests share one object, so the rate-limit tests use up the draft tests' calls
+- **D.** Durable Objects keep state in memory only, so the draft tests read stale values
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. A.** A Durable Object gives strongly consistent per-key state, so two calls can't both read a stale count. (B) and (C) keep an eventually consistent read, and (D) is wrong, because users reach many copies. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
+
+**2. D.** Object names come from the tenant helper and the token, such as `org:<orgId>:user:<userId>`. (A) trusts the model, (B) misses the risk, and (C) breaks routing to the same object. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.12 What can still leak after the token is checked?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/what-else-carries-the-company/)
+
+**3. B.** An object can set an alarm for itself and clean up its own state. (A) needs a list of objects you don't keep, (C) uses the wrong store, and (D) depends on the model remembering. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
+
+**4. C.** Durable Objects hold small per-key state, while business records, reports across users and row-level security belong in Neon. (A) is false because Durable Object storage supports transactions, (B) misjudges the limit, which one user's orders would not reach, and (D) is false because SQLite-backed Durable Objects run SQL. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [19.1 Why move the data out of the code?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/why-a-database-now/)
+
+**5. B.** A clear error says what happened and what to do next. (A) names the problem but not when to try again, (C) speaks to the HTTP client, which doesn't retry the model's tool calls, and (D) gives numbers without the reset time or the advice to stop retrying. *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [17.3 What should a tool say when it fails?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/errors-that-say-what-to-do-next/)
+
+**6. D.** Make the submit idempotent, for example with a draft or request ID stored with the order. (A) duplicates, (B) blocks the user, and (C) can lose the order. *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [19.6 How do you change tables that are in use?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/changing-the-tables-safely/)
+
+**7. A.** With Worktree on, each session gets its own Git worktree and branch, so their edits stay apart. (B) stops both from building, (C) only changes how the sessions are shown, and (D) still lets both edit the same files. *These app details were checked against Anthropic's docs in December 2026, and the app's names may change.* *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.6 Many sessions at once: a coordinator, threads and side chats](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/many-sessions/)
+
+**8. B.** Each object is one place where a key's requests are handled, which gives consistency and also means slow work inside it delays the rest. (A), (C) and (D) are false. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
+
+**9. C.** Give precise context and check the plan before edits. (A) adds detail but still leaves the agent to choose between two similar files, (B) costs more without removing the ambiguity, and (D) finds both files again and still leaves the agent to choose. *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/)
+
+**10. C.** Tests that share a user share one object, so state leaks between them; give each test its own user or reset the state. (A), (B) and (D) are false. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [13.11 Tests first: the TDG loop](https://agentfactory.panaversity.org/building-ai-workers/programming-fundamentals/tests-first/)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the bootcamp repo.

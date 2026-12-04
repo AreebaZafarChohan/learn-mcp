@@ -124,6 +124,107 @@ Add tests that a task ID from another company is refused and that cancelling a t
 - claude.ai and Claude Desktop (primary)
 - ChatGPT (custom MCP server)
 
+## Practice questions
+
+> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain.
+
+**1.** A client supports the Tasks extension and calls `generate_sales_report`. What should the server return immediately? *Choose one.*
+
+- **A.** The finished report, after waiting inside the call for the Workflow to complete
+- **B.** A task handle, the Workflow instance ID, which the client checks with `tasks/get`
+- **C.** A widget that polls the server every second until the report is ready to show
+- **D.** A message asking the user to come back later and ask for the report again
+
+**2.** A learner wants to try their deployed step 14 server from Claude Code, as a remote MCP server reached over HTTP at its `/mcp` URL. Which command adds it? *Choose one.*
+
+- **A.** `claude mcp serve`, run with the server's `/mcp` URL as its first argument
+- **B.** `claude mcp add --transport stdio stockroom` followed by the server's URL
+- **C.** `npm install` with the server's URL, so Claude Code loads it as a package
+- **D.** `claude mcp add --transport http stockroom` followed by the server's URL
+
+**3.** A client calls `tasks/get` with a task ID from another company. The task exists. What should the server return? *Choose one.*
+
+- **A.** After an ownership check, the same answer as for a task that doesn't exist
+- **B.** The task's status only, without the result, because status reveals nothing sensitive
+- **C.** An error saying the task belongs to another company and the caller has no access
+- **D.** The task and its result, because only the client that started a task knows its ID
+
+**4.** A user cancels a task in the client. The task shows cancelled, but the report is published an hour later. What was missing? *Choose one.*
+
+- **A.** A widget event that hides the report once the task has been cancelled
+- **B.** A cancel handler that terminates the Workflow run behind the task
+- **C.** A shorter timeout on the publish step, so it fails before it runs
+- **D.** An idempotency key on the publish step, so it never runs twice
+
+**5.** ChatGPT doesn't support Tasks yet. A user there asks for the year-end report. What should happen? *Choose one.*
+
+- **A.** The server should return a task handle, which ChatGPT polls on its own
+- **B.** The server should queue the report and email it to the user when it is done
+- **C.** The plain `start_sales_report` and `get_report_status` tools still do the job
+- **D.** The server should return a `resource_link` to a report that fills in later
+
+**6.** Two copies of the Worker answer two `tasks/get` calls for the same task. One returns `working` and the other `unknown task`. What is the likely cause? *Choose one.*
+
+- **A.** The task's state was kept in one copy's memory; derive it from the Workflow instance instead
+- **B.** The client called the wrong server URL for the second call, which lacks the Tasks extension
+- **C.** Tasks only work with one copy of the Worker, so the deployment needs a single instance
+- **D.** The Workflow instance was deleted between the two calls by the platform's cleanup job
+
+**7.** A team maps Workflow states to task states. The Workflow reports `errored` after retries. Which task state fits? *Choose one.*
+
+- **A.** `completed`, with the error inside the result for the model to read
+- **B.** `input_required`, so the user can decide whether to try again
+- **C.** `working`, because the Workflow may still retry on its own
+- **D.** `failed`, with a clear reason the model can pass to the user
+
+**8.** Halfway through wiring Tasks to the Workflow, a developer closes Claude Code for the night. Next morning they want to carry on with the same plan and history. What should they do? *Choose one.*
+
+- **A.** Start a new session, and ask it to read `CLAUDE.md` and the recent diff
+- **B.** Open a new session and paste in the code files that were changed yesterday
+- **C.** Resume yesterday's session, then check its plan against the current files
+- **D.** Resume yesterday's session, and carry on with the plan exactly as it stood
+
+**9.** The task widget shows a progress bar. Progress jumps from 0% to 100% with nothing between. Users think it is stuck. What should change? *Choose one.*
+
+- **A.** Send a progress update every second with the time elapsed so far
+- **B.** Poll the status tool every second instead of every minute, so the bar moves
+- **C.** Fake smooth progress in the widget, filling the bar at a steady speed
+- **D.** Report progress at each Workflow step, so the status shows real stages
+
+**10.** A team asks why Tasks sits on a Workflow rather than replacing it. What is the best answer? *Choose one.*
+
+- **A.** Tasks is how clients track the work; the Workflow is the engine that runs it
+- **B.** Tasks only runs inside one tool call, so the Workflow carries work past it
+- **C.** Workflows hold the tenant envelope, which the Tasks extension can't carry
+- **D.** Tasks stores each step's result itself, so the Workflow just keeps a copy for safety
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. B.** A task returns a handle that maps to the Workflow run, and the client tracks it. (A) blocks the call, (C) builds polling into the UI, and (D) loses the handle. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [20.14 How does a program sign in with no person?, "What is the Tasks extension?"](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/machines-with-no-person/#what-is-the-tasks-extension)
+
+**2. D.** A remote server is added with the HTTP transport and its URL. (A) runs Claude Code itself as an MCP server, (B) is for a local process started by a command, and (C) installs packages, not MCP connections. *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [17.1 How does an AI app ask a connector for help?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/mcp-in-one-picture/)
+
+**3. A.** Every task lookup checks ownership, and a foreign task looks the same as a missing one. (B) and (C) leak existence, and (D) relies on secrecy. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.12 What can still leak after the token is checked?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/what-else-carries-the-company/)
+
+**4. B.** Cancelling a task must stop the work behind it. (A) hides the result while the work still runs, (C) is unrelated, and (D) prevents a duplicate, not a cancelled run. *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [20.14 How does a program sign in with no person?, "What is the Tasks extension?"](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/machines-with-no-person/#what-is-the-tasks-extension)
+
+**5. C.** Keep step 13's plain tools as the fallback for clients without the extension. (A) assumes the client polls a task it doesn't support, (B) moves the result out of the chat, where the model can't check or use it, and (D) gives a link with no way to know when the report is ready. *Domain 2, Applications and Integration (2.2 Application Boundary and Surface Behavior). Read:* [20.1 What is an MCP extension?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/what-an-mcp-extension-is/)
+
+**6. A.** A task ID must map to durable state any copy can read, here the Workflow run. (B), (C) and (D) invent causes. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
+
+**7. D.** An errored run is a failed task, with a useful reason. (A) misreports success, (B) asks the user for input that won't fix it, and (C) hides a finished failure. *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [20.14 How does a program sign in with no person?, "What is the Tasks extension?"](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/machines-with-no-person/#what-is-the-tasks-extension)
+
+**8. C.** Resuming keeps the conversation, and checking the plan against the files catches drift. (A) loses yesterday's decisions, (B) gives code without the reasoning behind it, and (D) resumes but trusts a plan the files may no longer match. *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.5 Context, sessions and choosing the effort](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/context-sessions-effort/)
+
+**9. D.** Real progress comes from the steps of the job. (A) shows time passing, not work done, (B) polls faster for a status that still only knows the start and the end, and (C) misleads. *Domain 2, Applications and Integration (2.2 Application Boundary and Surface Behavior). Read:* [20.2 When does a screen beat text?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/when-a-screen-beats-text/)
+
+**10. A.** Tasks is the protocol face that clients track, and the Workflow does the durable work. (B) is false because a task outlives the call that starts it, (C) is not the reason, and (D) is false. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [20.1 What is an MCP extension?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/what-an-mcp-extension-is/)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the bootcamp repo.

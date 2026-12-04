@@ -1,8 +1,8 @@
 # Costs and Cleanup: What This Bootcamp Uses, What Can Cost Money, and What to Delete
 
-This guide helps you keep the bootcamp's spending predictable. It lists every service the 21 steps use, the plan you need, what could start to cost money, and what you may delete once a step is graded. Prices and free allowances change, so each row links the official page: check it before you upgrade anything.
+This guide helps you keep the bootcamp's spending predictable. It lists every service the 24 steps use, the plan you need, what could start to cost money, and what you may delete once a step is graded. Prices and free allowances change, so each row links the official page: check it before you upgrade anything.
 
-For AI tools themselves (which Claude plan, cheaper coding agents, API costs), read [Affordable Agentic AI Development](affordable-agentic-ai.md).
+For AI tools themselves (which Claude plan, cheaper coding agents, API costs), read [Affordable Agentic AI Development](affordable-agentic-ai.md), and for the $0 route of the first learner to complete the bootcamp, [The Quratulain Zero-Cost AI Workflow](quratulain-zero-cost-ai-workflow.md).
 
 ## The rule: no paid resource without your yes
 
@@ -27,10 +27,10 @@ Checked on November 27, 2026.
 | Durable Objects | 11 on | Workers Free (SQLite-backed objects only) | Nothing on the free plan at bootcamp size. Use the SQLite storage backend, the default for new classes | [Durable Objects pricing](https://developers.cloudflare.com/durable-objects/platform/pricing/) |
 | Queues | 12 on | Workers Free | Nothing on the free plan at bootcamp size | [Queues pricing](https://developers.cloudflare.com/queues/platform/pricing/) |
 | Workflows | 13 on | Workers Free | Nothing on the free plan at bootcamp size. Free-plan runs keep their state for 3 days | [Workflows pricing](https://developers.cloudflare.com/workflows/reference/pricing/) |
-| Claude API (evals) | 17 on | An Anthropic API account with a small prepaid balance | A few cents to a few dollars per eval run, depending on the model and the size of your eval set | [Claude pricing](https://claude.com/pricing) |
+| Claude API (evals) | 17 on, and 23 if you choose an API build | An Anthropic API account with a small prepaid balance | A few cents to a few dollars per eval run, depending on the model and the size of your eval set | [Claude pricing](https://claude.com/pricing) |
 | Stripe | 20, and 21 if you choose billing | A free Stripe account, **test mode only** | Nothing in test mode. Never switch to live keys in this bootcamp | [Stripe testing](https://docs.stripe.com/testing) |
 
-The one real cost is your Claude subscription, plus a little for the Claude API from step 17. Everything else fits free plans if you follow the steps and delete each graded step's Neon branch and D1 database as you go.
+The one real cost is your Claude subscription, plus a little for the Claude API from step 17. The exam-preparation steps 22 to 24 create no Worker, branch or database: their drills run locally on throwaway branches of your own fork, and the book's sample exam and the bootcamp's mocks are free. Everything else fits free plans if you follow the steps and delete each graded step's Neon branch and D1 database as you go.
 
 ## The Neon branch limit
 

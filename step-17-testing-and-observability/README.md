@@ -133,6 +133,107 @@ Add a CI workflow that runs the tests and scripts/check-architecture.sh on every
 - ChatGPT (custom MCP server)
 - Vitest in the Workers runtime, and CI
 
+## Practice questions
+
+> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain.
+
+**1.** A team rewords the description of `get_sales_summary`. Unit and integration tests pass, but in Claude the model now picks `list_orders` for "how did we do in March?". Which check would have caught this before release? *Choose one.*
+
+- **A.** A snapshot test that fails whenever any of the tool descriptions change in the code
+- **B.** An eval set of realistic prompts with expected tools, run against a real model
+- **C.** A code review by a teammate who reads every description change with care
+- **D.** A contract test that the tools/list response still matches its JSON Schema
+
+**2.** A test calls each tool's handler function directly with a fake user. Which important path does it miss? *Choose one.*
+
+- **A.** The tool's return type, which only a full type check can confirm
+- **B.** The arguments the model is likely to send to it in production
+- **C.** Sign-in, validation and routing, which only a call over MCP goes through
+- **D.** The speed of the handler when many different users call it at once
+
+**3.** A user reports "the report tool said done, but nothing was saved". The team has only free-text logs. What would make this quick to diagnose next time? *Choose one.*
+
+- **A.** More `console.log` lines inside every function, each with a short message
+- **B.** Structured logs per call, and a trace of each call across services
+- **C.** A daily email to the team with a summary of all errors from the previous day
+- **D.** Asking users to describe exactly what they typed when the problem happened
+
+**4.** `ARCHITECTURE.md` says only the tenant module may open a transaction. A coding agent adds a tool that imports the database driver directly. Tests still pass. What should stop the change? *Choose one.*
+
+- **A.** The rule in `ARCHITECTURE.md`, which coding agents read before they change any code
+- **B.** A reviewer who reads every file in every pull request before it is merged
+- **C.** A note in the tool's description that it should not touch the database directly
+- **D.** A check in CI that fails any change crossing a boundary, such as that import
+
+**5.** A team wants to change a boundary in `ARCHITECTURE.md` and the code it governs. Why should these be separate changes? *Choose one.*
+
+- **A.** So the rule change is reviewed on its own, not slipped in to make a crossing pass
+- **B.** So the architecture check can be published and versioned as a separate package
+- **C.** So the code change can be reverted on its own if the new boundary causes a bug
+- **D.** So the merge order is clean, with the code change merged first and the rule after
+
+**6.** Tests that use KV, D1 and Durable Objects pass with hand-written mocks, but the deployed server fails on the same paths. What should the tests use? *Choose one.*
+
+- **A.** More detailed mocks, copied from the Cloudflare documentation for each binding
+- **B.** Manual testing in production after each deploy, instead of automated tests
+- **C.** Snapshot tests that save each response and compare it again on the next run
+- **D.** Cloudflare's Vitest plugin, which runs tests in the Workers runtime
+
+**7.** An eval script calls the Claude API with the team's MCP server attached and must record which tool Claude called and with what arguments. How should it find them? *Choose one.*
+
+- **A.** Turn on streaming and parse the text deltas for the tool's name as they arrive
+- **B.** Set `tool_choice` to the expected tool, then record that the call was made
+- **C.** Read the tool-use blocks in the response content, with their name and input fields
+- **D.** Read the response's `stop_reason`, which names the tool Claude called last
+
+**8.** The eval set has 30 prompts and passes 29. The team wants to add an LLM judge to grade answer quality. Before trusting the judge, what should they do? *Choose one.*
+
+- **A.** Calibrate it against answers that people have labelled, and check that it agrees with them
+- **B.** Use the largest model available as the judge, because larger judges never disagree
+- **C.** Ask the judge to explain each grade, and trust it if the explanations sound reasonable
+- **D.** Run the judge twice and keep only the grades that are the same both times
+
+**9.** A learner runs a long step 17 eval build in a cloud thread on their fork. What should they know about the thread's uncommitted work? *Choose one.*
+
+- **A.** It is kept in the project's Context tab, even when the thread's sandbox is reset
+- **B.** It can be lost if the sandbox can't resume, so have it pushed to the thread's branch
+- **C.** It is copied to the learner's local clone each night, so nothing needs pushing
+- **D.** It is merged into the fork's main branch once the thread is marked as resolved
+
+**10.** A trace shows `create_order` taking 9 seconds: 8.5 seconds are spent waiting for a Neon connection. What is the most likely next step? *Choose one.*
+
+- **A.** Add an index on the orders table's key columns, so the insert query runs much faster
+- **B.** Raise the tool's timeout to 30 seconds, so slow calls finish instead of failing
+- **C.** Move order creation to a queue, so the tool returns before the insert runs
+- **D.** Check how the Worker reaches Neon, such as Hyperdrive pooling or a sleeping branch
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. B.** Tool choice is model behaviour, so it is measured with evals that run realistic prompts on a real model. (A) only notices that the text changed, not how the model reacts, (C) relies on a reader predicting the model, and (D) checks the response's shape, not tool choice. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/)
+
+**2. C.** An integration test calls the server the way a client does, through auth and the protocol. (A) is the type checker's job, (B) is for evals, and (D) is a load test. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/)
+
+**3. B.** Structured logs and traces let you search for the call and follow it through Neon, queues and workflows. (A) is unsearchable noise, (C) is too late and too coarse, and (D) relies on memory. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [17.10 How do you see what a connector did?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/watching-a-connector/)
+
+**4. D.** When agents write most of the code, a blocking check governs the shape of the system. (A) is guidance, (B) doesn't scale, and (C) is aimed at the wrong reader. *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [15.10 Architecture is the control](https://agentfactory.panaversity.org/building-ai-workers/code-review/architecture-is-the-control/)
+
+**5. A.** A rule changed in the same pull request as the code it governs can be bent to fit that code, so the rule change gets its own review. (B) is about packaging, not review, (C) is about rollback, not keeping the rule honest, and (D) misses the point, since code that crosses the old rule would fail the check if merged first. *Domain 2, Applications and Integration (2.3 Configuration and SDLC Integration). Read:* [15.10 Architecture is the control](https://agentfactory.panaversity.org/building-ai-workers/code-review/architecture-is-the-control/)
+
+**6. D.** Running tests in the real runtime catches what mocks hide. (A) still mocks, (B) tests on users, and (C) checks that output didn't change, not that it was right. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/)
+
+**7. C.** The API returns tool calls as structured content blocks, so read those. (A) still parses free text, (B) forces the tool, so the eval no longer tests Claude's choice, and (D) misreads `stop_reason`, which says why the turn ended, not which tool ran. *Domain 2, Applications and Integration (2.1 Messages API Mechanics). Read:* [14.9 Reading SDK-shaped code](https://agentfactory.panaversity.org/building-ai-workers/structuring-programs/reading-sdk-code/)
+
+**8. A.** A judge is a measuring tool, and it must be checked against human labels. (B) is false, (C) trusts plausible text, and (D) checks consistency, not accuracy. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/)
+
+**9. B.** A cloud sandbox pauses between turns, and if it can't resume the thread continues from a fresh clone, so uncommitted changes can be lost. Work in progress belongs on the thread's own branch, which the learner reviews. (A), (C) and (D) describe features that don't exist. *These app details were checked against Anthropic's docs in December 2026, and the app's names may change.* *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.6 Many sessions at once: a coordinator, threads and side chats](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/many-sessions/)
+
+**10. D.** The trace points at the wait for a connection, so look at how the Worker connects. (A) tunes the query when the time is spent before it runs, (B) hides the delay behind a longer timeout, and (C) moves the write off the request instead of fixing the connection. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [19.17 What if the database is slow or asleep?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/a-database-behind-a-stateless-server/)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the bootcamp repo.
@@ -141,7 +242,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] All code for this step is in `step-17-testing-and-observability/` and pushed to your fork
 - [ ] No secrets are committed (`.dev.vars.example` only)
 - [ ] The server is deployed to your own Cloudflare account and the `/mcp` URL works
-- [ ] Tests pass in CI, and evals/ has results from the automated run and from the manual pass in both clients
+- [ ] Tests pass in CI, and evals/ has results from the automated run and from the manual pass in both clients. If you have no Claude API credits, a complete manual pass replaces the automated run: all 30 prompts in both claude.ai (or Claude Desktop) and ChatGPT, with first-pass and final results in `evals/`, the `npm run evals` script still written, and the reason in `NOTES.md` (as in [The Quratulain Zero-Cost AI Workflow](../docs/quratulain-zero-cost-ai-workflow.md))
 - [ ] Tenant isolation: the cross-tenant suite runs in CI on every push
 - [ ] `ARCHITECTURE.md` lists the server's boundaries, the architecture check runs in CI, and `NOTES.md` shows the failure it printed for your deliberate driver import
 - [ ] It works in claude.ai or Claude Desktop

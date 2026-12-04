@@ -120,6 +120,107 @@ Deploy, then give me prompts to try in Claude and ChatGPT that start a report, c
 - claude.ai and Claude Desktop (primary)
 - ChatGPT (custom MCP server)
 
+## Practice questions
+
+> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain.
+
+**1.** A Workflow's first step reads a year of sales in pages, and the second step saves a report. The Worker is redeployed between the two steps. What happens when the run resumes? *Choose one.*
+
+- **A.** The run starts again from the first step, because a redeploy clears every saved result
+- **B.** The run fails, because a Workflow can't continue across two versions of the same Worker
+- **C.** The finished first step is not run again; its saved result is used and the second step runs
+- **D.** The run waits until an operator restarts it by hand from the Cloudflare dashboard
+
+**2.** Code outside any `step.do` in a Workflow sends an email to the manager. The manager gets the same email several times. Why? *Choose one.*
+
+- **A.** The email provider retries on its side, so each send is delivered more than once
+- **B.** Code outside steps can run again on replay; put the send inside a named step
+- **C.** Workflows run every line once per region, and the account has three regions enabled
+- **D.** The manager's address appears in the params twice, so the loop sends to it twice
+
+**3.** `start_sales_report` waits for the whole Workflow to finish before returning, and the tool call times out. What should it do instead? *Choose one.*
+
+- **A.** Start the Workflow instance and return its run ID straight away, for a status tool to check
+- **B.** Raise the client's tool call timeout to ten minutes, so the Workflow has time to finish
+- **C.** Stream partial results back as progress notifications, which keeps the tool call open until done
+- **D.** Start the Workflow, return at once, and push the finished report to the chat later as a notification
+
+**4.** The report's final "publish" step must wait for a manager's approval, which may take two days. What should the Workflow use? *Choose one.*
+
+- **A.** A Durable Object alarm that checks Neon for approval and resumes the Workflow
+- **B.** `step.sleep` for two days, then read the approval from Neon and publish if found
+- **C.** A separate Queue message that the manager's approval tool sends to the Workflow
+- **D.** `step.waitForEvent`, which the `approve_report` tool satisfies by sending the event
+
+**5.** A step that writes the report to Neon fails halfway and is retried. The report table now has two partial copies. What should the step be? *Choose one.*
+
+- **A.** Longer, so that it does everything in one step and is never interrupted halfway
+- **B.** Idempotent, for example an upsert keyed by the run ID, so a retry gives the same result
+- **C.** Moved out of the Workflow into the status tool, which writes the report when it is read
+- **D.** Marked as not retryable, so a failure stops the run and leaves the rows as they are
+
+**6.** `get_report_status` takes a run ID and returns the report. A user from another company passes a run ID they guessed and gets the report. What was missing? *Choose one.*
+
+- **A.** A longer run ID, so that guessing one becomes practically impossible
+- **B.** A check that the run's tenant matches the caller's company
+- **C.** An annotation that marks the status tool as read-only for the host
+- **D.** Encryption of the report in the Workflow's saved results
+
+**7.** Developers keep typing the same eight-line prompt to copy a step, changing only the step number each time. What is the best way to reuse it in Claude Code? *Choose one.*
+
+- **A.** A command or skill in the repo's `.claude/` folder, taking the step number
+- **B.** Put the whole prompt in `CLAUDE.md`, so the agent runs it at the start of each session
+- **C.** A `SessionStart` hook that asks which step to copy whenever a session opens
+- **D.** A saved prompt in the team wiki, which each developer pastes in and edits
+
+**8.** A learner is about to have Claude in the Code tab add a Workflow with five ordered steps across several files. They want to read and agree on the approach before any source file changes. What should they do? *Choose one.*
+
+- **A.** Choose Accept edits, then read each change in the diff view after it has landed
+- **B.** Ask Claude to describe its approach, then switch to Bypass permissions to save time
+- **C.** Choose Plan mode, review the plan Claude proposes, then switch to a mode that edits
+- **D.** Turn on Worktree, so the edits wait on their own branch until the learner reads them
+
+**9.** A status tool returns the Workflow's entire saved state, including every page of raw sales data. Answers get slow. What should it return? *Choose one.*
+
+- **A.** The saved state, paged into chunks of 100 rows with a cursor for more
+- **B.** The last 50 log lines from the run, so the model can see how far it got
+- **C.** The full saved state, with long field names shortened to save tokens
+- **D.** The run's status, the current step, and the finished report when it is done
+
+**10.** A run fails at step three with "Neon timeout" and stops after its retries. Which tool response helps the model most? *Choose one.*
+
+- **A.** "failed", so the model knows the job is over and can tell the user to try again later
+- **B.** The full stack trace, so the model can work out the cause and explain it to the user
+- **C.** The failed step, a plain reason, and what to do next, such as starting a new run
+- **D.** Nothing, because a failed run should be hidden from users until an engineer fixes it
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. C.** Durable execution saves each finished step's result, so a resumed run skips it. (A) and (B) describe a job with no durability, and (D) invents a manual step. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
+
+**2. B.** Only a step's result is saved; code outside steps may run again when the run resumes. (A), (C) and (D) invent causes. *Domain 1, Agents and Workflows (1.3 Agent Pattern Diagnosis). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
+
+**3. A.** A tool starts long work and returns a handle the model can check. (B) still holds one call open for the whole job, and the server doesn't control the client's timeout, (C) keeps long work in one call, and (D) assumes a stateless server can push into the chat later, leaving the model with no handle. *Domain 8, Tools and MCP (8.1 Tool Design and Response Shaping). Read:* [20.14 How does a program sign in with no person?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/machines-with-no-person/)
+
+**4. D.** Waiting for an outside event is what `step.waitForEvent` does, using no CPU while paused. (A) polls from a second system, (B) waits the full two days even when approval comes early and misses a late one, and (C) adds a second system for no gain. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [20.14 How does a program sign in with no person?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/machines-with-no-person/)
+
+**5. B.** Steps are retried, so each must give the same result if it runs twice. (A) doesn't stop retries, (C) mixes reading with writing, and (D) leaves partial data. *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [19.6 How do you change tables that are in use?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/changing-the-tables-safely/)
+
+**6. B.** Every lookup checks ownership against the caller's company. (A) relies on secrecy, (C) is about side effects, and (D) doesn't stop the server from decrypting it for the wrong caller. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.12 What can still leak after the token is checked?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/what-else-carries-the-company/)
+
+**7. A.** A shared, parameterised command or skill makes a repeated procedure one step. (D) still means pasting and editing by hand every time, (B) runs it when nobody asked, and (C) fires on every session instead of when someone wants a copy. *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [16.4 Who starts a skill: you or the agent](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/commands-and-who-may-start-them/)
+
+**8. C.** Plan mode explores the code and proposes a plan without editing source files, so the approach is agreed first. (A) reviews after the change, (B) removes the checks it was meant to give, and (D) still edits files, only on another branch. *These app details were checked against Anthropic's docs in December 2026, and the app's names may change.* *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/)
+
+**9. D.** Shape the result to what the model needs. (A) still feeds raw data to the model a page at a time, (B) gives noisy logs instead of a status and result, and (C) trims a little text while every page of raw data still comes back. *Domain 8, Tools and MCP (8.1 Tool Design and Response Shaping). Read:* [17.2 How does the model pick the right tool?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/a-tool-is-its-description/)
+
+**10. C.** A useful failure says where, why and what next. (A) is too thin, (B) leaks internals, and (D) hides it. *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [17.3 What should a tool say when it fails?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/errors-that-say-what-to-do-next/)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the bootcamp repo.

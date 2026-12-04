@@ -152,6 +152,107 @@ Deploy, then give me prompts to try in Claude and ChatGPT as two users in differ
 - ChatGPT (custom MCP server)
 - The cross-tenant suite in `test/tenancy/`
 
+## Practice questions
+
+> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain.
+
+**1.** A product has hundreds of small distributors and one large retailer that requires its data in a separate database for compliance. Which isolation design fits? *Choose one.*
+
+- **A.** A dedicated Neon database for every company, so every customer has the same strong isolation
+- **B.** Shared tables with row-level security for everyone, and a contract clause for the retailer
+- **C.** A separate copy of the Worker for each company, each with its own code and its own database
+- **D.** Shared tables with row-level security for most, and a dedicated database for the retailer
+
+**2.** Every tool currently looks up the user's company and role on its own, in slightly different ways. One tool forgot to check the role. What design removes this class of bug? *Choose one.*
+
+- **A.** An ESLint rule that fails the build when a tool handler doesn't call a `checkRole` function
+- **B.** One tenant module that resolves company, user, role and tier from the token once per request
+- **C.** A shared `getTenant(orgId)` helper that each tool calls with the company ID from its input
+- **D.** A review checklist item that asks, for every new tool, whether it checks the user's role
+
+**3.** Company settings are cached in Workers KV under the key `settings`. After the second company signs up, both companies see the same settings. What is the fix? *Choose one.*
+
+- **A.** Build every cache key with the tenant helper, such as `org:<orgId>:settings`
+- **B.** Shorten the KV expiry to ten seconds, so each company reloads its own settings quickly
+- **C.** Store the settings in the tool's description, which the server builds for each company
+- **D.** Keep the settings in module memory, keyed by company, so no KV read is needed
+
+**4.** A user belongs to two companies. A teammate proposes a `switch_company` tool that takes an `orgId`. What does the bootcamp do instead, and why? *Choose one.*
+
+- **A.** Add the tool, but check that the `orgId` passed is one of the user's companies before switching
+- **B.** Add the tool, and store the chosen company in a module-level variable for that user
+- **C.** The company comes from the token chosen at connect time, so the user reconnects to switch
+- **D.** Pick the company with the most recent activity automatically, so the user never needs to switch
+
+**5.** A queue consumer processes an import message hours after a user started it. The message carries the company, user and request ID. What should the consumer do before writing rows? *Choose one.*
+
+- **A.** Write the rows immediately, because the message proves the user was allowed when it was sent
+- **B.** Re-check the user's current membership and role, and stop with a reason if it changed
+- **C.** Ask the model whether the import should continue, because it knows the conversation
+- **D.** Use an admin connection that skips row-level security, because background work has no user
+
+**6.** A team runs the same migrations on the shared database and on each dedicated database by hand, one at a time. One enterprise database is now two migrations behind. What should change? *Choose one.*
+
+- **A.** Add a check on each request that compares schema versions and logs any drift it finds
+- **B.** Run migrations from CI on the shared database, and on others on request
+- **C.** Move the enterprise company back to the shared tables to avoid drift
+- **D.** A script that applies every pending migration to all tenant databases in one run
+
+**7.** A cross-tenant test suite passes every time. A reviewer asks how the team knows it would catch a leak. What is the best answer? *Choose one.*
+
+- **A.** It runs in CI on every push, so any leak would show up as a failing build the same day
+- **B.** It covers every tool, so if a tool leaked data, one of the tests would read the leaked row
+- **C.** We planted a bug, a tool with its `WHERE` removed, and the suite failed on it
+- **D.** Two senior developers reviewed the tests and agreed that they look complete and correct
+
+**8.** One company's large import slows every other company's tool calls. What is this called, and what is a fitting first fix? *Choose one.*
+
+- **A.** A noisy neighbour; add per-company limits, and move the company to a dedicated tier if needed
+- **B.** A cache stampede; turn off KV caching for that company until its import finishes
+- **C.** A cross-tenant leak; fail the step and rotate every secret in the deployment
+- **D.** A cold start; deploy the Worker to more regions so the import runs closer to the database
+
+**9.** A team wants Claude Code to route every query through the tenant helper, and wants that rule to hold even when a prompt or a tired reviewer misses it. Where should the rule live? *Choose one.*
+
+- **A.** Only in `CLAUDE.md`, because the agent reads that file at the start of every session
+- **B.** In `CLAUDE.md` for the agent, and in an architecture check that fails CI on a breach
+- **C.** In `CLAUDE.md`, and in a hook that reminds the agent of it after each file edit
+- **D.** In `CLAUDE.md`, and in a reviewer subagent the developer runs before merging
+
+**10.** An enterprise company wants its staff to sign in with its own identity provider and land in its own company automatically. Which design does this? *Choose one.*
+
+- **A.** Read the company from the email domain at sign-in, and add the user to that company's organization
+- **B.** Give that company's staff a separate connector URL, with its own copy of the server's code
+- **C.** Link the company's OIDC provider to its organization, so sign-ins through it map to that company
+- **D.** Store the company ID in a cookie on first sign-in, and read it back on every later tool call
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. D.** Choose the model per kind of customer, and hide the choice behind a tenant router. (A) multiplies cost and migrations for small customers, (B) doesn't meet the retailer's requirement, and (C) multiplies deployments. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [19.7 Shared tables, or a database per company?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/three-ways-to-keep-data-apart/)
+
+**2. B.** One place resolves the tenant from the verified token and hands it to every handler. (A) checks that a call exists but leaves each tool's lookup different, (C) shares the code but takes the company from tool input instead of the token, and (D) relies on reviewers catching the next miss. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.10 Which company is this request for?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/where-the-tenant-comes-from/)
+
+**3. A.** Keys, caches and names must carry the company. (B) only shortens the leak, (C) misuses descriptions, and (D) keeps state in memory. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.12 What can still leak after the token is checked?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/what-else-carries-the-company/)
+
+**4. C.** No tool takes a company ID; the company is chosen when the user connects and lives in the verified token. (A) still puts the company in tool input, (B) keeps state in memory, and (D) guesses. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.10 Which company is this request for?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/where-the-tenant-comes-from/)
+
+**5. B.** Rights can change after work starts, so the handler re-checks before each consequential action. (A) trusts a stale snapshot, (C) asks the model to authorize, and (D) removes the database guard. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.14 How does a company come in, change and leave?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/a-companys-life/)
+
+**6. D.** Migrations must reach every tenant database, by script, so tools never depend on a tier. (A) detects drift without fixing it, (B) automates only the shared database and leaves dedicated ones to memory, and (C) drops the enterprise tier instead of fixing the process. *Domain 2, Applications and Integration (2.3 Configuration and SDLC Integration). Read:* [19.6 How do you change tables that are in use?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/changing-the-tables-safely/)
+
+**7. C.** A test that has never failed proves little; a planted bug shows it can. (A) and (B) assume the tests detect leaks, and (D) is opinion, not evidence. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [19.12 How do you prove the data stays apart?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/proving-the-data-stays-apart/)
+
+**8. A.** Per-company limits contain one tenant's load, and a dedicated tier is the next step. (B), (C) and (D) name different problems. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [19.7 Shared tables, or a database per company?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/three-ways-to-keep-data-apart/)
+
+**9. B.** Tell the agent where it reads, and enforce what must always hold in a check that blocks. (A) is a reminder only, (C) adds another reminder that blocks nothing, and (D) depends on someone remembering to run the reviewer. *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [15.10 Architecture is the control](https://agentfactory.panaversity.org/building-ai-workers/code-review/architecture-is-the-control/)
+
+**10. C.** Per-company SSO maps the identity provider to an organization. (A) trusts an email domain instead of the company's own identity provider, (B) multiplies deployments, and (D) takes the company from a value the client can change. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [18.14 How does a company come in, change and leave?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/a-companys-life/)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the bootcamp repo.
