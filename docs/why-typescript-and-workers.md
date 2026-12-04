@@ -20,7 +20,7 @@ In a connector-native MCP app, Claude or ChatGPT does the understanding, reasoni
 
 Traditional AI engineering isn't disappearing. A new kind of AI application engineering is growing beside it, and this bootcamp trains you for that one.
 
-Look at what Stockroom's sales assistant needs, across the bootcamp's 21 steps: sign people in, read and write each company's records in Postgres, define tools and their schemas, enforce roles and business rules, show interactive screens, run background jobs and keep audit logs. None of that needs Python's machine learning libraries, because the model is already in Claude or ChatGPT. If your app ever does need its own model calls, the major model APIs have official TypeScript SDKs too.
+Look at what Stockroom's sales assistant needs, across the bootcamp's 21 build steps: sign people in, read and write each company's records in Postgres, define tools and their schemas, enforce roles and business rules, show interactive screens, run background jobs and keep audit logs. None of that needs Python's machine learning libraries, because the model is already in Claude or ChatGPT. If your app ever does need its own model calls, the major model APIs have official TypeScript SDKs too.
 
 ## TypeScript by default
 

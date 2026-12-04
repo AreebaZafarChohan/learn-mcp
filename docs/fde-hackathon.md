@@ -29,6 +29,8 @@ Complete **[Build and Sell MCP Apps: The CCDV-F Bootcamp Part I](../README.md)**
 - ✅ Ship interactive MCP Apps that work inside Claude and ChatGPT
 - ✅ Finish with a tested, deployed MCP app and a commercial proposal
 
+The bootcamp's exam-preparation steps 22 to 24 are optional for the hackathon and aren't judged.
+
 You write the code yourself, with Claude as your coding partner. There is no solution code to copy. Your fork is your proof.
 
 > [!IMPORTANT]
