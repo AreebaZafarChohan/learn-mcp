@@ -122,20 +122,20 @@ Deploy, then give me prompts to try in Claude and ChatGPT that start a report, c
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain.
+> 📝 **Practice in the CCDV-F 1.1 style.** Fifteen scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain.
 
 **1.** A Workflow's first step reads a year of sales in pages, and the second step saves a report. The Worker is redeployed between the two steps. What happens when the run resumes? *Choose one.*
 
 - **A.** The run starts again from the first step, because a redeploy clears every saved result
 - **B.** The run fails, because a Workflow can't continue across two versions of the same Worker
-- **C.** The finished first step is not run again; its saved result is used and the second step runs
-- **D.** The run waits until an operator restarts it by hand from the Cloudflare dashboard
+- **C.** The finished first step is not run again; its saved result is used, then the second step runs
+- **D.** The run pauses until the new version's code is checked against its saved state
 
 **2.** Code outside any `step.do` in a Workflow sends an email to the manager. The manager gets the same email several times. Why? *Choose one.*
 
 - **A.** The email provider retries on its side, so each send is delivered more than once
 - **B.** Code outside steps can run again on replay; put the send inside a named step
-- **C.** Workflows run every line once per region, and the account has three regions enabled
+- **C.** The manager's mail client shows one copy per alias, so one send looks like several
 - **D.** The manager's address appears in the params twice, so the loop sends to it twice
 
 **3.** `start_sales_report` waits for the whole Workflow to finish before returning, and the tool call times out. What should it do instead? *Choose one.*
@@ -154,7 +154,7 @@ Deploy, then give me prompts to try in Claude and ChatGPT that start a report, c
 
 **5.** A step that writes the report to Neon fails halfway and is retried. The report table now has two partial copies. What should the step be? *Choose one.*
 
-- **A.** Longer, so that it does everything in one step and is never interrupted halfway
+- **A.** Given a longer timeout, so it finishes before the platform retries it
 - **B.** Idempotent, for example an upsert keyed by the run ID, so a retry gives the same result
 - **C.** Moved out of the Workflow into the status tool, which writes the report when it is read
 - **D.** Marked as not retryable, so a failure stops the run and leaves the rows as they are
@@ -163,8 +163,8 @@ Deploy, then give me prompts to try in Claude and ChatGPT that start a report, c
 
 - **A.** A longer run ID, so that guessing one becomes practically impossible
 - **B.** A check that the run's tenant matches the caller's company
-- **C.** An annotation that marks the status tool as read-only for the host
-- **D.** Encryption of the report in the Workflow's saved results
+- **C.** A rate limit on the status tool, so guessing many run IDs takes too long
+- **D.** Run IDs built from a hash of the company and a timestamp
 
 **7.** Developers keep typing the same eight-line prompt to copy a step, changing only the step number each time. What is the best way to reuse it in Claude Code? *Choose one.*
 
@@ -182,7 +182,7 @@ Deploy, then give me prompts to try in Claude and ChatGPT that start a report, c
 
 **9.** A status tool returns the Workflow's entire saved state, including every page of raw sales data. Answers get slow. What should it return? *Choose one.*
 
-- **A.** The saved state, paged into chunks of 100 rows with a cursor for more
+- **A.** The saved state, paged into chunks of 100 rows, and a cursor for more
 - **B.** The last 50 log lines from the run, so the model can see how far it got
 - **C.** The full saved state, with long field names shortened to save tokens
 - **D.** The run's status, the current step, and the finished report when it is done
@@ -190,16 +190,51 @@ Deploy, then give me prompts to try in Claude and ChatGPT that start a report, c
 **10.** A run fails at step three with "Neon timeout" and stops after its retries. Which tool response helps the model most? *Choose one.*
 
 - **A.** "failed", so the model knows the job is over and can tell the user to try again later
-- **B.** The full stack trace, so the model can work out the cause and explain it to the user
+- **B.** The error text from Neon, so the model can explain the timeout to the user
 - **C.** The failed step, a plain reason, and what to do next, such as starting a new run
-- **D.** Nothing, because a failed run should be hidden from users until an engineer fixes it
+- **D.** A status of "retrying", so the user waits for the run to recover
+
+**11.** A Workflow step must retry an outside API in an hour, and nothing needs to run meanwhile. What should it use? *Choose one.*
+
+- **A.** A `setTimeout` of one hour inside a `step.do`, so the timer runs as part of the saved step
+- **B.** A loop inside a step that checks the clock until an hour has passed, then calls the API
+- **C.** `step.sleep` for an hour: the run pauses without using CPU and resumes after the wait
+- **D.** A cron trigger every hour that calls the API for every run that is waiting to retry
+
+**12.** A manager approved a report two days ago. They were removed from the company before the publish step runs. What should the publish step do? *Choose one.*
+
+- **A.** Re-check the approver's current membership and role just before publishing, and stop if they're gone
+- **B.** Publish, because the approval was valid when it was given and is saved in the Workflow's state
+- **C.** Publish, then send the remaining managers a note that the approver has since left the company
+- **D.** Restart the Workflow from the beginning, so a new manager approves the report from scratch
+
+**13.** A report Workflow waits in `step.waitForEvent` for an approval. How does the `approve_report` tool resume it? *Choose one.*
+
+- **A.** It starts the Workflow again with an `approved` flag, so the new run skips straight to publishing
+- **B.** It writes `approved` to Workers KV, and a loop in the Workflow checks KV every few seconds
+- **C.** It redeploys the Worker, which wakes every waiting Workflow run so each one checks for approval
+- **D.** After checking the caller may approve, it sends that one run the event type the step is waiting for
+
+**14.** A developer names Workflow steps with the time, such as `step.do("load-" + Date.now(), ...)`. After a restart, finished steps run again. Why? *Choose one.*
+
+- **A.** `Date.now()` is blocked in Workflows, so the name becomes empty and the step can't save its result
+- **B.** Saved results are matched by step name, so a name that changes never matches and the step reruns
+- **C.** Step names must be shorter than ten characters, and longer names make the step's result fail to save
+- **D.** Each restart deletes the saved results, and the time in the name has nothing to do with it
+
+**15.** A Workflow step returns the full year of raw sales rows, about 60 MB, so the next step can use them. What is the better design? *Choose one.*
+
+- **A.** Return the rows as they are, as Workflows store any step result, whatever its size
+- **B.** Split the year into twelve steps that each return a month of rows, so each result stays under the limit
+- **C.** Keep the rows in a module variable, so the next step can read them without saving anything at all
+- **D.** Write the rows to Neon, returning a small reference from the step for the next step to read
 
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered all fifteen</summary>
 
-**1. C.** Durable execution saves each finished step's result, so a resumed run skips it. (A) and (B) describe a job with no durability, and (D) invents a manual step. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
+**1. C.** Durable execution saves each finished step's result, so a resumed run skips it. (A) and (B) describe a job with no durability, and (D) invents a check the platform doesn't make. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
 
 **2. B.** Only a step's result is saved; code outside steps may run again when the run resumes. (A), (C) and (D) invent causes. *Domain 1, Agents and Workflows (1.3 Agent Pattern Diagnosis). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
 
@@ -207,9 +242,9 @@ Deploy, then give me prompts to try in Claude and ChatGPT that start a report, c
 
 **4. D.** Waiting for an outside event is what `step.waitForEvent` does, using no CPU while paused. (A) polls from a second system, (B) waits the full two days even when approval comes early and misses a late one, and (C) adds a second system for no gain. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [20.14 How does a program sign in with no person?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/machines-with-no-person/)
 
-**5. B.** Steps are retried, so each must give the same result if it runs twice. (A) doesn't stop retries, (C) mixes reading with writing, and (D) leaves partial data. *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [19.6 How do you change tables that are in use?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/changing-the-tables-safely/)
+**5. B.** Steps are retried, so each must give the same result if it runs twice. (A) doesn't stop retries after a real failure, (C) mixes reading with writing, and (D) leaves partial data. *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [19.6 How do you change tables that are in use?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/changing-the-tables-safely/)
 
-**6. B.** Every lookup checks ownership against the caller's company. (A) relies on secrecy, (C) is about side effects, and (D) doesn't stop the server from decrypting it for the wrong caller. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.12 What can still leak after the token is checked?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/what-else-carries-the-company/)
+**6. B.** Every lookup checks ownership against the caller's company. (A) and (D) rely on IDs being hard to guess, and (C) slows guessing but doesn't stop a correct guess. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.12 What can still leak after the token is checked?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/what-else-carries-the-company/)
 
 **7. A.** A shared, parameterised command or skill makes a repeated procedure one step. (D) still means pasting and editing by hand every time, (B) runs it when nobody asked, and (C) fires on every session instead of when someone wants a copy. *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [16.4 Who starts a skill: you or the agent](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/commands-and-who-may-start-them/)
 
@@ -217,7 +252,17 @@ Deploy, then give me prompts to try in Claude and ChatGPT that start a report, c
 
 **9. D.** Shape the result to what the model needs. (A) still feeds raw data to the model a page at a time, (B) gives noisy logs instead of a status and result, and (C) trims a little text while every page of raw data still comes back. *Domain 8, Tools and MCP (8.1 Tool Design and Response Shaping). Read:* [17.2 How does the model pick the right tool?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/a-tool-is-its-description/)
 
-**10. C.** A useful failure says where, why and what next. (A) is too thin, (B) leaks internals, and (D) hides it. *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [17.3 What should a tool say when it fails?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/errors-that-say-what-to-do-next/)
+**10. C.** A useful failure says where, why and what next. (A) is too thin, (B) passes on internals without saying what to do, and (D) misreports a run that has stopped. *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [17.3 What should a tool say when it fails?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/errors-that-say-what-to-do-next/)
+
+**11. C.** Durable sleeps are part of the Workflow, survive redeploys and cost nothing while waiting. (A) holds a step open past what a step should run, and the timer doesn't survive a restart, (B) burns CPU for an hour, and (D) rebuilds by hand the waiting a Workflow already gives you. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
+
+**12. A.** Authority is checked at the moment of the consequential action, not only when the work began. (B) trusts a right that no longer exists, (C) publishes first and reports later, and (D) redoes all the work when the step only needed to stop. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [20.14 How does a program sign in with no person?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/machines-with-no-person/)
+
+**13. D.** A waiting run resumes when an event of the expected type is sent to that instance. (A) starts a second run and leaves the first waiting, (B) replaces a durable wait with polling, and (C) has nothing to do with resuming a run. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
+
+**14. B.** Step names must be fixed, as the Workflow matches each step with its saved result by name. (A) invents a rule; the problem is a name that changes; (C) invents a length limit; and (D) is false; keeping results across restarts is the point of durable execution. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
+
+**15. D.** Step results are saved and have size limits, so large data goes to storage and steps pass references. (A) ignores the limits on saved step results, (B) shrinks each result but still saves the raw data in the Workflow's state, and (C) keeps data in memory, lost the next time the run resumes on another machine. *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
 
 </details>
 

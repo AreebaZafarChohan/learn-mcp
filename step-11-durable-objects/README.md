@@ -126,7 +126,7 @@ Deploy, then give me prompts to try in Claude and ChatGPT that build a draft ord
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain.
+> 📝 **Practice in the CCDV-F 1.1 style.** Fifteen scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain.
 
 **1.** Two write calls from the same user arrive at the same moment, and a per-user rate limit stored in Workers KV lets both through when only one should pass. What change fixes it? *Choose one.*
 
@@ -137,9 +137,9 @@ Deploy, then give me prompts to try in Claude and ChatGPT that build a draft ord
 
 **2.** A developer names each user's Durable Object from a `userId` argument that the model passes to `add_to_draft`. What is the risk, and what is the fix? *Choose one.*
 
-- **A.** None, because the model always copies the user ID correctly from the earlier tool results
+- **A.** None, as long as the tool's schema checks that `userId` is a valid user ID format
 - **B.** The object may not exist yet; create it first in a separate tool call made by the model
-- **C.** The names may clash; add a random suffix to every object name so two users never collide
+- **C.** The names may clash; add a random suffix and store it, so two users never collide
 - **D.** The model could reach another user's draft; name it from the verified company and user
 
 **3.** A user builds a draft order over several messages, then disappears. Drafts pile up for months. Which Durable Object feature handles this? *Choose one.*
@@ -168,7 +168,7 @@ Deploy, then give me prompts to try in Claude and ChatGPT that build a draft ord
 - **A.** That the retry creates a second order, because the user asked to submit the draft again
 - **B.** That the retry fails until an admin clears the draft by hand, to avoid double orders
 - **C.** That the draft is cleared before the order is written, so a failure never leaves a draft behind
-- **D.** That the retry sees the order already exists for that draft and doesn't create it twice
+- **D.** That the retry sees the order already exists for that draft, so it doesn't create it twice
 
 **7.** A learner wants Claude to try two designs for the draft-order Durable Object at once, in two Code tab sessions on the same repository, without one session's edits touching the other's files. What should they turn on? *Choose one.*
 
@@ -177,35 +177,70 @@ Deploy, then give me prompts to try in Claude and ChatGPT that build a draft ord
 - **C.** Split view, so the learner can watch both sessions edit the same folder side by side
 - **D.** Accept edits in only one session, so the other one asks before it changes any file
 
-**8.** A Durable Object's `fetch` handler awaits a slow call to an external API before updating the draft. Other calls for the same user now wait. Why? *Choose one.*
+**8.** A Durable Object wraps a slow call to an external API in `blockConcurrencyWhile` before updating the draft. Other calls for the same user now wait. Why? *Choose one.*
 
-- **A.** The Worker's free plan allows only one outbound request per user at a time
-- **B.** One object handles a user's requests in turn, so slow work delays them
+- **A.** The awaited call holds the object's storage lock, which also blocks other users' objects
+- **B.** One object serves all of a user's requests, and this code holds the rest until the slow work ends
 - **C.** The external API rate-limits by object name, so the other calls are rejected
-- **D.** Durable Objects retry every request until the external call succeeds
+- **D.** The object restarts after each awaited call, so later requests wait for it to warm up
 
 **9.** A repository has two similar files, `draft-order.ts` and `draft-orders.ts`. Asked to fix the draft limit, Claude Code edits the wrong one. How should the developer prompt to avoid this? *Choose one.*
 
 - **A.** Describe the draft limit in more detail, so the agent can find the right code
 - **B.** Raise the effort level, so the agent spends longer searching for the right file to edit
 - **C.** Name the exact file with an @ reference, and ask for a plan before any change is made
-- **D.** Ask Claude to search the repo for every file mentioning the draft limit first
+- **D.** Ask Claude to search the repo for every file mentioning the draft limit and update them all
 
 **10.** A test of the draft tools passes alone but fails when run with the rate-limit tests. Both use the same test user. What is the most likely cause? *Choose one.*
 
-- **A.** The test framework runs tests in a random order, which Durable Objects don't support
-- **B.** Vitest can't run Durable Objects, so every test that uses them is unreliable
+- **A.** The tests run in parallel, and one Durable Object can't serve two test files at once
+- **B.** The test environment resets object storage between files, so the draft tests lose their setup
 - **C.** The tests share one object, so the rate-limit tests use up the draft tests' calls
 - **D.** Durable Objects keep state in memory only, so the draft tests read stale values
+
+**11.** A learner adds a `DraftOrder` Durable Object class and its binding, but the deploy fails, saying the new class needs a migration. What should they add? *Choose one.*
+
+- **A.** A SQL migration in the Neon migrations folder that creates a `draft_orders` table for the object
+- **B.** A new name for the class, as Durable Object classes can't share a Worker with the `/mcp` handler
+- **C.** A `nodejs_compat` flag in the Wrangler config, as Durable Objects need Node.js APIs to start
+- **D.** A `migrations` entry in the Wrangler config, with a new tag and `new_sqlite_classes: ["DraftOrder"]`
+
+**12.** How should `add_to_draft` reach the same user's draft object on every call, whichever copy of the Worker answers? *Choose one.*
+
+- **A.** Create the object with `newUniqueId()` on each call, so each call gets a fresh object with no old state
+- **B.** Build the name with the tenant helper from the verified IDs, then get the object with `idFromName`
+- **C.** Keep the object's stub in a module variable after the first call, so later calls reuse the same object
+- **D.** Pick one of ten objects at random for each call, so the load is spread across several objects
+
+**13.** Where does a draft order kept by a Durable Object survive the object being restarted or moved? *Choose one.*
+
+- **A.** In the object's own storage, written before it replies, since class fields are lost when it restarts
+- **B.** In the object's class fields, as a Durable Object keeps its memory for as long as its name exists
+- **C.** In Workers KV, written by the object after each change, so that any Worker can read the draft faster
+- **D.** In a global variable in the Worker, so the draft is available to every object that needs it
+
+**14.** A company's daily import quota must be shared by all of its users. How should the Durable Object for it be named? *Choose one.*
+
+- **A.** One object per user, named `org:<orgId>:user:<userId>`, so each user's imports are counted where they work
+- **B.** A counter in Workers KV per company, updated by each import before the import begins
+- **C.** One object per company, named from the company ID alone, such as `org:<orgId>:quota`
+- **D.** A counter in each copy of the Worker's memory, added up from all copies once a day
+
+**15.** To keep it simple, a developer puts every company's rate limits in one Durable Object named `limits`. Under load, every write slows down. Why? *Choose one.*
+
+- **A.** Durable Objects have a small fixed storage limit, so one object can't hold every company's rate limits
+- **B.** The object is in one region, and every request is slow because Workers can't reach other regions
+- **C.** Durable Objects charge for each key they store, so the object slows down once the bill rises
+- **D.** One object runs its requests one at a time, so a single object for everyone becomes a bottleneck
 
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered all fifteen</summary>
 
 **1. A.** A Durable Object gives strongly consistent per-key state, so two calls can't both read a stale count. (B) and (C) keep an eventually consistent read, and (D) is wrong, because users reach many copies. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
 
-**2. D.** Object names come from the tenant helper and the token, such as `org:<orgId>:user:<userId>`. (A) trusts the model, (B) misses the risk, and (C) breaks routing to the same object. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.12 What can still leak after the token is checked?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/what-else-carries-the-company/)
+**2. D.** Object names come from the tenant helper and the token, such as `org:<orgId>:user:<userId>`. (A) checks the format, not whose ID it is, (B) misses the risk, and (C) breaks routing to the same object. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.12 What can still leak after the token is checked?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/what-else-carries-the-company/)
 
 **3. B.** An object can set an alarm for itself and clean up its own state. (A) needs a list of objects you don't keep, (C) uses the wrong store, and (D) depends on the model remembering. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
 
@@ -217,11 +252,21 @@ Deploy, then give me prompts to try in Claude and ChatGPT that build a draft ord
 
 **7. A.** With Worktree on, each session gets its own Git worktree and branch, so their edits stay apart. (B) stops both from building, (C) only changes how the sessions are shown, and (D) still lets both edit the same files. *These app details were checked against Anthropic's docs in December 2026, and the app's names may change.* *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.6 Many sessions at once: a coordinator, threads and side chats](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/many-sessions/)
 
-**8. B.** Each object is one place where a key's requests are handled, which gives consistency and also means slow work inside it delays the rest. (A), (C) and (D) are false. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
+**8. B.** Each object is one place where a key's requests are handled, and `blockConcurrencyWhile` holds the others until it finishes, so slow work inside it delays them all. (A), (C) and (D) are false. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
 
 **9. C.** Give precise context and check the plan before edits. (A) adds detail but still leaves the agent to choose between two similar files, (B) costs more without removing the ambiguity, and (D) finds both files again and still leaves the agent to choose. *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/)
 
 **10. C.** Tests that share a user share one object, so state leaks between them; give each test its own user or reset the state. (A), (B) and (D) are false. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [13.11 Tests first: the TDG loop](https://agentfactory.panaversity.org/building-ai-workers/programming-fundamentals/tests-first/)
+
+**11. D.** Durable Object classes are created and renamed through Wrangler migrations, which tell Cloudflare about the class and its storage. (A) confuses the object's own storage with the business database; (B) is false; this bootcamp binds them in the same Worker; and (C) is not needed; Node.js compatibility is on by default from 2026-08-04, and it's unrelated. *Domain 2, Applications and Integration (2.3 Configuration and SDLC Integration). Read:* [Field guide F6, Deploying to Cloudflare Workers](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#f6-deploying-to-cloudflare-workers)
+
+**12. B.** The same name always leads to the same object, so `org:<orgId>:user:<userId>` from the token finds that user's draft. (A) loses the draft on every call, (C) keeps state in one copy's memory, which other copies don't have, and (D) scatters one user's draft across objects. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
+
+**13. A.** A Durable Object can be evicted when idle; its storage persists, its in-memory fields don't. (B) assumes memory lives forever, which it doesn't, (C) adds a slower, eventually consistent copy and gives up the strong consistency, and (D) keeps state in memory the bootcamp forbids. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
+
+**14. C.** Company-wide state gets one object per company, so every user's request goes through the same counter. (A) gives each user their own quota, so the company limit is never enforced, (B) can let two imports through at once, since KV is eventually consistent, and (D) loses counts and can't enforce a limit in time. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [18.12 What can still leak after the token is checked?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/what-else-carries-the-company/)
+
+**15. D.** Durable Objects scale by having many objects, one per key; a single object for everything becomes the bottleneck. (A) blames storage, but the slowdown comes from every request queuing for one object; (B) misreads it; the issue is one object serving everyone, not where it is; and (C) invents a pricing rule that slows objects down. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
 
 </details>
 

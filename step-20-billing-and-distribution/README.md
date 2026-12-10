@@ -132,7 +132,7 @@ Deploy, then walk me through a test-mode purchase, hitting a limit and upgrading
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain.
+> 📝 **Practice in the CCDV-F 1.1 style.** Fifteen scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain.
 
 **1.** A paid plan allows 1,000 report runs a month. Where must the check that a company is within its limit happen? *Choose one.*
 
@@ -164,7 +164,7 @@ Deploy, then walk me through a test-mode purchase, hitting a limit and upgrading
 
 **5.** A costly action will start a paid job. The client supports elicitation. What should happen before the server spends money? *Choose one.*
 
-- **A.** Nothing; the user asked for it, so the server can start straight away
+- **A.** Start the job, and let the user cancel within a minute for a refund
 - **B.** A form elicitation that states the cost, with a two-call fallback
 - **C.** A message in the tool result telling the user what it cost after it ran
 - **D.** A note in the tool description telling the model to warn the user
@@ -204,10 +204,45 @@ Deploy, then walk me through a test-mode purchase, hitting a limit and upgrading
 - **C.** How many calls the average user makes, so most users never hit a limit
 - **D.** Which tools users call most, so the popular tools get higher limits
 
+**11.** A company reaches its monthly report limit. What should the tool return? *Choose one.*
+
+- **A.** An error with the code 402, so the client shows its standard payment-required screen
+- **B.** The report anyway, counting the extra run against next month's limit so the user isn't blocked
+- **C.** A clear message with the limit, when it resets and an upgrade link that opens outside of the chat
+- **D.** A message asking the model to retry later, so the report runs once the month resets
+
+**12.** The Stripe webhook handler parses the JSON body, then verifies the signature, and verification always fails. What is the fix? *Choose one.*
+
+- **A.** Turn off the signature checks in test mode, and turn them back on before the server goes live
+- **B.** Verify the signature on the raw request body with the webhook secret, then parse the event
+- **C.** Verify the signature against the parsed object after converting it back to a JSON string
+- **D.** Check the request's IP address against Stripe's list instead of using the signature
+
+**13.** A company cancels in Stripe's customer portal, but the server still treats it as Pro. What is missing? *Choose one.*
+
+- **A.** A nightly job that downgrades any company that hasn't paid an invoice in the last 30 days
+- **B.** Nothing: a cancellation takes effect only the next time the company's users sign in again
+- **C.** A `cancel_plan` tool the company's admin calls to tell the server it has cancelled
+- **D.** Handling the subscription update or cancel webhooks, so the stored plan follows Stripe
+
+**14.** A learner wants to test checkout on their build machine. Which keys should they use? *Choose one.*
+
+- **A.** Live keys and a small real payment, refunded later, to match production
+- **B.** Live keys, but kept only in `.dev.vars`, which is git-ignored and never leaves the laptop
+- **C.** Stripe test-mode keys and test cards in a bootcamp-only account, with live keys off it
+- **D.** No keys: mock Stripe in the tests, and try real checkout for the first time in production
+
+**15.** A paid job needs a card on file. A developer proposes a form-mode elicitation asking for the card number. What should they do instead? *Choose one.*
+
+- **A.** Use the form, but mark the card number field as sensitive so the client hides what is typed
+- **B.** URL-mode elicitation that opens Stripe Checkout, so card details never touch the chat
+- **C.** Ask for the card number in a widget instead, as widgets run in a sandbox the model can't read
+- **D.** Ask the model to collect the card number in the conversation and pass it to the tool
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered all fifteen</summary>
 
 **1. D.** The server checks each call against a current count. (A) hides a button that a direct tool call goes around, (B) bills extra use instead of stopping it, and (C) asks the model to enforce the limit. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [17.9 How do you charge for a connector?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/charging-for-a-connector/)
 
@@ -217,7 +252,7 @@ Deploy, then walk me through a test-mode purchase, hitting a limit and upgrading
 
 **4. C.** An exact count under concurrency needs strong consistency per company. (A) can be stale, (B) can race without locking, and (D) can't change during a token's life. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [18.11 Can one company's answer reach another by accident?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/one-order-slip-per-request/)
 
-**5. B.** Confirm costs before spending, with sealed state and a fallback for other clients. (A) skips consent, (C) is too late, and (D) relies on the model. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [Field guide F8, The protocol in detail](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#f8-the-protocol-in-detail)
+**5. B.** Confirm costs before spending, with sealed state and a fallback for other clients. (A) spends first and asks after, (C) is too late, and (D) relies on the model. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [Field guide F8, The protocol in detail](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#f8-the-protocol-in-detail)
 
 **6. A.** A cloud session runs on Anthropic's machines, so it can't read the Mac's `~/.claude/skills/` folder; it loads the account's skills, and skills committed in the repo's `.claude/skills/` travel with the fork. (B) and (D) are not requirements, and (C) is false. *These app details were checked against Anthropic's docs in December 2026, and the app's names may change.* *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [16.1 From a prompt you repeat to a skill](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/from-a-prompt-to-a-skill/)
 
@@ -228,6 +263,16 @@ Deploy, then walk me through a test-mode purchase, hitting a limit and upgrading
 **9. D.** Test mode, project scope and approval for writes keep a mistake harmless. (A) shares the key with every project, (B) still exposes live customers, and (C) commits a key to the repo for anyone who can read it. *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [16.9 Installing is a trust decision](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/installing-is-a-trust-decision/)
 
 **10. A.** Limits protect costs, so start from the cost per call. (B), (C) and (D) set limits from tool counts or usage patterns without tying price to cost. *Domain 5, Model Selection and Optimization (5.3 Cost Diagnosis and Optimization). Read:* [17.9 How do you charge for a connector?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/charging-for-a-connector/)
+
+**11. C.** The user and the model need to know what happened and what they can do, and payment happens outside the chat. (A) gives the model nothing to act on, (B) ignores the plan, and (D) sends the model into retries that can't succeed. *Domain 8, Tools and MCP (8.1 Tool Design and Response Shaping). Read:* [17.9 How do you charge for a connector?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/charging-for-a-connector/)
+
+**12. B.** The signature covers the exact bytes Stripe sent, so it is checked on the raw body. (A) builds a habit of skipping the check, (C) produces different bytes, so it still fails, and (D) trusts a weaker signal. *Domain 7, Security and Safety (7.3 API Key and Credential Handling). Read:* [17.9 How do you charge for a connector?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/charging-for-a-connector/)
+
+**13. D.** Stripe tells the server about changes through webhooks, and the server's plan record follows them. (A) works around the events Stripe already sends, (B) ignores the change, and (C) trusts the customer to report it. *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [20.15 How do the pieces fit together?, "Where does the check of who has paid go?"](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/how-the-pieces-fit/#where-does-the-check-of-who-has-paid-go)
+
+**14. C.** Test mode exercises the whole flow with no money at stake, and keeps production credentials off a machine where code is being written. (A) moves real money and puts live keys at risk, (B) still keeps live keys on the build machine, and (D) never tests the real integration before users do. *Domain 7, Security and Safety (7.3 API Key and Credential Handling). Read:* [17.9 How do you charge for a connector?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/charging-for-a-connector/)
+
+**15. B.** Card details go only to the payment provider; URL mode sends the user there. (A) still sends card data through the chat and the server, (C) puts card entry in the chat, and (D) puts card numbers in the model's context. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [Field guide F8, More input during a call](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#more-input-during-a-call)
 
 </details>
 

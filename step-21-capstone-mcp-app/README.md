@@ -170,11 +170,11 @@ Help me write CLIENT.md for a real small business, or a classmate playing one: d
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain.
+> 📝 **Practice in the CCDV-F 1.1 style.** Fifteen scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain.
 
 **1.** A capstone brief asks for inventory tools, purchase-order screens and per-company data. A student adds Queues, Workflows, Events and pgvector "to show everything". How is this judged? *Choose one.*
 
-- **A.** Well, because each extra technology earns more points in the capstone
+- **A.** Well, if each extra has its own tests and passes in CI
 - **B.** Badly, because every extra must answer a client need and be justified
 - **C.** Neutrally, because only the core rows are ever graded in the capstone
 - **D.** Well, as long as each technology works in both Claude and ChatGPT
@@ -195,15 +195,15 @@ Help me write CLIENT.md for a real small business, or a classmate playing one: d
 
 **4.** The capstone client's customers don't use Claude, only ChatGPT, which lacks the Tasks extension. What should the capstone do for long reorder reports? *Choose one.*
 
-- **A.** Drop long reports, because they need Tasks to work at all
-- **B.** Send progress notifications while one call runs
+- **A.** Ask the client to move its customers to Claude, where Tasks works
+- **B.** Send progress notifications and partial rows while one call runs
 - **C.** Stream the report into a widget as its rows arrive
 - **D.** Plan a fallback with plain start and status tools
 
 **5.** A student's capstone evaluation is 25 realistic prompts. Which record makes the results useful to the client? *Choose one.*
 
 - **A.** The expected tool and screen per prompt, and the result in each client
-- **B.** A pass rate per client, with the failed prompts' count listed for each
+- **B.** A pass rate per client, and the count of failed prompts for each
 - **C.** The expected tool per prompt, with pass or fail from a run in Claude
 - **D.** The result in each client per prompt, with a note on how it looked
 
@@ -240,12 +240,47 @@ Help me write CLIENT.md for a real small business, or a classmate playing one: d
 - **A.** Look it up in the caller's company only, else say "not found"
 - **B.** Trust the ID, because the model only sees the caller's suppliers
 - **C.** Return the supplier with its company name, so the model can warn the user
-- **D.** Refuse every call that includes an ID, and ask the user to type the name
+- **D.** Accept the ID if the supplier is active, and log each lookup
+
+**11.** How should the student set the price in the capstone's `CLIENT.md`? *Choose one.*
+
+- **A.** From the lowest price of any similar product found online, so the client can't find a cheaper option
+- **B.** From the client's value and the real cost of serving each company, with limits that cover it
+- **C.** From the hours the build took, multiplied by an hourly rate, with nothing added for running costs
+- **D.** Leave the price out for now, as the client should suggest one after seeing the demo
+
+**12.** What should the capstone's architecture diagram show? *Choose one.*
+
+- **A.** The Worker, each store and what it holds, the tenant boundary, sign-in and the fallbacks
+- **B.** The folder tree of the project, with each source file and the tests that cover each one
+- **C.** Only the parts the client will see: Claude, ChatGPT and the widgets that appear in them
+- **D.** Every Cloudflare product, including ones the capstone doesn't use, to show the options
+
+**13.** A requirement says, "Reorders over a set amount need a manager's approval, which may take days." Which piece fits? *Choose one.*
+
+- **A.** A Queue, with a consumer that retries the reorder every hour until a manager approves it
+- **B.** A Durable Object holding the reorder in memory until a manager approves
+- **C.** One long tool call that waits for the manager to reply in the chat before placing the order
+- **D.** A Workflow whose step waits for the approval event and re-checks the approver first
+
+**14.** Two clerks scan stock for the same item at the same moment, and the count must stay right. Stock levels are business records. Which design fits? *Choose one.*
+
+- **A.** A Durable Object per warehouse as the only copy of the stock, never written to Neon
+- **B.** Workers KV with one key per item, so every copy of the Worker can read the count quickly
+- **C.** Change the count in Neon inside a transaction, so that concurrent scans apply in order
+- **D.** A counter in the Worker's memory, written to Neon once every minute
+
+**15.** The client asks for a tool that lets the model run any SQL, for ad hoc questions. What should the student offer? *Choose one.*
+
+- **A.** The SQL tool, connected as the owner role, so that every question the client has can be answered
+- **B.** Fixed, parameterized read tools for the questions they ask, plus a skill to combine them
+- **C.** The SQL tool, with a list of banned words such as `DROP` and `DELETE` that it refuses to run
+- **D.** The SQL tool, but only for admins, as they can be trusted with any query they choose to run
 
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered all fifteen</summary>
 
 **1. B.** The capstone grades judgment: extras earn their place only with a client need. (A) and (D) reward volume, and (C) misreads the rubric. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [17.5 When is a connector worth writing?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/built-in-custom-skill-or-connector/)
 
@@ -253,7 +288,7 @@ Help me write CLIENT.md for a real small business, or a classmate playing one: d
 
 **3. A.** Small per-user state that must be consistent fits a Durable Object. (B) can lose a change between messages, (C) and (D) are for jobs and background work. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
 
-**4. D.** Plan a fallback for an extension a client doesn't support. (A) drops the feature, (B) keeps the work inside one long call, and (C) still holds one request open for the whole report. *Domain 2, Applications and Integration (2.2 Application Boundary and Surface Behavior). Read:* [20.1 What is an MCP extension?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/what-an-mcp-extension-is/)
+**4. D.** Plan a fallback for an extension a client doesn't support. (A) moves the problem onto the client's customers, (B) keeps the work inside one long call, and (C) still holds one request open for the whole report. *Domain 2, Applications and Integration (2.2 Application Boundary and Surface Behavior). Read:* [20.1 What is an MCP extension?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/what-an-mcp-extension-is/)
 
 **5. A.** A useful eval records expected and actual results per prompt, per client. (B) counts failures without saying which, (C) covers only one client and leaves out the expected screen, and (D) records results with nothing to compare them against. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/)
 
@@ -265,7 +300,17 @@ Help me write CLIENT.md for a real small business, or a classmate playing one: d
 
 **9. D.** Each extra is justified by need, cost and fallback, or its absence explained in a line. (A) designs the feature without justifying it, (B) copies material the grader already has, and (C) gives the cost alone, without the need or a fallback. *Domain 8, Tools and MCP (8.3 Capability Mechanism Selection). Read:* [17.5 When is a connector worth writing?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/built-in-custom-skill-or-connector/)
 
-**10. A.** Every lookup is scoped to the caller's company, and a foreign row looks missing. (B) trusts the model, (C) leaks, and (D) breaks the tool. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.12 What can still leak after the token is checked?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/what-else-carries-the-company/)
+**10. A.** Every lookup is scoped to the caller's company, and a foreign row looks missing. (B) trusts the model, (C) leaks, and (D) checks status, not ownership. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.12 What can still leak after the token is checked?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/what-else-carries-the-company/)
+
+**11. B.** A price must cover what each company costs to serve and reflect the value, and plan limits keep the costs in check. (A) ignores costs and value, (C) ignores running costs, and (D) skips a required part of the handover. *Domain 5, Model Selection and Optimization (5.3 Cost Diagnosis and Optimization). Read:* [17.9 How do you charge for a connector?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/charging-for-a-connector/)
+
+**12. A.** The diagram explains how the product works and where each company's data lives, for the client and the grader. (B) shows the code layout, not the architecture, (C) hides the server, and (D) adds noise. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [20.15 How do the pieces fit together?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/how-the-pieces-fit/)
+
+**13. D.** One job with ordered steps and a long wait is what Workflows are for. (A) is for many independent messages, not waiting for a decision, (B) is for small consistent state, and memory isn't where waiting work belongs, and (C) times out. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [20.14 How does a program sign in with no person?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/machines-with-no-person/)
+
+**14. C.** Stock levels are business records, so they belong in Neon, where transactions keep concurrent changes correct. (A) makes a Durable Object the business database, which it isn't, (B) can lose a change, since KV is eventually consistent, and (D) keeps state in memory. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [19.1 Why move the data out of the code?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/why-a-database-now/)
+
+**15. B.** Fixed SQL with parameters keeps the model to queries someone wrote and reviewed. (A) gives the model full power, (C) relies on a filter that is easy to get around, and (D) still lets any text become a query. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [19.3 How do you read SQL an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/reading-sql/)
 
 </details>
 

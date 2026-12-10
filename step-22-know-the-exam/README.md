@@ -27,7 +27,7 @@ Read these before you start:
 
 The exam doesn't ask you to build a server. It shows you someone else's server at the moment something goes wrong, and asks what they should do next. Three of the four choices are tempting, because each sounds like good practice: retry it, tell the model in the prompt, give it more access, switch to a bigger model. The right answer is usually the one that fixes the cause, in the place where it is enforced or read, and no more. You have made that choice many times in this bootcamp on Stockroom's server. This step teaches you to recognise it in a stranger's story.
 
-It also makes your preparation honest. A score is evidence, like a passing test. Before you revise, you measure where you are, from two sources: the 210 practice questions in steps 1 to 21, scored by your own tool, and the book's sample exam. Revising on a feeling wastes time on what you already know.
+It also makes your preparation honest. A score is evidence, like a passing test. Before you revise, you measure where you are, from two sources: the 315 practice questions in steps 1 to 21, scored by your own tool, and the book's sample exam. Revising on a feeling wastes time on what you already know.
 
 ## What you will learn
 
@@ -114,7 +114,7 @@ In step-22-know-the-exam/scorer/, build a small TypeScript command-line tool tha
 
 Then run `npm test` and `npm run score` yourself. Mark one step by hand and check the tool agrees with you. A tool that miscounts would mislead every later decision.
 
-**5. Answer and score the practice questions.** Every step from 1 to 21 ends with ten practice questions. If you wrote your answers in a step's `NOTES.md` when you did it, copy them into `work/practice-answers.md`. For every step you haven't answered, answer now, **without AI and without opening the answers**, in sittings of three steps (thirty questions, about an hour), and write the line before you open anything. Then run the scorer. In `NOTES.md`, write your three lowest domains and the objectives behind most of your misses.
+**5. Answer and score the practice questions.** Every step from 1 to 21 ends with fifteen practice questions. If you wrote your answers in a step's `NOTES.md` when you did it, copy them into `work/practice-answers.md`. For every step you haven't answered, answer now, **without AI and without opening the answers**, in sittings of two steps (thirty questions, about an hour), and write the line before you open anything. Then run the scorer. In `NOTES.md`, write your three lowest domains and the objectives behind most of your misses.
 
 **6. Check the practice the guide asks for.** The guide's section 6, "How to Prepare", asks you to build a tool-using Claude agent or workflow with custom tools or an MCP server, structured outputs, prompt caching, an evaluation against a golden set and deterministic guardrails, and to practise eight Foundations competencies. Make `work/practice-as-the-guide-asks.md`, **without AI**: one row for each element and each competency, the step and file where you did it (your MCP server, step 17's eval script, step 16's guardrails), whether you did it **live** or only **read** about it, and, for each gap, the Part II step or book chapter that covers it. Expect gaps: the Agent SDK, prompt caching, streaming and LLM-as-judge calibration are mostly Part II. Step 23 closes one gap by building it.
 
@@ -149,12 +149,12 @@ Under that heading, in your own words, name your **two weakest domains** and say
 
 - **A.** A second copy of the rule in `CLAUDE.md`, so the agent reads it twice at the start of each session
 - **B.** The rule again in capital letters at the top of `AGENTS.md`, with an example of a forbidden edit
-- **C.** A reminder that the developer pastes into the chat whenever a session has run for over an hour
+- **C.** A `PostToolUse` hook that warns in the chat after any edit to `data/`
 - **D.** A permission setting that denies edits to `data/`, keeping the line in `AGENTS.md` to explain why
 
 **2.** Two hours into a session, Claude Code repeats a mistake you corrected at the start and edits a file as if an old version were current. What is the best move? *Choose one.*
 
-- **A.** Argue with it until it admits the mistake, then carry on in the same session with the same history
+- **A.** Correct it again, and add the fix to `CLAUDE.md` so it doesn't slip in this session
 - **B.** Write down the goal, decisions and next step, then start a fresh session from that handover
 - **C.** Switch to the highest effort level, so the agent pays more attention to its early instructions
 - **D.** Paste the whole rules file into the chat again, so the corrected rule is the newest message
@@ -162,9 +162,9 @@ Under that heading, in your own words, name your **two weakest domains** and say
 **3.** A developer makes routine edits in a repository under git and reviews every diff before committing. Which permission setting fits this work? *Choose one.*
 
 - **A.** Bypass approvals, because git can undo anything the agent does to the files in the folder
-- **B.** Plan only, because an agent should never edit files without a person typing the change
+- **B.** Plan mode for every task, switching to edits only after each plan is approved
 - **C.** Accept edits inside the folder, and ask before other commands such as pushing or installing
-- **D.** Ask before every edit and command, even after weeks of working in the same repository
+- **D.** Ask before every edit and command, so each diff is seen before it lands
 
 **4.** A coordinator session splits a job into three threads. Two threads edit the same file at the same time and undo each other's work. What went wrong? *Choose one.*
 
@@ -175,7 +175,7 @@ Under that heading, in your own words, name your **two weakest domains** and say
 
 **5.** A team wants Claude Code to review every pull request in CI, with nobody watching while it runs. What should they decide before the first run? *Choose one.*
 
-- **A.** Nothing extra, because the agent will ask for approval in the pull request when it needs it
+- **A.** A longer prompt describing the repo's conventions, so the review matches the team's style
 - **B.** To give it the developer's personal settings, so it behaves exactly as it does on a laptop
 - **C.** To let it push fixes straight to `main`, because a review that can't fix things wastes time
 - **D.** Exactly what it may do, with narrow permissions, because an unwatched run can't ask anyone
@@ -184,13 +184,13 @@ Under that heading, in your own words, name your **two weakest domains** and say
 
 - **A.** Rename the skill, so that its name no longer sounds like the user's question about payments
 - **B.** Set it so only a person can start it, because it acts outside the session
-- **C.** Delete the skill, and run payments by hand from now on so nothing can start by accident
+- **C.** Add a second skill that explains the payment run, so questions match that one
 - **D.** Add "don't run unless asked" to the skill's first line, so the agent reads it before starting
 
 **7.** A team has four skills, a connector config and a hook that every developer must use. How should they share them? *Choose one.*
 
 - **A.** As one plugin with a manifest and a version, which people install and update as one thing
-- **B.** As four separate skill folders, which each developer copies into their own projects by hand
+- **B.** As four separate skill folders, which each developer copies and updates by hand
 - **C.** As a long section in `AGENTS.md`, which the agent reads at the start of every session
 - **D.** As a shared chat thread, where developers paste the skills whenever they need them
 
@@ -211,7 +211,7 @@ Under that heading, in your own words, name your **two weakest domains** and say
 **10.** A learner asks Claude Code to commit and push its own changes at the end of each task, to save time. Why does the bootcamp keep these steps with the learner? *Choose one.*
 
 - **A.** Because commit messages written by an agent don't follow the repo's style
-- **B.** Because pushing is hard to undo, so a person reviews the diff and decides
+- **B.** Because pushing is hard to undo, so a person reviews the diff first
 - **C.** Because a pushed commit can't be reverted, unlike a local edit in the thread
 - **D.** Because GitHub doesn't count an agent's commits toward the learner's graph
 
@@ -220,17 +220,17 @@ Under that heading, in your own words, name your **two weakest domains** and say
 <details>
 <summary>Open the answers only after you have answered all ten</summary>
 
-**1. D.** Words guide; a setting enforces. A rule that must always hold gets a setting, and the rules file says why. (A), (B) and (C) are all more words the agent can still miss. *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.4 Rules the agent reads](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/rules-the-agent-reads/)
+**1. D.** Words guide; a setting enforces. A rule that must always hold gets a setting, and the rules file says why. (A) and (B) are more words the agent can still miss, and (C) reports the edit only after it has happened. *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.4 Rules the agent reads](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/rules-the-agent-reads/)
 
 **2. B.** These are signs of context rot; a clean start from a written handover is often the quickest fix. (A) and (D) keep the cluttered context, and (C) doesn't remove what is confusing it. *Domain 6, Prompt and Context Engineering (6.1 Context Management for Long-Running Sessions). Read:* [12.5 Context, sessions and choosing the effort](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/context-sessions-effort/)
 
-**3. C.** Choose the rung by how hard a mistake is to undo: edits under git are easy to undo, pushes and installs are not. (A) belongs only in a throwaway sandbox, (B) and (D) slow routine work for no gain. *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/)
+**3. C.** Choose the rung by how hard a mistake is to undo: edits under git are easy to undo, pushes and installs are not. (A) belongs only in a throwaway sandbox, and (B) and (D) slow routine work for no gain, since every diff is already reviewed before the commit. *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/)
 
 **4. A.** Parallel work saves time only when the parts run on their own. (B) is false, (C) isn't the cause, and (D) misses that both threads needed the same file. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [12.6 Many sessions at once: a coordinator, threads and side chats](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/many-sessions/)
 
-**5. D.** A seat with nobody watching needs its limits set before it starts. (A) assumes someone answers, (B) brings in personal access, and (C) gives an unwatched run the power to change `main`. *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.7 The same agent outside the app](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/outside-the-app/)
+**5. D.** A seat with nobody watching needs its limits set before it starts. (A) improves the review's content but sets no limits, (B) brings in personal access, and (C) gives an unwatched run the power to change `main`. *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.7 The same agent outside the app](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/outside-the-app/)
 
-**6. B.** A skill that acts waits for a person to start it; starting a skill is not permission to act. (A) and (D) still rely on matching words, and (C) throws away a useful skill. *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [16.4 Who starts a skill: you or the agent](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/commands-and-who-may-start-them/)
+**6. B.** A skill that acts waits for a person to start it; starting a skill is not permission to act. (A), (C) and (D) still rely on matching words. *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [16.4 Who starts a skill: you or the agent](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/commands-and-who-may-start-them/)
 
 **7. A.** A plugin bundles the pieces with a name and a version so a team installs and updates them together. (B) drifts, (C) loads it all every session, and (D) isn't a distribution method. *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [16.5 What a plugin bundles](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/what-a-plugin-bundles/)
 

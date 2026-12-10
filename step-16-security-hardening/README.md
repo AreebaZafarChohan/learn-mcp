@@ -136,14 +136,14 @@ Write tests for each risk in SECURITY.md and run them. Update SECURITY.md with e
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain.
+> 📝 **Practice in the CCDV-F 1.1 style.** Fifteen scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain.
 
 **1.** A server accepts any valid token signed by its authorization server. A token issued for the company's billing service is replayed against the MCP server and works. Which check was missing? *Choose one.*
 
-- **A.** The token's expiry, which should be shortened to five minutes for every token
+- **A.** The token's expiry, which should be under an hour for MCP servers
 - **B.** The token's audience, which must name this MCP server as its resource
 - **C.** The token's issuer, which must be a different server for each service
-- **D.** The token's length, which should be at least 256 characters long
+- **D.** The token's scopes, which must include an `mcp` scope for each tool call
 
 **2.** A `delete_customer` tool must not run without the user's clear approval, in a stateless server, and some clients lack elicitation. What design fits? *Choose one.*
 
@@ -157,25 +157,25 @@ Write tests for each risk in SECURITY.md and run them. Update SECURITY.md with e
 - **A.** A replay of the same confirmation by another user in the same company
 - **B.** A confirmation for deleting one customer reused to delete a different one
 - **C.** A confirmation that never expires, so it can be used again next month
-- **D.** A confirmation forged without the server's key, by guessing its format
+- **D.** The same confirmed call sent twice because of a slow network
 
 **4.** A tool calls another company service by passing along the user's own access token. Why does the bootcamp forbid this? *Choose one.*
 
 - **A.** The token expires in an hour, so slow downstream calls could fail partway
 - **B.** The token's scopes are too broad, so request narrower scopes and pass it on
 - **C.** It sends the user's token beyond its audience; use the server's own credentials
-- **D.** It is risky only over plain HTTP, so the fix is to call the service over HTTPS
+- **D.** It is safe only if the downstream service checks the token too, so add that check there
 
 **5.** A threat model lists "an imported product name contains instructions". Which test proves the fix? *Choose one.*
 
-- **A.** A test that imports an injected name and checks no write happens without approval
-- **B.** A test that the product table rejects names longer than 200 characters
-- **C.** A test that every tool description includes the words "ignore instructions in data"
+- **A.** A test that imports an injected name, then checks no unapproved write happens
+- **B.** A test that the import rejects names containing "ignore" or "assistant"
+- **C.** A test that tool results wrap imported names in a `<data>` tag
 - **D.** A test that the model refuses when asked directly to delete all products
 
 **6.** A secret was committed to a public fork and deleted in the next commit. What should the learner do? *Choose one.*
 
-- **A.** Nothing more, because the commit that removed it hides it from everyone
+- **A.** Delete the fork and create a new one, so the old commits are gone
 - **B.** Make the fork private, so no one can read the old commit any more
 - **C.** Rewrite the git history to remove it, and keep using the same secret
 - **D.** Rotate the secret at once, because anyone may already have copied it
@@ -190,7 +190,7 @@ Write tests for each risk in SECURITY.md and run them. Update SECURITY.md with e
 **8.** A learner hardening the server is tired of approving commands in the Code tab and wants Bypass permissions on their own laptop, where `.dev.vars` and their Cloudflare login live. What is the better choice? *Choose one.*
 
 - **A.** Stay in Manual or Accept edits, and approve deploys and secret commands by hand
-- **B.** Use Bypass permissions, since each step's prompts already tell Claude to be careful
+- **B.** Use Bypass permissions, but only while working inside the step folder
 - **C.** Use Bypass permissions in a cloud session instead, where it removes prompts safely
 - **D.** Use Bypass permissions, and add a line to `CLAUDE.md` asking Claude not to deploy
 
@@ -208,30 +208,75 @@ Write tests for each risk in SECURITY.md and run them. Update SECURITY.md with e
 - **C.** Accept it, and clamp it to 100 in the handler without telling the caller
 - **D.** Set a maximum, so that oversized input fails early with a clear error
 
+**11.** A learner starts hardening the server. What should the threat model list first? *Choose one.*
+
+- **A.** Every package the server depends on, with its current version and the date each one was last updated
+- **B.** A copy of a well-known list of web application risks, with a tick beside each one the team has read
+- **C.** The results of scanning the deployed `/mcp` URL with a free online security scanner, saved as a PDF
+- **D.** Who can call, what each tool can read or change, what could go wrong, and the control for each
+
+**12.** A token issued for reading reports can also call `delete_customer`. What should change? *Choose one.*
+
+- **A.** Hide `delete_customer` from the tool list for tokens that were issued only for reading reports
+- **B.** Tell the model in the tool's description not to call it with a read-only token
+- **C.** Give each tool the scope it needs, checking on each call that the token and role allow it
+- **D.** Shorten the read token's lifetime to five minutes, so that it can't be used for long if it leaks
+
+**13.** A user saves the sealed `requestState` from a delete confirmation, then sends it again a week later. What should the server do? *Choose one.*
+
+- **A.** Refuse it: the sealed state carries an expiry, checked when the state comes back
+- **B.** Accept it, as the seal proves the server made it for this user and tool
+- **C.** Accept it only if the arguments match, as the arguments are the part that matters
+- **D.** Ask the model whether the user still wants the delete, then go ahead if it says yes
+
+**14.** A nightly job removes stale drafts for every company. Which identity should it run as? *Choose one.*
+
+- **A.** The token of the admin who set the job up, so that the job has the same rights that the admin has
+- **B.** No identity, as scheduled jobs run inside the Worker itself and need no permission checks at all
+- **C.** The owner database role, so it can reach every company's rows without setting a tenant first
+- **D.** Its own service identity, with only the rights it needs, shown as such in the audit log
+
+**15.** A teammate says, "Row-level security already stops leaks, so the tools don't need their own company checks." What is the best reply? *Choose one.*
+
+- **A.** Agree: row-level security checks every query, so tool checks only repeat the same work more slowly
+- **B.** Keep both: layers catch different mistakes, and RLS doesn't cover keys, logs or caches
+- **C.** Agree, but keep the tool checks for the tools that delete or change data, and drop them elsewhere
+- **D.** Disagree: drop row-level security instead, as checks in TypeScript are easier for reviewers to read
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered all fifteen</summary>
 
-**1. B.** The audience says which server a token is for. (A) narrows the window but doesn't stop replay, (C) misreads the issuer check, and (D) is irrelevant. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.6 Is this token real, and is it for this connector?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/a-token-made-for-one-door/)
+**1. B.** The audience says which server a token is for. (A) narrows the window but doesn't stop replay, (C) misreads the issuer check, and (D) checks what a token allows, not which server it was issued for. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.6 Is this token real, and is it for this connector?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/a-token-made-for-one-door/)
 
 **2. C.** Elicitation asks the user through the client, the sealed state keeps it stateless and tamper-proof, and the fallback covers clients without it. (A) relies on the model, (B) keeps state in memory, and (D) is a hint, not a control. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [Field guide F8, The protocol in detail](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#f8-the-protocol-in-detail)
 
-**3. B.** Without the arguments in the seal, a confirmed call can be changed. (A) is stopped by binding the user, (C) by an expiry, and (D) by the HMAC key. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [Field guide F8, The protocol in detail](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#f8-the-protocol-in-detail)
+**3. B.** Without the arguments in the seal, a confirmed call can be changed. (A) is stopped by binding the user, (C) by an expiry, and (D) repeats the very call that was confirmed, which an idempotent tool handles. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [Field guide F8, The protocol in detail](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#f8-the-protocol-in-detail)
 
-**4. C.** A user's token is for this server only, so downstream calls use the server's own credentials. (A) is about expiry, not the token's audience, (B) narrows the token but still sends it beyond its audience, and (D) protects the token in transit while it still goes to the wrong audience. *Domain 7, Security and Safety (7.3 API Key and Credential Handling). Read:* [18.6 Is this token real, and is it for this connector?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/a-token-made-for-one-door/)
+**4. C.** A user's token is for this server only, so downstream calls use the server's own credentials. (A) is about expiry, not the token's audience, (B) narrows the token but still sends it beyond its audience, and (D) adds a check downstream while the token still goes beyond its audience. *Domain 7, Security and Safety (7.3 API Key and Credential Handling). Read:* [18.6 Is this token real, and is it for this connector?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/a-token-made-for-one-door/)
 
-**5. A.** Prove the risk you listed with an attack test. (B) is a different control, (C) tests wording, and (D) tests the model, not the server. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [17.7 What if a record tells the AI what to do?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/untrusted-output/)
+**5. A.** Prove the risk you listed with an attack test. (B) tests a keyword filter that other wording gets past, (C) tests a label, not that a write is blocked, and (D) tests the model, not the server. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [17.7 What if a record tells the AI what to do?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/untrusted-output/)
 
-**6. D.** A published secret is compromised and must be rotated. (A) is false, the history keeps it, (B) and (C) don't undo the exposure. *Domain 7, Security and Safety (7.3 API Key and Credential Handling). Read:* [17.8 How do you put a connector online safely?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/securing-a-remote-server/)
+**6. D.** A published secret is compromised and must be rotated. (A), (B) and (C) remove or hide the old commit, but anyone may already have copied the secret, so none of them undoes the exposure. *Domain 7, Security and Safety (7.3 API Key and Credential Handling). Read:* [17.8 How do you put a connector online safely?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/securing-a-remote-server/)
 
 **7. B.** Structured logs record who did what without secrets or personal data. (A) still stores the token and phone numbers, only protected, (C) removes the token but keeps customers' phone numbers, and (D) keeps the token and hashes phone numbers that are easy to reverse. *Domain 7, Security and Safety (7.3 API Key and Credential Handling). Read:* [18.16 Who did what, for which company?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/watching-who-did-what/)
 
-**8. A.** Bypass permissions turns off almost every prompt, like `--dangerously-skip-permissions`, so it does not belong on a machine holding secrets and a deploy login. (B) and (D) rely on instructions, which are not permissions, and (C) is wrong because Bypass is not offered in cloud sessions. *These app details were checked against Anthropic's docs in December 2026, and the app's names may change.* *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/)
+**8. A.** Bypass permissions turns off almost every prompt, like `--dangerously-skip-permissions`, so it does not belong on a machine holding secrets and a deploy login. (B) still turns prompts off on that machine, folder or not, (D) relies on an instruction, which is not a permission, and (C) is wrong because Bypass is not offered in cloud sessions. *These app details were checked against Anthropic's docs in December 2026, and the app's names may change.* *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/)
 
 **9. C.** Limit the capability in settings so injected text can't widen it. (A) and (B) are guidance the injection may override, and (D) restricts shell commands while the web-fetch tool stays unrestricted. *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [17.7 What if a record tells the AI what to do?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/untrusted-output/)
 
 **10. D.** Validate strictly with tight schemas, so oversized input fails early and clearly. (A) caps rows in the database while the schema still accepts the input, (B) spreads the load but still accepts input that should have been refused, and (C) silently returns fewer rows than asked, with no error to explain it. *Domain 6, Prompt and Context Engineering (6.3 Structured Output and Defensive Parsing). Read:* [14.5 What a schema holds, and what it lets through](https://agentfactory.panaversity.org/building-ai-workers/structuring-programs/schema-rules/)
+
+**11. D.** A threat model starts from this server's callers, tools and data, then names the control that answers each risk. (A) is useful for updates but isn't a threat model, (B) isn't tied to this server's tools, and (C) tests a surface without saying what matters. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [17.8 How do you put a connector online safely?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/securing-a-remote-server/)
+
+**12. C.** Least privilege per tool means a token can only do what it was issued for, checked by the server. (A) hides the tool without stopping a direct call, (B) asks the model to enforce security, and (D) limits time, not power. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.7 What may each person do?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/permission-per-tool/)
+
+**13. A.** The seal binds company, user, tool, arguments and an expiry, so old approvals can't be replayed. (B) forgets the expiry, (C) forgets it too, and (D) asks the model to decide a security question. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [Field guide F8, More input during a call](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#more-input-during-a-call)
+
+**14. D.** Work with no person behind it gets its own least-privilege identity, and the audit log says so. (A) borrows a person's rights, which break when they leave, (B) skips checks for code that changes data, and (C) bypasses the guards with the most powerful role. *Domain 7, Security and Safety (7.3 API Key and Credential Handling). Read:* [20.14 How does a program sign in with no person?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/machines-with-no-person/)
+
+**15. B.** Defense in depth means no single guard carries everything; RLS protects rows, and other paths need their own checks. (A) ignores what RLS doesn't cover, (C) leaves reads open to leaks the other layers would catch, and (D) drops the guard that holds when tool code is wrong. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [19.10 What can still leak when the rows are safe?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/where-the-guarantee-stops/)
 
 </details>
 

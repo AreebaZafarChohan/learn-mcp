@@ -135,7 +135,7 @@ Add a CI workflow that runs the tests and scripts/check-architecture.sh on every
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain.
+> 📝 **Practice in the CCDV-F 1.1 style.** Fifteen scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain.
 
 **1.** A team rewords the description of `get_sales_summary`. Unit and integration tests pass, but in Claude the model now picks `list_orders` for "how did we do in March?". Which check would have caught this before release? *Choose one.*
 
@@ -146,23 +146,23 @@ Add a CI workflow that runs the tests and scripts/check-architecture.sh on every
 
 **2.** A test calls each tool's handler function directly with a fake user. Which important path does it miss? *Choose one.*
 
-- **A.** The tool's return type, which only a full type check can confirm
+- **A.** The tool's return type and its error types, which only a full type check can confirm
 - **B.** The arguments the model is likely to send to it in production
 - **C.** Sign-in, validation and routing, which only a call over MCP goes through
 - **D.** The speed of the handler when many different users call it at once
 
 **3.** A user reports "the report tool said done, but nothing was saved". The team has only free-text logs. What would make this quick to diagnose next time? *Choose one.*
 
-- **A.** More `console.log` lines inside every function, each with a short message
+- **A.** Logging the full request and response bodies, so every detail is kept
 - **B.** Structured logs per call, and a trace of each call across services
-- **C.** A daily email to the team with a summary of all errors from the previous day
-- **D.** Asking users to describe exactly what they typed when the problem happened
+- **C.** Error alerts that email the team the moment any tool throws
+- **D.** Longer log retention, so last month's free-text logs can still be searched
 
 **4.** `ARCHITECTURE.md` says only the tenant module may open a transaction. A coding agent adds a tool that imports the database driver directly. Tests still pass. What should stop the change? *Choose one.*
 
 - **A.** The rule in `ARCHITECTURE.md`, which coding agents read before they change any code
 - **B.** A reviewer who reads every file in every pull request before it is merged
-- **C.** A note in the tool's description that it should not touch the database directly
+- **C.** A lint rule in the editor that underlines a driver import in tool files
 - **D.** A check in CI that fails any change crossing a boundary, such as that import
 
 **5.** A team wants to change a boundary in `ARCHITECTURE.md` and the code it governs. Why should these be separate changes? *Choose one.*
@@ -175,7 +175,7 @@ Add a CI workflow that runs the tests and scripts/check-architecture.sh on every
 **6.** Tests that use KV, D1 and Durable Objects pass with hand-written mocks, but the deployed server fails on the same paths. What should the tests use? *Choose one.*
 
 - **A.** More detailed mocks, copied from the Cloudflare documentation for each binding
-- **B.** Manual testing in production after each deploy, instead of automated tests
+- **B.** Integration tests run by hand against a deployed staging Worker before each release
 - **C.** Snapshot tests that save each response and compare it again on the next run
 - **D.** Cloudflare's Vitest plugin, which runs tests in the Workers runtime
 
@@ -189,7 +189,7 @@ Add a CI workflow that runs the tests and scripts/check-architecture.sh on every
 **8.** The eval set has 30 prompts and passes 29. The team wants to add an LLM judge to grade answer quality. Before trusting the judge, what should they do? *Choose one.*
 
 - **A.** Calibrate it against answers that people have labelled, and check that it agrees with them
-- **B.** Use the largest model available as the judge, because larger judges never disagree
+- **B.** Use a stronger model as the judge than the model whose answers it grades
 - **C.** Ask the judge to explain each grade, and trust it if the explanations sound reasonable
 - **D.** Run the judge twice and keep only the grades that are the same both times
 
@@ -207,30 +207,75 @@ Add a CI workflow that runs the tests and scripts/check-architecture.sh on every
 - **C.** Move order creation to a queue, so the tool returns before the insert runs
 - **D.** Check how the Worker reaches Neon, such as Hyperdrive pooling or a sleeping branch
 
+**11.** The automated eval through the Claude API passes 30 of 30 prompts. Why does the step still ask for a manual pass in Claude and ChatGPT? *Choose one.*
+
+- **A.** The API run uses a smaller model than the apps, so its results don't apply to what users see
+- **B.** Automated evals can't check tool calls, so the manual pass is the only way to see which tool was used
+- **C.** The API run checks tool choice, not each client's widgets, confirmations or tool loading
+- **D.** It doesn't need one: once the API eval passes, every client will choose and run the tools the same way
+
+**12.** Tests and the architecture check run only when a learner remembers to run them on their laptop. What should change? *Choose one.*
+
+- **A.** Run typecheck, tests and the architecture check in CI on every push, and fail on any error
+- **B.** Add a reminder to `NOTES.md` to run all of the checks by hand before every commit and every push
+- **C.** Run the checks weekly on the main branch, and fix whatever failures turn up
+- **D.** Ask Claude Code to run the checks at the end of each thread and to report back what it found
+
+**13.** A trace of `bulk_import_orders` stops at the queue, and the consumer's spans show up as a separate, unlinked trace. What should change? *Choose one.*
+
+- **A.** Log the consumer's work at a higher level of detail, so it can be matched by its time stamps
+- **B.** Stop using a queue for imports, so that the whole import stays inside a single traced request
+- **C.** Give the consumer its own service name, so that its traces are easier to find in the dashboard
+- **D.** Pass the trace context with the request ID in the message, then continue the trace in the consumer
+
+**14.** An eval case checks only the final text of Claude's answer. What should each case record as well? *Choose one.*
+
+- **A.** The model's temperature setting, so that the very same answer comes back on every run of the case
+- **B.** The expected tools, their key arguments and the expected widget, each one scored apart from the text
+- **C.** A full copy of the model's reply, so that later runs can be compared with it word for word
+- **D.** Nothing more: if the text is right, the tool and its arguments must have been right as well
+
+**15.** A tutorial sends server logs to the client with MCP's logging notifications. What does this bootcamp use instead, and why? *Choose one.*
+
+- **A.** MCP's logging notifications, the standard way to show server logs in the chat
+- **B.** `console.log` only, as Workers keep every log line for a full year without any setup being needed
+- **C.** OpenTelemetry logs and traces on the server, as the 2026-07-28 spec deprecated MCP logging
+- **D.** A `get_logs` tool that the model calls to fetch the recent log lines whenever a user asks it to
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered all fifteen</summary>
 
 **1. B.** Tool choice is model behaviour, so it is measured with evals that run realistic prompts on a real model. (A) only notices that the text changed, not how the model reacts, (C) relies on a reader predicting the model, and (D) checks the response's shape, not tool choice. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/)
 
 **2. C.** An integration test calls the server the way a client does, through auth and the protocol. (A) is the type checker's job, (B) is for evals, and (D) is a load test. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/)
 
-**3. B.** Structured logs and traces let you search for the call and follow it through Neon, queues and workflows. (A) is unsearchable noise, (C) is too late and too coarse, and (D) relies on memory. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [17.10 How do you see what a connector did?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/watching-a-connector/)
+**3. B.** Structured logs and traces let you search for the call and follow it through Neon, queues and workflows. (A) floods the logs and stores data it shouldn't, (C) says something failed but not where, and here nothing even threw, and (D) keeps more of the same logs that are hard to search. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [17.10 How do you see what a connector did?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/watching-a-connector/)
 
-**4. D.** When agents write most of the code, a blocking check governs the shape of the system. (A) is guidance, (B) doesn't scale, and (C) is aimed at the wrong reader. *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [15.10 Architecture is the control](https://agentfactory.panaversity.org/building-ai-workers/code-review/architecture-is-the-control/)
+**4. D.** When agents write most of the code, a blocking check governs the shape of the system. (A) is guidance, (B) doesn't scale, and (C) warns in the editor but doesn't block a change that passes CI. *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [15.10 Architecture is the control](https://agentfactory.panaversity.org/building-ai-workers/code-review/architecture-is-the-control/)
 
 **5. A.** A rule changed in the same pull request as the code it governs can be bent to fit that code, so the rule change gets its own review. (B) is about packaging, not review, (C) is about rollback, not keeping the rule honest, and (D) misses the point, since code that crosses the old rule would fail the check if merged first. *Domain 2, Applications and Integration (2.3 Configuration and SDLC Integration). Read:* [15.10 Architecture is the control](https://agentfactory.panaversity.org/building-ai-workers/code-review/architecture-is-the-control/)
 
-**6. D.** Running tests in the real runtime catches what mocks hide. (A) still mocks, (B) tests on users, and (C) checks that output didn't change, not that it was right. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/)
+**6. D.** Running tests in the real runtime catches what mocks hide. (A) still mocks, (B) uses the real runtime but only by hand before releases, so it doesn't check each change, and (C) checks that output didn't change, not that it was right. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/)
 
 **7. C.** The API returns tool calls as structured content blocks, so read those. (A) still parses free text, (B) forces the tool, so the eval no longer tests Claude's choice, and (D) misreads `stop_reason`, which says why the turn ended, not which tool ran. *Domain 2, Applications and Integration (2.1 Messages API Mechanics). Read:* [14.9 Reading SDK-shaped code](https://agentfactory.panaversity.org/building-ai-workers/structuring-programs/reading-sdk-code/)
 
-**8. A.** A judge is a measuring tool, and it must be checked against human labels. (B) is false, (C) trusts plausible text, and (D) checks consistency, not accuracy. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/)
+**8. A.** A judge is a measuring tool, and it must be checked against human labels. (B) may help, but still leaves the judge unchecked, (C) trusts plausible text, and (D) checks consistency, not accuracy. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/)
 
 **9. B.** A cloud sandbox pauses between turns, and if it can't resume the thread continues from a fresh clone, so uncommitted changes can be lost. Work in progress belongs on the thread's own branch, which the learner reviews. (A), (C) and (D) describe features that don't exist. *These app details were checked against Anthropic's docs in December 2026, and the app's names may change.* *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.6 Many sessions at once: a coordinator, threads and side chats](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/many-sessions/)
 
 **10. D.** The trace points at the wait for a connection, so look at how the Worker connects. (A) tunes the query when the time is spent before it runs, (B) hides the delay behind a longer timeout, and (C) moves the write off the request instead of fixing the connection. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [19.17 What if the database is slow or asleep?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/a-database-behind-a-stateless-server/)
+
+**11. C.** Each client renders, confirms and loads tools in its own way, so a person checks the parts the API can't show. (A) invents a model difference; (B) is false: the API run records tool calls; and (D) assumes all clients behave like the API. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [MCP Apps field guide F1, Testing a page](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/field-guide-mcp-apps/#f1-testing-a-page)
+
+**12. A.** CI runs the same checks every time, so nothing depends on memory. (B) depends on remembering, (C) lets broken code sit for days, and (D) trusts a report instead of a gate. *Domain 2, Applications and Integration (2.3 Configuration and SDLC Integration). Read:* [15.9 After the merge](https://agentfactory.panaversity.org/building-ai-workers/code-review/after-the-merge/)
+
+**13. D.** Linking work across a queue means passing the trace context with the message. (A) matches by guesswork, (B) gives up background work to make tracing easier, and (C) makes traces easier to find but doesn't link them. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [Field guide F7, Seeing the server's spans](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#f7-seeing-the-servers-spans)
+
+**14. B.** An MCP eval tests what the server makes possible: the right tool, with the right arguments, and the right screen. (A) tries to fix the output instead of checking it, (C) makes the test fail on harmless wording changes, and (D) can pass on a lucky answer with a wrong tool. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/)
+
+**15. C.** The spec moved logging out of the protocol, and OpenTelemetry gives structured logs and traces that link across services. (A) uses the deprecated feature, (B) overstates how long logs are kept and gives no structure or traces, and (D) hands logs to the model, which may expose data. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [Field guide F7, Seeing the server's spans](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#f7-seeing-the-servers-spans)
 
 </details>
 
