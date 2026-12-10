@@ -1,0 +1,10 @@
+# Better Auth Secret (minimum 32 characters)
+# Generate with: npx auth secret
+BETTER_AUTH_SECRET=your-secret-here-min-32-chars-use-npx-auth-secret
+
+# Optional: Override URLs for local development
+# BETTER_AUTH_URL=http://localhost:8787
+# MCP_RESOURCE_URL=http://localhost:8787/mcp
+
+# Optional SSO: comma-separated exact HTTPS origins for vetted IdP endpoints.
+SSO_TRUSTED_ORIGINS=
