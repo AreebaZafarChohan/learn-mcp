@@ -126,20 +126,20 @@ Add tests that a task ID from another company is refused and that cancelling a t
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain.
+> 📝 **Practice in the CCDV-F 1.1 style.** Fifteen scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain.
 
 **1.** A client supports the Tasks extension and calls `generate_sales_report`. What should the server return immediately? *Choose one.*
 
 - **A.** The finished report, after waiting inside the call for the Workflow to complete
 - **B.** A task handle, the Workflow instance ID, which the client checks with `tasks/get`
 - **C.** A widget that polls the server every second until the report is ready to show
-- **D.** A message asking the user to come back later and ask for the report again
+- **D.** The Workflow's first step result, so the client sees early output while the rest runs
 
 **2.** A learner wants to try their deployed step 14 server from Claude Code, as a remote MCP server reached over HTTP at its `/mcp` URL. Which command adds it? *Choose one.*
 
 - **A.** `claude mcp serve`, run with the server's `/mcp` URL as its first argument
 - **B.** `claude mcp add --transport stdio stockroom` followed by the server's URL
-- **C.** `npm install` with the server's URL, so Claude Code loads it as a package
+- **C.** `claude mcp add-json stockroom` followed by the server's URL
 - **D.** `claude mcp add --transport http stockroom` followed by the server's URL
 
 **3.** A client calls `tasks/get` with a task ID from another company. The task exists. What should the server return? *Choose one.*
@@ -188,7 +188,7 @@ Add tests that a task ID from another company is refused and that cancelling a t
 
 - **A.** Send a progress update every second with the time elapsed so far
 - **B.** Poll the status tool every second instead of every minute, so the bar moves
-- **C.** Fake smooth progress in the widget, filling the bar at a steady speed
+- **C.** Show a spinner instead of a bar, since true progress can't be known
 - **D.** Report progress at each Workflow step, so the status shows real stages
 
 **10.** A team asks why Tasks sits on a Workflow rather than replacing it. What is the best answer? *Choose one.*
@@ -198,14 +198,49 @@ Add tests that a task ID from another company is refused and that cancelling a t
 - **C.** Workflows hold the tenant envelope, which the Tasks extension can't carry
 - **D.** Tasks stores each step's result itself, so the Workflow just keeps a copy for safety
 
+**11.** A year-end report is so large that the user should confirm it before it runs. The client supports Tasks and elicitation. What should the task do? *Choose one.*
+
+- **A.** Fail with an error that asks the model to call the tool again with a `confirmed: true` argument
+- **B.** Hold the original tool call open until the user replies in the chat to confirm the report
+- **C.** Run the report first, then ask the user whether to keep it once the cost has already been spent
+- **D.** Move to `input_required` with an elicitation form, answered with `tasks/update`, then go on
+
+**12.** A client polls `tasks/get` for a running report every 100 milliseconds. What should it do instead? *Choose one.*
+
+- **A.** Keep polling as fast as it can, so that the user sees the result at the very moment the report finishes
+- **B.** Call `generate_sales_report` again each time, as the tool returns the latest status of the report
+- **C.** Poll at a sensible interval, or wait for a status notice where supported, then fetch the result
+- **D.** Hold one long `tasks/get` call open for as long as it takes, until the report is complete
+
+**13.** A task has completed. How does the client get the report? *Choose one.*
+
+- **A.** It calls `generate_sales_report` again with the same arguments, which returns the saved report
+- **B.** It reads the Workflow's output in the Cloudflare dashboard and pastes it into the chat
+- **C.** It asks for the task's result by ID, and the server first checks that the caller owns the task
+- **D.** It already has the report, because the first response carried both the task handle and the result
+
+**14.** Which tools on the server should become task-based? *Choose one.*
+
+- **A.** Every tool, so the server is consistent and every client can handle all of its tools the same way
+- **B.** Slow ones, such as a report that runs for minutes, while quick lookups stay as normal calls
+- **C.** Only the destructive tools, so that each delete can still be cancelled while it is running
+- **D.** None of them until every client that the server supports has added the Tasks extension
+
+**15.** A member cancels a task, then a teammate in the same company calls `tasks/cancel` with the ID of the member's other running task. What should the server check? *Choose one.*
+
+- **A.** Only that the caller is in the same company, as tasks belong to the company rather than to one user
+- **B.** That the caller owns the task or has a role allowed to manage it, not just the same company
+- **C.** Nothing extra: anyone who knows a task's ID may cancel it, as IDs are too long to guess
+- **D.** Only that the task is still running, so a task that has already finished can't be cancelled by mistake
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered all fifteen</summary>
 
-**1. B.** A task returns a handle that maps to the Workflow run, and the client tracks it. (A) blocks the call, (C) builds polling into the UI, and (D) loses the handle. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [20.14 How does a program sign in with no person?, "What is the Tasks extension?"](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/machines-with-no-person/#what-is-the-tasks-extension)
+**1. B.** A task returns a handle that maps to the Workflow run, and the client tracks it. (A) blocks the call, (C) builds polling into the UI, and (D) returns a partial result with no handle to track the rest. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [20.14 How does a program sign in with no person?, "What is the Tasks extension?"](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/machines-with-no-person/#what-is-the-tasks-extension)
 
-**2. D.** A remote server is added with the HTTP transport and its URL. (A) runs Claude Code itself as an MCP server, (B) is for a local process started by a command, and (C) installs packages, not MCP connections. *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [17.1 How does an AI app ask a connector for help?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/mcp-in-one-picture/)
+**2. D.** A remote server is added with the HTTP transport and its URL. (A) runs Claude Code itself as an MCP server, (B) is for a local process started by a command, and (C) expects a JSON configuration, not a bare URL. *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [17.1 How does an AI app ask a connector for help?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/mcp-in-one-picture/)
 
 **3. A.** Every task lookup checks ownership, and a foreign task looks the same as a missing one. (B) and (C) leak existence, and (D) relies on secrecy. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.12 What can still leak after the token is checked?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/what-else-carries-the-company/)
 
@@ -219,9 +254,19 @@ Add tests that a task ID from another company is refused and that cancelling a t
 
 **8. C.** Resuming keeps the conversation, and checking the plan against the files catches drift. (A) loses yesterday's decisions, (B) gives code without the reasoning behind it, and (D) resumes but trusts a plan the files may no longer match. *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.5 Context, sessions and choosing the effort](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/context-sessions-effort/)
 
-**9. D.** Real progress comes from the steps of the job. (A) shows time passing, not work done, (B) polls faster for a status that still only knows the start and the end, and (C) misleads. *Domain 2, Applications and Integration (2.2 Application Boundary and Surface Behavior). Read:* [20.2 When does a screen beat text?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/when-a-screen-beats-text/)
+**9. D.** Real progress comes from the steps of the job. (A) shows time passing, not work done, (B) polls faster for a status that still only knows the start and the end, and (C) gives up information the Workflow's steps already have. *Domain 2, Applications and Integration (2.2 Application Boundary and Surface Behavior). Read:* [20.2 When does a screen beat text?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/when-a-screen-beats-text/)
 
 **10. A.** Tasks is the protocol face that clients track, and the Workflow does the durable work. (B) is false because a task outlives the call that starts it, (C) is not the reason, and (D) is false. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [20.1 What is an MCP extension?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/what-an-mcp-extension-is/)
+
+**11. D.** The `input_required` status pauses a task for the user's answer without blocking anything. (A) is the fallback for clients without elicitation, not the first choice when it is supported, (B) makes a long call longer, and (C) asks after spending. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [20.14 How does a program sign in with no person?, "What is the Tasks extension?"](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/machines-with-no-person/#what-is-the-tasks-extension)
+
+**12. C.** Tasks are made for checking now and then; very fast polling adds load and makes nothing finish sooner. (A) loads the server for no gain, (B) would start a second report, and (D) turns a quick check back into the long call Tasks removed. *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [20.14 How does a program sign in with no person?, "What is the Tasks extension?"](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/machines-with-no-person/#what-is-the-tasks-extension)
+
+**13. C.** Retrieving the result is its own step in the task lifecycle, with the same ownership check. (A) would start the work again; (B) puts a person in the loop for something the protocol already does; and (D) is wrong: the first response returns only a handle. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [20.14 How does a program sign in with no person?, "What is the Tasks extension?"](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/machines-with-no-person/#what-is-the-tasks-extension)
+
+**14. B.** Tasks are for work too long for one call, and making quick tools into tasks adds steps for nothing. (A) slows every quick answer; (C) confuses slow with dangerous; deletes need confirmation, not tasks; and (D) throws away a feature the fallback tools already cover. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [20.14 How does a program sign in with no person?, "What is the Tasks extension?"](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/machines-with-no-person/#what-is-the-tasks-extension)
+
+**15. B.** Ownership checks apply to every task call, including get, cancel and update, and within a company too. (A) lets one user stop a colleague's work, (C) treats a hard-to-guess ID as permission, and (D) checks state but not who is asking. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.12 What can still leak after the token is checked?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/what-else-carries-the-company/)
 
 </details>
 

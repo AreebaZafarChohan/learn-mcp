@@ -123,37 +123,37 @@ Check every figure it quotes against your screenshots and `review.md` files. In 
 
 **1.** A year-end report runs the same five stages in the same order every time, and an auditor must see each stage. A teammate suggests an agent that decides its own steps. Which architecture fits? *Choose one.*
 
-- **A.** An agent loop, because it can recover from errors by choosing a different path
+- **A.** An agent loop, because it can recover from errors and choose a different path
 - **B.** A fixed workflow of named steps, because the path is known and must be auditable
 - **C.** A set of subagents, one per stage, each deciding what its stage should do
 - **D.** A single tool call, because one call is easier to audit than many steps
 
 **2.** A coding session spends half its context reading search results while hunting for one function. Which pattern keeps the main context clean? *Choose one.*
 
-- **A.** A subagent that searches in its own context and hands back a short summary
+- **A.** A subagent that searches in its own context, then hands back a short summary
 - **B.** A larger context window, so the search results fit with room to spare
 - **C.** A rule in the rules file telling the agent not to read search results
 - **D.** A second session that edits the same files while the first one searches
 
 **3.** A developer uses the highest effort level for every task, including renaming a variable, and work feels slow and costly. What does the book suggest? *Choose one.*
 
-- **A.** Use the lowest effort for everything, because effort doesn't change the result
-- **B.** Use high effort only on weekends, when the agent has more capacity to spare
+- **A.** Use medium effort for everything, as a fixed balance of speed and quality
+- **B.** Keep high effort, and batch small edits into larger tasks to spread the cost
 - **C.** Choose effort by task: low for small, clear edits, higher for plans and hard bugs
 - **D.** Leave effort as it is, but run fewer tasks each day to keep the cost down
 
 **4.** An eval prompt picks the right tool in four of five runs with the same model and the same prompt. A teammate calls the eval broken. What is the better reading? *Choose one.*
 
-- **A.** The eval is broken, because a correct server gives the same result every time
-- **B.** The model is broken, because the same input must always give the same output
-- **C.** The server is broken, because only a server bug can make results change
-- **D.** Outputs vary between runs, so run each case several times and report a pass rate
+- **A.** Set temperature to 0, so that the eval gives the same result every run
+- **B.** Drop this prompt from the set, since an unstable case can't be scored
+- **C.** Count the eval as passed, since the model chose right most of the time
+- **D.** Outputs vary between runs, so run each case several times, reporting a pass rate
 
 **5.** A server re-embeds every policy passage for every company on each deploy, and the embedding bill grows each month. What is the fix? *Choose one.*
 
-- **A.** Switch to a model with more dimensions, so each embedding carries more meaning
+- **A.** Switch to a cheaper embedding model, and keep re-embedding on each deploy
 - **B.** Embed only new or changed passages, keyed by their text, and keep the rest
-- **C.** Embed passages only once a year, and accept that new policies are missing
+- **C.** Re-embed once a month on a schedule, instead of on each deploy
 - **D.** Store embeddings in KV instead of Neon, so the deploys no longer touch them
 
 **6.** A new model version is released, and the team wants to switch the eval pipeline and their recommended client model to it. What should they do first? *Choose one.*
@@ -180,8 +180,8 @@ Check every figure it quotes against your screenshots and `review.md` files. In 
 **9.** A test fails with a long stack trace. A learner pastes all of it into Claude and asks it to "fix everything". What should they read first? *Choose one.*
 
 - **A.** The last line of the trace, because it shows the oldest call that started the problem
-- **B.** The error message and the first frame in their own code, to see what failed and where
-- **C.** Nothing, because a coding agent reads traces better than people do
+- **B.** The error message plus the first frame in their own code, to see what failed where
+- **C.** The full trace from top to bottom, so nothing in it is missed
 - **D.** The test's name only, because it says which feature is broken
 
 **10.** A learner wants Claude Code to add a discount rule. What does the tests-first loop ask them to do before Claude writes the code? *Choose one.*
@@ -200,11 +200,11 @@ Check every figure it quotes against your screenshots and `review.md` files. In 
 
 **2. A.** A subagent works in its own context and returns a summary. (B) delays the problem, (C) stops the search, and (D) risks two sessions editing the same files. *Domain 1, Agents and Workflows (1.3 Agent Pattern Diagnosis). Read:* [12.6 Many sessions at once: a coordinator, threads and side chats](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/many-sessions/)
 
-**3. C.** Effort is chosen per task. (A) and (B) misstate how effort works, and (D) gives up work to avoid choosing. *Domain 5, Model Selection and Optimization (5.1 Generation Mechanics and Model Options). Read:* [12.5 Context, sessions and choosing the effort](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/context-sessions-effort/)
+**3. C.** Effort is chosen per task. (A) still uses one level for every task, (B) keeps paying for the highest effort and makes changes harder to review, and (D) gives up work to avoid choosing. *Domain 5, Model Selection and Optimization (5.1 Generation Mechanics and Model Options). Read:* [12.5 Context, sessions and choosing the effort](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/context-sessions-effort/)
 
-**4. D.** Generation is not deterministic, so evals report rates over repeated runs. (A), (B) and (C) assume determinism that model output doesn't have. *Domain 5, Model Selection and Optimization (5.1 Generation Mechanics and Model Options). Read:* [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/)
+**4. D.** Generation is not deterministic, so evals report rates over repeated runs. (A) assumes a setting makes output fully repeatable, which it doesn't, (B) throws away a case that shows real variation, and (C) hides the failure rate instead of reporting it. *Domain 5, Model Selection and Optimization (5.1 Generation Mechanics and Model Options). Read:* [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/)
 
-**5. B.** Find the cost driver and remove the repeated work. (A) costs more, (C) loses freshness, and (D) moves the vectors without stopping the re-embedding. *Domain 5, Model Selection and Optimization (5.3 Cost Diagnosis and Optimization). Read:* [19.14 Where does a search by meaning go wrong?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/embeddings-and-pgvector-in-depth/)
+**5. B.** Find the cost driver and remove the repeated work. (A) lowers the price but keeps the repeated work, (C) cuts the repeats but leaves new policies unsearchable for weeks, and (D) moves the vectors without stopping the re-embedding. *Domain 5, Model Selection and Optimization (5.3 Cost Diagnosis and Optimization). Read:* [19.14 Where does a search by meaning go wrong?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/embeddings-and-pgvector-in-depth/)
 
 **6. D.** Plan for behaviour change across releases with regression evals. (A) watches errors, which miss changes in tool choice, (B) trusts notes over measurement, and (C) delays without evidence. *Domain 5, Model Selection and Optimization (5.2 Model Tier Selection and Release Planning). Read:* [15.9 After the merge](https://agentfactory.panaversity.org/building-ai-workers/code-review/after-the-merge/)
 
@@ -212,7 +212,7 @@ Check every figure it quotes against your screenshots and `review.md` files. In 
 
 **8. A.** A golden set must test the not-found case too. (B), (C) and (D) may help, but none tests abstaining. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [19.16 How do you know the search still works?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/measuring-retrieval/)
 
-**9. B.** Read what failed and where, in your own code, before asking for a fix. (A) misreads the order, (C) gives up the check, and (D) says nothing about the cause. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [13.10 When it breaks: reading an error](https://agentfactory.panaversity.org/building-ai-workers/programming-fundamentals/reading-an-error/)
+**9. B.** Read what failed and where, in your own code, before asking for a fix. (A) misreads the order, (C) spends time on framework frames before finding the cause, and (D) says nothing about the cause. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [13.10 When it breaks: reading an error](https://agentfactory.panaversity.org/building-ai-workers/programming-fundamentals/reading-an-error/)
 
 **10. A.** A failing test written first states what "done" means, and the agent works to it. (B) lets the author grade itself, (C) and (D) test after the fact. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [13.11 Tests first: the TDG loop](https://agentfactory.panaversity.org/building-ai-workers/programming-fundamentals/tests-first/)
 

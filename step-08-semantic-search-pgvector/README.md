@@ -149,11 +149,11 @@ Show me with EXPLAIN whether a search uses a vector index at this size, add an H
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain.
+> 📝 **Practice in the CCDV-F 1.1 style.** Fifteen scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain.
 
 **1.** A policy search tool embeds passages with one model and embeds questions with another model that produces vectors of the same length. Results look random. Why? *Choose one.*
 
-- **A.** Vectors from different models aren't comparable; embed both sides with one and the same model
+- **A.** Vectors from different models aren't comparable; embed both sides with the same model
 - **B.** The vector index needs rebuilding after each new question, because questions change the space
 - **C.** Cosine distance only works for short texts, so long passages must be split into single words
 - **D.** The threshold is too low, so the search returns passages that are close but not the closest
@@ -184,14 +184,14 @@ Show me with EXPLAIN whether a search uses a vector index at this size, add an H
 - **A.** Raise the vector dimensions from 1,024 to 4,096, so codes get more room in the vector
 - **B.** Add search by words beside it, and keep it only if the question set shows it helps
 - **C.** Drop the threshold, so more results come back and the right product appears somewhere
-- **D.** Ask users to describe the product in words instead of typing the code they already know
+- **D.** Re-embed each product with its code repeated several times, so the vector leans toward the code
 
 **6.** Each search returns the passage text but no source. A manager can't check where an answer came from. What should every result carry? *Choose one.*
 
 - **A.** The document and line number of each passage, so a person can check the source
 - **B.** The passage's embedding vector, so the model can show how close the match was
-- **C.** The full document the passage came from, so the model can quote more context
-- **D.** A confidence score from the model, written after it reads the passage
+- **C.** The full document the passage came from, and its title, so the model can quote more context
+- **D.** The passage's similarity score, so the manager can see how well it matched
 
 **7.** A learner wants `npm run typecheck` to run every time Claude Code edits a TypeScript file in the step, whatever the prompt says, so that Claude sees any errors straight away. What should they set up? *Choose one.*
 
@@ -209,22 +209,57 @@ Show me with EXPLAIN whether a search uses a vector index at this size, add an H
 
 **9.** A table has 2,000 passages and an HNSW index. `EXPLAIN` shows the planner doing a sequential scan, and searches take 8 ms. A teammate wants to force the index. What is the best advice? *Choose one.*
 
-- **A.** Force the index anyway, because indexes are always faster than scanning a table
-- **B.** Drop pgvector and move the passages into a dedicated vector database for speed
+- **A.** Force the index with a planner setting, because the table will grow and the plan should be ready
+- **B.** Raise `ef_search` on the index, so the planner trusts it enough to choose it
 - **C.** Leave it: at this size a scan is fast and exact, so the index can wait for now
 - **D.** Split the table into one table per company, so that each scan reads fewer rows
 
 **10.** A model answers a policy question, cites document `returns.md` line 4, but line 4 says something different from the answer. Which check would catch this in the eval? *Choose one.*
 
 - **A.** Check that every answer includes a citation, whatever the citation says
-- **B.** Check the answer's length, because wrong answers are usually longer than right ones
+- **B.** Check that the cited document's title shares key words with the question
 - **C.** Ask the model to confirm its own citation after it answers, and count its confirmations
 - **D.** Compare each cited line with the expected document and line in the question set
+
+**11.** Policy documents are split every 2,000 characters. Answers often cite a passage that mixes three different rules, and the model blends them. What should change? *Choose one.*
+
+- **A.** Make the passages larger, about 8,000 characters, so each one gives the model more context around the rules
+- **B.** Embed each whole document as one vector, so a search returns the full policy and the model picks the rule
+- **C.** Keep the 2,000-character split, with half of each passage overlapping the next, so no rule is cut in two
+- **D.** One rule per passage, each with its document and line number, so a match is a rule you can cite
+
+**12.** pgvector's cosine distance (`<=>`) gives 0.12 for passage A and 0.47 for passage B against the same question. Which passage is closer in meaning? *Choose one.*
+
+- **A.** Passage B, as a larger number is a higher score for how much the passage matches the question
+- **B.** Neither can be said without knowing how many dimensions the embedding model uses
+- **C.** Passage A, as a smaller cosine distance means the two vectors point in more similar directions
+- **D.** Passage A, but only if the tool normalised both vectors before it stored them
+
+**13.** The abstain threshold was chosen by trying three questions. Now the tool abstains on questions the policies do answer. How should the team set the threshold? *Choose one.*
+
+- **A.** Lower it until the tool never abstains, so users always receive the nearest passage the search can find
+- **B.** Let the model decide on each call whether the passage is close enough, and drop the fixed threshold
+- **C.** Try several thresholds on the question set, keeping the one that finds answers yet abstains rightly
+- **D.** Let each user set their own threshold in the company's settings, as each person wants a different balance
+
+**14.** Where does this bootcamp's server get the embeddings for passages and for users' questions? *Choose one.*
+
+- **A.** From Workers AI through the `AI` binding, running `@cf/baai/bge-m3`, with no outside API key needed
+- **B.** From Neon, which turns text into vectors itself when a row is inserted into a `vector` column
+- **C.** From a small embedding model loaded into the Worker's memory once and kept there between requests
+- **D.** From the client's model, which sends the vector for each question as an argument to the search tool
+
+**15.** The team adds search by words beside search by meaning, so codes such as `SKU-4471-B` are found. Before merging, how should they show the change helped and broke nothing? *Choose one.*
+
+- **A.** Add code and name questions to the question set, run the whole set and compare with the last run
+- **B.** Try a few SKU searches in Claude, and merge if the right products now come back first in the results
+- **C.** Check that `EXPLAIN` shows the new text index is used, which proves the search returns the right rows
+- **D.** Ask the model to rate the new results out of 10, and merge if the average is higher than before
 
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered all fifteen</summary>
 
 **1. A.** Similarity only means something when both sides come from the same model. (B) and (C) are false, and (D) wouldn't make every result random. *Domain 6, Prompt and Context Engineering (6.4 Grounding and Source Citation). Read:* [19.14 Where does a search by meaning go wrong?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/embeddings-and-pgvector-in-depth/)
 
@@ -234,17 +269,27 @@ Show me with EXPLAIN whether a search uses a vector index at this size, add an H
 
 **4. C.** With forced RLS, another company's row can only appear if the query ran without the company set, or as a role that bypasses policies. (A), (B) and (D) affect ranking, not visibility. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [19.8 What if a query forgets its company filter?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/row-level-security/)
 
-**5. B.** Exact codes are what search by words does well, and the question set decides whether hybrid search earns its place. (A) doesn't match the model, (C) hides the problem, and (D) moves it to users. *Domain 6, Prompt and Context Engineering (6.4 Grounding and Source Citation). Read:* [19.14 Where does a search by meaning go wrong?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/embeddings-and-pgvector-in-depth/)
+**5. B.** Exact codes are what search by words does well, and the question set decides whether hybrid search earns its place. (A) doesn't match the model, (C) hides the problem, and (D) is a workaround nobody has measured, and embeddings still blur exact codes. *Domain 6, Prompt and Context Engineering (6.4 Grounding and Source Citation). Read:* [19.14 Where does a search by meaning go wrong?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/embeddings-and-pgvector-in-depth/)
 
-**6. A.** A citation is the document and line. (B) is meaningless to people, (C) bloats context, and (D) is self-assessment, not a source. *Domain 6, Prompt and Context Engineering (6.4 Grounding and Source Citation). Read:* [19.15 What if the policies do not answer the question?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/answers-that-cite-or-abstain/)
+**6. A.** A citation is the document and line. (B) is meaningless to people, (C) bloats context, and (D) shows how close a match was, not where it came from. *Domain 6, Prompt and Context Engineering (6.4 Grounding and Source Citation). Read:* [19.15 What if the policies do not answer the question?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/answers-that-cite-or-abstain/)
 
 **7. D.** A hook runs every time its event fires, so the check can't be skipped, and its output goes back to Claude. (A) and (B) depend on the model choosing to do it, and (C) runs only after the push, too late to guide the edit. *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [16.2 Choosing the right piece](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/choosing-the-right-piece/)
 
 **8. B.** The column must match the model's dimensions. (A), (C) and (D) describe behaviour pgvector doesn't have. *Domain 6, Prompt and Context Engineering (6.4 Grounding and Source Citation). Read:* [Field guide F4, Embeddings and vectors from zero](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/field-guide-business-data-and-retrieval/#f4-embeddings-and-vectors-from-zero)
 
-**9. C.** Small tables scan quickly and exactly; an index trades exactness for speed at scale. (A) is false, (B) adds a database without need, and (D) breaks the shared-table design. *Domain 5, Model Selection and Optimization (5.1 Generation Mechanics and Model Options). Read:* [19.14 Where does a search by meaning go wrong?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/embeddings-and-pgvector-in-depth/)
+**9. C.** Small tables scan quickly and exactly; an index trades exactness for speed at scale. (A) and (B) push for an index the planner rightly skips at this size, and (D) breaks the shared-table design. *Domain 5, Model Selection and Optimization (5.1 Generation Mechanics and Model Options). Read:* [19.14 Where does a search by meaning go wrong?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/embeddings-and-pgvector-in-depth/)
 
-**10. D.** Grounding is checked against expected sources. (A) only checks the format, (B) is not evidence, and (C) asks the model to grade itself. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [19.16 How do you know the search still works?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/measuring-retrieval/)
+**10. D.** Grounding is checked against expected sources. (A) only checks the format, (B) checks the topic, not whether the line supports the answer, and (C) asks the model to grade itself. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [19.16 How do you know the search still works?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/measuring-retrieval/)
+
+**11. D.** A passage that holds one rule makes the match, the citation and the answer all about the same thing. (A) mixes even more rules into each match, (B) returns whole documents, which can't be cited to a line, and (C) still splits by size, not by rule, so passages keep mixing rules. *Domain 6, Prompt and Context Engineering (6.4 Grounding and Source Citation). Read:* [19.13 How does a search find a rule by its meaning?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/retrieval-from-zero/)
+
+**12. C.** Distance is the opposite of similarity: 0 means the same direction, so the lower number is the closer match. (A) reads a distance as a similarity score; (B) doesn't matter here: both distances come from the same model and are compared directly; and (D) adds a condition that cosine distance doesn't need, since it compares directions. *Domain 5, Model Selection and Optimization (5.1 Generation Mechanics and Model Options). Read:* [Field guide F4, Embeddings and vectors from zero](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/field-guide-business-data-and-retrieval/#f4-embeddings-and-vectors-from-zero)
+
+**13. C.** A threshold is a measured trade-off, so it is tuned on the question set and kept in CI. (A) removes abstaining, so wrong passages come back as answers, (B) swaps a measured rule for a judgement that changes from call to call, and (D) makes results depend on who asks, with nothing measured. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [19.16 How do you know the search still works?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/measuring-retrieval/)
+
+**14. A.** The `AI` binding runs bge-m3 on Cloudflare, beside the Worker, and the same model embeds passages and questions. (B) gives Postgres a job it doesn't do in this stack: it stores and compares vectors; (C) keeps state in memory and doesn't fit a Worker's limits; and (D) lets the client choose the model, so vectors wouldn't match the stored ones. *Domain 2, Applications and Integration (2.3 Configuration and SDLC Integration). Read:* [Field guide F4, Embeddings and vectors from zero](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/field-guide-business-data-and-retrieval/#f4-embeddings-and-vectors-from-zero)
+
+**15. A.** The question set measures both kinds of question with the same rules every time, so a gain and a loss both show. (B) tests only the new case by hand, so a loss on meaning questions goes unseen, (C) checks speed and plan, not whether the answers are right, and (D) trusts an unmeasured opinion over a fixed set. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [19.16 How do you know the search still works?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/measuring-retrieval/)
 
 </details>
 

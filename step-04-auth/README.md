@@ -158,7 +158,7 @@ Read Better Auth's SSO plugin docs and the "sign in with your company (SSO)" sec
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain.
+> 📝 **Practice in the CCDV-F 1.1 style.** Fifteen scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain.
 
 **1.** A Claude client calls an MCP server for the first time without a token. Which server response starts the sign-in flow correctly? *Choose one.*
 
@@ -207,7 +207,7 @@ Read Better Auth's SSO plugin docs and the "sign in with your company (SSO)" sec
 - **A.** A client ID that is a URL to a document describing the client (a Client ID Metadata Document)
 - **B.** Dynamic Client Registration on every connection, creating a new client record each time
 - **C.** A shared client secret pasted into the app by each user from the server's settings page
-- **D.** No client ID at all, because the user's own sign-in is enough to identify the app
+- **D.** A client ID taken from the app's TLS certificate, checked by the authorization server on each connection
 
 **8.** While debugging sign-in, Claude Code asks to read `.dev.vars`, which holds `BETTER_AUTH_SECRET`. The developer wants it to keep debugging but never read that file in any session. What should they set? *Choose one.*
 
@@ -230,10 +230,45 @@ Read Better Auth's SSO plugin docs and the "sign in with your company (SSO)" sec
 - **C.** Dynamic Client Registration, which registers the company's IT department as the only client
 - **D.** An allowlist of employee emails in the server's KV config, checked by the server after each user consents
 
+**11.** Where should `BETTER_AUTH_SECRET` live for the deployed Worker and for local development? *Choose one.*
+
+- **A.** In `vars` in `wrangler.jsonc`, as that file is deployed with the Worker and stays private to the project
+- **B.** A Wrangler secret when deployed, and a git-ignored `.dev.vars` locally, with placeholders committed
+- **C.** In a table in the D1 auth database, so the secret sits with the sessions and users it is used to sign
+- **D.** In the code as a constant with a comment, so every copy of the Worker is sure to use the same value
+
+**12.** A learner wants to see which AI apps have connected to their server and which sessions are active. Where should they look? *Choose one.*
+
+- **A.** In the Worker's memory, by adding a tool that prints the list of clients the current copy has seen
+- **B.** In the tokens the clients send, by decoding one and reading the list of sessions it carries
+- **C.** In the Neon business database, as every sign-in writes a row to the `orders` table for that user
+- **D.** In the D1 auth database's users, sessions and OAuth tables, queried through Wrangler
+
+**13.** A client company wants its staff to sign in with their Microsoft Entra accounts through Better Auth's SSO plugin. What does single sign-on give the server, and what does it leave to the server? *Choose one.*
+
+- **A.** It replaces the server's role checks, as the identity provider's groups now decide which tools each person may call
+- **B.** It removes the need for OAuth tokens to the MCP server, as the identity provider's session is accepted directly
+- **C.** It proves who they are through the company's identity provider, while the server still sets their company and role
+- **D.** It lets the server accept anyone whose email ends in the company's domain, without linking them to an organization
+
+**14.** Every user must belong to a company with a role such as `member` or `admin`. Which part of the stack provides this? *Choose one.*
+
+- **A.** Better Auth's SSO plugin, which links each person to the company that runs their identity provider
+- **B.** Better Auth's organization plugin: companies, their members, roles and invitations
+- **C.** A `company` field the user types at sign-up, which the tools then read from the user's profile
+- **D.** A separate Workers KV namespace per company that holds the list of its users and their roles
+
+**15.** After the OAuth flow, a server stores "this user is signed in" in a module-level variable and skips the token check on later calls. What goes wrong? *Choose one.*
+
+- **A.** Module memory is shared by every request that copy serves, so a later caller with no token skips the check
+- **B.** Nothing goes wrong, as every copy of the Worker shares the same module memory for as long as it is deployed
+- **C.** Only speed suffers, as copies without the variable must run the OAuth flow again before they can answer
+- **D.** The variable expires after one minute, as Workers clear module memory on a fixed schedule between requests
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered all fifteen</summary>
 
 **1. B.** MCP servers act as OAuth resource servers: the 401 tells the client where to discover the authorization server. (A) asks for a shared key, (C) uses the code for "not allowed", and (D) treats the API like a web page. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [18.3 Where does the app send you to sign in?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/finding-the-door/)
 
@@ -247,13 +282,23 @@ Read Better Auth's SSO plugin docs and the "sign in with your company (SSO)" sec
 
 **6. C.** Building the key from the verified identity makes another user's note unreachable. (A) relies on secrecy, (B) uses a key anyone with the ID can derive, and (D) only records the leak. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.12 What can still leak after the token is checked?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/what-else-carries-the-company/)
 
-**7. A.** The spec now prefers Client ID Metadata Documents over Dynamic Client Registration. (B) is the older approach, (C) spreads a secret to every user, and (D) leaves the server unable to tell apps apart. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [18.5 Who is the app?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/who-is-the-app/)
+**7. A.** The spec now prefers Client ID Metadata Documents over Dynamic Client Registration. (B) is the older approach, (C) spreads a secret to every user, and (D) describes certificate-based client authentication, which MCP clients don't use to identify themselves. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [18.5 Who is the app?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/who-is-the-app/)
 
 **8. D.** A deny rule is enforced by the tool whatever a prompt says. (A) is guidance the agent may not follow, (B) controls what git tracks, not what the agent reads, and (C) limits shell commands while the agent's file-reading tool can still open it. *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/)
 
 **9. C.** Keeping sign-in data apart from business data limits what one mistake or migration can touch, and business data moves to Neon with row-level security. (A) is false because D1 supports foreign keys and transactions, (B) is false, and (D) is false because writes go to the primary database, not a replica. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [19.1 Why move the data out of the code?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/why-a-database-now/)
 
 **10. A.** Enterprise-Managed Authorization lets the company's identity provider decide which employees connect. (B) still shows every employee a consent screen, (C) is about registering apps, not users, and (D) keeps the decision on the server and still makes each employee consent. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [20.13 How does a company decide which employees connect?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/employees-through-their-company/)
+
+**11. B.** Secrets go in Wrangler secrets and `.dev.vars`, never in committed files; `.dev.vars.example` shows the names with placeholders. (A) puts a secret in a committed config file that every fork can read, (C) stores the key next to the data it protects, so one leak exposes both, and (D) commits the secret to Git, where it stays in the history. *Domain 7, Security and Safety (7.3 API Key and Credential Handling). Read:* [Field guide F3, Better Auth from zero](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/field-guide-securing-connectors/#f3-better-auth-from-zero)
+
+**12. D.** Better Auth keeps users, sessions and registered clients in D1, so the sign-in server's records are the place to read. (A) shows only one copy's memory, which other copies don't share; (B) expects a token to hold a list of sessions; it describes one caller; and (C) mixes sign-in data with business data, which this bootcamp keeps apart. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [18.8 How do you read the sign-in server's records?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/tables-rows-and-relationships/)
+
+**13. C.** SSO answers "who is this?"; what they may do, and in which company, is still decided and checked by your server. (A) hands authorization to another system the server doesn't control, (B) skips the token your server checks on every request, and (D) trusts an email domain instead of a linked organization, which lets the wrong people in. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.2 How does signing in become a token?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/sign-in-in-one-picture/)
+
+**14. B.** The organization plugin models companies, membership and roles, which later steps use as the tenant. (A) handles how people sign in, not which company they belong to, (C) lets anyone claim any company, and (D) keeps membership in an eventually consistent store with no link to sign-in. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [Field guide F3, Better Auth from zero](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/field-guide-securing-connectors/#f3-better-auth-from-zero)
+
+**15. A.** Identity must come from the verified token on each request, because a copy's module memory is shared by every request it serves and is never tied to one caller. (B) is false: each copy has its own memory; (C) misses the security hole; a variable says nothing about who sent this request; and (D) invents a timer, and an expiry wouldn't make shared memory safe anyway. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.6 Is this token real, and is it for this connector?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/a-token-made-for-one-door/)
 
 </details>
 
