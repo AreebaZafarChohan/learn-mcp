@@ -124,7 +124,7 @@ Write the failure the check printed in `NOTES.md`. If it did not fail, the check
 **7. Run it in CI and deploy.**
 
 ```text
-Add a CI workflow that runs the tests and scripts/check-architecture.sh on every push. Deploy, trigger a few tool calls from Claude and ChatGPT, and show me the logs, a trace and the metrics for them in the Cloudflare dashboard.
+Add a CI workflow that runs the tests and scripts/check-architecture.sh on every push. Deploy, trigger a few tool calls from Claude and ChatGPT, and show me the logs, a trace and the metrics for them with cf (npx cf o11y telemetry query, and npx cf observability tail for live logs).
 ```
 
 ## Testing targets

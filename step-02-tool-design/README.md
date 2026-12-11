@@ -94,7 +94,7 @@ Read the project in step-02-tool-design/ and summarize how the tools are defined
 **3. Build the notes toolset.**
 
 ```text
-Replace the demo tools with a notes toolset: list_notes, get_note, create_note and delete_note. Store the notes in a Workers KV namespace bound as NOTES, not in the Worker's memory, and explain why memory would fail once the server is online. Give me the Wrangler command to create the namespace and add the binding to the wrangler config. Use precise input schemas (required fields, string limits, enums where it makes sense) and descriptions that tell the model when to use each tool.
+Replace the demo tools with a notes toolset: list_notes, get_note, create_note and delete_note. Store the notes in a Workers KV namespace bound as NOTES, not in the Worker's memory, and explain why memory would fail once the server is online. Give me the cf command to create the namespace (cf kv namespaces create) and add the binding to cloudflare.config.ts. Use precise input schemas (required fields, string limits, enums where it makes sense) and descriptions that tell the model when to use each tool.
 ```
 
 **4. Add structured output and annotations.**
@@ -155,7 +155,7 @@ Deploy, then give me five realistic prompts to try in Claude and ChatGPT that ch
 
 - **A.** The Map is too small to hold all the notes, so the runtime drops the oldest entries when it fills
 - **B.** Production Workers encrypt module memory, so the tool can no longer read the notes it stored there
-- **C.** Wrangler only bundles constant data into the deployed Worker, so the Map is replaced on every deploy
+- **C.** `cf` only bundles constant data into the deployed Worker, so the Map is replaced on every deploy
 - **D.** Many copies of the Worker answer calls, so a note kept in one copy's memory is missing in another
 
 **5.** A `get_note` tool returns `{"error":"ERR_404"}` as ordinary text when a note doesn't exist. The model then tells users the server is down. What should the tool return? *Choose one.*

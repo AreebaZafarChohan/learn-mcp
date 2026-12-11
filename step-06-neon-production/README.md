@@ -102,7 +102,7 @@ Read the Neon and Hyperdrive docs linked in this step. Plan how to make this ser
 **3. Add Hyperdrive, branches and a least-privilege role.**
 
 ```text
-Use this step's step-06 Neon branch as its production branch, create a dev branch from it, and create a role for the server that can read and write the business tables but not change the schema. Create that role in a SQL migration with NOBYPASSRLS, not in the Neon console: a role made in the console or API joins neon_superuser and gets BYPASSRLS, which skips every policy. Add a test that reads rolbypassrls for the role and fails if it is true. Set up Hyperdrive in front of the production branch, bind it in the wrangler config, and keep using the dev branch locally. Explain what pooling changes. Use two roles: the owner role runs migrations, and the connector role the Worker uses can read and write business rows but can't change the schema and has no BYPASSRLS. Turn Hyperdrive's query caching off for this database, and explain why a cache that doesn't see the company setting could hand one company another's rows (book lesson 19.9).
+Use this step's step-06 Neon branch as its production branch, create a dev branch from it, and create a role for the server that can read and write the business tables but not change the schema. Create that role in a SQL migration with NOBYPASSRLS, not in the Neon console: a role made in the console or API joins neon_superuser and gets BYPASSRLS, which skips every policy. Add a test that reads rolbypassrls for the role and fails if it is true. Set up Hyperdrive in front of the production branch, bind it in cloudflare.config.ts, and keep using the dev branch locally. Explain what pooling changes. Use two roles: the owner role runs migrations, and the connector role the Worker uses can read and write business rows but can't change the schema and has no BYPASSRLS. Turn Hyperdrive's query caching off for this database, and explain why a cache that doesn't see the company setting could hand one company another's rows (book lesson 19.9). Create the Hyperdrive config with cf as the Hyperdrive section of ../docs/cloudflare-cli-with-your-agent.md says: write hyperdrive.json without the password and tell me the command, and I'll run it in my own terminal and give you the ID.
 ```
 
 **4. Build the list and summary tools.**
@@ -133,7 +133,7 @@ Run the migrations against the production branch, deploy, and give me prompts to
 
 - claude.ai and Claude Desktop (primary)
 - ChatGPT (custom MCP server)
-- Locally, `npm run dev` reaches the database through the Hyperdrive binding's [local connection string](https://developers.cloudflare.com/hyperdrive/configuration/local-development/), which must include the password. Keep it in a git-ignored file or environment variable, never in the wrangler config
+- Locally, `npm run dev` reaches the database through the Hyperdrive binding's [local connection string](https://developers.cloudflare.com/hyperdrive/configuration/local-development/), which must include the password. Keep it in a git-ignored file or environment variable, never written into `cloudflare.config.ts` (the config can read it from that variable, because it is TypeScript)
 
 ## Practice questions
 
@@ -174,7 +174,7 @@ Run the migrations against the production branch, deploy, and give me prompts to
 - **C.** Delete orphaned headers with a nightly job that finds orders with no lines
 - **D.** Catch the line error, then delete the header in the same handler before returning the error
 
-**6.** The bootcamp has learners work on their local clone, where `wrangler`, the `.dev.vars` file and their Cloudflare login live. In a Claude project, how does a thread work on that folder? *Choose one.*
+**6.** The bootcamp has learners work on their local clone, where `cf`, the `.dev.vars` file and their Cloudflare login live. In a Claude project, how does a thread work on that folder? *Choose one.*
 
 - **A.** It runs as a Claude Code session on the learner's computer, through Remote Control
 - **B.** It clones the folder into a cloud container, then copies the edits back at the end

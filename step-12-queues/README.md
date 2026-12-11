@@ -94,7 +94,7 @@ Read the Cloudflare Queues docs (https://developers.cloudflare.com/queues/) and 
 **3. Create and bind the queues.**
 
 ```text
-Give me the Wrangler commands to create a learn-mcp-step-12-order-imports queue and a learn-mcp-step-12-order-imports-dlq dead-letter queue. The step number in the names keeps later steps, which copy this config, from taking this step's messages. Bind the order-imports queue to this Worker as both producer and consumer, with sensible batch size, retries and the dead-letter queue, and explain each setting.
+Give me the cf commands (cf queues create) to create a learn-mcp-step-12-order-imports queue and a learn-mcp-step-12-order-imports-dlq dead-letter queue. The step number in the names keeps later steps, which copy this config, from taking this step's messages. Bind the order-imports queue to this Worker in cloudflare.config.ts as both producer (bindings.queue) and consumer (triggers.queue), with sensible batch size, retries and the dead-letter queue, and explain each setting.
 ```
 
 **4. Send work from a tool.**
@@ -118,7 +118,7 @@ Add get_import_status, which returns rows done, rows failed with reasons, and wh
 **7. Deploy and test.**
 
 ```text
-Deploy, then give me a sample CSV with a few deliberately bad rows and prompts to try in Claude and ChatGPT that import it and check on it until it finishes. Show me how to look at the queue and the dead-letter queue in the Cloudflare dashboard.
+Deploy, then give me a sample CSV with a few deliberately bad rows and prompts to try in Claude and ChatGPT that import it and check on it until it finishes. Show me the backlog of the queue and the dead-letter queue with cf (npx cf queues metrics get).
 ```
 
 ## Testing targets
@@ -172,11 +172,11 @@ Deploy, then give me a sample CSV with a few deliberately bad rows and prompts t
 - **C.** Escaping the name before storing it and again before returning it in results
 - **D.** A system prompt telling the model to ignore instructions found in data
 
-**7.** A learner wants Claude Code to run `npx wrangler dev` without asking, on their own machine only, without changing the settings everyone else gets when they clone the repo. Where should the allow rule go? *Choose one.*
+**7.** A learner wants Claude Code to run `npx cf dev` without asking, on their own machine only, without changing the settings everyone else gets when they clone the repo. Where should the allow rule go? *Choose one.*
 
 - **A.** In `.claude/settings.local.json`, which is personal to them and kept out of Git
 - **B.** In `.claude/settings.json`, which is committed and applies to everyone who clones
-- **C.** In `CLAUDE.md`, as a line stating that `npx wrangler dev` may run without asking
+- **C.** In `CLAUDE.md`, as a line stating that `npx cf dev` may run without asking
 - **D.** In `.mcp.json`, which holds the project's command permissions for every tool used
 
 **8.** A CSV of 5 MB is sent as text in a tool argument. The model's context fills up and the call fails. What does the step recommend for now? *Choose one.*

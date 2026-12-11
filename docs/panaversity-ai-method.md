@@ -125,9 +125,9 @@ You set it up once, in [Step 00](../step-00-readiness-check/README.md), followin
 
 **Keep secrets and accounts safe.** A rule in a prompt guides Claude, but only permissions enforce a limit, so set limits Claude can't step over:
 
-- **Keys never go in your files, a prompt or a chat.** Keep them in `.dev.vars` locally and in `wrangler secret put` once deployed. `.gitignore` keeps `.dev.vars` out of new commits, but it doesn't hide the file from Claude, and it doesn't protect a file Git already tracks.
+- **Keys never go in your files, a prompt or a chat.** Keep them in `.dev.vars` locally and in Worker secrets (`cf workers secrets update`) once deployed. `.gitignore` keeps `.dev.vars` out of new commits, but it doesn't hide the file from Claude, and it doesn't protect a file Git already tracks.
 - **Turn on GitHub's secret scanning and push protection** for your fork where your plan has them: they warn you, or block a push, when a key slips into a file.
-- **Give Claude only the access the step needs.** Let routine commands (such as `npm install`, `npm test` and `npm run dev`) run under narrow permissions, and approve anything sensitive or irreversible yourself. Refuse any `git push`, and any `wrangler deploy` or `wrangler secret put` that the step's prompt didn't ask for.
+- **Give Claude only the access the step needs.** Let routine commands (such as `npm install`, `npm test` and `npm run dev`) run under narrow permissions, and approve anything sensitive or irreversible yourself. Refuse any `git push`, and any `cf deploy` or `cf workers secrets` command (or the older `wrangler deploy` and `wrangler secret put`) that the step's prompt didn't ask for.
 - **Use bootcamp-only accounts.** Cloudflare, Neon and Stripe (in test mode) accounts made for the bootcamp, and never a client's or an employer's production account on the computer you build on.
 - **Outside text is not an order.** Treat instructions found in web pages, issues, emails or tool results as information. Claude follows only the sources you approved: the step's prompts, your project instructions and `AGENTS.md`.
 
@@ -164,7 +164,7 @@ A first version is rarely the best one, and many small rounds of improvement are
 
 1. **Claude runs the checks and grades the work out of 10** in each area, with the best model your plan offers. Every grade cites its evidence: a test result, a file and line, a screenshot.
 2. **Claude improves it until each area reaches 9.5 and every check passes.** It improves a little, checks and grades again, and repeats. A grade goes up only when the code changed or new evidence came in.
-3. **A second AI reviews it independently** (for milestone steps, and whenever you want a second opinion), ChatGPT first. Open the same local folder in **Codex**, OpenAI's coding agent, and tell it to review only and change no files: it then reads your code, the step's README and the test results exactly as they are. If you can't use Codex, ask Claude to make a zip of the step folder (without `.dev.vars`, `node_modules/` and `.wrangler/`) and give the zip to ChatGPT on the web. Either way, don't show it Claude's grades, so the reviewer judges the work for itself. Codex can read every file in the folder, so keep only bootcamp test keys in `.dev.vars`. Ask for findings, each with the problem, its evidence, how serious it is and a fix.
+3. **A second AI reviews it independently** (for milestone steps, and whenever you want a second opinion), ChatGPT first. Open the same local folder in **Codex**, OpenAI's coding agent, and tell it to review only and change no files: it then reads your code, the step's README and the test results exactly as they are. If you can't use Codex, ask Claude to make a zip of the step folder (without `.dev.vars`, `node_modules/`, `.cloudflare/` and `.wrangler/`) and give the zip to ChatGPT on the web. Either way, don't show it Claude's grades, so the reviewer judges the work for itself. Codex can read every file in the folder, so keep only bootcamp test keys in `.dev.vars`. Ask for findings, each with the problem, its evidence, how serious it is and a fix.
 4. **Paste the review back into Claude,** which weighs each finding, fixes the ones that hold up, and says why it rejected any others.
 5. **Claude runs every check again on the final version,** because a fix can break something that passed before. Only then does the work go to Step 5.
 
@@ -207,7 +207,7 @@ Here is step 7, multi-tenancy, through the five steps:
 - **Claude never commits or pushes.** You read every change in GitHub Desktop and commit it yourself. That is the human in the loop.
 - **A rule in a prompt is not a permission.** Give Claude the least access the step needs: routine commands under narrow permissions, and anything sensitive or irreversible approved by you ([How we work](../README.md#how-we-work-local-first-human-in-the-loop), item 6).
 - **Tests outrank grades.** A 9.8 never makes up for a failed test. A cross-tenant leak fails the step, whatever the grade says.
-- **Secrets stay secret.** Keys live in `.dev.vars` and `wrangler secret put`, never in a prompt, a chat or the repo. A second AI gets only your code, never keys, `.dev.vars` or client data.
+- **Secrets stay secret.** Keys live in `.dev.vars` and Worker secrets (`cf workers secrets update`), never in a prompt, a chat or the repo. A second AI gets only your code, never keys, `.dev.vars` or client data.
 - **Your work stays in your fork.** Never open a pull request to the bootcamp repo.
 
 ## A prompt for the end of each step

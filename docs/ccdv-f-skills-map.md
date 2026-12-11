@@ -66,7 +66,7 @@ This map lines up the bootcamp's 24 steps with the 24 objectives of Anthropic's 
 | --- | --- | --- | --- | --- | --- |
 | 7.1 Prompt Injection and Jailbreak Defense | Layered mitigations for agents that read untrusted content | Practised | 2, 15, 16, 19 | The injected-order-note test, untrusted text marked in results and escaped in widgets | |
 | 7.2 Deterministic Guardrails and Least Privilege | Enforcement the model can't talk its way around | Practised | 4, 6, 7, 12 to 16 | Row-level security, per-tool scopes, sealed elicitation confirmations, run-time authority re-checks | Claude Code hooks aren't used |
-| 7.3 API Key and Credential Handling | Keys server-side, environment separation, rotation | Practised | 0, 16, 17, 20 | `.dev.vars` and Wrangler secrets, a rotation note for every secret, test-mode Stripe keys, separate bootcamp accounts | Anthropic workspace and admin keys only in step 17 |
+| 7.3 API Key and Credential Handling | Keys server-side, environment separation, rotation | Practised | 0, 16, 17, 20 | `.dev.vars` and Worker secrets (`cf workers secrets`), a rotation note for every secret, test-mode Stripe keys, separate bootcamp accounts | Anthropic workspace and admin keys only in step 17 |
 
 ## Domain 8: Tools and MCP (10%)
 

@@ -43,7 +43,7 @@ Almost every client server you build as an FDE has a database behind it, and a b
 ## What you will learn
 
 - Explain tables, rows, primary keys and foreign keys, and how tables relate (one-to-many, many-to-many)
-- Connect your Worker to Neon with a driver that works on Cloudflare, with the connection string as a Wrangler secret
+- Connect your Worker to Neon with a driver that works on Cloudflare, with the connection string as a Worker secret
 - Apply **first normal form** (one value per cell, no repeating groups)
 - Apply **second normal form** (every fact depends on the whole key)
 - Apply **third normal form** (no fact depends on another non-key column)
@@ -107,7 +107,7 @@ Plan how to add Neon Postgres to this MCP server as its business database, keepi
 **3. Connect the server to Neon.**
 
 ```text
-Store the Neon connection string as a Wrangler secret (and in .dev.vars for local runs), connect to Neon from the Worker with pg (attach an error listener to every Client, so a dropped connection is logged instead of crashing the request as an unhandled error), and add an npm script that applies the numbered SQL files in db/migrations/ in order and records which ones ran. Explain tables, rows, primary keys and foreign keys using what we create.
+Give me the cf workers secrets update command for the Neon connection string, which I run in my own terminal and paste the value into (it also goes in .dev.vars for local runs), connect to Neon from the Worker with pg (attach an error listener to every Client, so a dropped connection is logged instead of crashing the request as an unhandled error), and add an npm script that applies the numbered SQL files in db/migrations/ in order and records which ones ran. Explain tables, rows, primary keys and foreign keys using what we create.
 ```
 
 **4. Load the flat spreadsheet.**
@@ -187,9 +187,9 @@ Apply the migrations to a fresh Neon branch, set the secret, deploy, and give me
 
 **7.** A Neon connection string with the database password must reach the Worker. Where should it go for production? *Choose one.*
 
-- **A.** In `wrangler.jsonc` under `vars`, with that config file listed in `.gitignore`
-- **B.** In a Wrangler secret, with a local `.dev.vars` file that git ignores for development
-- **C.** In a git-ignored `.dev.vars` file, which Wrangler uploads with each deploy
+- **A.** In `cloudflare.config.ts` as a text binding, with that file listed in `.gitignore`
+- **B.** In a Worker secret, with a local `.dev.vars` file that git ignores for development
+- **C.** In a git-ignored `.dev.vars` file, which `cf` uploads with each deploy
 - **D.** In a KV value the Worker reads on each request, keyed by the environment's name
 
 **8.** A developer wants every new SQL migration reviewed for a missing `org_id` and a missing down step. The review reads many files, and they don't want its output to fill the main session's context. What fits best? *Choose one.*
@@ -265,7 +265,7 @@ Apply the migrations to a fresh Neon branch, set the secret, deploy, and give me
 
 **6. C.** Numbered migrations, applied once and in order, keep every database the same. (A) destroys data, (B) lets environments drift, and (D) repairs drift after it happens instead of recording each change once, in order. *Domain 2, Applications and Integration (2.3 Configuration and SDLC Integration). Read:* [19.6 How do you change tables that are in use?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/changing-the-tables-safely/)
 
-**7. B.** Production secrets go into Wrangler secrets, with a git-ignored `.dev.vars` for local work. (A) still uploads the value as a plain-text variable visible in the dashboard, (C) is wrong because `.dev.vars` is read only in local development and never deployed, and (D) stores it as ordinary data that anyone with the binding or dashboard access can read. *Domain 7, Security and Safety (7.3 API Key and Credential Handling). Read:* [Field guide F6, Deploying to Cloudflare Workers](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#f6-deploying-to-cloudflare-workers)
+**7. B.** Production secrets go into Worker secrets, with a git-ignored `.dev.vars` for local work. (A) still uploads the value as a plain-text variable visible in the dashboard, (C) is wrong because `.dev.vars` is read only in local development and never deployed, and (D) stores it as ordinary data that anyone with the binding or dashboard access can read. *Domain 7, Security and Safety (7.3 API Key and Credential Handling). Read:* [Field guide F6, Deploying to Cloudflare Workers](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#f6-deploying-to-cloudflare-workers)
 
 **8. D.** A subagent works in its own context with limited tools and hands back only the result. (A) loads rules but doesn't review, and (B) and (C) run the review in the main session, so reading every file still fills its context. *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [16.2 Choosing the right piece](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/choosing-the-right-piece/)
 

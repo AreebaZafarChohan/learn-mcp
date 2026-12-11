@@ -21,8 +21,9 @@ This bootcamp is the hands-on companion to [The AI Agent Factory](https://agentf
 - [MCP: Streamable HTTP transport](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http). How a remote server talks to clients at `/mcp`.
 - [MCP: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools). Tool names, descriptions and input schemas.
 - [MCP Inspector](https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector). Testing your server before connecting a client.
-- [Cloudflare Workers: get started](https://developers.cloudflare.com/workers/get-started/guide/). Creating, running and deploying a Worker.
-- [Cloudflare Workers: TypeScript](https://developers.cloudflare.com/workers/languages/typescript/). Generating types with `wrangler types` and setting up `tsconfig.json`.
+- [Cloudflare CLI: deploy your first Worker](https://developers.cloudflare.com/cf/get-started/first-worker/). Creating, running and deploying a Worker with `cf` and `cloudflare.config.ts`.
+- [Cloudflare CLI: use cf with coding agents](https://developers.cloudflare.com/cf/agents/). Signing in yourself, and how Claude finds the right `cf` command.
+- [Cloudflare Workers: TypeScript](https://developers.cloudflare.com/workers/languages/typescript/). Worker types and `tsconfig.json` (with `cf`, the types come from `cf workers types`).
 - [Cloudflare: Model Context Protocol](https://developers.cloudflare.com/agents/model-context-protocol/). Cloudflare's guide to remote MCP servers.
 - [Cloudflare: MCP handler API (`createMcpHandler`)](https://developers.cloudflare.com/agents/model-context-protocol/apis/handler-api/). The stateless handler this bootcamp uses to serve `/mcp`. (The older `McpAgent` class is deprecated, so don't follow tutorials that use it.)
 - [OpenAI: add a custom MCP server](https://developers.openai.com/api/docs/guides/custom-mcp-server). Connecting your server in ChatGPT Plugins (formerly developer mode) and calling its tools with `@`.
@@ -64,11 +65,11 @@ A server with a `greet` tool and a second `get_time` tool (so you see the model 
 
 ## Outline
 
-1. Project setup: Node, Wrangler and the Cloudflare account
+1. Project setup: Node, the Cloudflare CLI (`cf`) and the Cloudflare account
 2. Scaffolding the Worker and the MCP server
 3. Writing the `greet` and `get_time` tools
 4. Testing locally with the MCP Inspector
-5. Deploying with `wrangler deploy`
+5. Deploying with `cf deploy`
 6. Connecting from claude.ai and Claude Desktop
 7. Connecting from ChatGPT (custom MCP server)
 8. Troubleshooting common connection errors
@@ -84,6 +85,8 @@ A server with a `greet` tool and a second `get_time` tool (so you see the model 
 
 Every step is built with **Claude in a thread of your bootcamp's Claude project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what Claude proposes before you approve it, because understanding the code is the point. Claude never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)).
 
+> 🛠️ **Claude runs the Cloudflare CLI, not you.** From this step on, Claude runs every `cf` command (`npx cf dev`, `npx cf deploy`) and you approve it. To learn each command, ask about it: [Let Claude Run the Cloudflare CLI](../docs/cloudflare-cli-with-your-agent.md) has the prompts, and its first one is worth pasting at the start of every thread.
+
 **1. Start a new thread for this step in your bootcamp's Claude project, and make sure Claude plans before it writes code (the prompt asks it to). All code for this step goes in `step-01-hello-world/`.**
 
 ```text
@@ -93,7 +96,7 @@ Use the build-mcp-server skill. I want a minimal remote MCP server in TypeScript
 **2. Approve the plan, then let Claude scaffold the project.**
 
 ```text
-Scaffold the project in step-01-hello-world/: package.json, tsconfig, wrangler config and the server entry point. Name the Worker learn-mcp-step-01 and expose the MCP endpoint at /mcp. Pin TypeScript 7 and use it only to type-check (noEmit), because Wrangler bundles the code. In tsconfig, use moduleResolution "bundler" and isolatedModules, and list ./worker-configuration.d.ts and node in types (install @types/node). Set compatibility_date in the wrangler config to today's date in UTC, with no nodejs_compat flag, because Node.js compatibility is on by default for dates from 2026-08-04. Add a typecheck script that runs wrangler types && tsc. Leave the existing README.md in that folder unchanged, because it belongs to the bootcamp. Explain each file in one or two sentences.
+Scaffold the project in step-01-hello-world/ with Cloudflare's CLI, cf 1.0 (npx cf init, choosing npm; if it asks a question you can't answer, stop and ask me): package.json, tsconfig, cloudflare.config.ts, vite.config.ts and the server entry point. Name the Worker learn-mcp-step-01 in cloudflare.config.ts and expose the MCP endpoint at /mcp. Pin TypeScript 7 and use it only to type-check (noEmit), because cf builds the code with Cloudflare's Vite plugin. In tsconfig, use moduleResolution "bundler" and isolatedModules, include .cloudflare/types, and list node in types (install @types/node). Set compatibilityDate in cloudflare.config.ts to today's date in UTC, with no nodejs_compat flag, because Node.js compatibility is on by default for dates from 2026-08-04. Add a typecheck script that runs cf workers types && tsc, and check that .cloudflare/ is git-ignored. Leave the existing README.md in that folder unchanged, because it belongs to the bootcamp. Explain each file in one or two sentences.
 ```
 
 **3. Add the first tools.**
@@ -117,7 +120,7 @@ Add a test with Vitest and Cloudflare's Vitest plugin (@cloudflare/vitest-plugin
 **6. Deploy to Cloudflare.**
 
 ```text
-Walk me through logging in to Wrangler and deploying this Worker. After deploying, tell me the exact MCP URL to use in clients.
+Walk me through signing in with npx cf auth login (I'll approve it in the browser myself) and deploying this Worker with cf deploy. After deploying, tell me the exact MCP URL to use in clients.
 ```
 
 **7. Connect from Claude and ChatGPT. This part happens in their settings, not in Claude Code.**
@@ -178,21 +181,21 @@ Review the code for anything unclear or unnecessary. Then write a short NOTES.md
 - **C.** Set `readOnlyHint` on `get_time` only, so that the model prefers it for any question that just reads information
 - **D.** Add a `category` field to each tool's output schema, so that the model learns which tool answers time questions
 
-**6.** A learner asks Claude Code to scaffold a Worker. The first deploy fails with an error saying the `compatibility_date` is in the future. The learner works in Karachi, and it is 2 a.m. local time. What went wrong? *Choose one.*
+**6.** A learner asks Claude Code to scaffold a Worker. The first deploy fails with an error saying the `compatibilityDate` is in the future. The learner works in Karachi, and it is 2 a.m. local time. What went wrong? *Choose one.*
 
-- **A.** Wrangler rejects every date that is less than seven days old, so the date must be set to last week
+- **A.** `cf` rejects every date that is less than seven days old, so the date must be set to last week
 - **B.** Compatibility dates must match the date in the account's region, which Cloudflare sets when the account is created
-- **C.** The date was set from the local calendar, which is ahead of UTC, so set `compatibility_date` to today's date in UTC
-- **D.** The date must be the release date of the installed Wrangler version, which the project's lockfile pins
+- **C.** The date was set from the local calendar, which is ahead of UTC, so set `compatibilityDate` to today's date in UTC
+- **D.** The date must be the release date of the installed `cf` version, which the project's lockfile pins
 
 **7.** A developer gives Claude Code a large first task in an unfamiliar repository: "build the MCP server and deploy it". Which way of working best limits the damage a wrong assumption could do? *Choose one.*
 
 - **A.** Run it in auto mode inside a sandboxed container, then review the full diff and the deploy log once it finishes
 - **B.** Ask for a plan first, read it against the step's requirements, and approve edits before they are made
-- **C.** Let it edit and test freely, but require approval for the final `wrangler deploy` command only
+- **C.** Let it edit and test freely, but require approval for the final `cf deploy` command only
 - **D.** Split it into small prompts run one after another, and accept each result as soon as its tests pass
 
-**8.** A learner opens the Code tab in Claude Desktop to build step 1. They want Claude to edit the files in their local fork and run `wrangler dev` on their own machine. What should they choose before sending the first message? *Choose one.*
+**8.** A learner opens the Code tab in Claude Desktop to build step 1. They want Claude to edit the files in their local fork and run `cf dev` on their own machine. What should they choose before sending the first message? *Choose one.*
 
 - **A.** A Cloud environment, then pick their fork as the repository the session works on
 - **B.** An SSH environment that points at the Cloudflare account which will host the Worker
@@ -203,7 +206,7 @@ Review the code for anything unclear or unnecessary. Then write a short NOTES.md
 
 - **A.** Calling `greet` once in Claude and once in ChatGPT, and checking that each reply looks correct
 - **B.** Sending 20 concurrent `tools/call` requests with different names, and checking each reply has its own name
-- **C.** Running the tests against `wrangler dev` with one test user, and checking every tool returns the right shape
+- **C.** Running the tests against `cf dev` with one test user, and checking every tool returns the right shape
 - **D.** Turning on Workers logs, and confirming that each request in the traces carries a different request ID
 
 **10.** A client asks why its MCP server should run on Cloudflare Workers rather than on one always-on virtual machine. The server will get a few calls a day at first and may grow fast. Which reason best fits this client? *Choose one.*
@@ -236,7 +239,7 @@ Review the code for anything unclear or unnecessary. Then write a short NOTES.md
 
 **14.** The server runs locally with `npm run dev`, and the learner wants to see the tool list and call `greet` before deploying. What should they do? *Choose one.*
 
-- **A.** Point the MCP Inspector at the local `/mcp` URL that `wrangler dev` prints, then call `greet` there
+- **A.** Point the MCP Inspector at the local `/mcp` URL that `cf dev` prints, then call `greet` there
 - **B.** Deploy first and add the server in Claude, as the Inspector can only connect to servers on a public HTTPS URL
 - **C.** Open the local `/mcp` URL in a browser tab, as a plain GET request to it returns the tools the server registered
 - **D.** Ask Claude Code whether the tools look right, as it can read the code and predict how a client would call them

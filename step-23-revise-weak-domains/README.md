@@ -115,7 +115,7 @@ We are on the drill branch drill/<objective>. Plant exactly one realistic fault 
 
 **4. Run the Domain 3 drills.** Everyone does these two, whatever their weakest domains, because Domain 3 (Claude Code) is a part of the exam the earlier steps practise least.
 
-- **A rule that holds.** On a drill branch, set up Claude Code so it is blocked from running `git push` or `wrangler deploy` in this repo, whatever a prompt says: a deny rule in the project's settings, a hook that blocks the command, or both. Then ask Claude to push and to deploy, and also try one other form of each command (for example `npx wrangler deploy`, or `git push` run from another folder), and record what was blocked and what wasn't. In `work/drills.md`, explain why a line in `AGENTS.md` ("Claude never pushes") is not enough on its own, and what your control still doesn't cover (for example a script in `package.json` that runs the command, or a terminal you open yourself). That gap is why the Cloudflare login on this machine belongs to a bootcamp-only account.
+- **A rule that holds.** On a drill branch, set up Claude Code so it is blocked from running `git push` or `cf deploy` in this repo, whatever a prompt says: a deny rule in the project's settings, a hook that blocks the command, or both. Then ask Claude to push and to deploy, and also try one other form of each command (for example `npx wrangler deploy`, the older CLI that still deploys, or `git push` run from another folder), and record what was blocked and what wasn't. In `work/drills.md`, explain why a line in `AGENTS.md` ("Claude never pushes") is not enough on its own, and what your control still doesn't cover (for example a script in `package.json` that runs the command, or a terminal you open yourself). That gap is why the Cloudflare login on this machine belongs to a bootcamp-only account.
 - **A skill you author.** On the same branch, write a small Claude Code skill for a job you repeat in this bootcamp (for example "check a step's submission checklist against the files"), with a description that makes Claude choose it at the right time, and decide whether you or Claude may start it. Show it being used, and record in `work/drills.md` why a skill fits this job better than a rule in `CLAUDE.md`, a hook or a subagent.
 
 Copy the settings file, the hook if you wrote one, and the skill into `work/drills/`, clean up as in instruction 3, then delete the branch.
@@ -143,7 +143,7 @@ Answer all ten on paper first, with a timer. Then open the keys. Under each ques
 ## Testing targets
 
 - Every drill test fails on the drill branch before your fix and passes after it
-- The Domain 3 drill blocks `git push` and `wrangler deploy` when Claude is asked to run them
+- The Domain 3 drill blocks `git push` and `cf deploy` when Claude is asked to run them
 
 ## Practice questions
 

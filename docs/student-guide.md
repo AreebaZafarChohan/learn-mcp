@@ -156,7 +156,7 @@ The top row is set up once, in class 1. The bottom row repeats for every step, a
 2. **Clone your fork to your computer.** In GitHub Desktop, choose **File → Clone Repository**, pick `<your-username>/learn-mcp` (yours, not panaversity's), and click **Clone**. If asked how you'll use the fork, choose **For my own purposes**.
 3. **Create a Claude project on that folder.** In Claude Desktop, create a project, add your local `learn-mcp` folder (the repo root) and your GitHub fork, and write the project instructions: *Work in my local clone of learn-mcp. Read AGENTS.md first. Never commit or push: I review, commit and push in GitHub Desktop.*
 4. **Add the bootcamp's skills to your Claude account,** because project threads don't load a repo's skills: install Anthropic's `mcp-server-dev` plugin under **Customize → Plugins**, or upload the skills under **Customize → Skills** ([Built-in skills](../README.md#built-in-skills)).
-5. **Give Claude the least access it needs.** Let routine commands (`npm install`, `npm test`, `npm run dev`) run, and approve anything else yourself. Always refuse a `git push`, and any `wrangler deploy` or `wrangler secret put` the step's prompt didn't ask for. Use Cloudflare, Neon and Stripe accounts made for the bootcamp.
+5. **Give Claude the least access it needs.** Let routine commands (`npm install`, `npm test`, `npm run dev`) run, and approve anything else yourself. Always refuse a `git push`, and any `cf deploy` or `cf workers secrets` command (or the older `wrangler deploy`) the step's prompt didn't ask for. Use Cloudflare, Neon and Stripe accounts made for the bootcamp.
 
 **Then, for every step:**
 
@@ -372,7 +372,7 @@ Every class uses Claude Pro (Claude Code in your project), or the free route. A 
 | Claude can't see the folder | The folder isn't added to the project, or you added a step folder | Add the repo root `learn-mcp` to the project |
 | `/build-mcp-server` isn't listed when you type `/` | The skills aren't on your Claude account | Install the `mcp-server-dev` plugin or upload the skills ([Built-in skills](../README.md#built-in-skills)) |
 | Claude suggests `McpAgent` or `@modelcontextprotocol/sdk` | Older tutorials in its training | Follow the step: `createMcpHandler` and SDK v2. Where a skill and a step disagree, follow the step |
-| `wrangler deploy` asks you to log in | Wrangler isn't signed in to Cloudflare | Run `npx wrangler login` yourself and approve it in the browser |
+| `cf deploy` asks you to sign in | `cf` isn't signed in to Cloudflare (it doesn't reuse a Wrangler login) | Ask Claude to run `npx cf auth login`, then approve it in your browser ([Let Claude Run the Cloudflare CLI](cloudflare-cli-with-your-agent.md)) |
 | Claude can't add the connector | The Free plan already has one custom connector | Remove the old connector first, or use a paid plan |
 | Push is rejected because the fork is behind | The bootcamp was updated since you cloned | **Sync fork** on GitHub, then **Fetch origin** and **Pull origin**, then push |
 
@@ -885,7 +885,7 @@ Help me understand the problem and guide me through fixing it, one step at a tim
 ## Rules
 
 - **You keep the code, not Claude.** Claude never commits or pushes; you read every change and commit it yourself.
-- **No secrets in git.** Keys go in `.dev.vars` (never committed) and `wrangler secret put`. If you commit one, rotate it first, then clean it up.
+- **No secrets in git.** Keys go in `.dev.vars` (never committed) and Worker secrets (`cf workers secrets update`). If you commit one, rotate it first, then clean it up.
 - **Bootcamp accounts only.** Use Cloudflare, Neon and Stripe (test mode) accounts made for the bootcamp, never a client's or an employer's.
 - **Never paste a sample exam or mock question into an AI.**
 - **Never open a pull request** to the bootcamp's repository. Your work stays in your fork; questions go in an issue.
