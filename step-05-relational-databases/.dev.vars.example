@@ -1,0 +1,17 @@
+# Better Auth Secret (minimum 32 characters)
+# Generate with: npx auth secret
+BETTER_AUTH_SECRET=your-secret-here-min-32-chars-use-npx-auth-secret
+
+# Neon Postgres connection string for the business database (required from
+# step 5). Copy it from the Neon console's Connect dialog for the branch you
+# are using locally (step-05-dev), and keep `sslmode=require` in the URL.
+# This file is only an example: the real value goes in `.dev.vars`, which git
+# ignores. For deployment, set it with `wrangler secret put DATABASE_URL`.
+DATABASE_URL=postgresql://USER:PASSWORD@HOST/DBNAME?sslmode=require
+
+# Optional: Override URLs for local development
+# BETTER_AUTH_URL=http://localhost:8787
+# MCP_RESOURCE_URL=http://localhost:8787/mcp
+
+# Optional SSO: comma-separated exact HTTPS origins for vetted IdP endpoints.
+SSO_TRUSTED_ORIGINS=
