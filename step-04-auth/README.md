@@ -27,7 +27,7 @@ This bootcamp is the hands-on companion to [The AI Agent Factory](https://agentf
 - [Better Auth: OAuth provider plugin](https://better-auth.com/docs/plugins/oauth-provider). Background only: `mcp()` is built on this plugin, so read it to understand the options, but don't add `oauthProvider()` as a second plugin.
 - [Better Auth: SSO plugin](https://better-auth.com/docs/plugins/sso). Signing people in with their company's identity provider over OIDC or SAML.
 - [Better Auth: organization plugin](https://better-auth.com/docs/plugins/organization). Companies, members and roles, so every user belongs to a tenant.
-- [Cloudflare D1: Wrangler commands](https://developers.cloudflare.com/workers/wrangler/commands/d1/). Creating the auth database and running migrations.
+- [Cloudflare CLI: Wrangler to cf reference](https://developers.cloudflare.com/cf/wrangler/reference/). The `cf d1` and `cf workers secrets` commands for the auth database, its migrations and the secrets.
 - [Cloudflare Workers: secrets](https://developers.cloudflare.com/workers/configuration/secrets/). Storing auth secrets outside your code.
 
 ## Why this step matters
@@ -108,7 +108,7 @@ Read the build-mcp-server skill's auth reference. Then plan how to add OAuth to 
 **3. Create the D1 database.**
 
 ```text
-Tell me the Wrangler commands to create a D1 database for auth, then add the binding to the wrangler config. Don't generate Better Auth's schema yet: it depends on the plugins we choose in the next prompt.
+Tell me the cf commands to create a D1 database for auth (cf d1 create), then add the binding to cloudflare.config.ts. Apply migrations with --local first, because cf d1 migrations apply writes to the remote database by default. Don't generate Better Auth's schema yet: it depends on the plugins we choose in the next prompt.
 ```
 
 **4. Configure Better Auth.**
@@ -117,7 +117,7 @@ Tell me the Wrangler commands to create a D1 database for auth, then add the bin
 Set up Better Auth in the Worker with the D1 database, and enable what an MCP server needs to act as an OAuth-protected resource, including the discovery metadata clients look for. Add the organization plugin so every user belongs to a company with a role (member or admin), and create a personal company on a user's first sign-in. Explain each config option you set. Use Better Auth's MCP packages: mcp() from @better-auth/mcp (it is the OAuth server, so don't add oauthProvider() as well), cimd() from @better-auth/cimd for Client ID Metadata Documents, and the jwt() plugin. Keep Dynamic Client Registration only as the fallback the spec still allows, and tell me which one Claude and ChatGPT use when they connect. Once the plugins are set, generate the schema migrations for D1 with Better Auth's CLI, which is now the auth package (npx auth generate; the old @better-auth/cli package is deprecated), and apply them.
 ```
 
-> **If the Worker stops at startup with `ZodLazy is not a constructor`:** the bundle has ended up with two copies of Zod (one imported as `zod`, one as `zod/v4`). Ask Claude to alias `zod/v4` to `zod` in the wrangler config, or to build with Cloudflare's Vite plugin (`@cloudflare/vite-plugin`), and to explain which it chose and why.
+> **If the Worker stops at startup with `ZodLazy is not a constructor`:** the bundle has ended up with two copies of Zod (one imported as `zod`, one as `zod/v4`). Ask Claude to alias `zod/v4` to `zod` in `vite.config.ts` (`resolve.alias`), and to explain why two copies of Zod broke the Worker.
 
 **5. Protect the MCP endpoint.**
 
@@ -134,7 +134,7 @@ Change the notes tools so each user only sees and changes their own notes, by pr
 **7. Deploy and sign in from each client.**
 
 ```text
-Set the needed secrets with Wrangler, deploy, and give me a checklist for connecting and signing in from claude.ai, Claude Desktop and ChatGPT.
+List the cf workers secrets update commands for the needed secrets, which I run in my own terminal and paste each value into, then deploy with cf deploy once I say they're set, and give me a checklist for connecting and signing in from claude.ai, Claude Desktop and ChatGPT.
 ```
 
 > 💡 **Tip: test ChatGPT's sign-in on the deployed server.** ChatGPT identifies itself with a Client ID Metadata Document at `https://chatgpt.com/oauth/client.json`, which your auth server fetches. From `npm run dev` that fetch can get a bot-check page (HTTP 403) instead of the document, while the deployed Worker gets it fine. So you can try Claude locally, but test ChatGPT against your deployed `/mcp` URL.
@@ -232,8 +232,8 @@ Read Better Auth's SSO plugin docs and the "sign in with your company (SSO)" sec
 
 **11.** Where should `BETTER_AUTH_SECRET` live for the deployed Worker and for local development? *Choose one.*
 
-- **A.** In `vars` in `wrangler.jsonc`, as that file is deployed with the Worker and stays private to the project
-- **B.** A Wrangler secret when deployed, and a git-ignored `.dev.vars` locally, with placeholders committed
+- **A.** In a text binding in `cloudflare.config.ts`, as that file is deployed with the Worker and stays private to the project
+- **B.** A Worker secret when deployed, and a git-ignored `.dev.vars` locally, with placeholders committed
 - **C.** In a table in the D1 auth database, so the secret sits with the sessions and users it is used to sign
 - **D.** In the code as a constant with a comment, so every copy of the Worker is sure to use the same value
 
@@ -242,7 +242,7 @@ Read Better Auth's SSO plugin docs and the "sign in with your company (SSO)" sec
 - **A.** In the Worker's memory, by adding a tool that prints the list of clients the current copy has seen
 - **B.** In the tokens the clients send, by decoding one and reading the list of sessions it carries
 - **C.** In the Neon business database, as every sign-in writes a row to the `orders` table for that user
-- **D.** In the D1 auth database's users, sessions and OAuth tables, queried through Wrangler
+- **D.** In the D1 auth database's users, sessions and OAuth tables, queried through `cf`
 
 **13.** A client company wants its staff to sign in with their Microsoft Entra accounts through Better Auth's SSO plugin. What does single sign-on give the server, and what does it leave to the server? *Choose one.*
 
@@ -290,7 +290,7 @@ Read Better Auth's SSO plugin docs and the "sign in with your company (SSO)" sec
 
 **10. A.** Enterprise-Managed Authorization lets the company's identity provider decide which employees connect. (B) still shows every employee a consent screen, (C) is about registering apps, not users, and (D) keeps the decision on the server and still makes each employee consent. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [20.13 How does a company decide which employees connect?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/employees-through-their-company/)
 
-**11. B.** Secrets go in Wrangler secrets and `.dev.vars`, never in committed files; `.dev.vars.example` shows the names with placeholders. (A) puts a secret in a committed config file that every fork can read, (C) stores the key next to the data it protects, so one leak exposes both, and (D) commits the secret to Git, where it stays in the history. *Domain 7, Security and Safety (7.3 API Key and Credential Handling). Read:* [Field guide F3, Better Auth from zero](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/field-guide-securing-connectors/#f3-better-auth-from-zero)
+**11. B.** Secrets go in Worker secrets and `.dev.vars`, never in committed files; `.dev.vars.example` shows the names with placeholders. (A) puts a secret in a committed config file that every fork can read, (C) stores the key next to the data it protects, so one leak exposes both, and (D) commits the secret to Git, where it stays in the history. *Domain 7, Security and Safety (7.3 API Key and Credential Handling). Read:* [Field guide F3, Better Auth from zero](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/field-guide-securing-connectors/#f3-better-auth-from-zero)
 
 **12. D.** Better Auth keeps users, sessions and registered clients in D1, so the sign-in server's records are the place to read. (A) shows only one copy's memory, which other copies don't share; (B) expects a token to hold a list of sessions; it describes one caller; and (C) mixes sign-in data with business data, which this bootcamp keeps apart. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [18.8 How do you read the sign-in server's records?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/tables-rows-and-relationships/)
 

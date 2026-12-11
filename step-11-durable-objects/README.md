@@ -92,7 +92,7 @@ Read the Cloudflare Durable Objects docs (https://developers.cloudflare.com/dura
 **3. Create and bind the object.**
 
 ```text
-Create the UserState Durable Object class, add its binding and migration to the wrangler config, and add a helper that gets the signed-in user's object with the step 7 tenantObjectName helper (org:<orgId>:user:<userId>). Explain why the name must come from the verified company and user IDs and never from tool input, and add a test that two users with the same user ID in different companies never share an object.
+Create the UserState Durable Object class, add its binding and an exports entry (exports.durableObject with storage "sqlite") to cloudflare.config.ts, and add a helper that gets the signed-in user's object with the step 7 tenantObjectName helper (org:<orgId>:user:<userId>). Explain why the name must come from the verified company and user IDs and never from tool input, and add a test that two users with the same user ID in different companies never share an object.
 ```
 
 **4. Build the draft order tools.**
@@ -116,7 +116,7 @@ Set an alarm in UserState that clears a draft left untouched for 24 hours. Expla
 **7. Deploy and test.**
 
 ```text
-Deploy, then give me prompts to try in Claude and ChatGPT that build a draft order over several messages, submit it, and trigger the rate limit. Some clients run "parallel" calls one after another while the limit refills, so ask for enough calls to pass it at that pace, and prove the limit in a unit test with truly simultaneous calls. Show me where to see the Durable Object in the Cloudflare dashboard.
+Deploy, then give me prompts to try in Claude and ChatGPT that build a draft order over several messages, submit it, and trigger the rate limit. Some clients run "parallel" calls one after another while the limit refills, so ask for enough calls to pass it at that pace, and prove the limit in a unit test with truly simultaneous calls. Show me the Durable Object namespace with cf (npx cf durable-objects namespaces list).
 ```
 
 ## Testing targets
@@ -202,8 +202,8 @@ Deploy, then give me prompts to try in Claude and ChatGPT that build a draft ord
 
 - **A.** A SQL migration in the Neon migrations folder that creates a `draft_orders` table for the object
 - **B.** A new name for the class, as Durable Object classes can't share a Worker with the `/mcp` handler
-- **C.** A `nodejs_compat` flag in the Wrangler config, as Durable Objects need Node.js APIs to start
-- **D.** A `migrations` entry in the Wrangler config, with a new tag and `new_sqlite_classes: ["DraftOrder"]`
+- **C.** A `nodejs_compat` flag in `cloudflare.config.ts`, as Durable Objects need Node.js APIs to start
+- **D.** An `exports` entry in `cloudflare.config.ts`: `DraftOrder: exports.durableObject({ storage: "sqlite" })`
 
 **12.** How should `add_to_draft` reach the same user's draft object on every call, whichever copy of the Worker answers? *Choose one.*
 
@@ -258,7 +258,7 @@ Deploy, then give me prompts to try in Claude and ChatGPT that build a draft ord
 
 **10. C.** Tests that share a user share one object, so state leaks between them; give each test its own user or reset the state. (A), (B) and (D) are false. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [13.11 Tests first: the TDG loop](https://agentfactory.panaversity.org/building-ai-workers/programming-fundamentals/tests-first/)
 
-**11. D.** Durable Object classes are created and renamed through Wrangler migrations, which tell Cloudflare about the class and its storage. (A) confuses the object's own storage with the business database; (B) is false; this bootcamp binds them in the same Worker; and (C) is not needed; Node.js compatibility is on by default from 2026-08-04, and it's unrelated. *Domain 2, Applications and Integration (2.3 Configuration and SDLC Integration). Read:* [Field guide F6, Deploying to Cloudflare Workers](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#f6-deploying-to-cloudflare-workers)
+**11. D.** Durable Object classes are created, renamed and deleted through `worker.exports` in `cloudflare.config.ts` (it replaced Wrangler's `migrations` list), which tells Cloudflare about the class and its storage. (A) confuses the object's own storage with the business database; (B) is false; this bootcamp binds them in the same Worker; and (C) is not needed; Node.js compatibility is on by default from 2026-08-04, and it's unrelated. *Domain 2, Applications and Integration (2.3 Configuration and SDLC Integration). Read:* [Field guide F6, Deploying to Cloudflare Workers](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#f6-deploying-to-cloudflare-workers)
 
 **12. B.** The same name always leads to the same object, so `org:<orgId>:user:<userId>` from the token finds that user's draft. (A) loses the draft on every call, (C) keeps state in one copy's memory, which other copies don't have, and (D) scatters one user's draft across objects. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
 

@@ -100,7 +100,7 @@ This mock uses the eight domains of the CCDV-F 1.1 exam guide in the same number
 - **A.** Whether ChatGPT's current docs need a setting turned on first, such as Plugins mode
 - **B.** Whether the URL ends in /mcp/ with a trailing slash, as some clients expect
 - **C.** Whether the workers.dev address needs a custom domain before ChatGPT accepts it
-- **D.** Whether the Worker's `compatibility_date` is recent enough for ChatGPT
+- **D.** Whether the Worker's `compatibilityDate` is recent enough for ChatGPT
 
 **15.** A tool named `process` takes `{ type: string, payload: object }` and does six different things. The model often sends the wrong `type`. What is the best redesign? *Choose one.*
 
@@ -176,7 +176,7 @@ This mock uses the eight domains of the CCDV-F 1.1 exam guide in the same number
 
 - **A.** None, because the second commit removed the file from the repository
 - **B.** The file is still in history, so its secrets must be rotated
-- **C.** The file still deploys, because Wrangler reads `.dev.vars` from git history
+- **C.** The file still deploys, because `cf` reads `.dev.vars` from git history
 - **D.** The removal commit must be reverted and redone, so git tracks the deletion properly
 
 **26.** A step's migration adds a NOT NULL column with no default to a table with rows. It works on an empty dev branch and fails on staging. What should the migration do? *Choose one.*
@@ -382,7 +382,7 @@ This mock uses the eight domains of the CCDV-F 1.1 exam guide in the same number
 - **C.** The test checks for an error, but not which error or what data came back
 - **D.** The ORM adds the company filter itself, so the planted bug changed nothing
 
-**55.** At 02:00 on 5 December in Karachi (21:00 on 4 December in UTC), a learner creates a new step by copying the previous one, whose Worker config has a `compatibility_date` from three weeks ago. The bootcamp wants each new step on current runtime behaviour, and the deploy must not be rejected. What should the new step's `compatibility_date` be? *Choose one.*
+**55.** At 02:00 on 5 December in Karachi (21:00 on 4 December in UTC), a learner creates a new step by copying the previous one, whose Worker config has a `compatibilityDate` from three weeks ago. The bootcamp wants each new step on current runtime behaviour, and the deploy must not be rejected. What should the new step's `compatibilityDate` be? *Choose one.*
 
 - **A.** The previous step's date, so the copied code keeps the behaviour it was tested on
 - **B.** Today's date in UTC, which here is one day behind the date on the learner's laptop

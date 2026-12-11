@@ -109,7 +109,7 @@ Each step's README opens with **🏬 Stockroom's ask**: what the client needs fr
 | Schemas and validation | [Zod 4](https://zod.dev/), one schema for every tool input, output and structured result |
 | Development | Claude in a Claude project (threads) in [the Claude app](https://claude.com/download), working on your local clone; the **Code** tab of Claude Desktop as a fallback |
 | Git and GitHub | GitHub Desktop: you review, commit and push, never Claude |
-| Hosting | Cloudflare (Workers) |
+| Hosting | Cloudflare (Workers), deployed with the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/) and a typed `cloudflare.config.ts` |
 | MCP server | Cloudflare's stateless [`createMcpHandler`](https://developers.cloudflare.com/agents/model-context-protocol/apis/handler-api/) with MCP SDK v2 |
 | Auth | [Better Auth](https://better-auth.com/), with companies and roles through its [organization](https://better-auth.com/docs/plugins/organization) plugin and single sign-on (SSO) through its open-source [`@better-auth/sso`](https://better-auth.com/docs/plugins/sso) plugin |
 | Notes store (steps 2 to 4) | Cloudflare Workers KV |
@@ -122,6 +122,8 @@ Each step's README opens with **🏬 Stockroom's ask**: what the client needs fr
 | Payments | [Stripe](https://docs.stripe.com/) in test mode (step 20) |
 | Target clients | claude.ai and Claude Desktop (primary testing), plus ChatGPT |
 
+> 🛠️ **The Cloudflare CLI.** On 8 December 2026 Cloudflare made its new CLI, `cf` 1.0, generally available as the recommended default for all projects, so the bootcamp now uses it in place of Wrangler: `cf dev`, `cf deploy` and a typed `cloudflare.config.ts` instead of `wrangler.jsonc` ([Cloudflare's announcement](https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/)). Steps you already built with Wrangler keep working and are graded the same. When you copy one into the next step, Claude converts the copy with `cf migrate`, as `AGENTS.md` (**Copying a step**) describes. You don't type `cf` commands: Claude runs them and you approve and question each one. **[Let Claude Run the Cloudflare CLI](docs/cloudflare-cli-with-your-agent.md)** shows how in Claude, Codex and OpenCode, with prompts that teach you each command.
+
 ### Why this stack
 
 These choices form one stack, which we call **the Agent Factory Stack**: **TypeScript** as the language, **Cloudflare** as the infrastructure, **Better Auth** for identity, **Neon Postgres** as the system of record, with **pgvector** inside it for search by meaning, and **MCP** as the way AI clients reach your app. Its main advantage is architectural:
@@ -130,7 +132,7 @@ These choices form one stack, which we call **the Agent Factory Stack**: **TypeS
 - **Serverless-first.** Your server is a Cloudflare Worker that runs per request, and Neon runs Postgres the same way. There is no machine to size or keep running.
 - **Inexpensive to start.** Cloudflare's free plan needs no credit card, every step fits Cloudflare's and Neon's free plans (with cleanup between steps), and the user's AI client pays for the model, so you can build and demo for a client before you pay for hosting (see [Costs and cleanup](docs/costs-and-cleanup.md)).
 - **Scales on demand.** The same code serves ten users or ten thousand. The database is the part you plan for, in steps 6 and 7.
-- **No servers to manage.** No virtual machines, patching or load balancers: `wrangler deploy` publishes your app, and Cloudflare and Neon run the infrastructure.
+- **No servers to manage.** No virtual machines, patching or load balancers: `cf deploy` publishes your app, and Cloudflare and Neon run the infrastructure.
 
 Why TypeScript rather than Python, and Workers rather than containers? An MCP app is integration engineering, not machine learning: see [TypeScript and Workers by Default](docs/why-typescript-and-workers.md), and [Cloudflare Workers or Google Cloud Run?](docs/workers-vs-cloud-run.md) for the strongest alternative host.
 
@@ -179,7 +181,7 @@ This bootcamp follows the **[Panaversity AI Method](docs/panaversity-ai-method.m
 3. **Work in threads.** Start a thread in the project for each step and paste the step's prompts into it. Claude edits the files in your local folder and runs commands on your computer, within the permissions you give it (item 6). You can open the same folder in VS Code to read and edit the files yourself.
 4. **You commit, not Claude.** Read the changes, then commit, tag and push them yourself in GitHub Desktop. If you use a branch in your own fork, open its pull request in GitHub Desktop or on github.com, inside your fork only, never to the bootcamp repo. Nothing reaches GitHub until a person has read it: that is the human in the loop.
 5. **Long jobs while your computer is off.** Work in your local folder stops when your computer sleeps or the lid is closed. For a long-running task, start a cloud session on your GitHub fork instead. It runs on Anthropic's computers, and its work comes back to your fork as a branch that you review, pull and merge yourself. Plugins you installed in the app don't load in a cloud session, but the skills still work there, because the session runs on a copy of your fork, and the fork carries them in [`.claude/skills/`](.claude/skills/). Start it as a cloud session on the fork itself, not as a thread of your project, because project threads don't load a repo's skills.
-6. **Make "Claude never commits" a boundary, not just a request.** A rule in a prompt is not a permission. Claude can only do what your computer lets it do, so limit what it can reach. Give Claude the least access the step needs: let routine commands for the step (such as `npm install`, `npm test` and `npm run dev`) run under narrow permissions, and approve anything sensitive or irreversible yourself. Always refuse any `git push`, and any `wrangler deploy` or `wrangler secret put` that the step's prompt didn't ask for. Use Cloudflare, Neon and Stripe accounts made for the bootcamp, with Stripe in test mode, and never sign in to a client's or an employer's production account on the computer you build on. Keep keys in `.dev.vars`, never in a prompt or chat. At the start of each step, ask Claude which permissions and accounts it can use, and check its answer against your settings. It's the same least-privilege rule you build into your servers in step 16.
+6. **Make "Claude never commits" a boundary, not just a request.** A rule in a prompt is not a permission. Claude can only do what your computer lets it do, so limit what it can reach. Give Claude the least access the step needs: let routine commands for the step (such as `npm install`, `npm test` and `npm run dev`) run under narrow permissions, and approve anything sensitive or irreversible yourself. Always refuse any `git push`, and any `cf deploy` or `cf workers secrets` command that the step's prompt didn't ask for. A rule that names only one tool misses the other, so block the older `wrangler deploy` and `wrangler secret put` too. Use Cloudflare, Neon and Stripe accounts made for the bootcamp, with Stripe in test mode, and never sign in to a client's or an employer's production account on the computer you build on. Keep keys in `.dev.vars`, never in a prompt or chat. At the start of each step, ask Claude which permissions and accounts it can use, and check its answer against your settings. It's the same least-privilege rule you build into your servers in step 16.
 7. **Improve, then check and commit.** Before you commit a step, ask Claude to run the step's tests and the checks in its submission checklist, grade the work out of 10 with evidence, and improve it in rounds toward 9.5 (the [Dr. Gilsdorf method](https://agentfactory.panaversity.org/claude-and-chatgpt-2/new-way-of-working/how-the-panaversity-team-works/#how-do-we-improve-the-work); the [end-of-step prompt](docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) does this for you). The tests are pass-or-fail checks, and they count for more than any grade: a failed test or a cross-tenant leak means the step isn't done, whatever the grade says. For milestone steps, get a second AI's independent review: open the same folder in Codex and tell it to review only, or, if you can't, ask Claude for a zip of the step folder (never `.dev.vars` or keys) and give it to ChatGPT on the web. Then read the diff in GitHub Desktop, commit, tag and push it yourself, and write in `NOTES.md` what you would do differently next time.
 
 > **Good to know.** Claude projects are in beta for Pro and Max subscribers and are still rolling out; if you don't have them yet, join the waitlist linked from Anthropic's [Projects redesigned](https://claude.com/resources/articles/projects-redesigned) article. Anthropic's article doesn't give menu names, so the wording here describes the steps in general terms. Threads work directly on the local folder you add to the project, on your computer. (Anthropic's article was written when threads ran only in the cloud; local folders came after it.) Threads don't load the repo's bundled skills on their own (book lesson [12.8](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/both-ai-vendors/#the-details-tool-by-tool)), so add them to your Claude account once, under **Customize → Plugins** or **Customize → Skills** (see [Built-in skills](#built-in-skills)). If you don't have projects yet, open your local `learn-mcp` folder in the **Code** tab of Claude Desktop instead. Everything else stays the same, including committing in GitHub Desktop.
@@ -353,6 +355,7 @@ The book teaches the ideas, and these official docs are the reference for the ex
 
 **Cloudflare** ([all docs](https://developers.cloudflare.com/))
 - [Workers](https://developers.cloudflare.com/workers/) and [Model Context Protocol on Cloudflare](https://developers.cloudflare.com/agents/model-context-protocol/)
+- [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/), [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) and [Migrate a Wrangler project](https://developers.cloudflare.com/cf/wrangler/migrate/)
 - [Workers KV](https://developers.cloudflare.com/kv/), [D1](https://developers.cloudflare.com/d1/) and [Hyperdrive](https://developers.cloudflare.com/hyperdrive/)
 - [Durable Objects](https://developers.cloudflare.com/durable-objects/), [Queues](https://developers.cloudflare.com/queues/) and [Workflows](https://developers.cloudflare.com/workflows/)
 
@@ -374,6 +377,18 @@ Four hands-on programs follow *[The AI Agent Factory](https://agentfactory.panav
 | [The AI-Native Founders Academy: Build a Universal AI Application, Become a One-Person Unicorn](https://github.com/panaversity/learn-ai-native-startup) | Founders, alone or as a founding pair; needs no other program first | A structured venture-building academy for the AI Worker economy: take your own startup from idea to a company that runs without you | PCSF-F |
 
 The book's [Practise in a bootcamp](https://agentfactory.panaversity.org/how-to-use-this-book/#practise-in-a-bootcamp) says which one fits you. All four ask you to read [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/).
+
+### Three tracks, one AI workforce business
+
+Most AI courses teach you to build agents. *The AI Agent Factory* teaches you to build an AI workforce business, and three of these programs are its three tracks:
+
+| Track | The outcome | Built on | Program |
+| --- | --- | --- | --- |
+| 1 | **Build what AI Workers use.** | MCP Apps on Cloudflare | **Build and Sell MCP Apps: The CCDV-F Bootcamp Part I** (you are here) |
+| 2 | **Build AI Workers for enterprises.** | Claude Managed Agents | [Build and Sell Self Improving AI Workers: The CCDV-F Bootcamp Part II](https://github.com/panaversity/learn-self-improving-workers) |
+| 3 | **Build your own AI-native services company.** | Cloudflare and Pi Durable | [The AI-Native Founders Academy](https://github.com/panaversity/learn-ai-native-startup) |
+
+You are on track 1. **Next:** track 2, [Build and Sell Self Improving AI Workers: The CCDV-F Bootcamp Part II](https://github.com/panaversity/learn-self-improving-workers), where you build the AI Worker that uses what you built here.
 
 ## License
 

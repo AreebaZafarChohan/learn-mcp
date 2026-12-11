@@ -34,11 +34,11 @@ The Skills over MCP, Tasks and Events extensions stay in the roadmap even where 
 | Area | Choice |
 | --- | --- |
 | Language | TypeScript (strict mode), the default language everywhere: the work is harness engineering, not model engineering (`docs/why-typescript-and-workers.md`). Don't add Python code to a step |
-| TypeScript tooling | TypeScript 7 for type-checking only (`noEmit`), while Wrangler bundles the code with esbuild. Types come from `wrangler types` (a `typecheck` script runs `wrangler types && tsc`), with `@types/node` installed and the tsconfig using `moduleResolution: "bundler"` and `isolatedModules`. Each step sets `compatibility_date` to the day it is created, in UTC (a local date ahead of UTC is rejected), and adds no `nodejs_compat` flag, because Node.js compatibility is on by default from 2026-08-04 |
+| TypeScript tooling | TypeScript 7 for type-checking only (`noEmit`), while the Cloudflare CLI (`cf` 1.0) builds the code with Cloudflare's Vite plugin 2.0. Each step is configured in a typed `cloudflare.config.ts`, not `wrangler.jsonc`. Types come from `cf workers types` (a `typecheck` script runs `cf workers types && tsc`, with `.cloudflare/types` in the tsconfig `include`), with `@types/node` installed and the tsconfig using `moduleResolution: "bundler"` and `isolatedModules`. Each step sets `compatibilityDate` to the day it is created, in UTC (a local date ahead of UTC is rejected), and adds no `nodejs_compat` flag, because Node.js compatibility is on by default from 2026-08-04 |
 | Schemas and validation | Zod 4: one schema for every tool input, output and structured result, giving the TypeScript type, the runtime check and the JSON Schema. No second validation library |
 | Development | Claude in a Claude project (threads) on the learner's local clone; the Code tab of Claude Desktop as a fallback |
 | Git and GitHub | GitHub Desktop for the learner's own Git work (clone, diff, commit, tag, push, sync). Claude may read git status and diffs, but never commits or pushes |
-| Hosting | Cloudflare Workers (deployed with Wrangler) |
+| Hosting | Cloudflare Workers, deployed with the Cloudflare CLI (`cf` 1.0, generally available since 2026-12-08 and Cloudflare's recommended default). It replaces Wrangler in every step; a step still on `wrangler.jsonc` is converted with `cf migrate` (see **Copying a step**) |
 | MCP transport | Streamable HTTP at `/mcp` |
 | MCP server | Cloudflare's stateless `createMcpHandler` (`agents/mcp/server`) with MCP SDK v2 (the `@modelcontextprotocol/server` package, at the version your `agents` release lists as a peer dependency; never `@modelcontextprotocol/sdk`, which is v1), created once at module level. Never the deprecated `McpAgent` class |
 | Search by meaning | pgvector on Neon in the same tables and under the same row-level security, `bge-m3` embeddings on Workers AI (`@cf/baai/bge-m3`, 1,024 dimensions) via the `AI` binding, from step 8 on. No separate vector database |
@@ -51,7 +51,7 @@ The Skills over MCP, Tasks and Events extensions stay in the roadmap even where 
 | Per-user state | Cloudflare Durable Objects, from step 11 on |
 | Background work | Cloudflare Queues, from step 12 on |
 | Durable jobs | Cloudflare Workflows, from step 13 on (also the engine behind MCP Tasks in step 14) |
-| Tests | Vitest with Cloudflare's Vitest plugin (`@cloudflare/vitest-plugin`; the old name `@cloudflare/vitest-pool-workers` no longer gets updates), so tests run in the Workers runtime |
+| Tests | Vitest with Cloudflare's Vitest plugin (`@cloudflare/vitest-plugin`, reading `cloudflare.config.ts` through `config: true`; the old name `@cloudflare/vitest-pool-workers` no longer gets updates), so tests run in the Workers runtime |
 | Evals | An automated eval script through the Claude API's MCP connector, from step 17 on, plus a manual pass in each client |
 | Payments | Stripe in test mode, step 20 |
 
@@ -67,10 +67,10 @@ Don't introduce another language, host, auth library or database without a maint
 ├── SUBMITTING.md             # how students fork, tag and submit
 ├── RANKING.md                # public ranking of graded forks (rank, name, grade out of 1000, date graded; no fork links or deduction reasons), updated after each grading
 ├── LICENSE                   # MIT
-├── .gitignore                # keeps node_modules, .wrangler and .dev.vars out of forks
+├── .gitignore                # keeps node_modules, .cloudflare, .wrangler and .dev.vars out of forks
 ├── .claude/skills/           # vendored Anthropic mcp-server-dev skills (do not edit)
 ├── assets/                  # README hero images and the Agent Factory Stack diagrams (rendered at 2x from assets/src/*.svg), and step diagrams, all as light and dark PNGs
-├── docs/                     # student guides: fde-hackathon.md (the hackathon announcement), becoming-an-fde.md (How to Become a Forward Deployed Engineer: adapted with permission from Muhammad Usman Akbar's seminar, credited at the top, rewritten so every build choice is the Agent Factory Stack and each idea maps to a step; outside numbers are cited as the sources' claims; keep its step mappings in sync when steps change), panaversity-ai-method.md (the five-step method mapped to the bootcamp, linked from the README and every step's `## Build it with Claude Code`), desired-outcomes.md (the four shared outcomes and this program's stage), take-charge-of-your-own-learning.md (how to be a self-directed learner, linked from the README, the method page and every step's Reflection item), agent-factory-stack.md, quratulain-zero-cost-ai-workflow.md (the Quratulain Zero-Cost AI Workflow, credited to Quratulain Bilal, the first learner to complete this bootcamp: how to do the work for $0 of new spending, written for this program only: it covers how to reach zero cost here and never mentions the other Panaversity programs), why-typescript-and-workers.md, workers-vs-cloud-run.md, affordable-agentic-ai.md, costs-and-cleanup.md, ccdv-f-skills-map.md, student-guide.md (the Student Guide for learners taking the bootcamp in a class: 15 classes mapped to the steps, with objectives, deliverables, in-class and at-home work, and the reading for the next class; its diagrams are assets/class-*-light/-dark.png from assets/src/class-*.svg. It is kept in sync with a Claude doc of the same name and an instructor-only Instructor Guide; it must never link instructor material or slide decks. When steps change, update the affected classes)
+├── docs/                     # student guides: fde-hackathon.md (the hackathon announcement), becoming-an-fde.md (How to Become a Forward Deployed Engineer: adapted with permission from Muhammad Usman Akbar's seminar, credited at the top, rewritten so every build choice is the Agent Factory Stack and each idea maps to a step; outside numbers are cited as the sources' claims; keep its step mappings in sync when steps change), panaversity-ai-method.md (the five-step method mapped to the bootcamp, linked from the README and every step's `## Build it with Claude Code`), desired-outcomes.md (the four shared outcomes and this program's stage), take-charge-of-your-own-learning.md (how to be a self-directed learner, linked from the README, the method page and every step's Reflection item), agent-factory-stack.md, cloudflare-cli-with-your-agent.md (Let Claude Run the Cloudflare CLI: Claude runs every cf command and the learner approves and questions it, with agent rules for Claude, Codex and OpenCode and prompts that teach each command), quratulain-zero-cost-ai-workflow.md (the Quratulain Zero-Cost AI Workflow, credited to Quratulain Bilal, the first learner to complete this bootcamp: how to do the work for $0 of new spending, written for this program only: it covers how to reach zero cost here and never mentions the other Panaversity programs), why-typescript-and-workers.md, workers-vs-cloud-run.md, affordable-agentic-ai.md, costs-and-cleanup.md, ccdv-f-skills-map.md, student-guide.md (the Student Guide for learners taking the bootcamp in a class: 15 classes mapped to the steps, with objectives, deliverables, in-class and at-home work, and the reading for the next class; its diagrams are assets/class-*-light/-dark.png from assets/src/class-*.svg. It is kept in sync with a Claude doc of the same name and an instructor-only Instructor Guide; it must never link instructor material or slide decks. When steps change, update the affected classes)
 └── step-NN-<name>/           # one folder per step
     └── README.md             # what to build, Claude Code prompts, practice questions, references (no solution code)
                               # step-24-timed-practice/ also holds mock/ and mock-b/ (questions.md, answers.md)
@@ -108,7 +108,7 @@ Don't introduce another language, host, auth library or database without a maint
 - **Exam-preparation steps (22 to 24).** These come after the capstone and prepare learners for PCDV-F Exam 3 (the Connector Exam) in the CCDV-F 1.1 style. They add no code to the MCP server, create no Worker, branch or database, and are graded pass or fail on the evidence in their `work/` folders, outside the hackathon. They still keep learners building: a scorer with tests, fault drills on the learner's own server, a guide gap built. Keep them out of the step-copy chain, and never let a prompt open the mocks or a sample exam question.
 - **Every step from 1 to 21 builds on the remote MCP server.** Each step adds to the same deployed server and is tested through it in Claude and ChatGPT. No standalone exercises: database design, SQL, background jobs and everything else are learned by building them into the server and exposing them through its tools.
 - **Each step is self-contained and starts from a copy of the previous step's code.** Never import code across step folders. A learner must be able to `cd` into any step and run it on its own.
-- Each step has its own `package.json`, `wrangler` config, `tsconfig.json` and lockfile. There is no root workspace.
+- Each step has its own `package.json`, `cloudflare.config.ts`, `tsconfig.json` and lockfile. There is no root workspace.
 - **The client: Stockroom.** Every step is framed as work for one fictional client, **Stockroom**, a startup that sells AI-native back-office software to small distributors and retailers (its customers are the tenants), with the learner as its FDE. Steps 1 to 20 build Stockroom's sales assistant, and the step 21 capstone builds its next product, Stockroom Inventory. Each step README has a one- or two-sentence `> 🏬 **Stockroom's ask:**` blockquote right after the summary paragraph, giving the business reason for the step. Keep it when editing a step, keep it a light touch (no extra sections), and keep it consistent with the root README's "Your client: Stockroom" section.
 - Keep the running example consistent: a notes server stored in Workers KV (steps 2 to 4, per-user from step 4) that grows into a sales-data server on Neon (step 5 onward) and ends in the generative UI dashboard (step 19). The step 21 capstone is a new product (Stockroom Inventory by default) built from a required core plus at least two extras the student justifies; keep its requirements table (with its Core or extra column) in sync when a step is added or removed. Never keep data in a Worker's memory between requests (book lesson 17.4).
 - Each of steps 1 to 21 deploys as its own Worker named `learn-mcp-step-NN` (e.g. `learn-mcp-step-03`), so earlier steps stay live while they are graded.
@@ -120,14 +120,15 @@ Don't introduce another language, host, auth library or database without a maint
 
 Steps 2 to 20 start by copying the previous step. When a learner asks for that, do all of this, and list the plan before creating anything:
 
-- Copy only source and config files. Skip the bootcamp's `README.md` (it must not change), `NOTES.md`, `node_modules/`, `.wrangler/`, `dist/` and `.dev.vars`.
-- Change the old step number to the new one everywhere it appears: the Worker name (`learn-mcp-step-NN`), `package.json`, the server name in the code, `BETTER_AUTH_URL`, and queue and Workflow names. The step then deploys beside the earlier ones, and none of its resources is shared with them (a queue has one consumer, so a shared queue name lets a later step take an earlier step's messages).
+- Copy only source and config files. Skip the bootcamp's `README.md` (it must not change), `NOTES.md`, `node_modules/`, `.cloudflare/`, `.wrangler/`, `dist/` and `.dev.vars`.
+- If the previous step still has a `wrangler.jsonc` (it was built before the bootcamp moved to the Cloudflare CLI), convert the copy: the learner commits the plain copy in GitHub Desktop first, because `cf migrate` refuses to run while `git status` shows any change. Then run `cf migrate --dry-run`, then `cf migrate`, and resolve every item it lists: Durable Object `migrations` become `exports.durableObject({ storage: "sqlite" })` entries, Workflow bindings are added by hand with `exports.workflow()` and `bindings.workflow()`, and D1 migration folders move to `--dir` on `cf d1 migrations apply` ([Migrate a Wrangler project](https://developers.cloudflare.com/cf/wrangler/migrate/)). Update the `package.json` scripts from `wrangler` to `cf`, and delete `wrangler.jsonc` once nothing runs Wrangler. `cf migrate` keeps Wrangler's bundler for a plain Worker, so then move the step to Cloudflare's Vite plugin (a `vite.config.ts`, as the step 01 scaffold has), remove `wrangler` from its devDependencies, and confirm the typecheck and tests still pass, so every step builds the same way.
+- Change the old step number to the new one everywhere it appears: the Worker name (`learn-mcp-step-NN`) in `cloudflare.config.ts`, `package.json`, the server name in the code, `BETTER_AUTH_URL`, and queue and Workflow names. The step then deploys beside the earlier ones, and none of its resources is shared with them (a queue has one consumer, so a shared queue name lets a later step take an earlier step's messages).
 - Give the step its own resources, never the previous step's:
   - Steps 3 and 4: a new KV namespace for the notes (`learn-mcp-step-NN-notes`).
   - From step 5: a new D1 sign-in database (`learn-mcp-step-NN-auth`) with the auth migrations applied, and a fresh `.dev.vars` from `.dev.vars.example` with a newly generated `BETTER_AUTH_SECRET`. If the account already has the free plan's 10 D1 databases, stop and show the options in `docs/costs-and-cleanup.md`.
   - From step 6: a Neon branch `step-NN` from the previous step's branch, with any new migrations applied. Step 6 points a temporary `DATABASE_URL` secret at it until the server moves to Hyperdrive, then deletes that secret.
-  - From step 7: a new Hyperdrive config (query caching off) for the new branch and for each dedicated company's database. The Worker reaches Neon only through Hyperdrive and holds no connection string; only the migration scripts use the owner's connection string, from a git-ignored file.
-- Set `compatibility_date` to today's date in UTC.
+  - From step 7: a new Hyperdrive config (query caching off) for the new branch and for each dedicated company's database. Its request holds a database password, so write `hyperdrive.json` without it and give the learner the `npx cf hyperdrive create` command to run in their own terminal (`docs/cloudflare-cli-with-your-agent.md`, Hyperdrive section). The Worker reaches Neon only through Hyperdrive and holds no connection string; only the migration scripts use the owner's connection string, from a git-ignored file.
+- Set `compatibilityDate` to today's date in UTC.
 - Run `npm install`, then confirm the typecheck and tests pass.
 
 ## Multi-tenancy
@@ -151,16 +152,17 @@ Run commands from inside the step folder, not the repo root. The steps will typi
 ```bash
 cd step-NN-<name>
 npm install
-npm run dev          # local Worker (wrangler dev)
+npm run dev          # local Worker (cf dev)
 npm test             # tests, once a step has them
-npm run deploy       # wrangler deploy
+npm run deploy       # cf deploy
 ```
 
 If a step's `package.json` defines different scripts, follow that file. When you create a step, provide `dev`, `test`, `deploy` and (from step 9) `build:widgets` scripts so the commands stay the same across steps.
 
+- **The agent runs the Cloudflare CLI, the learner doesn't.** Learners never type `cf` or `wrangler` commands: step prompts ask Claude (or Codex or OpenCode) to run them, and the learner approves each one and asks Claude to explain it. The one exception is a secret value: Claude writes the `cf workers secrets update <NAME>` command, and the learner runs it in their own terminal and pastes the value at its prompt, so no key enters a chat. Browser approvals and dashboard deletions are also by hand. `docs/cloudflare-cli-with-your-agent.md` is the learner-facing guide (agent setup for Claude, Codex and OpenCode, and prompts that teach each command); keep new steps consistent with it.
 - **Local testing:** use the MCP Inspector against the local `/mcp` endpoint before deploying.
-- **Secrets:** use `wrangler secret put` and `.dev.vars` for local values. Never commit secrets, `.dev.vars`, connection strings or tokens. Commit a `.dev.vars.example` with placeholder values instead.
-- **Databases:** D1 migrations go through Wrangler. Neon schema changes go through migration files committed in the step. Never run destructive SQL against a shared database without asking.
+- **Secrets:** use `cf workers secrets update <NAME>` (Wrangler's `secret put`), run by the learner in their own terminal, for deployed values and `.dev.vars` for local values. Never commit secrets, `.dev.vars`, connection strings or tokens. Commit a `.dev.vars.example` with placeholder values instead.
+- **Databases:** D1 migrations go through `cf d1 migrations apply <database-id>`, which takes the database ID, not its name, and writes to the **remote** database unless you add `--local` (Wrangler defaulted to local), so apply them with `--local` first. Neon schema changes go through migration files committed in the step. Never run destructive SQL against a shared database without asking.
 - **Deploying:** only deploy when asked. A deploy publishes a public URL.
 
 ## Coding conventions
@@ -196,7 +198,7 @@ If a step's `package.json` defines different scripts, follow that file. When you
 - `build-mcp-app`: MCP Apps widgets, iframe sandbox and payload budgeting.
 - `build-mcpb`: packaging local servers as bundles. This bootcamp mostly builds remote servers, so it is rarely needed.
 
-Use these skills when building steps. **Don't edit the vendored files.** Note that the vendored `build-mcp-server` Cloudflare reference (`references/deploy-cloudflare-workers.md`, last verified upstream 2026-03) still shows the deprecated `McpAgent` class. This bootcamp uses `createMcpHandler` instead, and the step prompts say so explicitly; keep them that way until upstream catches up. The skills also show SDK v1 and features the 2026-07-28 spec removed or deprecated (`initialize`, Sampling). **Where a skill and a step prompt disagree, follow the step** (the root README tells learners the same). To update them, follow `.claude/skills/README.md`.
+Use these skills when building steps. **Don't edit the vendored files.** Note that the vendored `build-mcp-server` Cloudflare reference (`references/deploy-cloudflare-workers.md`, last verified upstream 2026-03) still shows the deprecated `McpAgent` class and Wrangler rather than `cf`. This bootcamp uses `createMcpHandler` instead, and the step prompts say so explicitly; keep them that way until upstream catches up. The skills also show SDK v1 and features the 2026-07-28 spec removed or deprecated (`initialize`, Sampling). **Where a skill and a step prompt disagree, follow the step** (the root README tells learners the same). To update them, follow `.claude/skills/README.md`.
 
 ## Writing step READMEs
 
@@ -269,7 +271,7 @@ This repo is a student assignment. Students **fork** it, work in their fork, and
 ## Git
 
 - Make small, focused commits with descriptive messages, e.g. `step-03: add Better Auth with D1`.
-- Don't commit build output, `node_modules/`, `.wrangler/`, `.dev.vars` or secrets.
+- Don't commit build output, `node_modules/`, `.cloudflare/`, `.wrangler/`, `.dev.vars` or secrets.
 - Don't rewrite published history.
 
 ## Useful references

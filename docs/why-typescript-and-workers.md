@@ -68,10 +68,10 @@ An MCP App's screens are web pages, so they are written in JavaScript or TypeScr
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/diagram-typecheck-loop-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="../assets/diagram-typecheck-loop-light.png">
-  <img src="../assets/diagram-typecheck-loop-light.png" alt="The type-check loop. Claude writes code; npm run typecheck, which runs wrangler types and then tsc, checks it; on errors Claude fixes the code and the check runs again; once it passes, Vitest tests run in the Workers runtime, and a failing test also goes back to Claude; when tests pass, you review the diff in GitHub Desktop and commit." width="100%">
+  <img src="../assets/diagram-typecheck-loop-light.png" alt="The type-check loop. Claude writes code; npm run typecheck, which runs cf workers types and then tsc, checks it; on errors Claude fixes the code and the check runs again; once it passes, Vitest tests run in the Workers runtime, and a failing test also goes back to Claude; when tests pass, you review the diff in GitHub Desktop and commit." width="100%">
 </picture>
 
-In this bootcamp Claude writes most of the code and you direct and review it. Every check that runs before you look makes that safer, and the type checker is the cheapest one: it needs no deploy, no test data and no client. Each step's `typecheck` script (`wrangler types && tsc`, set up in step 1) catches a wrong field name, a missing binding or a tool result in the wrong shape, and Claude fixes it before the tests run. Python can do the same with Pyright or mypy and Pydantic, but in TypeScript the check is part of the normal build, so every learner and every agent runs it.
+In this bootcamp Claude writes most of the code and you direct and review it. Every check that runs before you look makes that safer, and the type checker is the cheapest one: it needs no deploy, no test data and no client. Each step's `typecheck` script (`cf workers types && tsc`, set up in step 1) catches a wrong field name, a missing binding or a tool result in the wrong shape, and Claude fixes it before the tests run. Python can do the same with Pyright or mypy and Pydantic, but in TypeScript the check is part of the normal build, so every learner and every agent runs it.
 
 ### And Python?
 
@@ -109,7 +109,7 @@ On Workers you pay for requests and [CPU time](https://developers.cloudflare.com
 
 ### From infrastructure engineering to business engineering
 
-A container setup asks you to understand Dockerfiles and images, registries, runtimes, load balancing, scaling policies, monitoring and operating system dependencies. Managed platforms hide some of that. On Workers you write the app, declare its bindings in the Wrangler config and run `wrangler deploy`. When agents write more of the code, your attention is what's scarce, and it belongs on the client's business: tool contracts, data design, tenant isolation, governance and evals.
+A container setup asks you to understand Dockerfiles and images, registries, runtimes, load balancing, scaling policies, monitoring and operating system dependencies. Managed platforms hide some of that. On Workers you write the app, declare its bindings in a typed `cloudflare.config.ts` and run `cf deploy`. Even the configuration is TypeScript, so the type checker catches a wrong binding before you deploy. When agents write more of the code, your attention is what's scarce, and it belongs on the client's business: tool contracts, data design, tenant isolation, governance and evals.
 
 ### And Google Cloud Run?
 

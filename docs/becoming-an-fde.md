@@ -105,7 +105,7 @@ All of these use the Agent Factory Stack:
 | Screens inside the chat | MCP Apps: small screens, built with React, that show up inside Claude or ChatGPT | 9, 19 |
 | Long and background jobs | Durable Objects, Queues and Workflows, all part of Cloudflare | 11 to 13 |
 | Testing AI and keeping records | Automatic tests, AI evaluations ("evals"), logs, and asking a person before important actions | 16, 17 |
-| Going live, security and payments | Putting the server live with Wrangler, checking for security risks, and Stripe for payments | 16, 18, 20 |
+| Going live, security and payments | Putting the server live with the Cloudflare CLI (`cf`), checking for security risks, and Stripe for payments | 16, 18, 20 |
 
 To start, you don't need to pay for an AI model yourself. Your user's AI app (Claude or ChatGPT) provides the model. Your server provides the tools, the data and the rules. You only call the Claude API yourself for evals, in step 17.
 
@@ -232,6 +232,6 @@ I'm reading docs/becoming-an-fde.md. Coach me, and don't answer for me. Use simp
 ## Read next
 
 - [The FDE 2027 Master Plan](https://agentfactory.panaversity.org/fde-2027-master-plan), the book's plan for training FDEs
-- [Automating Repeatable Processes with AI](https://agentfactory.panaversity.org/automating-repeatable-processes/overview/), a case study for FDEs: turning a client's process into one its own staff can run, with people in charge of the decisions that matter. Read it before client work
+- [Automating Repeatable Processes with AI](https://agentfactory.panaversity.org/automating-repeatable-processes/overview/), a case study for FDEs and AI-native startup founders: turning a client's process into one its own staff can run, with people in charge of the decisions that matter. Read it before client work
 - [The Agent Factory Stack](agent-factory-stack.md), the tools you build with
 - [The FDE Hackathon](fde-hackathon.md), your first chance to show what you can build

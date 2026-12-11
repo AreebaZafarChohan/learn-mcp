@@ -100,7 +100,7 @@ This mock uses the eight domains of the CCDV-F 1.1 exam guide in the same number
 - **A.** Compare traces before and after, find the span that grew, then check it
 - **B.** Add an index on orders(org_id), since large companies scan the most rows
 - **C.** Turn on Hyperdrive query caching, so repeated list calls skip Neon
-- **D.** Raise the Worker's CPU limit in wrangler.jsonc to give slow calls room
+- **D.** Raise the Worker's CPU limit in cloudflare.config.ts to give slow calls room
 
 **15.** `search_customers` returns every matching customer's full profile, with order history, so a one-word query such as "khan" sends back 300 KB and the model's answers become slow and vague. How should the tool change? *Choose one.*
 
@@ -253,7 +253,7 @@ This mock uses the eight domains of the CCDV-F 1.1 exam guide in the same number
 
 - **A.** Use a different cookie name per environment, so browsers keep them apart
 - **B.** Shorten session lifetimes and rotate cookies in production, so copies expire sooner
-- **C.** Give each environment its own secret, set per Worker with Wrangler
+- **C.** Give each environment its own secret, set per Worker with `cf`
 - **D.** Bind each session to the tester's IP, so copied cookies fail
 
 **37.** A sales rep clicks "Approve discount" in a widget. The tool behind it gives discounts up to 30%, but only managers may approve over 10%. Whose rights should the server check? *Choose one.*

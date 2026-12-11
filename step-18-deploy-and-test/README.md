@@ -15,7 +15,8 @@ This bootcamp is the hands-on companion to [The AI Agent Factory](https://agentf
 
 **Official docs.** Keep these open while you build:
 
-- [Wrangler: environments](https://developers.cloudflare.com/workers/wrangler/environments/). Separate dev, staging and production.
+- [Cloudflare CLI: modes](https://developers.cloudflare.com/cf/projects/#modes). Separate dev, staging and production from one `cloudflare.config.ts`, selected with `--mode`.
+- [Cloudflare CLI: use cf in CI](https://developers.cloudflare.com/cf/ci/). Build once with `cf build`, then deploy that exact build with `cf deploy --prebuilt`.
 - [Cloudflare Workers: secrets](https://developers.cloudflare.com/workers/configuration/secrets/). Secrets per environment.
 - [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/). Viewing your structured tool-call logs.
 - [Workers metrics and analytics](https://developers.cloudflare.com/workers/observability/metrics-and-analytics/). Requests, errors and CPU time.
@@ -30,7 +31,7 @@ A server that works on your laptop isn't done. This step covers what it takes to
 
 ## Why this technology in an MCP server: environments, CI/CD and safe releases
 
-- **What it is.** Separate dev, staging and production environments with Wrangler, each with its own secrets, D1, Neon branch and bindings; a CI/CD pipeline that tests and deploys; versioned releases with rollbacks; and a manual test plan for each client.
+- **What it is.** Separate dev, staging and production modes in `cloudflare.config.ts`, each with its own secrets, D1, Neon branch and bindings; a CI/CD pipeline that tests and deploys; versioned releases with rollbacks; and a manual test plan for each client.
 - **Why an MCP server uses it.** An MCP server is used by real people through several hosts, and Claude and ChatGPT don't behave identically. Clients paying for your server expect it to stay up, to be changed safely and to be fixed quickly when something breaks.
 - **What it solves.** Releasing untested changes straight to clients, not knowing why a tool call failed, and client-specific bugs that only users discover.
 - **Alternatives.** Other CI/CD services, Cloudflare's own Git integration (Workers Builds), or deploying by hand from a laptop, which doesn't scale past one developer and one client.
@@ -39,7 +40,7 @@ A server that works on your laptop isn't done. This step covers what it takes to
 
 ## What you will learn
 
-- Set up separate dev, staging and production environments with Wrangler
+- Set up separate dev, staging and production modes with the Cloudflare CLI
 - Manage secrets and configuration safely
 - Run the step 17 tests and automated evals in a CI/CD pipeline that gates every deploy
 - Release safely with versions, gradual rollout and rollbacks
@@ -86,13 +87,13 @@ Copy my step-17 code into step-18-deploy-and-test/ and set it up as a new step b
 **2. Plan the production setup.**
 
 ```text
-Plan a production setup for this server on Cloudflare: separate dev, staging and production environments, custom domain, secrets, separate D1 and Neon databases per environment, and the Durable Object, Queues and Workflow from steps 11 to 13 bound in each environment.
+Plan a production setup for this server on Cloudflare: separate dev, staging and production environments, custom domain (declared under domains in cloudflare.config.ts, so cf deploy attaches it), secrets, separate D1 and Neon databases per environment, and the Durable Object, Queues and Workflow from steps 11 to 13 bound in each environment.
 ```
 
 **3. Configure environments.**
 
 ```text
-Implement the environments in the wrangler config and add npm scripts to deploy each one. Make sure no secret is committed.
+Implement the modes in cloudflare.config.ts (a switch on mode) and add npm scripts that deploy each one with cf deploy --mode. In CI, build once with cf build and deploy that build with cf deploy --prebuilt. Make sure no secret is committed.
 ```
 
 **4. Add CI/CD.**
@@ -122,7 +123,7 @@ Create a release checklist covering versioning, changelog, gradual rollout, roll
 
 > 📝 **Practice in the CCDV-F 1.1 style.** Fifteen scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain.
 
-**1.** A team deploys straight to production from a laptop with `wrangler deploy`. A broken release reaches every client. Which pipeline change prevents this? *Choose one.*
+**1.** A team deploys straight to production from a laptop with `cf deploy`. A broken release reaches every client. Which pipeline change prevents this? *Choose one.*
 
 - **A.** Deploy at a quiet time of day, so fewer customers meet a broken release
 - **B.** Ask a second developer to watch the logs for ten minutes after every deploy
@@ -150,10 +151,10 @@ Create a release checklist covering versioning, changelog, gradual rollout, roll
 - **C.** Each AI app must be tested separately, with a written test plan for each
 - **D.** The tool's annotations are wrong, since annotations decide what ChatGPT calls
 
-**5.** A teammate stores the Stripe secret key as a plain variable in `wrangler.jsonc`, separate for staging and production. What should change? *Choose one.*
+**5.** A teammate stores the Stripe secret key as a plain text binding in `cloudflare.config.ts`, separate for staging and production. What should change? *Choose one.*
 
 - **A.** Nothing, because the file has separate sections for each environment
-- **B.** Store it as a Wrangler secret per environment, not in a committed file
+- **B.** Store it as a Worker secret per environment, not in a committed file
 - **C.** Store it in the source code, behind an `if` statement for each environment
 - **D.** Store it in KV, so it can be changed without redeploying the server
 
@@ -194,7 +195,7 @@ Create a release checklist covering versioning, changelog, gradual rollout, roll
 
 **11.** Staging and production share one KV namespace and one Neon branch. A staging test overwrote production settings. What should change? *Choose one.*
 
-- **A.** Wrangler environments, each with its own bindings and secrets, pointing at its own Neon branch
+- **A.** `cf` modes, each with its own bindings and secrets, pointing at its own Neon branch
 - **B.** Prefix every staging key with `staging:`, so both environments can keep sharing the same namespace
 - **C.** Run the staging tests only at night, when production has few users and little of its data changes
 - **D.** Deploy staging to a second Cloudflare account, and copy production's resource IDs into it
@@ -217,7 +218,7 @@ Create a release checklist covering versioning, changelog, gradual rollout, roll
 
 - **A.** Opening the Worker's URL in a browser and checking that the page doesn't return a 500 error
 - **B.** A smoke test on production's `/mcp`: list tools, then make one read call as a test user
-- **C.** Checking that `wrangler deploy` printed a success message and a new version ID at the end
+- **C.** Checking that `cf deploy` printed a success message and a new version ID at the end
 - **D.** Waiting for a user to report a problem, as real use is the best test of production
 
 **15.** A release needs a new `customer_email` column. The team deploys the code first, and it fails until the migration runs. What order is safer? *Choose one.*
@@ -240,7 +241,7 @@ Create a release checklist covering versioning, changelog, gradual rollout, roll
 
 **4. C.** The same server behaves differently in different hosts, so each one is tested with its own plan. (A) forks the server before finding the cause, (B) guesses at a cache before finding the cause, and (D) misreads annotations, which describe side effects rather than drive tool choice. *Domain 2, Applications and Integration (2.2 Application Boundary and Surface Behavior). Read:* [MCP Apps field guide F1, Testing a page](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/field-guide-mcp-apps/#f1-testing-a-page)
 
-**5. B.** Secrets go in Wrangler secrets per environment. (A) and (C) commit it, and (D) puts a secret in a data store readable by the code paths that read KV. *Domain 7, Security and Safety (7.3 API Key and Credential Handling). Read:* [17.8 How do you put a connector online safely?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/securing-a-remote-server/)
+**5. B.** Secrets go in Worker secrets per environment. (A) and (C) commit it, and (D) puts a secret in a data store readable by the code paths that read KV. *Domain 7, Security and Safety (7.3 API Key and Credential Handling). Read:* [17.8 How do you put a connector online safely?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/securing-a-remote-server/)
 
 **6. A.** Changes that break clients need a transition and a clear notice. (B) signals a release but still breaks callers, (C) reacts too late, and (D) helps the model but not saved prompts or code that read the old field. *Domain 2, Applications and Integration (2.3 Configuration and SDLC Integration). Read:* [15.9 After the merge](https://agentfactory.panaversity.org/building-ai-workers/code-review/after-the-merge/)
 
