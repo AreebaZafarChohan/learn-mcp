@@ -388,3 +388,11 @@ Practice: 1 C, 2 A, 3 D, 4 B, 5 A, 6 C, 7 B, 8 D, 9 A, 10 C, 11 D, 12 C, 13 B, 1
 - **What I learned:** I learned how to use Neon and PostgreSQL to design relational databases, normalize data into 1NF, 2NF and 3NF, and organize business data with tenant-aware keys and relationships.
 - **What was hard and how I got past it:** Understanding how to split combined product rows, preserve historical sale prices, and enforce tenant isolation was challenging. I worked through these problems step by step by examining the data, reviewing the schema, and verifying the migrations and seed results.
 - **What I will learn next on my own:** I will continue learning advanced PostgreSQL queries, database performance optimization, indexing, and row-level security so I can build more secure and efficient multi-tenant applications.
+
+## Cloudflare CLI migration (2026-12-12)
+
+- The project now uses the Cloudflare CLI (`cf` 1.1.0) with Vite and `cloudflare.config.ts`; `wrangler.jsonc` and the `wrangler` dependency were removed.
+- Commands: `npm run dev` (`cf dev`), `npm test`, `npm run typecheck` (`cf workers types && tsc && tsc -p test`) and `npm run deploy` (`cf deploy`).
+- Preserved: Worker `learn-mcp-step-05`, compatibility date `2026-12-10`, D1 `AUTH_DB` (`learn-mcp-step-05-auth`), both URL vars, the `BETTER_AUTH_SECRET` and `DATABASE_URL` secret bindings, and the `0 14 * * *` cron. No Hyperdrive binding was added.
+- Verified: 301 tests passed (10 todo), typecheck passed, `cf build` passed, and both deployment dry-runs passed. Integration tests were not run: they need `TEST_DATABASE_URL` and a disposable test-owned database.
+- The earlier Wrangler command and the practice answer about Wrangler secrets are historical material, not the current workflow.
