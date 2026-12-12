@@ -1,0 +1,28 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "learn-mcp-step-06",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-12",
+	"d1_databases": [
+		{
+			"binding": "AUTH_DB",
+			// Step 06's own sign-in database. Create it with
+			// `npx cf d1 create learn-mcp-step-06-auth` and paste the
+			// returned `database_id` below. Never reuse an earlier step's
+			// database or ID. Until it exists, the value below is a
+			// placeholder, not a real ID.
+			"database_name": "learn-mcp-step-06-auth",
+			"database_id": "PASTE_STEP_06_D1_DATABASE_ID"
+		}
+	],
+	"vars": {
+		// Placeholders: replace both with this Worker's own URL after the first
+		// deploy (https://learn-mcp-step-06.<your-subdomain>.workers.dev). They
+		// must share one origin, and MCP_RESOURCE_URL must end in "/mcp".
+		"BETTER_AUTH_URL": "https://learn-mcp-step-06.<your-subdomain>.workers.dev",
+		"MCP_RESOURCE_URL": "https://learn-mcp-step-06.<your-subdomain>.workers.dev/mcp"
+	},
+	"triggers": {
+		"crons": ["0 14 * * *"]
+	}
+}
