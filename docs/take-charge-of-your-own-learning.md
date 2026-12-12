@@ -20,6 +20,7 @@ This page shows how to practise it in every step. It isn't extra reading: after 
 - [Before each step: set your own goal](#before-each-step-set-your-own-goal)
 - [During the step: make the AI teach you](#during-the-step-make-the-ai-teach-you)
 - [When you are stuck: find the answer yourself](#when-you-are-stuck-find-the-answer-yourself)
+- [When you need an expert and can't find one: interview AI](#when-you-need-an-expert-and-cant-find-one-interview-ai)
 - [After each step: reflect](#after-each-step-reflect)
 - [Signs you are drifting](#signs-you-are-drifting)
 
@@ -59,6 +60,19 @@ Being stuck is part of learning, not a sign you should stop. Work through these 
 2. **Ask Claude to explain it before it fixes it:** "Explain this failure in plain words and give me two possible causes. Don't fix it yet." Then decide together which cause to test first.
 3. **Go back to the source.** Reread the step's **Learn first** pages and its official docs links.
 4. **Take a break, then try again.** If you are still stuck after a real effort, [create an issue](https://github.com/panaversity/learn-mcp/issues): name the step, say what you tried, and never paste a key or a token. Explaining what you tried often shows you the answer before anyone replies.
+
+## When you need an expert and can't find one: interview AI
+
+Some questions need someone who knows a field as a professional (an accountant, a lawyer, an inventory manager): a distributor's stock rules, the tax on an invoice, a data protection law. Ask a real professional first. If you can't find one, don't stop: interview Claude as the domain expert. Frontier models already answer many professional questions about as well as most practitioners, and Anthropic's economists project that AI may become "plausibly beyond even the best human experts" in most cognitive work by the end of 2028 ([Understanding the acceleration in AI capabilities](https://www.anthropic.com/research/acceleration-in-ai-capabilities), Anthropic, December 2026). Read that as a projection, not a promise. Expert answers are getting cheap; checking them is the skill.
+
+1. **Interview it.** Ask about real-looking cases, one question at a time, and ask where each answer comes from.
+2. **Check each key claim against a primary source:** the law or regulation, the regulator's guidance, the professional standard, or the official documentation. Another AI's answer, a blog or a forum post doesn't count.
+3. **Write it down honestly** in your notes: "AI expert, verified against [source]".
+4. **Get a person to sign anything high-stakes.** Before anyone relies on it for money, a filing, health, safety or someone's rights, a qualified person checks it. In client work, that is often the client's own professional.
+
+```text
+Play an experienced professional in [the field] and let me interview you about [my question]. Answer one point at a time, and give the exact primary source for each (the law or regulation and its section, the regulator's guidance, the professional standard, or the official documentation). Say plainly when something is your judgment rather than a source, or differs by country. Don't change any files.
+```
 
 ## After each step: reflect
 
