@@ -9,7 +9,7 @@
     "noEmit": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "types": ["./worker-configuration.d.ts", "node"]
+    "types": ["node"]
   },
-  "include": ["src/**/*.ts", "vitest.config.ts"]
+  "include": ["src/**/*.ts", "vitest.config.ts", "cloudflare.config.ts", ".cloudflare/types"]
 }
