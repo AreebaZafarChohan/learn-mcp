@@ -41,6 +41,13 @@ independently re-run.
   (user-supplied evidence). Earlier wording said testing covered only
   `list_notes` on empty accounts.] Real-client denial and cross-tenant tests
   remain unverified.
+- **Cloudflare CLI migration (2026-12-12):** the project now uses `cf` 1.1.0
+  with Vite and `cloudflare.config.ts`; the Worker keeps its D1, KV, vars,
+  secret binding and `0 14 * * *` cron. `npm run dev` is `cf dev`,
+  `npm run typecheck` is `cf workers types && tsc && tsc -p test`, and
+  `npm run deploy` is `cf deploy`. Re-run after migration: **285/285** tests
+  passed, typecheck passed, `cf build` passed, and both deployment dry-runs
+  passed. Wrangler commands in the dated sections below are historical.
 
 ## Status of this build (dated snapshot; see Current status above)
 
