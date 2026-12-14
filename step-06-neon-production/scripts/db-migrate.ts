@@ -3,8 +3,9 @@
  *
  * Run it with `npm run db:migrate` from this step's folder. It reads the
  * connection string from `DATABASE_URL` (the process environment), and for
- * local runs falls back to the git-ignored `.dev.vars` file that Wrangler also
- * uses. The value is never printed.
+ * local runs falls back to the git-ignored `.dev.vars` file, which the script
+ * loads itself (the `cf` CLI reads `.env`, not `.dev.vars`, for `cf dev`). The
+ * value is never printed.
  *
  * This is deliberately a small, local script rather than a migration
  * framework: `src/migrations.ts` holds the rules, and this file only does the

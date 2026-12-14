@@ -136,7 +136,7 @@ function requireSecret(secret: string | undefined): string {
     throw new AuthConfigError(
       "BETTER_AUTH_SECRET is not set. Generate one with `npx auth secret` " +
         "(or `openssl rand -base64 32`) and add it with " +
-        "`wrangler secret put BETTER_AUTH_SECRET`.",
+        "`cf workers secrets update BETTER_AUTH_SECRET`.",
     );
   }
 

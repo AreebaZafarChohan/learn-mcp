@@ -291,7 +291,7 @@ Confirmed again on 2026-12-14, after migration 0007 and the tenant-id checks:
   run against all-empty or exact-copy tables.
 - The tenant-id checks in the data matrix are confirmed by the `neondb_test` run recorded in section 11.
 - `stockroom_connector` has been deleted from the `step-06` branch, so the bypass risk it represented no longer applies there.
-- Production restore readiness was not verified: no Neon API key or CLI is available in this environment, so no restore point could be selected or confirmed.
+- PITR availability on the production branch is verified (Neon Console, 2026-12-14): a 6-hour history window applies to all branches, and Backup & Restore offers a timestamp-based restore; selecting a valid timestamp enables the Restore button. A successful restore is not verified: none was performed, no manual snapshot is listed and no backup schedule is set.
 
 ## Production preflight and Prompt 6 status (2026-12-13)
 
@@ -358,10 +358,13 @@ A fresh read-only preflight ran against the production branch with
   set were not inspected, so this is consistent with the Step 06 auth guard
   responding at that hostname, but does not establish the deployed build's
   identity or commit.
-- **Recovery:** Neon's documented instant restore (PITR) and branch restore
-  exist, but no Neon API key or CLI is available here, so no restore point
-  could be selected, created or verified. A restore also overwrites the whole
-  branch, not one database. This gate is still open.
+- **Recovery:** PITR is available (verified in the Neon Console on 2026-12-14):
+  the project's history window is 6 hours and applies to all branches, and
+  Backup & Restore offers a timestamp-based restore for the `step-06` branch;
+  selecting a valid timestamp enables the Restore button. Availability is
+  verified, but a successful restore is not: none was performed, no manual
+  snapshot is listed, no backup schedule is set, and Preview Data was not used.
+  A restore also overwrites the whole branch, not one database.
 - **Migration credential:** a mutation-capable production credential was used
   to apply migrations 0006 and 0007 and to seed 311 rows, so this gate is
   closed; the read-only URL remains enough for inspection only.
@@ -369,7 +372,7 @@ A fresh read-only preflight ran against the production branch with
 **Result at the 2026-12-13 preflight: migration 0006 had not been applied to
 the production branch**, and had run only inside rolled-back test transactions
 against `neondb_test`. 0007 was written after that preflight. The preflight
-gates were three: the `stockroom_connector` bypass risk, a verified restore
+gates were three: the `stockroom_connector` bypass risk, an unverified restore
 point, and a mutation-capable production credential.
 
 **Status update (2026-12-14).** Migrations 0006 and 0007 are now applied to the
@@ -377,9 +380,9 @@ production branch and verified in `public.schema_migrations` (versions
 0001-0007, no gaps). `stockroom_connector` was deleted from the `step-06` branch
 by the project owner, closing that gate, and a mutation-capable production
 credential was used to apply the migrations and seed 311 rows, closing that one
-too. The only gate still open is a verified restore point. Prompt 6's
-deliverable - the RLS implementation and its tests - passes locally (section
-11) and is now applied in production.
+too. The only gate still open is a tested restore (PITR is available).
+Prompt 6's deliverable - the RLS implementation and its tests - passes locally
+(section 11) and is now applied in production.
 
 Resolving `stockroom_connector` needs a role change: `neondb_owner` is not a
 superuser and has no ADMIN OPTION on `neon_superuser` or on
@@ -467,7 +470,9 @@ have no owner field. There are no publications and no subscriptions.
 **Retirement prerequisites (not executed).**
 
 - Confirm external consumers with the project owner before any deletion.
-- Establish a verified restore point within the plan's history window.
+- A tested restore remains outstanding: it was not verified before the role
+  was deleted. PITR availability is verified (a 6-hour window), but no restore
+  has been performed.
 - Prefer control-plane role deletion over SQL `DROP ROLE`. SQL role
   administration depends on Postgres privileges: `neondb_owner` has
   CREATEROLE but no ADMIN OPTION on the role, and changing BYPASSRLS needs a
@@ -487,7 +492,8 @@ protected-role semantics. It would also contain production-equivalent role
 passwords.
 
 The connector-role blocker closed on 2026-12-14 when the role was deleted. Of
-the original three gates, only the unverified restore point remains open.
+the original three gates, only a tested restore remains: PITR is available,
+but no restore has been performed.
 
 ### Tests run on 2026-12-13
 
@@ -760,9 +766,9 @@ and `src/db-config.ts` / `src/db.ts`.
   non-bypassing, non-superuser live role, but it does not prove it: the deployed
   build's identity and the exact live role attributes remain unverified, and
   nothing here proves the role is named `stockroom_app`.
-- **Evidence still missing:** `claude.png` and `chatgpt.png` are not saved in
-  this folder, no Workers Logs export was captured, no restore point was
-  verified, and no second-organization live test was performed.
+- **Evidence still missing:** no Workers Logs export was captured and no
+  second-organization live test was performed. No restore was performed or
+  tested; PITR availability (a 6-hour window) is verified.
 
 ### D. What is still unverified
 
@@ -772,7 +778,8 @@ and `src/db-config.ts` / `src/db.ts`.
    that role's live attributes; both remain unverified.
 3. The deployed build's identity: that the live version matches this working
    tree.
-4. A Neon restore point or PITR window.
+4. A tested restore: the 6-hour PITR window is verified, but no restore has
+   been performed, and there is no manual snapshot or backup schedule.
 5. Whether the deployed Worker emits Workers Logs.
 
 **Prompt 7 is complete for both clients**, with the gaps above recorded rather

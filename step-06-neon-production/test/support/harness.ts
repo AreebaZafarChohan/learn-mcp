@@ -49,7 +49,7 @@ export async function createTestAuth(
 /**
  * Bindings for driving the Worker's own `fetch` export.
  *
- * `wrangler types` writes the configured vars as literal string types, so
+ * `cf workers types` writes the configured vars as literal string types, so
  * pointing the Worker at the test origin needs one assertion. The runtime shape
  * is exactly what the Worker reads.
  */
