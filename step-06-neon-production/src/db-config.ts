@@ -1,16 +1,24 @@
 /**
- * The one place that reads the business database's connection string.
+ * The one place that reads the business database's connection strings.
  *
- * The value is a secret: it never appears in `wrangler.jsonc`, source code or
- * a test fixture. Locally it lives in the git-ignored `.dev.vars` file;
- * deployed, it is a Wrangler secret. Errors here say what is wrong and how to
- * fix it, but never echo the value.
+ * The Worker gets its connection only from the HYPERDRIVE binding: deployed,
+ * Hyperdrive pools the connections to Neon; locally, cf supplies the dev
+ * connection string through the same binding. The owner-role connection
+ * string is separate and is read only by the migration and seed scripts,
+ * which run outside the Worker.
+ *
+ * Every value here is a secret: it never appears in cloudflare.config.ts,
+ * source code or a test fixture. Errors say what is wrong and how to fix it,
+ * but never echo the value.
  */
 
-/** The binding this module reads. Optional so a missing value is a clear
+/** The verified Step 06 Hyperdrive configuration. Not a credential. */
+export const HYPERDRIVE_ID = "88f338651b8d47729adaee2924fb925a";
+
+/** The binding the Worker reads. Optional so a missing value is a clear
  *  runtime error rather than a crash while the module loads. */
 export type DatabaseBindings = {
-  DATABASE_URL?: string;
+  HYPERDRIVE?: Hyperdrive;
 };
 
 /** A configuration problem the operator fixes, not a request error. */
@@ -21,33 +29,81 @@ export class DatabaseConfigError extends Error {
   }
 }
 
-/** Returns the connection string, or explains how to set it. */
-export function readDatabaseUrl(bindings: DatabaseBindings): string {
-  const value = bindings.DATABASE_URL?.trim();
-  if (value === undefined || value === "") {
-    throw new DatabaseConfigError(
-      "DATABASE_URL is not set. Add your Neon connection string to the " +
-        "git-ignored .dev.vars for local runs, and set it for deployment with " +
-        "`wrangler secret put DATABASE_URL`.",
-    );
-  }
+/**
+ * The `dev` options for the Hyperdrive binding.
+ *
+ * A local run needs a real connection string, and it must never be written
+ * into the tracked config. `cf dev` reads it from the environment (the shell
+ * or a git-ignored `.env` file) and this spreads it into the binding; with no
+ * value, the binding simply has no dev override.
+ */
+export function hyperdriveDevOptions(
+  localConnectionString: string | undefined,
+): { dev?: { connectionString: string } } {
+  const value = localConnectionString?.trim();
+  return value === undefined || value === ""
+    ? {}
+    : { dev: { connectionString: value } };
+}
 
+/** Checks that a value is a PostgreSQL URL without echoing it. */
+function assertPostgresUrl(value: string, source: string): string {
   let parsed: URL;
   try {
     parsed = new URL(value);
   } catch {
     throw new DatabaseConfigError(
-      "DATABASE_URL is not a valid PostgreSQL connection string. Copy the " +
+      `${source} is not a valid PostgreSQL connection string. Copy the ` +
         "connection string again from the Neon console's Connect dialog.",
     );
   }
 
   if (parsed.protocol !== "postgres:" && parsed.protocol !== "postgresql:") {
     throw new DatabaseConfigError(
-      "DATABASE_URL must start with postgres:// or postgresql://. Copy the " +
+      `${source} must start with postgres:// or postgresql://. Copy the ` +
         "connection string again from the Neon console's Connect dialog.",
     );
   }
 
   return value;
+}
+
+/**
+ * The Worker's connection string, from the Hyperdrive binding only.
+ *
+ * There is deliberately no fallback to DATABASE_URL: a deployed Worker must
+ * not be able to bypass Hyperdrive, and its pooling, by finding an
+ * owner-role connection string in its environment.
+ */
+export function readDatabaseUrl(bindings: DatabaseBindings): string {
+  const value = bindings.HYPERDRIVE?.connectionString?.trim();
+  if (value === undefined || value === "") {
+    throw new DatabaseConfigError(
+      "The HYPERDRIVE binding is not configured. Deploy with the Hyperdrive " +
+        "binding, or for local development set " +
+        "CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE before " +
+        "running cf dev.",
+    );
+  }
+
+  return assertPostgresUrl(value, "HYPERDRIVE.connectionString");
+}
+
+/**
+ * The owner-role connection string for `db:migrate` and `db:seed` only.
+ *
+ * Those scripts run in Node, not in the Worker, and need rights the
+ * connector role does not have. The value comes from DATABASE_URL in the
+ * environment or the git-ignored `.dev.vars`; it is never a Worker binding.
+ */
+export function readOwnerDatabaseUrl(value: string | undefined): string {
+  const trimmed = value?.trim();
+  if (trimmed === undefined || trimmed === "") {
+    throw new DatabaseConfigError(
+      "DATABASE_URL is not set. Add the owner role's Neon connection string " +
+        "to the git-ignored .dev.vars for local runs.",
+    );
+  }
+
+  return assertPostgresUrl(trimmed, "DATABASE_URL");
 }

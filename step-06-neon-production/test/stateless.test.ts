@@ -116,26 +116,48 @@ function structuredOf(result: ToolResult): Record<string, unknown> {
 }
 
 describe("learn-mcp-step-06 MCP server", () => {
-  it("advertises the member list and the three read-only sales tools", async () => {
+  it("advertises the member list, the read-only sales tools and create_order", async () => {
     const { tools } = await mcpClient().listTools();
     const byName = new Map(tools.map((tool) => [tool.name, tool]));
 
     expect([...byName.keys()].sort()).toEqual([
       "answer_business_question",
       "compare_designs",
+      "create_order",
       "describe_schema",
+      "get_sales_summary",
       "list_company_members",
+      "list_orders",
     ]);
 
     for (const tool of tools) {
       expect(tool.description?.length ?? 0).toBeGreaterThan(0);
       expect(tool.title?.length ?? 0).toBeGreaterThan(0);
       expect(tool.outputSchema).toBeDefined();
+
+      // create_order is the one write tool; it is checked on its own below.
+      if (tool.name === "create_order") continue;
+
       expect(tool.annotations).toMatchObject({
         readOnlyHint: true,
         destructiveHint: false,
       });
     }
+
+    const createOrder = byName.get("create_order");
+    expect(createOrder?.annotations).toMatchObject({
+      readOnlyHint: false,
+      destructiveHint: false,
+      idempotentHint: false,
+    });
+    expect(Object.keys(createOrder?.inputSchema.properties ?? {}).sort()).toEqual([
+      "customerId",
+      "lines",
+      "orderDate",
+    ]);
+    expect(
+      [...(createOrder?.inputSchema.required ?? [])].sort(),
+    ).toEqual(["customerId", "lines"]);
 
     const members = byName.get("list_company_members");
     expect(members?.title).toBe("List company members");

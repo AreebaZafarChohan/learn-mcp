@@ -18,6 +18,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { readOwnerDatabaseUrl } from "../src/db-config.ts";
 import { createDatabaseClient } from "../src/db.ts";
 import {
   runMigrations,
@@ -48,19 +49,18 @@ async function readMigrationFiles(): Promise<MigrationFile[]> {
 async function main(): Promise<void> {
   await loadDevVars();
 
-  const databaseUrl = process.env.DATABASE_URL;
-  if (databaseUrl === undefined || databaseUrl.trim() === "") {
-    console.error(
-      "DATABASE_URL is not set. For local runs add your Neon connection " +
-        "string to step-06-neon-production/.dev.vars; for deployment " +
-        "use `wrangler secret put DATABASE_URL`. Nothing was changed.",
-    );
+  let databaseUrl: string;
+  try {
+    databaseUrl = readOwnerDatabaseUrl(process.env.DATABASE_URL);
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    console.error(`${reason} Nothing was changed.`);
     process.exitCode = 1;
     return;
   }
 
   const files = await readMigrationFiles();
-  const client = createDatabaseClient({ DATABASE_URL: databaseUrl });
+  const client = createDatabaseClient(databaseUrl);
 
   try {
     await client.connect();

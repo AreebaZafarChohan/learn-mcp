@@ -1,5 +1,6 @@
 import type { Client } from "pg";
 import { describe, expect, it } from "vitest";
+import { CONNECTED_ROLE_RLS_SQL } from "../src/connector-role";
 import { buildSchemaTables, SCHEMA_TABLES } from "../src/schema-catalog";
 import {
   databaseFailureMessage,
@@ -63,6 +64,11 @@ function fakeClient(events: string[], failOn?: string): Client {
       events.push(text);
       if (failOn !== undefined && text === failOn) {
         throw Object.assign(new Error("simulated failure"), { code: "25006" });
+      }
+      if (text === CONNECTED_ROLE_RLS_SQL) {
+        return {
+          rows: [{ rolname: "stockroom_app", rolbypassrls: false, rolsuper: false }],
+        };
       }
       return { rows: [] };
     },
@@ -131,7 +137,11 @@ describe("the request-scoped database client", () => {
     const events: string[] = [];
 
     const value = await withBusinessDatabase(
-      { DATABASE_URL: "postgres://example/test" },
+      {
+        HYPERDRIVE: {
+          connectionString: "postgres://example/test",
+        } as Hyperdrive,
+      },
       async (queryable) => {
         await queryable.query("SELECT 1");
         return "value";
@@ -139,7 +149,9 @@ describe("the request-scoped database client", () => {
       (bindings) => {
         // The factory is never given a real connection string in tests; the
         // fake ignores it and records the lifecycle instead.
-        expect(bindings.DATABASE_URL).toBe("postgres://example/test");
+        expect(bindings.HYPERDRIVE?.connectionString).toBe(
+          "postgres://example/test",
+        );
         return fakeClient(events);
       },
     );

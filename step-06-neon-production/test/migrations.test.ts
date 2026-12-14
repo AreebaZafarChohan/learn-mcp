@@ -8,7 +8,13 @@
  */
 
 import { describe, expect, it } from "vitest";
-import { DatabaseConfigError, readDatabaseUrl } from "../src/db-config";
+import {
+  DatabaseConfigError,
+  hyperdriveDevOptions,
+  readDatabaseUrl,
+  readOwnerDatabaseUrl,
+  type DatabaseBindings,
+} from "../src/db-config";
 import {
   MIGRATION_HISTORY_SQL,
   MigrationError,
@@ -188,15 +194,42 @@ describe("runMigrations", () => {
   });
 });
 
+function hyperdriveBinding(connectionString: string): DatabaseBindings {
+  return { HYPERDRIVE: { connectionString } as Hyperdrive };
+}
+
 describe("readDatabaseUrl", () => {
-  it("refuses a missing value and explains how to set it", () => {
+  it("refuses a missing binding and explains how to set it", () => {
     expect(() => readDatabaseUrl({})).toThrow(DatabaseConfigError);
-    expect(() => readDatabaseUrl({})).toThrow(/DATABASE_URL is not set/);
+    expect(() => readDatabaseUrl({})).toThrow(
+      /HYPERDRIVE binding is not configured/,
+    );
   });
 
-  it("refuses a blank value", () => {
-    expect(() => readDatabaseUrl({ DATABASE_URL: "   " })).toThrow(
+  it("refuses a blank connection string", () => {
+    expect(() => readDatabaseUrl(hyperdriveBinding("   "))).toThrow(
       DatabaseConfigError,
+    );
+  });
+
+  it("does not fall back to DATABASE_URL", () => {
+    const legacy = {
+      DATABASE_URL: "postgres://owner:placeholder@example.com/db",
+    } as unknown as DatabaseBindings;
+
+    expect(() => readDatabaseUrl(legacy)).toThrow(DatabaseConfigError);
+  });
+
+  it("prefers Hyperdrive when a legacy DATABASE_URL is also present", () => {
+    const both = {
+      HYPERDRIVE: {
+        connectionString: "postgres://connector:placeholder@example.com/db",
+      } as Hyperdrive,
+      DATABASE_URL: "postgres://owner:placeholder@example.com/db",
+    } as unknown as DatabaseBindings;
+
+    expect(readDatabaseUrl(both)).toBe(
+      "postgres://connector:placeholder@example.com/db",
     );
   });
 
@@ -205,7 +238,7 @@ describe("readDatabaseUrl", () => {
     let message = "";
 
     try {
-      readDatabaseUrl({ DATABASE_URL: value });
+      readDatabaseUrl(hyperdriveBinding(value));
     } catch (error) {
       message = error instanceof Error ? error.message : String(error);
     }
@@ -217,9 +250,44 @@ describe("readDatabaseUrl", () => {
 
   it("returns a PostgreSQL URL trimmed, unchanged otherwise", () => {
     expect(
-      readDatabaseUrl({
-        DATABASE_URL: "  postgresql://user:placeholder@example.com/db  ",
-      }),
+      readDatabaseUrl(
+        hyperdriveBinding("  postgresql://user:placeholder@example.com/db  "),
+      ),
     ).toBe("postgresql://user:placeholder@example.com/db");
+  });
+});
+
+describe("readOwnerDatabaseUrl", () => {
+  it("refuses a missing or blank value", () => {
+    expect(() => readOwnerDatabaseUrl(undefined)).toThrow(DatabaseConfigError);
+    expect(() => readOwnerDatabaseUrl("   ")).toThrow(DatabaseConfigError);
+  });
+
+  it("accepts the owner role's PostgreSQL URL for the scripts", () => {
+    expect(
+      readOwnerDatabaseUrl(" postgres://owner:placeholder@example.com/db "),
+    ).toBe("postgres://owner:placeholder@example.com/db");
+  });
+
+  it("refuses a non-PostgreSQL URL", () => {
+    expect(() =>
+      readOwnerDatabaseUrl("mysql://user:placeholder@example.com/db"),
+    ).toThrow(DatabaseConfigError);
+  });
+});
+
+describe("hyperdriveDevOptions", () => {
+  it("supplies the local connection string when one is set", () => {
+    expect(hyperdriveDevOptions("postgres://local:placeholder@example.com/db"))
+      .toEqual({
+        dev: {
+          connectionString: "postgres://local:placeholder@example.com/db",
+        },
+      });
+  });
+
+  it("adds no dev override when the local string is missing or blank", () => {
+    expect(hyperdriveDevOptions(undefined)).toEqual({});
+    expect(hyperdriveDevOptions("   ")).toEqual({});
   });
 });

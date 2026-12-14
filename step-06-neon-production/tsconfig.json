@@ -10,13 +10,15 @@
     "allowImportingTsExtensions": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "types": ["./worker-configuration.d.ts", "node"]
+    "types": ["node"]
   },
   "include": [
     "src/**/*.ts",
     "scripts/**/*.ts",
     "test-integration/**/*.ts",
     "vitest.config.ts",
-    "vitest.integration.config.ts"
+    "vitest.integration.config.ts",
+    "cloudflare.config.ts",
+    ".cloudflare/types"
   ]
 }

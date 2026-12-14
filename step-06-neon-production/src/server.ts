@@ -5,13 +5,30 @@ import {
   type McpRequestContext,
 } from "@modelcontextprotocol/server";
 import { z } from "zod";
-import { canManageMembers, tenantFromAuthInfo } from "./identity";
+import { canManageMembers, tenantFromAuthInfo, type TenantContext } from "./identity";
+import {
+  createOrder,
+  createOrderInputSchema,
+  createOrderOutputSchema,
+  listOrders,
+  listOrdersInputSchema,
+  listOrdersOutputSchema,
+  renderCreatedOrderText,
+  renderOrdersText,
+} from "./orders-tools";
+import {
+  getSalesSummary,
+  renderSummaryText,
+  salesSummaryInputSchema,
+  salesSummaryOutputSchema,
+} from "./sales-summary";
+import { ToolInputError } from "./tool-inputs";
 import {
   databaseFailureMessage,
   failureForLog,
-  withBusinessDatabase,
   type Queryable,
 } from "./sales-db";
+import { forTenant } from "./tenant-db";
 import { BUSINESS_QUESTION_IDS } from "./sales-questions";
 import {
   answerBusinessQuestion,
@@ -52,27 +69,39 @@ function toolError(text: string): CallToolResult {
 }
 
 /**
- * Runs one read-only tool against the business database.
+ * Runs one business-data tool through `forTenant`.
  *
- * The database is opened, used inside a read-only transaction and closed by
- * `withBusinessDatabase`; this wrapper only turns a failure into a safe message.
- * The error object is never returned: `failureForLog` reduces it to a class name
- * and SQLSTATE, and `databaseFailureMessage` maps that code to text that names
- * no statement, parameter, host or secret.
+ * `forTenant` opens the Hyperdrive client, starts one transaction, sets the
+ * company from the verified tenant context and commits (or rolls back). This
+ * wrapper only turns a failure into a safe message. The error object is never
+ * returned: `failureForLog` reduces it to a class name and SQLSTATE, and
+ * `databaseFailureMessage` maps that code to text that names no statement,
+ * parameter, host or secret.
  */
-type BusinessRead<T> =
+type BusinessOutcome<T> =
   | { ok: true; value: T }
   | { ok: false; message: string };
 
-async function readBusinessData<T>(
+async function runBusinessTool<T>(
+  tenant: TenantContext,
   toolName: string,
+  readOnly: boolean,
   run: (queryable: Queryable) => Promise<T>,
-): Promise<BusinessRead<T>> {
+): Promise<BusinessOutcome<T>> {
   try {
-    return { ok: true, value: await withBusinessDatabase(env, run) };
+    return {
+      ok: true,
+      value: await forTenant(tenant, run, { readOnly }),
+    };
   } catch (error) {
+    // A bad filter, cursor or order is the caller's to fix; it is not a
+    // database failure, so it is returned as-is and not logged as one.
+    if (error instanceof ToolInputError) {
+      return { ok: false, message: error.message };
+    }
+
     console.error(
-      `${toolName} could not read the business database`,
+      `${toolName} could not ${readOnly ? "read" : "write"} the business database`,
       failureForLog(error),
     );
     return { ok: false, message: databaseFailureMessage(error) };
@@ -249,7 +278,7 @@ export function createServer(ctx: McpRequestContext): McpServer {
       },
     },
     async () => {
-      const read = await readBusinessData("describe_schema", describeSchema);
+      const read = await runBusinessTool(tenant, "describe_schema", true, describeSchema);
       if (!read.ok) return toolError(read.message);
 
       return {
@@ -281,7 +310,7 @@ export function createServer(ctx: McpRequestContext): McpServer {
       },
     },
     async ({ question }) => {
-      const read = await readBusinessData("answer_business_question", (db) =>
+      const read = await runBusinessTool(tenant, "answer_business_question", true, (db) =>
         answerBusinessQuestion(db, tenant.orgId, question),
       );
       if (!read.ok) return toolError(read.message);
@@ -315,13 +344,116 @@ export function createServer(ctx: McpRequestContext): McpServer {
       },
     },
     async ({ question }) => {
-      const read = await readBusinessData("compare_designs", (db) =>
+      const read = await runBusinessTool(tenant, "compare_designs", true, (db) =>
         compareDesigns(db, tenant.orgId, question),
       );
       if (!read.ok) return toolError(read.message);
 
       return {
         content: [{ type: "text", text: renderCompareText(read.value) }],
+        structuredContent: read.value,
+      };
+    },
+  );
+
+  server.registerTool(
+    "list_orders",
+    {
+      title: "List orders",
+      description:
+        "List this company's orders, newest first, one bounded page at a " +
+        "time. Filter by an order-date range (from/to, YYYY-MM-DD), an exact " +
+        "customer name or email, or a product name or ID (orders containing " +
+        "it). Each order returns its customer, line count, units and total. " +
+        "Pass nextCursor back as cursor to read the next page; there is no " +
+        "other way to go past the page limit. The company comes from the " +
+        "signed-in connection, so no company or user ID is accepted.",
+      inputSchema: listOrdersInputSchema,
+      outputSchema: listOrdersOutputSchema,
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+      },
+    },
+    async (input) => {
+      const read = await runBusinessTool(tenant, "list_orders", true, (db) =>
+        listOrders(db, tenant.orgId, input),
+      );
+      if (!read.ok) return toolError(read.message);
+
+      return {
+        content: [{ type: "text", text: renderOrdersText(read.value) }],
+        structuredContent: read.value,
+      };
+    },
+  );
+
+  server.registerTool(
+    "create_order",
+    {
+      title: "Create an order",
+      description:
+        "Create one order for this company: a customer, and 1 to 50 lines of " +
+        "a product and a whole quantity (1 to 1000 each). The order and all " +
+        "of its lines are saved in one transaction, so either everything is " +
+        "saved or nothing is. Each product appears once per order: put its " +
+        "total quantity on that line. The unit price is copied from the " +
+        "product's current catalog price by the server; a caller cannot send a " +
+        "price, a total, or a company or user ID. The company comes from the " +
+        "signed-in connection, and the customer and every product must belong " +
+        "to it. Returns the new order ID, the saved lines and the total.",
+      inputSchema: createOrderInputSchema,
+      outputSchema: createOrderOutputSchema,
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: false,
+        // Each call creates a new order. There is no idempotency key, so a
+        // retried call creates a second order; the annotation says so.
+        idempotentHint: false,
+      },
+    },
+    async (input) => {
+      const write = await runBusinessTool(tenant, "create_order", false, (db) =>
+        createOrder(db, tenant.orgId, input),
+      );
+      if (!write.ok) return toolError(write.message);
+
+      return {
+        content: [
+          { type: "text", text: renderCreatedOrderText(write.value) },
+        ],
+        structuredContent: write.value,
+      };
+    },
+  );
+
+  server.registerTool(
+    "get_sales_summary",
+    {
+      title: "Summarize sales",
+      description:
+        "Summarize this company's sales by month, product or customer, with " +
+        "an optional order-date range (from/to, YYYY-MM-DD). Each group " +
+        "returns its revenue from the price recorded on each order line at " +
+        "the time of sale, plus units or order counts where they apply. " +
+        "Results are ranked and bounded, never whole tables, and the company " +
+        "comes from the signed-in connection: no company ID, SQL, table or " +
+        "column name is accepted.",
+      inputSchema: salesSummaryInputSchema,
+      outputSchema: salesSummaryOutputSchema,
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+      },
+    },
+    async (input) => {
+      const read = await runBusinessTool(tenant, "get_sales_summary", true, (db) =>
+        getSalesSummary(db, tenant.orgId, input),
+      );
+      if (!read.ok) return toolError(read.message);
+
+      return {
+        content: [{ type: "text", text: renderSummaryText(read.value) }],
         structuredContent: read.value,
       };
     },

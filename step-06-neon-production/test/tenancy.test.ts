@@ -212,8 +212,11 @@ describe("identity from the connection", () => {
       expect(tools.map((tool) => tool.name).sort()).toEqual([
         "answer_business_question",
         "compare_designs",
+        "create_order",
         "describe_schema",
+        "get_sales_summary",
         "list_company_members",
+        "list_orders",
       ]);
 
       const members = await client.callTool({

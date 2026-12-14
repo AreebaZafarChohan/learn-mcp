@@ -4,7 +4,7 @@
  * Run it with `npm run db:seed -- <organization-id>` from this step's folder.
  * Find your organization id in the sign-in database first, for example:
  *
- *   npx wrangler d1 execute learn-mcp-step-06-auth --remote \
+ *   npx cf d1 query <your-d1-database-id> \
  *     --command "SELECT id, name FROM organization"
  *
  * The migrations load the sample data under the `demo-company` org id, which
@@ -18,6 +18,16 @@
  * DATABASE_URL, falling back to the git-ignored `.dev.vars`. It is never
  * printed.
  *
+ * TENANT CONTEXT: migration 0006 turns on row-level security. Every business
+ * query below therefore sets the company for the transaction with
+ * set_config('app.tenant_id', $1, true) first (the `true` makes it local to
+ * the transaction). A statement never spans two companies: reading the demo
+ * rows and copying them into the target are separate phases, each under its
+ * own company, and the fingerprint comparison reads each company separately
+ * and compares the rows in JavaScript. On Neon the owner role also has
+ * BYPASSRLS, so this is defence in depth, but the script must still be correct
+ * for an owner without it.
+ *
  * The whole copy is one transaction and refuses to touch a company that is not
  * empty: an existing complete copy is reported and left alone, and anything
  * partial or different aborts before a single write. A failure rolls back.
@@ -27,10 +37,23 @@
  */
 
 import type { Client } from "pg";
+import { readOwnerDatabaseUrl } from "../src/db-config.ts";
 import { createDatabaseClient } from "../src/db.ts";
+import { TENANT_SETTING_SQL } from "../src/sales-db.ts";
 import { loadDevVars } from "./dev-vars.ts";
 
 const DEMO_ORG_ID = "demo-company";
+
+/**
+ * Sets the company for the rest of this transaction.
+ *
+ * Every query against a business table must run after this call for the
+ * company it reads or writes. It can be called again to switch company
+ * inside the same transaction; the setting ends with the transaction.
+ */
+async function setTenant(client: Client, orgId: string): Promise<void> {
+  await client.query(TENANT_SETTING_SQL, [orgId]);
+}
 
 /** Tables in the order they must be copied, parents before children. */
 const TABLE_NAMES = [
@@ -57,55 +80,37 @@ const EXPECTED: Record<TableName, number> = {
 };
 
 /**
- * One INSERT per table. The table names come from the fixed list above, never
- * from input; the two company ids are parameters.
+ * The columns copied from the demo company, per table. They are fixed text,
+ * never input; org_id is added by the insert.
  */
-const INSERT_SQL: Record<TableName, string> = {
-  "staging.flat_sales": `
-    INSERT INTO staging.flat_sales (
-      org_id, order_id, order_date, customer_name, customer_email,
-      customer_city, product_name, category, quantity, unit_price
-    )
-    SELECT
-      $1, order_id, order_date, customer_name, customer_email,
-      customer_city, product_name, category, quantity, unit_price
-    FROM staging.flat_sales
-    WHERE org_id = $2`,
-  "staging.flat_sales_1nf": `
-    INSERT INTO staging.flat_sales_1nf (
-      org_id, order_id, order_date, customer_name, customer_email,
-      customer_city, product_name, category, quantity, unit_price
-    )
-    SELECT
-      $1, order_id, order_date, customer_name, customer_email,
-      customer_city, product_name, category, quantity, unit_price
-    FROM staging.flat_sales_1nf
-    WHERE org_id = $2`,
-  categories: `
-    INSERT INTO categories (org_id, category_id, name)
-    SELECT $1, category_id, name
-    FROM categories
-    WHERE org_id = $2`,
-  customers: `
-    INSERT INTO customers (org_id, customer_id, name, email, city)
-    SELECT $1, customer_id, name, email, city
-    FROM customers
-    WHERE org_id = $2`,
-  products: `
-    INSERT INTO products (org_id, product_id, name, category_id, price)
-    SELECT $1, product_id, name, category_id, price
-    FROM products
-    WHERE org_id = $2`,
-  orders: `
-    INSERT INTO orders (org_id, order_id, order_date, customer_id)
-    SELECT $1, order_id, order_date, customer_id
-    FROM orders
-    WHERE org_id = $2`,
-  order_items: `
-    INSERT INTO order_items (org_id, order_id, product_id, quantity, unit_price)
-    SELECT $1, order_id, product_id, quantity, unit_price
-    FROM order_items
-    WHERE org_id = $2`,
+const COPY_COLUMNS: Record<TableName, string[]> = {
+  "staging.flat_sales": [
+    "order_id",
+    "order_date",
+    "customer_name",
+    "customer_email",
+    "customer_city",
+    "product_name",
+    "category",
+    "quantity",
+    "unit_price",
+  ],
+  "staging.flat_sales_1nf": [
+    "order_id",
+    "order_date",
+    "customer_name",
+    "customer_email",
+    "customer_city",
+    "product_name",
+    "category",
+    "quantity",
+    "unit_price",
+  ],
+  categories: ["category_id", "name"],
+  customers: ["customer_id", "name", "email", "city"],
+  products: ["product_id", "name", "category_id", "price"],
+  orders: ["order_id", "order_date", "customer_id"],
+  order_items: ["order_id", "product_id", "quantity", "unit_price"],
 };
 
 /** A refusal that says what is wrong without writing anything. */
@@ -116,12 +121,13 @@ class SeedError extends Error {
   }
 }
 
-/** Counts one table's rows for one company. */
+/** Counts one table's rows for one company, under that company's context. */
 async function countRows(
   client: Client,
   table: TableName,
   orgId: string,
 ): Promise<number> {
+  await setTenant(client, orgId);
   const result = await client.query<{ count: number }>(
     `SELECT count(*)::int AS count FROM ${table} WHERE org_id = $1`,
     [orgId],
@@ -166,6 +172,29 @@ const FINGERPRINT_COLUMNS: Record<TableName, string> = {
 };
 
 /**
+ * One company's rows in a table, as sorted strings.
+ *
+ * It sets the tenant first, so the query only ever runs for one company. The
+ * two companies are read in separate calls and compared in JavaScript: one
+ * statement can only see one company once row-level security is on.
+ */
+async function fingerprintRows(
+  client: Client,
+  table: TableName,
+  orgId: string,
+): Promise<string[]> {
+  await setTenant(client, orgId);
+  const result = await client.query<{ row: string }>(
+    `SELECT concat_ws('|', ${FINGERPRINT_COLUMNS[table]}) AS row
+     FROM ${table}
+     WHERE org_id = $1
+     ORDER BY 1`,
+    [orgId],
+  );
+  return result.rows.map((row) => row.row);
+}
+
+/**
  * True when the target's rows in one table are exactly the demo company's
  * rows: nothing missing and nothing extra.
  *
@@ -179,19 +208,45 @@ async function isSameAsDemo(
   table: TableName,
   orgId: string,
 ): Promise<boolean> {
-  const columns = FINGERPRINT_COLUMNS[table];
-  const result = await client.query<{ difference: number }>(
-    `SELECT count(*)::int AS difference
-     FROM (
-       (SELECT ${columns} FROM ${table} WHERE org_id = $1
-        EXCEPT SELECT ${columns} FROM ${table} WHERE org_id = $2)
-       UNION ALL
-       (SELECT ${columns} FROM ${table} WHERE org_id = $2
-        EXCEPT SELECT ${columns} FROM ${table} WHERE org_id = $1)
-     ) AS differences`,
-    [orgId, DEMO_ORG_ID],
+  const target = await fingerprintRows(client, table, orgId);
+  const demo = await fingerprintRows(client, table, DEMO_ORG_ID);
+
+  return (
+    target.length === demo.length &&
+    target.every((row, index) => row === demo[index])
   );
-  return (result.rows[0]?.difference ?? 1) === 0;
+}
+
+/**
+ * Copies one table from the demo company into the target, in two phases:
+ * read the demo rows under the demo company, then insert them under the
+ * target company. The table and columns come from fixed lists, never input.
+ */
+async function copyTable(
+  client: Client,
+  table: TableName,
+  targetOrgId: string,
+): Promise<void> {
+  const columns = COPY_COLUMNS[table];
+
+  await setTenant(client, DEMO_ORG_ID);
+  const source = await client.query(
+    `SELECT ${columns.join(", ")} FROM ${table} WHERE org_id = $1`,
+    [DEMO_ORG_ID],
+  );
+
+  await setTenant(client, targetOrgId);
+  const placeholders = columns.map((_, index) => `$${index + 2}`).join(", ");
+  const insert =
+    `INSERT INTO ${table} (org_id, ${columns.join(", ")}) ` +
+    `VALUES ($1, ${placeholders})`;
+
+  for (const row of source.rows as Record<string, unknown>[]) {
+    await client.query(
+      insert,
+      [targetOrgId, ...columns.map((column) => row[column])],
+    );
+  }
 }
 
 type SeedState = "empty" | "complete" | "conflict";
@@ -223,7 +278,7 @@ async function main(): Promise<void> {
     console.error(
       "Usage: npm run db:seed -- <organization-id>\n" +
         "Find your organization id with:\n" +
-        '  npx wrangler d1 execute learn-mcp-step-06-auth --remote --command "SELECT id, name FROM organization"',
+        '  npx cf d1 query <your-d1-database-id> --sql "SELECT id, name FROM organization"',
     );
     process.exitCode = 1;
     return;
@@ -239,18 +294,17 @@ async function main(): Promise<void> {
     return;
   }
 
-  const databaseUrl = process.env.DATABASE_URL;
-  if (databaseUrl === undefined || databaseUrl.trim() === "") {
-    console.error(
-      "DATABASE_URL is not set. Add your Neon connection string to " +
-        "step-06-neon-production/.dev.vars, or set it in the environment " +
-        "for one run. Nothing was changed.",
-    );
+  let databaseUrl: string;
+  try {
+    databaseUrl = readOwnerDatabaseUrl(process.env.DATABASE_URL);
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    console.error(`${reason} Nothing was changed.`);
     process.exitCode = 1;
     return;
   }
 
-  const client = createDatabaseClient({ DATABASE_URL: databaseUrl });
+  const client = createDatabaseClient(databaseUrl);
 
   try {
     await client.connect();
@@ -282,7 +336,7 @@ async function main(): Promise<void> {
     }
 
     for (const table of TABLE_NAMES) {
-      await client.query(INSERT_SQL[table], [targetOrgId, DEMO_ORG_ID]);
+      await copyTable(client, table, targetOrgId);
     }
 
     const after = await readCounts(client, targetOrgId);

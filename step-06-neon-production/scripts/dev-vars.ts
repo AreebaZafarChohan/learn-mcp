@@ -1,10 +1,18 @@
 /**
  * Loads `.dev.vars` into `process.env` for this step's command-line scripts.
  *
- * Wrangler reads this file for `wrangler dev`; a plain Node process does not,
- * so `db:migrate` and `db:seed` read it themselves and both commands use one
- * source. An existing environment variable always wins, which is how a script
- * can be pointed at another Neon branch for one run without editing the file.
+ * `cf dev` is the local development command, and it does not read this file:
+ * Vite loads `.env` instead. In particular, Hyperdrive's local connection
+ * string comes from `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE`
+ * in the shell or a git-ignored `.env`, never from `.dev.vars`;
+ * `cloudflare.config.ts` reads it and passes it to
+ * `bindings.hyperdrive({ dev: { connectionString } })`.
+ *
+ * A plain Node process reads none of that, so `db:migrate` and `db:seed` load
+ * `.dev.vars` themselves and both commands use one source for the owner-role
+ * `DATABASE_URL`. An existing environment variable always wins, which is how a
+ * script can be pointed at another Neon branch for one run without editing the
+ * file.
  *
  * Parsing stays deliberately small: `KEY=VALUE` lines, optional `export`,
  * `#` comment lines, and optional surrounding quotes. A line that does not fit
