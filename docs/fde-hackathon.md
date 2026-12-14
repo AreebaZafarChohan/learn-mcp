@@ -13,7 +13,7 @@ Zia Khan and his team are forming teams of Pakistan's most talented AI developer
 | | |
 | --- | --- |
 | 🟢 **Starts** | Friday 27 November 2026 |
-| 🔴 **Submissions close** | Sunday 13 December 2026, 11:59 PM (PKT) |
+| 🔴 **Submissions close** | Sunday 17 January 2027, 11:59 PM (PKT) |
 
 ## Who can take part
 

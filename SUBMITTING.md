@@ -100,7 +100,7 @@ You submit **once**, through the form, and your work is judged from your fork. S
 
 **📝 Submission form: [https://forms.gle/u1m8F7UjDJxk3J9M6](https://forms.gle/u1m8F7UjDJxk3J9M6)**
 
-Taking part in the [FDE Hackathon](docs/fde-hackathon.md)? This is the same form. Submissions close on **Sunday 13 December 2026, 11:59 PM (PKT)**.
+Taking part in the [FDE Hackathon](docs/fde-hackathon.md)? This is the same form. Submissions close on **Sunday 17 January 2027, 11:59 PM (PKT)**.
 
 **Before you submit, for every step you finished, your fork has:**
 
@@ -145,7 +145,7 @@ Each step is graded out of 10. A step passes at 7, and the grader reviews the co
 
 **Capstone (step 21)** is graded out of 20: the 10 points above, plus up to 10 more: every Core row of the requirements table (3), extras that are justified and kept simple, with no technology added without a client need (2), the evaluation results (2), CLIENT.md with the client's acceptance tests (1), the architecture and handover notes (1) and the demo video (1). It passes at **14 of 20**, with at least 7 of the first 10. The automatic fails above apply to the capstone too, whatever its total: a cross-tenant leak, an unrotated committed secret, an unreachable server, copied code, or (if you built billing) a way for one company to get another's plan or be charged for another's usage. The capstone also needs its project defence, which is separate from the three-minute demo video: the demo shows the product to a client, and the defence explains the code to the grader. The capstone is complete only when `NOTES.md` also has the required-reading paragraph: after reading [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/) and the three pages after it, which service you would sell first, to whom, and at what price per result. It earns no points, but a capstone without it is returned as incomplete.
 
-**The ranking.** Graded forks are listed, by grade out of 1000, in the **[Official All Pakistan FDE and AI-Native Startup Founders Ranking](RANKING.md)**, with the date each was graded. The detailed feedback from The AI Examination Board stays private to you.
+**The ranking.** Graded forks with a grade of 720 or more are listed in the **[Official All Pakistan FDE and AI-Native Startup Founders Ranking](RANKING.md)**. Your grade here is added to your grades from the other bootcamps that count (Part II and the three Founders Academy parts) into one Total, and learners are ranked by Total. The detailed feedback from The AI Examination Board stays private to you.
 
 ## 10. Defend your project
 
