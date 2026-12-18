@@ -1,0 +1,38 @@
+# Better Auth Secret (minimum 32 characters), declared as a Worker secret
+# binding. Generate with: npx auth secret. Locally, cf dev reads it from `.env`
+# (or the shell); the test runtime and this step's scripts read `.dev.vars`.
+# Deployed, set it with `cf workers secrets update BETTER_AUTH_SECRET`.
+BETTER_AUTH_SECRET=your-secret-here-min-32-chars-use-npx-auth-secret
+
+# Owner-role Neon connection string for the migration and seed scripts only
+# (`npm run db:migrate`, `npm run db:seed`, which load this file themselves).
+# The Worker never reads it: it connects through the HYPERDRIVE binding. Copy
+# it from the Neon console's Connect dialog for the branch you are using
+# locally (step-07-dev), and keep `sslmode=require` in the URL. This file is
+# only an example: the real value goes in `.dev.vars`, which git ignores.
+DATABASE_URL=postgresql://USER:PASSWORD@HOST/DBNAME?sslmode=require
+
+# Disposable test database for the real-database suite
+# (`npm run test:integration`). Its name must contain "test" or "scratch":
+# the suite refuses anything else, because it applies migrations and seeds
+# rows (all inside a transaction that is rolled back). Use a database on the
+# step-07-dev branch, never the production branch. Optional locally: without
+# it the integration suite skips.
+TEST_DATABASE_URL=postgresql://USER:PASSWORD@HOST/DBNAME_TEST?sslmode=require
+
+# Local development: the Hyperdrive binding's dev connection string.
+# cloudflare.config.ts reads this variable from the environment and passes it
+# to `bindings.hyperdrive({ dev: { connectionString } })`; it never comes from
+# a tracked file. cf dev reads it from the shell or a git-ignored `.env` file,
+# not from `.dev.vars`. Use the step-07-dev branch's connection string, with
+# the password, since a local connection goes straight to Neon without
+# Hyperdrive.
+# CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=postgresql://USER:PASSWORD@HOST/DBNAME?sslmode=require
+
+# BETTER_AUTH_URL and MCP_RESOURCE_URL are not read from this file: they are
+# set in cloudflare.config.ts. Edit their values there for local development.
+
+# Optional SSO: comma-separated exact HTTPS origins for vetted IdP endpoints.
+# The Worker reads it when present; locally supply it in `.env` (cf dev) or
+# `.dev.vars` (tests and scripts). It is not a deployed binding.
+SSO_TRUSTED_ORIGINS=
