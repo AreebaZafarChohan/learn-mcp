@@ -1,8 +1,10 @@
 # Step 17: Testing, Evals and Observability
 
-Prove the server works, keep proving it on every change, and see what it does once real users arrive. You add automated tests that run the Worker the way Cloudflare does, integration tests that call the server over MCP, an **eval set** that checks the model picks the right tool and widget for realistic requests in Claude and ChatGPT, and structured logs, traces and metrics on Cloudflare. You also write down the server's architecture, the few boundaries every change must stay inside, and add a check that blocks any change that crosses one, because from here on coding agents write most of your changes and nobody can read every line.
+Prove the server works, keep proving it on every change, and see what it does once real users arrive. You add automated tests that run the Worker the way Cloudflare does, integration tests that call the server over MCP, an **eval set** that checks the model picks the right tool and widget for realistic requests in Claude and ChatGPT, and structured logs, traces and metrics on Cloudflare. You also write down the server's architecture, the few boundaries every change must stay inside, and add a check that blocks any change that crosses one, because from here on coding agents write most of your changes and nobody can read every line. Last, you go beyond code and tests: an agent drives your deployed app in a real browser, you compare its answers with business answers you worked out yourself, and you write the evidence in `VERIFICATION.md`.
 
 > 🏬 **Stockroom's ask:** Stockroom ships changes every week and can't afford a reworded tool description that silently breaks a customer's workflow. It wants tests, evals and logs that catch it first.
+
+> 🎓 **In a class?** This step is part of **class 12 of 15**, with step 18. Open the [class 12 workspace](../docs/classes/class-12.md) for the day's plan and prompts. In class: instructions 1 to 4 and 6. At home: instructions 5 to 8 and the manual eval pass. Class learners submit **milestone 5** after class 12. Studying on your own, or in the hackathon? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 ## Learn first
 
@@ -29,10 +31,13 @@ This bootcamp is the hands-on companion to [The AI Agent Factory](https://agentf
 - [Workers traces](https://developers.cloudflare.com/workers/observability/traces/) and [custom spans](https://developers.cloudflare.com/workers/observability/traces/custom-spans/). Following one tool call through the database, queues and workflows.
 - [Workers metrics and analytics](https://developers.cloudflare.com/workers/observability/metrics-and-analytics/). Requests, errors and CPU time.
 - [Claude API: MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector). Calling your remote MCP server from the Claude API, so the eval set can run automatically.
+- [Playwright](https://playwright.dev/docs/intro), [Chrome DevTools for agents](https://github.com/ChromeDevTools/chrome-devtools-mcp) and the MCP Apps [basic-host](https://github.com/modelcontextprotocol/ext-apps/tree/main/examples/basic-host). Three ways to let an agent drive a real browser against your app; you pick one in instruction 8.
+
+**Bootcamp guide.** [Agentic Application Verification](../docs/agentic-app-verification.md): the four levels of verification (source code, automated tests, the running app in a browser, and business answers checked against an oracle) and the evidence package you write in instruction 8.
 
 ## Why this step matters
 
-By now the server has many moving parts, and a change to one tool description can make the model stop choosing it. Tests catch broken code, evals catch broken behaviour, and logs and traces tell you what happened when a client reports a problem. These are also what let you change a client's server with confidence, which is what they are paying you for.
+By now the server has many moving parts, and a change to one tool description can make the model stop choosing it. Tests catch broken code, evals catch broken behaviour, and logs and traces tell you what happened when a client reports a problem. None of them shows what the client sees or whether the numbers are right, so you also check the running app in a browser and its answers against ones you trust. These are also what let you change a client's server with confidence, which is what they are paying you for.
 
 ## Why this technology in an MCP server: tests, evals and observability
 
@@ -52,10 +57,11 @@ By now the server has many moving parts, and a change to one tool description ca
 - Trace a tool call across Neon, queues and workflows, and read metrics
 - Write the server's boundaries in `ARCHITECTURE.md` and enforce them with an architecture check that blocks a change
 - Run tests in CI on every push
+- Verify the running app in a real browser driven by an agent, check its business answers against an oracle you built, and write the evidence in `VERIFICATION.md`
 
 ## What you will build
 
-A test suite (unit, integration and isolation tests), an `evals/` folder with 30 prompts and their expected tools and widgets plus a results table per client, structured logging and tracing for every tool call, an `ARCHITECTURE.md` with the server's boundaries and a check that enforces them, a CI workflow that runs the tests and the check, and a short `OBSERVABILITY.md` on where to look when something breaks.
+A test suite (unit, integration and isolation tests), an `evals/` folder with 30 prompts and their expected tools and widgets plus a results table per client, structured logging and tracing for every tool call, an `ARCHITECTURE.md` with the server's boundaries and a check that enforces them, a CI workflow that runs the tests and the check, a short `OBSERVABILITY.md` on where to look when something breaks, and a `VERIFICATION.md` evidence package covering all four levels of verification, with the business oracle in `verification/oracle.md`.
 
 ## Key concepts
 
@@ -64,6 +70,8 @@ A test suite (unit, integration and isolation tests), an `evals/` folder with 30
 - **Eval**: A realistic prompt with the expected tool or widget, run against a real model to check behaviour.
 - **Structured log**: A log line as data (tool, user, duration, result) that you can search and count.
 - **Trace**: The path of one request through every service it touched.
+- **Business oracle**: A set of business questions about your seed data with answers you worked out another way (your own SQL or a spreadsheet), never from the server's code.
+- **Evidence package**: `VERIFICATION.md`, a table of what ran at each level of verification, its result and where the evidence is, plus what failed and what it does not prove.
 - **Architecture check**: A script in CI that fails any change crossing a boundary in `ARCHITECTURE.md`, such as a tool that imports the database driver directly.
 
 ## Outline
@@ -75,6 +83,7 @@ A test suite (unit, integration and isolation tests), an `evals/` folder with 30
 5. Structured logs, traces and metrics
 6. Architecture rules as checks
 7. CI on every push
+8. Verify the running app and its business answers
 
 ## Prerequisites
 
@@ -131,15 +140,24 @@ Write the failure the check printed in `NOTES.md`. If it did not fail, the check
 Add a CI workflow that runs the tests and scripts/check-architecture.sh on every push. Deploy, trigger a few tool calls from Claude and ChatGPT, and show me the logs, a trace and the metrics for them with cf (npx cf o11y telemetry query, and npx cf observability tail for live logs).
 ```
 
+**8. Verify the running app and its business answers.** Read [Agentic Application Verification](../docs/agentic-app-verification.md) first. Two design calls are yours, and `VERIFICATION.md` records both: which browser driver you use (Claude in Chrome, Chrome DevTools for agents or Playwright) and why, and which oracle cases and match rule matter to Stockroom. Work out every oracle answer yourself, with your own SQL on your Neon branch or a spreadsheet of the seed rows, before you ask Claude to compare.
+
+```text
+Help me verify this server at the four levels in docs/agentic-app-verification.md. First, show me what levels 1 and 2 already prove, with the commands and their results. Then help me write verification/oracle.md: suggest at least ten business questions about my seed data, covering a money total, a top-N ranking, a date edge, an empty result and a cross-tenant request, and list the browser drivers I could use with what each costs me. I will choose the cases, the match rule and the driver, and I will work out each answer myself, so don't compute any oracle answer. Once I have filled them in, write a script that calls the tools over MCP as my two test users and compares each structured result with the oracle. Then drive a real browser against my deployed server as my test users only (I will sign in myself, and you never type a password), ask the oracle questions that show a widget, and record what each widget showed, any console error and a screenshot in verification/browser/. List every mismatch and stop. Don't change any code until I have read the mismatches and decided whether the oracle or the code is wrong. Then draft VERIFICATION.md with the four-level table for this commit, what failed and what I changed, and what this does not prove.
+```
+
+If every oracle case passed on the first run, add one case you expect to fail (for example, a total that should include a refund) and check the comparison catches it, so you know the comparison works.
+
 ## Testing targets
 
 - claude.ai and Claude Desktop (primary)
 - ChatGPT (custom MCP server)
 - Vitest in the Workers runtime, and CI
+- A real browser driven by an agent, against the deployed server (level 3 of verification)
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Fifteen scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain.
+> 📝 **Practice in the CCDV-F 1.1 style.** Fifteen scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 17` and it asks one question at a time, marks your answer from the key and explains it, offers this step's book quiz questions, and can write new questions on the step's topics. In a class, practice questions are home work.
 
 **1.** A team rewords the description of `get_sales_summary`. Unit and integration tests pass, but in Claude the model now picks `list_orders` for "how did we do in March?". Which check would have caught this before release? *Choose one.*
 
@@ -294,6 +312,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Tests pass in CI, and evals/ has results from the automated run and from the manual pass in both clients. If you have no Claude API credits, a complete manual pass replaces the automated run: all 30 prompts in both claude.ai (or Claude Desktop) and ChatGPT, with first-pass and final results in `evals/`, the `npm run evals` script still written, and the reason in `NOTES.md` (as in [The Quratulain Zero-Cost AI Workflow](../docs/quratulain-zero-cost-ai-workflow.md))
 - [ ] Tenant isolation: the cross-tenant suite runs in CI on every push
 - [ ] `ARCHITECTURE.md` lists the server's boundaries, the architecture check runs in CI, and `NOTES.md` shows the failure it printed for your deliberate driver import
+- [ ] `VERIFICATION.md` covers all four levels of [verification](../docs/agentic-app-verification.md) for the commit you tag: what ran, the result and the evidence for each, with your oracle (cases, answers you worked out yourself and how) in `verification/oracle.md`, browser screenshots in `verification/browser/`, what failed and what you changed, and what this does not prove
 - [ ] It works in claude.ai or Claude Desktop
 - [ ] It works in ChatGPT (custom MCP server)
 - [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing passing CI, your eval results, and a trace of a tool call from **Claude** or **ChatGPT**

@@ -4,6 +4,8 @@ The second exam-preparation step. Step 22 measured where you stand; this step ra
 
 > 🏬 **Stockroom's ask:** Stockroom has seen your baseline. Before it pays for an exam, it wants to see that the weak spots were worked on, objective by objective, on its own server, and that the scores moved.
 
+> 🎓 **In a class?** This step is part of **class 15 of 15**, with steps 22 and 24. Open the [class 15 workspace](../docs/classes/class-15.md) for the day's plan and prompts. In class: nothing: the whole step is home work after class 15. At home: all of it. Class learners submit **milestone 7 (exam ready)** after class 15. Studying on your own, or in the hackathon? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+
 > ⏱️ **About 10 to 12 hours.** Good places to pause: after instruction 2, after every two drills, and after instruction 6. Spread this step over at least three days: step 24's next sitting must come at least three days after sitting 1.
 
 > 🧭 **No live server, no new Worker.** The drills run on a branch of your own fork, locally, and are thrown away. Nothing in this step is deployed, and nothing in your step 1 to 21 folders changes on `main`.
@@ -147,7 +149,7 @@ Answer all ten on paper first, with a timer. Then open the keys. Under each ques
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. Add your score to `step-22-know-the-exam/work/practice-scores.md` with the others.
+> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. Add your score to `step-22-know-the-exam/work/practice-scores.md` with the others. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 23` and it asks one question at a time, marks your answer from the key and explains it, offers this step's book quiz questions, and can write new questions on the step's topics. In a class, practice questions are home work.
 
 **1.** A tool fetches a supplier's price list from an outside API and returns it to the model. Sometimes the API returns HTML from a maintenance page, and the tool passes it on. What should the tool do? *Choose one.*
 
