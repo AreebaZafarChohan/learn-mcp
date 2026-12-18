@@ -1,6 +1,6 @@
 # Connector Mock Exam B, in the CCDV-F 1.1 style
 
-> ⏱️ **70 questions, 120 minutes.** Sit this only when [step 24](../README.md) tells you to, in one sitting, with every AI app closed and your code shut. Write your answers on paper or in your own `work/mock-b/my-answers.md` (one line each, such as `12. B`). Don't open [`answers.md`](answers.md) until you have answered all 70.
+> ⏱️ **70 questions, 120 minutes.** Sit this only when [step 24](../README.md) tells you to, in one sitting: in the practice-questions skill's timed mode, or on paper with every AI app closed and your code shut. Never paste a question into a chat. Write your answers on paper or in your own `work/mock-b/my-answers.md` (one line each, such as `12. B`). Don't open [`answers.md`](answers.md) until you have answered all 70.
 
 This mock uses the eight domains of the CCDV-F 1.1 exam guide in the same numbers as the book's [PCDV-F Connector sample exam](https://agentfactory.panaversity.org/appendices/exams/developer-foundations/connector-sample-exam/), which covers chapters 12 to 20: 2 on domain 1, 16 on domain 2, 9 on domain 3, 10 on domain 4, 2 on domain 5, 5 on domain 6, 13 on domain 7 and 13 on domain 8, in mixed order. Each question has four options and one right answer. The questions were written for this bootcamp. They are not the exam's own, and none is taken from the book's sample exam, from Mock A or from the practice questions in the steps.
 

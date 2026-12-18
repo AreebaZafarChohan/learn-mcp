@@ -1,6 +1,6 @@
 # Build and Sell MCP Apps: Student Guide
 
-This guide is for students who take the bootcamp [Build and Sell MCP Apps: The CCDV-F Bootcamp Part I](../README.md) in a class with an instructor. It explains how the bootcamp and the classes work, then lists all 15 classes: what you will be able to do, what you build, what happens in class and at home, and what to read before the next class. You learn by building: in every class you add something real to one remote MCP server for Stockroom, the bootcamp's client, deploy it, and prove it works in Claude and ChatGPT.
+This guide is for students who take the bootcamp [Build and Sell MCP Apps: The CCDV-F Bootcamp Part I](../README.md) in a class with an instructor. It is the page for **the start of the semester**: it sets you up and explains how the bootcamp and the classes work. Every week after that, you work from the weekly page, [Your class, week by week](classes/README.md), and the class's own workspace. Two pages, two jobs: this guide once at the start, the weekly page every week. You learn by building: in every class you add something real to one remote MCP server for Stockroom, the bootcamp's client, deploy it, and prove it works in Claude and ChatGPT.
 
 ## Competence first; the certificate follows
 
@@ -49,17 +49,17 @@ The 15 classes take you through the README's four completion levels, so you can 
       Level 4 reached: Exam ready (readiness gate met)
 ```
 
-## Start here
+## Start here: at the start of the semester
 
-You don't need to read this whole guide now. Do these five things, and come back to the guide one class at a time.
+Read this section once, before class 1. After that, your weekly page is [Your class, week by week](classes/README.md).
 
 1. **Before class 1:** work through the checklist in [What you need](#what-you-need): a laptop you can install developer tools on, the accounts, and a decision about Claude Pro. Without Pro, read [The free route, step by step](#the-free-route-step-by-step). Then try [Step 00's seven checks](../step-00-readiness-check) on your own: each has a short test, and the ones you pass need no reading.
-2. **Read [How every class works](#how-every-class-works)**, the one page that explains the rhythm of every class.
-3. **Find your next class** in the contents below and read only that class: what you will be able to do, what you build, and what happens in class and at home.
-4. **Before each class, do its reading.** It is listed at the end of the class before it. If you are short of time, read the lesson marked **If you read only one** first.
+2. **Add the two bootcamp skills to your Claude account** in class 1 ([Step 00, instruction 2](../step-00-readiness-check/README.md#build-it-with-claude-code)): **work-checker** checks a step before you commit it, and **practice-questions** asks you practice questions one at a time, after you answer on your own ([Your two bootcamp skills](../README.md#your-two-bootcamp-skills)).
+3. **Read [How every class works](#how-every-class-works)**, the one section that explains the rhythm of every class, and [Grading and submission](#grading-and-submission): in a class you submit after each milestone.
+4. **Every week, open [Your class, week by week](classes/README.md)** and the class's workspace. Before class, do the workspace's reading (if you are short of time, the lesson marked **If you read only one** first). In class, work down the workspace. After class, do its **Home work** section.
 5. **When you are stuck,** follow the steps in [If you get stuck or fall behind](#if-you-get-stuck-or-fall-behind): ask Claude in your thread, then your study buddy, then the instructor.
 
-**Every class, in one line:** read at home, then in class plan the step with Claude, build it, check it in the MCP Inspector and in Claude, let a classmate try to break it, and commit and push before you leave. At home, finish the step, test it in ChatGPT, answer the practice questions without AI, and write your reflection in `NOTES.md`.
+**Every class, in one line:** read at home, then in class work down the class's workspace: plan the step with Claude, build it, check it in the MCP Inspector and in Claude, let a classmate try to break it, check it with the work-checker skill, and commit and push before you leave. At home, finish the step, test it in ChatGPT, answer the practice questions on your own first (then with the practice-questions skill), and write your reflection in `NOTES.md`.
 
 **Contents**
 
@@ -189,46 +189,48 @@ Your work stays in your own fork. Never open a pull request to the bootcamp's re
 
 ## How every class works
 
-- **Read the book at home, before class.** The reading for each class is listed at the end of the class before it, under **Read before class N**. The links go to the steps' Learn first lessons in the book.
+- **Each class has a workspace.** [Your class, week by week](classes/README.md) links all fifteen. A workspace is one page you work down: the reading, the job, the new words, a time plan for the 3 hours, today's instructions and prompts copied word for word from the steps, the boxes to tick before you leave, and the home work with its exact prompts. The step READMEs stay the reference.
+- **Read the book at home, before class.** Each workspace starts with **Before class: read in the book**: the one lesson to read if you read only one, then the steps' other Learn first lessons.
 - **Class opens with a recall and a short concept talk.** The instructor asks what you remember from last class, then spends 10 to 15 minutes on the new words and big ideas, with a Stockroom example. If you didn't read, a few **book catch-up** slides give you the minimum, but they are not enough to build the step well: read before you come.
 - **In class, you build.** You plan the step with Claude in your own thread, read the plan, build it, and check it in the MCP Inspector and in Claude. The instructor shows how to check: read the schema and the SQL yourself, call the server directly, plant a bug and see a test catch it, and act as another company.
 - **Peer check: try to break a classmate's server.** You swap seats: call your classmate's deployed server in the Inspector, try a wrong input, try to reach another company's data, and read their diff. Tell them what you found before they commit.
-- **The class works through a few practice questions together.** The instructor picks homework questions that students find hard and explains the deciding clue in each.
-- **Every class ends with a check and a commit.** Before the class ends, check, commit and push the work done in class in GitHub Desktop where you can. If you need more time, agree a completion plan with your instructor. Each finished step is tagged `step-NN-done`.
-- **The rest is done at home:** what the class didn't finish, the ChatGPT test and screenshots, the step's practice questions without AI, the reflection in `NOTES.md`, and the reading for the next class.
+- **Every class ends with a check and a commit.** Before you leave, ask the work-checker skill in the step's thread to check the step (`Use the work-checker skill to check my step NN before I commit.`), read its four-part summary, then commit and push in GitHub Desktop. If you need more time, agree a completion plan with your instructor. Each finished step is tagged `step-NN-done`.
+- **The rest is done at home,** from the workspace's **Home work** section: what the class didn't finish, the ChatGPT test and screenshots, the step's practice questions, the reflection in `NOTES.md`, a check of the finished step before you tag it, and the reading for the next class. Class time isn't spent on practice questions.
+- **Practice questions: answer first, then the skill.** Answer each step's questions on your own, then ask the practice-questions skill in the chat tab (`Practice questions for class N.`): it asks one question at a time, gives the verdict from the key after you answer, and explains it. It can also give you the book's own quiz questions for the step, and write new ones on the step's topics.
+- **In a class, you submit after each milestone,** after classes 3, 7, 8, 10, 12, 14 and 15 ([Grading and submission](#grading-and-submission)).
 - **Help fades as your skill grows.** In classes 1 to 4 the instructor runs the first prompt of each step and reviews the plan with you on the projector. In classes 5 to 10 you run the prompts and the instructor reviews your plans. In classes 11 to 13 you challenge and adapt the prompts, and in classes 14 and 15 you work on your own, from a brief.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/class-rhythm-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="../assets/class-rhythm-light.png">
-  <img src="../assets/class-rhythm-light.png" alt="One class: read the Learn first lessons at home; in class, plan the step with Claude, build it, check it in the MCP Inspector and in Claude, and let a classmate try to break it; the class ends with a check, a commit and a push, or an agreed completion plan; after class, finish the step, test it in ChatGPT, answer the practice questions without AI and write the reflection. The instructor's help fades: shown prompts in classes 1 to 4, your own runs in 5 to 10, adapted prompts in 11 to 13, on your own in 14 and 15." width="100%">
+  <img src="../assets/class-rhythm-light.png" alt="One class: read the Learn first lessons at home; in class, plan the step with Claude, build it, check it in the MCP Inspector and in Claude, and let a classmate try to break it; the class ends with a check, a commit and a push, or an agreed completion plan; after class, finish the step, test it in ChatGPT, answer the practice questions (on your own first, then with the skill) and write the reflection. The instructor's help fades: shown prompts in classes 1 to 4, your own runs in 5 to 10, adapted prompts in 11 to 13, on your own in 14 and 15." width="100%">
 </picture>
 
 **ChatGPT is required, and usually done at home.** Unlike the first bootcamp, working in ChatGPT is worth 2 of each step's 10 points, because client apps must work in both. Class time tests in Claude; you connect the same server in ChatGPT at home. For an extension a client doesn't support yet, record the support status in `NOTES.md` and show the fallback working.
 
-**Work in each class.** The class length is left open, but the total work is not. These are the bootcamp's own estimates for a learner working with Claude Code, including the reading, in class and at home together. Nobody has measured them in class yet, so record your own hours in `NOTES.md`.
+**Work in each class.** Each class is 3 hours; most of the work is at home. These are the bootcamp's own estimates for a learner working with Claude Code, including the reading, in class and at home together. Nobody has measured them in class yet, so record your own hours in `NOTES.md`.
 
-| Class | Steps | Total work |
-| --- | --- | --- |
-| 1 | 00, 01 | 5 to 7 hours |
-| 2 | 02, 03 | 7 to 9 hours |
-| 3 | 04 | 6 to 8 hours, plus the defence |
-| 4 | 05 | 7 to 9 hours |
-| 5 | 06 | 7 to 9 hours |
-| 6 | 07 | 8 to 10 hours |
-| 7 | 08 | 6 to 8 hours, plus the defence |
-| 8 | 09, 10 | 10 to 12 hours, plus the defence |
-| 9 | 11, 12 | 7 to 9 hours |
-| 10 | 13, 14, 15 | 11 to 15 hours, plus the defence |
-| 11 | 16 | 6 to 7 hours |
-| 12 | 17, 18 | 10 to 13 hours, plus the defence |
-| 13 | 19, 20 | 13 to 18 hours |
-| 14 | 21 | 22 to 32 hours, plus the defence and a demo video |
-| 15 | 22, 23, 24 | 28 to 34 hours, over at least two weeks |
+| Class | Steps | Total work | Submit after it |
+| --- | --- | --- | --- |
+| 1 | 00, 01 | 5 to 7 hours |  |
+| 2 | 02, 03 | 7 to 9 hours |  |
+| 3 | 04 | 6 to 8 hours, plus the defence | Milestone 1 |
+| 4 | 05 | 7 to 9 hours |  |
+| 5 | 06 | 7 to 9 hours |  |
+| 6 | 07 | 8 to 10 hours |  |
+| 7 | 08 | 6 to 8 hours, plus the defence | Milestone 2 |
+| 8 | 09, 10 | 10 to 12 hours, plus the defence | Milestone 3 |
+| 9 | 11, 12 | 7 to 9 hours |  |
+| 10 | 13, 14, 15 | 11 to 15 hours, plus the defence | Milestone 4 |
+| 11 | 16 | 6 to 7 hours |  |
+| 12 | 17, 18 | 10 to 13 hours, plus the defence | Milestone 5 |
+| 13 | 19, 20 | 13 to 18 hours |  |
+| 14 | 21 | 22 to 32 hours, plus the defence and a demo video | Milestone 6 |
+| 15 | 22, 23, 24 | 28 to 34 hours, over at least two weeks | Milestone 7 (exam ready) |
 
 Classes 14 and 15 carry the most work, and each takes more than a week. Class 1 has the most new tools to install; class 10 has the most new ideas.
 
-**Classes are not weeks.** The 15 classes are units of work, not a timetable. A class can take one meeting or more, and your class can spread the bootcamp over as many weeks as it needs.
+**One class a week.** In a semester of about 15 weeks you have one 3-hour class a week, and about 5 to 8 hours of home work a week for classes 1 to 13, heavier after classes 8, 10, 12 and 13 ([your home work budget](semester-edition.md#your-home-work-budget) says how to smooth those weeks and what to cut first). The capstone (class 14) and the exam steps (class 15) run on for two to three weeks after their class. The [semester edition](semester-edition.md) has the full timetable, the quarter version and the route for studying on your own.
 
 ### Client role-plays and AI-free challenges
 
@@ -332,11 +334,11 @@ The Connector Exam spreads its 70 questions over the CCDV-F 1.1 guide's eight do
 | 7. Security and Safety | 13 |
 | 8. Tools and MCP | 13 |
 
-**Every step has practice questions: do them at home.** Steps 1 to 21 each end with fifteen scenario questions in this style, and steps 22 to 24 with ten, 345 in all. After finishing a step's build, answer them all on your own, without AI, in about two minutes each. Then open the answers at the end of the section. Each answer says why every wrong choice is wrong, which domain and objective it tests, and which book lesson to re-read for a miss. The practice questions aren't graded, but class 15's scorer reads your answers, so keep them in each step's `NOTES.md`.
+**Every step has practice questions: do them at home.** Steps 1 to 21 each end with fifteen scenario questions in this style, and steps 22 to 24 with ten, 345 in all. After finishing a step's build, answer them all on your own, in about two minutes each, before you see any answer. Then open the answers at the end of the section. Each answer says why every wrong choice is wrong, which domain and objective it tests, and which book lesson to re-read for a miss. The practice questions aren't graded, but class 15's scorer reads your answers, so keep them in each step's `NOTES.md`.
 
-**In class,** the instructor works through a few of the harder homework questions with the class, and you argue them out in pairs before the answer is shown. The timed sittings come later: an optional first look at the book's Connector sample exam after class 8, then in class 15 the sample exam's readiness gate and the bootcamp's two 70-question mocks, Mock A and Mock B.
+**Practice questions are home work.** No class time goes on them. Answer on your own first, then use the practice-questions skill in the chat tab (`Practice questions for class N.`, or `for step NN`): it asks one question at a time, marks your answer from the key, explains why it is right or wrong, and writes your `Practice:` line for `NOTES.md`. It can also give you the book's own quiz questions for a step, and write new questions or a new timed mock on the exam's topics. The timed sittings come later: an optional first look at the book's Connector sample exam after class 8, then in class 15 the sample exam's readiness gate and the bootcamp's two 70-question mocks, Mock A and Mock B, which you sit timed, in the skill or on paper.
 
-**One rule:** never paste a sample exam or mock question into an AI chat. The point is to find out what you know.
+**One rule:** never paste a sample exam or mock question into an AI chat. The skill never opens the book's sample exam, and it runs Mock A and Mock B only as timed sittings, with no help until the end. The point is to find out what you know.
 
 # Part 2: The 15 classes
 
@@ -346,498 +348,251 @@ The Connector Exam spreads its 70 questions over the CCDV-F 1.1 guide's eight do
   <img src="../assets/class-milestones-light.png" alt="The 15 classes in seven milestones: classes 1 to 3, 4 to 7, 8, 9 and 10, 11 and 12, 13 and 14, then 15. Classes 3, 7, 8, 10, 12 and 14 end with a project defence. Class 15 is exam preparation, over at least two weeks." width="100%">
 </picture>
 
-Every class uses Claude Pro (Claude Code in your project), or the free route. A defence mark means the class ends a milestone, and its last step needs a recorded defence.
+Each class below is a short entry: its steps, its job, what happens in class and at home, and when you submit. Everything you need for the class itself (the reading, the new words, the time plan, today's prompts word for word and the home work) is in its **workspace**, linked from each entry and from [Your class, week by week](classes/README.md). Every class uses Claude Pro (Claude Code in your project), or the free route.
 
 ## Milestone 1: A remote MCP server
 
 ### Class 1: Get set up and ship your first MCP server
 
-**Bootcamp:** [Step 00: Are You Ready? Readiness Check](../step-00-readiness-check) and [Step 01: Hello World: A Minimal Remote MCP Server on Cloudflare](../step-01-hello-world)
+**Steps:** [Step 00: Are You Ready? Readiness Check](../step-00-readiness-check) and [Step 01: Hello World: A Minimal Remote MCP Server on Cloudflare](../step-01-hello-world)
 
-**New words:** **fork, clone, commit, push, tag, sync**, the GitHub words in the table below; **Claude project**, a space in the Claude app that keeps one piece of work together: your local folder, your GitHub fork, its instructions and its threads; **thread**, one conversation inside the project; you start one for each step; **remote MCP server**, a program on the internet, reached by a URL, that offers tools to AI apps such as Claude and ChatGPT; **Worker**, a small program that runs on Cloudflare's network; each step deploys its own, named `learn-mcp-step-NN`; **MCP Inspector**, a free tool that calls your server directly and shows exactly what it returns; **stateless**, the server keeps nothing in memory between requests, so any copy can answer the next call.
+**Workspace:** [Class 1 workspace](classes/class-01.md): the reading, the time plan, today's prompts and the home work.
 
-**By the end of this class, you can:**
+**The job:** The class starts with the tools everything else runs on. You install them, create the accounts, fork the bootcamp, clone your fork with GitHub Desktop, and create the Claude project that every later step works in, with the rule that Claude never commits or pushes. The checking you learn: the Inspector shows what your server really returns, whatever Claude says it does, and nothing reaches GitHub until you have read the diff.
 
-- install and sign in to every tool the bootcamp uses, and set up your fork, your local clone and a Claude project whose instructions say Claude never commits or pushes
-- build a two-tool MCP server in TypeScript with Claude, check it in the MCP Inspector, and deploy it to Cloudflare Workers
-- connect it to Claude and ChatGPT, then read the diff, commit, tag and push it yourself in GitHub Desktop
+**In class:** Step 00: instructions 1 and 2 (set up, and the two skills). Step 01: instructions 1 to 7, as far as connecting in Claude.
 
-**Deliverables:** Node.js 24, Git, GitHub Desktop and Claude Desktop installed, and accounts at GitHub, Claude, Cloudflare, Neon and ChatGPT; your fork cloned with GitHub Desktop; a Claude project on that folder with the rule *never commit or push*, and the bootcamp's skills added to your Claude account; `step-00-readiness-check/NOTES.md` with your tool versions and the seven check results, tagged `step-00-done`; `step-01-hello-world/` with the `greet` and `get_time` tools, deployed as `learn-mcp-step-01`, with `claude.png`, `chatgpt.png` and a `NOTES.md` that starts with the live `/mcp` URL, tagged `step-01-done`; the submission form filled in once.
-
-**Description:** The class starts with the tools everything else runs on. You install them, create the accounts, fork the bootcamp, clone your fork with GitHub Desktop, and create the Claude project that every later step works in, with the rule that Claude never commits or pushes. A short prompt then asks Claude to check your setup and the skills it can use. In the second half you build Stockroom's first ask: the smallest useful remote MCP server, two tools in TypeScript, checked in the MCP Inspector, deployed to Cloudflare and connected to Claude. The checking you learn: the Inspector shows what your server really returns, whatever Claude says it does, and nothing reaches GitHub until you have read the diff.
-
-**In class:** Part A: the installs and accounts, the fork and clone, the Claude project and the skills (Step 00, instructions 1 and 2), and a first commit of `NOTES.md`. Part B: step 01 instructions 1 to 6 (plan, scaffold, the two tools, the Inspector, the stateless test, the deploy) and connecting the server in Claude (instruction 7). This is the heaviest class for setup, and it may be split over two meetings.
-
-**GitHub basics, one word at a time.** If any of these words is new, you learn it by doing it on your own fork:
-
-| Word | What it means | When you do it in class 1 |
-| --- | --- | --- |
-| Repository (repo) | A project's folder of files, with the full history of every change | You open the bootcamp's repository on GitHub |
-| Fork | Your own copy of someone else's repository, on GitHub | You click **Fork** |
-| Clone | A copy of your fork on your own computer, linked to GitHub | You clone it in GitHub Desktop |
-| Diff | What changed in a file, line by line | You read Claude's first files in GitHub Desktop |
-| Commit | Keeping a checked set of changes, with a short summary | You commit `NOTES.md`, then step 01 |
-| Push | Sending your commits to your fork on GitHub | You push and see the commit on GitHub |
-| Tag | A name on one commit, such as `step-01-done`, that marks a finished step | You tag step 00 and step 01 |
-| Sync | Bringing the bootcamp's latest version into your fork, then your computer | You see the **Sync fork** button, used before every step |
-
-**Common setup problems.** If something goes wrong, look here first:
-
-| What you see | Likely cause | Fix |
-| --- | --- | --- |
-| Push fails with a permission error | You cloned `panaversity/learn-mcp`, not your fork | Clone again, choosing `<your-username>/learn-mcp` |
-| The MCP Inspector won't start | Node is older than 24.22.1 | Install the current Node 24 LTS, then reopen the terminal |
-| Claude can't see the folder | The folder isn't added to the project, or you added a step folder | Add the repo root `learn-mcp` to the project |
-| `/build-mcp-server` isn't listed when you type `/` | The skills aren't on your Claude account | Install the `mcp-server-dev` plugin or upload the skills ([Built-in skills](../README.md#built-in-skills)) |
-| Claude suggests `McpAgent` or `@modelcontextprotocol/sdk` | Older tutorials in its training | Follow the step: `createMcpHandler` and SDK v2. Where a skill and a step disagree, follow the step |
-| `cf deploy` asks you to sign in | `cf` isn't signed in to Cloudflare (it doesn't reuse a Wrangler login) | Ask Claude to run `npx cf auth login`, then approve it in your browser ([Let Claude Run the Cloudflare CLI](cloudflare-cli-with-your-agent.md)) |
-| Claude can't add the connector | The Free plan already has one custom connector | Remove the old connector first, or use a paid plan |
-| Push is rejected because the fork is behind | The bootcamp was updated since you cloned | **Sync fork** on GitHub, then **Fetch origin** and **Pull origin**, then push |
-
-**At home:** Step 00's seven checks, each with its own short test, and the reading for any you don't pass; the results in `NOTES.md`, tagged `step-00-done`. Connect step 01 in ChatGPT, take both screenshots, commit, tag `step-01-done` and push, and fill in the submission form once. Then the fifteen practice questions, the reflection lines and the reading for class 2.
+**At home:** Step 00: the seven checks, instructions 3 to 5. Step 01: the ChatGPT half of instruction 7, the screenshots, instruction 8.
 
 **Claude plan:** Claude Pro or higher, for Claude Code in a Claude project. Free accounts at Cloudflare and Neon (Neon is first used in class 4). Check that your ChatGPT plan can add a custom MCP server. **Free route:** set up OpenCode (or Codex on ChatGPT's free plan) instead of the Claude project, as the Quratulain Zero-Cost AI Workflow describes, and test in the free plans of claude.ai and ChatGPT.
 
-**Read before class 2** (at home; class 2 opens with a recall, and its book catch-up slides are only a minimum):
-
-- Step 02: Designing Good Tools: [17.2 How does the model pick the right tool?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/a-tool-is-its-description/); [17.3 What should a tool say when it fails?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/errors-that-say-what-to-do-next/); [14.5 What a schema holds, and what it lets through](https://agentfactory.panaversity.org/building-ai-workers/structuring-programs/schema-rules/); [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/); [17.7 What if a record tells the AI what to do?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/untrusted-output/)
-- Step 03: Resources and Prompts: The Other Two MCP Primitives: [17.1 How does an AI app ask a connector for help?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/mcp-in-one-picture/); [Field guide F8, The protocol in detail](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#f8-the-protocol-in-detail); [17.2 How does the model pick the right tool?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/a-tool-is-its-description/); [20.11 How does a skill travel with the connector?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/skills-that-travel-with-the-server/)
-
-**If you read only one:** [17.2 How does the model pick the right tool?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/a-tool-is-its-description/), because class 2 is about writing tools the model chooses correctly, and this lesson shows that a tool's description is a prompt.
-
 ### Class 2: Tools the model calls correctly
 
-**Bootcamp:** [Step 02: Designing Good Tools](../step-02-tool-design) and [Step 03: Resources and Prompts: The Other Two MCP Primitives](../step-03-resources-and-prompts)
+**Steps:** [Step 02: Designing Good Tools](../step-02-tool-design) and [Step 03: Resources and Prompts: The Other Two MCP Primitives](../step-03-resources-and-prompts)
 
-**New words:** **tool description**, the text the model reads to decide whether to call a tool, so it is written as a prompt; **input schema**, the Zod 4 rules for a tool's input: required fields, enums and length limits; **structured output**, a typed result returned beside a short text summary; **annotations**, hints such as `readOnlyHint` and `destructiveHint` that tell the AI app which tools are safe; **Workers KV**, Cloudflare's key-value store, which holds the notes in steps 2 to 4; **resource**, data with a fixed address, such as `note://{id}`, that the AI app can read and attach; **prompt**, a ready-made message template that a person picks, often from a slash menu.
+**Workspace:** [Class 2 workspace](classes/class-02.md): the reading, the time plan, today's prompts and the home work.
 
-**By the end of this class, you can:**
+**The job:** Stockroom's first feature is account notes for sales reps, and a wrong tool call in front of a customer's staff costs trust. You copy step 1 as the bootcamp's copying rules say, build the notes toolset in Workers KV, and add structured output, annotations and useful errors. The checking you learn: read every schema and description yourself, and judge a tool by what the model actually calls in Claude and ChatGPT, not by what the code looks like.
 
-- design tools with clear names, descriptions written for the model, tight Zod schemas, structured output, correct annotations and errors that say what to do next
-- show, with a badly designed and a well-designed version of the same tools, how the design changes which tool the model picks
-- publish data as resources and one prompt, and explain when a feature should be a tool, a resource or a prompt
+**In class:** Step 02: instructions 1 to 7, with the selection test in Claude. Step 03: instructions 1 and 2.
 
-**Deliverables:** `step-02-tool-design/`: the notes toolset (`list_notes`, `get_note`, `create_note`, `delete_note`) in its own KV namespace, with structured output, annotations and recoverable errors, the bad-versus-good comparison in `NOTES.md`, deployed, with both screenshots; `step-03-resources-and-prompts/`: each note as a `note://{id}` resource and the `summarize_notes` prompt, your tool, resource or prompt decisions in `NOTES.md`, deployed, with both screenshots (or a note on how ChatGPT shows resources and prompts today). Both tagged and pushed.
-
-**Description:** Stockroom's first feature is account notes for sales reps, and a wrong tool call in front of a customer's staff costs trust. You copy step 1 as the bootcamp's copying rules say, build the notes toolset in Workers KV, and add structured output, annotations and useful errors. Then you build a deliberately bad version of the same tools and watch the model pick the wrong one. In step 03 the same notes become resources and a prompt. The checking you learn: read every schema and description yourself, and judge a tool by what the model actually calls in Claude and ChatGPT, not by what the code looks like.
-
-**In class:** Step 02 instructions 1 to 6 (copy, review, the toolset, structured output and annotations, errors, the bad-versus-good comparison), and instruction 7's tool-selection test in Claude. Step 03 instructions 1 and 2 (copy and plan).
-
-**Client role-play (10 minutes):** your buddy plays a sales manager at one of Stockroom's customers; ask questions until you know what they need from the notes tools, then compare it with what you built.
-
-**At home:** Step 02's ChatGPT test, screenshots, tag and push; the rest of step 03 (resources, the prompt, the tool, resource or prompt decision, deploy and test in both clients); the practice questions for both steps; the reading for class 3.
+**At home:** Step 02: the ChatGPT test. Step 03: instructions 3 to 6.
 
 **Claude plan:** Claude Pro (Claude Code). Workers KV is on Cloudflare's free plan. **Free route:** your free agent and the free plans of claude.ai and ChatGPT. On free claude.ai, remove step 01's connector before you add step 02's.
 
-**Read before class 3** (at home; class 3 opens with a recall, and its book catch-up slides are only a minimum):
-
-- Step 04: Adding Authorization with Better Auth and D1: [18.1 Who is calling?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/who-is-calling/); [18.2 How does signing in become a token?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/sign-in-in-one-picture/); [18.3 Where does the app send you to sign in?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/finding-the-door/); [18.7 What may each person do?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/permission-per-tool/); [18.9 How does one connector serve many companies?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/what-a-tenant-is/); [Field guide F3, Better Auth from zero](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/field-guide-securing-connectors/#f3-better-auth-from-zero); [20.13 How does a company decide which employees connect?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/employees-through-their-company/)
-
-**If you read only one:** [18.2 How does signing in become a token?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/sign-in-in-one-picture/), because class 3 wires sign-in into the server, and this lesson shows the whole OAuth flow in one picture.
-
 ### Class 3: Sign-in, companies and roles
 
-**Bootcamp:** [Step 04: Adding Authorization with Better Auth and D1](../step-04-auth)
+**Steps:** [Step 04: Adding Authorization with Better Auth and D1](../step-04-auth)
 
-**New words:** **OAuth 2.1**, the sign-in standard MCP uses: the AI app sends the person to sign in and gets a token for your server; **token**, proof of who is calling, checked on every request; **Better Auth**, the open-source auth library the bootcamp uses, chosen for its single sign-on plugin; **Cloudflare D1**, Cloudflare's SQL database, used only for sign-in data; **tenant**, a customer company; every user belongs to one, with a role (`member` or `admin`); **single sign-on (SSO)**, signing in with an account the company already has, such as Okta or Microsoft Entra; **project defence**, a recorded walkthrough of your own code at the end of a milestone.
+**Workspace:** [Class 3 workspace](classes/class-03.md): the reading, the time plan, today's prompts and the home work.
 
-**By the end of this class, you can:**
+**The job:** Stockroom sells to companies, so their staff must sign in and see only their own notes, and admins need more rights than members. You add Better Auth with D1, protect the MCP endpoint, give every user a company and a role, and make the notes per user and per company. The checking you learn: sign in as two different people and prove that neither sees the other's notes, and find where the company comes from in the code.
 
-- protect the server with OAuth sign-in through Better Auth, with users and sessions in D1
-- give every user a company and a role, and build every note key from the company and user in the verified token, never from tool input
-- sign in from Claude and ChatGPT, run a security review, and defend one tool and one tenant-isolation decision in your own words
+**In class:** Instructions 1 to 7, as far as signing in from Claude; an AI-free challenge and a defence rehearsal.
 
-**Deliverables:** `step-04-auth/`: Better Auth with its own D1 database, the `/mcp` endpoint behind sign-in, notes keyed `org:<orgId>:user:<userId>:note:<noteId>`, the admin-only `list_company_members` tool, the security review in `NOTES.md`, deployed, with screenshots of signing in and using the notes in both clients; the milestone 1 defence recorded and linked in `NOTES.md`; tagged and pushed.
+**At home:** Signing in from ChatGPT, instructions 8 and 9, a second AI's review, **defence 1**.
 
-**Description:** Stockroom sells to companies, so their staff must sign in and see only their own notes, and admins need more rights than members. You add Better Auth with D1, protect the MCP endpoint, give every user a company and a role, and make the notes per user and per company. A security review follows. This class ends milestone 1, so it closes with a rehearsal of the project defence. The checking you learn: sign in as two different people and prove that neither sees the other's notes, and find where the company comes from in the code.
-
-**In class:** Instructions 1 to 6 (copy, plan, the D1 database, Better Auth, protecting `/mcp`, per-user notes), then instruction 7 as far as signing in from Claude on the deployed server. The last part of the class is a defence rehearsal in pairs.
-
-**AI-free challenge (20 minutes, every AI app closed):** On paper, trace one tool call on your own server: from the request's token, through the user and company, to the KV key it reads.
-
-**At home:** Signing in from ChatGPT on the deployed server; the security review (instruction 8); the optional single sign-on (instruction 9); a second AI's review of the step; recording the defence; screenshots, tag and push; practice questions; the reading for class 4.
+**Submit after this class:** Milestone 1, through the [form](https://forms.gle/u1m8F7UjDJxk3J9M6) (in a class only; on your own or in the hackathon you submit once, at the end).
 
 **Claude plan:** Claude Pro (Claude Code). D1 is on Cloudflare's free plan (10 databases per account; delete a graded step's database when you need room). The optional single sign-on needs a free test identity provider, such as an Okta developer account. **Free route:** this is the hardest step for free models; split it into the four parts the Quratulain Zero-Cost AI Workflow names, and finish each before the next.
 
-**Read before class 4** (at home; class 4 opens with a recall, and its book catch-up slides are only a minimum):
-
-- Step 05: Relational Databases and Normal Forms with Neon: [19.1 Why move the data out of the code?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/why-a-database-now/); [19.2 What are tables, rows and keys?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/tables-rows-and-keys-from-zero/); [19.3 How do you read SQL an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/reading-sql/); [19.5 Where does each fact belong?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/third-normal-form-in-detail/); [Field guide F5, The SQL in detail](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/field-guide-business-data-and-retrieval/#f5-the-sql-in-detail); [Field guide F1, Postgres from zero](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/field-guide-business-data-and-retrieval/#f1-postgres-from-zero); [F2, Neon from zero](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/field-guide-business-data-and-retrieval/#f2-neon-from-zero); [19.6 How do you change tables that are in use?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/changing-the-tables-safely/); [18.8 How do you read the sign-in server's records?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/tables-rows-and-relationships/)
-
-**If you read only one:** [19.5 Where does each fact belong?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/third-normal-form-in-detail/), because class 4 takes a messy spreadsheet to third normal form, and this lesson is the reasoning you will explain in your walkthrough.
 
 ## Milestone 2: Multi-tenant business data and retrieval
 
 ### Class 4: A real business database
 
-**Bootcamp:** [Step 05: Relational Databases and Normal Forms with Neon](../step-05-relational-databases)
+**Steps:** [Step 05: Relational Databases and Normal Forms with Neon](../step-05-relational-databases)
 
-**New words:** **primary key and foreign key**, the column that names each row, and a column that points to a row in another table; **1NF, 2NF and 3NF**, the first three normal forms: one value per cell, every column about the whole key, and nothing about anything but the key; **migration**, a committed file that changes the database's tables, run the same way on every branch; **Neon branch**, a copy of a Neon database; from step 5 each step gets its own, named `step-NN`; **fixed SQL behind tools**, the model picks a named question; it never writes or sends SQL itself; **ER diagram**, a drawing of the tables and how their keys connect.
+**Workspace:** [Class 4 workspace](classes/class-04.md): the reading, the time plan, today's prompts and the home work.
 
-**By the end of this class, you can:**
+**The job:** Stockroom's customers want to ask about their sales, and their history arrives as a messy spreadsheet. You make the Neon branches yourself, connect the server, load the flat spreadsheet, and normalize it step by step to third normal form, writing down why each table exists. The checking you learn: run every migration on a fresh branch, and check every foreign key and every `org_id` yourself.
 
-- connect the server to Neon Postgres and change its tables only through committed migrations
-- take a flat sales spreadsheet through 1NF, 2NF and 3NF, explain each move in your own words, and draw the ER diagram
-- expose read-only tools whose fixed, parameterized SQL is scoped to the signed-in user's company
+**In class:** Instructions 1 to 5.
 
-**Deliverables:** `step-05-relational-databases/`: a Neon project with a `step-05` branch, a new D1 sign-in database, migrations from `staging.flat_sales` to `customers`, `categories`, `products`, `orders` and `order_items`, each row carrying `org_id`; the read-only tools `describe_schema`, `answer_business_question` and `compare_designs`; the 1NF, 2NF and 3NF walkthrough and the ER diagram in `NOTES.md`; deployed, with both screenshots; tagged and pushed.
-
-**Description:** Stockroom's customers want to ask about their sales, and their history arrives as a messy spreadsheet. You make the Neon branches yourself, connect the server, load the flat spreadsheet, and normalize it step by step to third normal form, writing down why each table exists. Then three read-only tools let Claude and ChatGPT describe the design, answer ten named business questions and show the anomalies the flat design causes. The checking you learn: run every migration on a fresh branch, and check every foreign key and every `org_id` yourself.
-
-**In class:** Instructions 1 to 5 (copy, the Neon branches and the plan, the connection, loading the flat spreadsheet, the three normal forms). Each pair first sketches the normal forms on paper, before Claude writes any SQL.
-
-**Client role-play (10 minutes):** your buddy plays the owner of one of Stockroom's customers; find the three business questions the database must answer before you approve Claude's schema.
-
-**At home:** The read-only tools (instruction 6), deploy and test in both clients (instruction 7), the walkthrough and ER diagram in `NOTES.md`, screenshots, tag and push; practice questions; the reading for class 5.
+**At home:** Instructions 6 and 7, the walkthrough and the ER diagram.
 
 **Claude plan:** Claude Pro (Claude Code). Neon's Free plan (10 branches per project: delete a graded step's branch when you need room) and D1 on Cloudflare's free plan. **Free route:** draw the ER diagram in `NOTES.md` before any SQL, and check every key the free model writes.
 
-**Read before class 5** (at home; class 5 opens with a recall, and its book catch-up slides are only a minimum):
-
-- Step 06: Production Data Tools on Neon: Hyperdrive, Writes and Row-Level Security: [19.17 What if the database is slow or asleep?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/a-database-behind-a-stateless-server/); [19.8 What if a query forgets its company filter?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/row-level-security/); [19.9 What if the last call's company is still set?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/one-company-per-transaction/); [Field guide F3, Hyperdrive from zero](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/field-guide-business-data-and-retrieval/#f3-hyperdrive-from-zero); [19.10 What can still leak when the rows are safe?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/where-the-guarantee-stops/); [19.12 How do you prove the data stays apart?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/proving-the-data-stays-apart/)
-
-**If you read only one:** [19.8 What if a query forgets its company filter?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/row-level-security/), because class 5 makes the database itself keep companies apart, and this lesson explains forced row-level security.
-
 ### Class 5: Production data and row-level security
 
-**Bootcamp:** [Step 06: Production Data Tools on Neon: Hyperdrive, Writes and Row-Level Security](../step-06-neon-production)
+**Steps:** [Step 06: Production Data Tools on Neon: Hyperdrive, Writes and Row-Level Security](../step-06-neon-production)
 
-**New words:** **Hyperdrive**, Cloudflare's connection pooler between short-lived Workers and Postgres; **least-privilege role**, a database role with only the rights the server needs, and never `BYPASSRLS`; **transaction**, a group of writes that succeed or fail together; **row-level security**, policies in Postgres that decide which rows a query can see or write; **`FORCE`, `USING` and `WITH CHECK`**, forcing the policies on the table's owner too, and checking rows read and rows written; **`set_config(..., true)`**, setting the company for one transaction only, so a pooled connection never carries it over; **data matrix**, a test that acts as one company against every table and tool.
+**Workspace:** [Class 5 workspace](classes/class-05.md): the reading, the time plan, today's prompts and the home work.
 
-**By the end of this class, you can:**
+**The job:** Stockroom's first paying customers will page through thousands of orders and record new ones, and must never see another customer's rows, even if one of your queries has a bug. You move the connection to Hyperdrive and a least-privilege role, build list and summary tools that fit the model's context, and a write tool that runs in a transaction. The checking you learn: plant a bug on purpose and confirm a test catches it; a test that has never failed has proved nothing.
 
-- reach Neon through Hyperdrive as a least-privilege role, with list tools that page and summarize so results fit the model's context
-- write a validated, transactional `create_order` tool scoped to the signed-in user
-- force row-level security on every business table, set the company once per transaction, and prove with planted bugs which check catches which mistake
+**In class:** Instructions 1 to 5, and instruction 6 started together.
 
-**Deliverables:** `step-06-neon-production/`: a `step-06` Neon branch, a Hyperdrive config and a connector role without `BYPASSRLS`; `list_orders` with cursor pagination, `get_sales_summary` and `create_order`; forced row-level security on every business table through one `forTenant` helper; the data matrix and the query check, with the three planted bugs and which check caught each in `NOTES.md`; deployed, with both screenshots; tagged and pushed.
-
-**Description:** Stockroom's first paying customers will page through thousands of orders and record new ones, and must never see another customer's rows, even if one of your queries has a bug. You move the connection to Hyperdrive and a least-privilege role, build list and summary tools that fit the model's context, and a write tool that runs in a transaction. Then row-level security puts the rule in the database itself. The checking you learn: plant a bug on purpose and confirm a test catches it; a test that has never failed has proved nothing.
-
-**In class:** Instructions 1 to 5 (copy, plan, Hyperdrive and the role, the list and summary tools, the write tool), then instruction 6 started together: read the policy SQL Claude proposes, line by line, before you approve it.
-
-**At home:** The rest of instruction 6 (the gaps from lesson 19.10, the data matrix, the three planted bugs and the query check), then deploy and test (instruction 7), screenshots, tag and push; practice questions; the reading for class 6.
+**At home:** The rest of instruction 6, and instruction 7.
 
 **Claude plan:** Claude Pro (Claude Code). Neon's Free plan and Hyperdrive on Cloudflare's free plan. **Free route:** plant and remove the three bugs exactly as the step says, and write the proof in `NOTES.md`; it is the evidence that your free model's code is safe.
 
-**Read before class 6** (at home; class 6 opens with a recall, and its book catch-up slides are only a minimum):
-
-- Step 07: Multi-Tenant MCP Servers and Databases: [18.9 How does one connector serve many companies?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/what-a-tenant-is/); [18.10 Which company is this request for?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/where-the-tenant-comes-from/); [18.12 What can still leak after the token is checked?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/what-else-carries-the-company/); [18.14 How does a company come in, change and leave?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/a-companys-life/); [19.7 Shared tables, or a database per company?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/three-ways-to-keep-data-apart/); [19.9 What if the last call's company is still set?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/one-company-per-transaction/); [19.11 How does each company keep its own rules and data?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/each-companys-own-rules-and-data/); [19.12 How do you prove the data stays apart?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/proving-the-data-stays-apart/); [Field guide F9, The multi-tenant sign-in checklist](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/field-guide-securing-connectors/#f9-the-multi-tenant-sign-in-checklist); [F7, The multi-tenant data checklist](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/field-guide-business-data-and-retrieval/#f7-the-multi-tenant-data-checklist); [18.13 How do you prove companies stay apart?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/proving-the-sign-in-keeps-companies-apart/); [19.10 What can still leak when the rows are safe?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/where-the-guarantee-stops/)
-
-**If you read only one:** [19.7 Shared tables, or a database per company?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/three-ways-to-keep-data-apart/), because class 6 starts with choosing an isolation model, and this lesson compares the three.
-
 ### Class 6: Many companies, one server
 
-**Bootcamp:** [Step 07: Multi-Tenant MCP Servers and Databases](../step-07-multi-tenancy)
+**Steps:** [Step 07: Multi-Tenant MCP Servers and Databases](../step-07-multi-tenancy)
 
-**New words:** **isolation model**, how companies' data is kept apart: shared tables, a schema each, or a database each; **tenant context**, the company, user, role and tier, resolved once per request from the token; **tenant router**, the code that sends shared-tier companies to the shared database and an enterprise company to its own; **tenant-scoped key**, a key that starts with the company, such as `org:<orgId>:...`; **tenant envelope**, the company, user and request ID that every queue message, Workflow run, task and event will carry; **cross-tenant test**, a test that acts as one company and proves it can't reach another's data.
+**Workspace:** [Class 6 workspace](classes/class-06.md): the reading, the time plan, today's prompts and the home work.
 
-**By the end of this class, you can:**
+**The job:** Stockroom is signing many small distributors on a shared plan and one large retailer that insists on its own database. You write the tenancy decision record first, then make the tenant context the architecture of the server: resolved once per request, checked against the database every time, and carried by helpers that every later step reuses. The checking you learn: a cross-tenant suite that acts as each company against every tool, so a leak fails the build, not the client.
 
-- compare the three isolation models and record a decision for Stockroom's customers in `TENANCY.md`
-- resolve one tenant context per request, route shared and dedicated companies, and re-check membership and role on every call
-- prove isolation with a cross-tenant suite for a shared-tier and a dedicated-tier company
+**In class:** Instructions 1 to 4.
 
-**Deliverables:** `step-07-multi-tenancy/`: `TENANCY.md` with the comparison, the decision and the test results; a `tenant` module with `tenantKey()`, `tenantObjectName()` and the `TenantEnvelope` type; a tenant router with a new Hyperdrive config for the shared branch and one for the dedicated company; company settings and members; the cross-tenant suite passing; no tool that accepts a company or user ID; deployed, with screenshots of two users in different companies; tagged and pushed.
-
-**Description:** Stockroom is signing many small distributors on a shared plan and one large retailer that insists on its own database. You write the tenancy decision record first, then make the tenant context the architecture of the server: resolved once per request, checked against the database every time, and carried by helpers that every later step reuses. A dedicated Neon database for the enterprise company sits behind a tenant router. The checking you learn: a cross-tenant suite that acts as each company against every tool, so a leak fails the build, not the client.
-
-**In class:** Instructions 1 to 4 (copy, the decision record, one tenant context per request, the tenant router). The decision record is written and argued in pairs before Claude writes any code.
-
-**Client role-play (10 minutes):** your buddy plays the IT lead of the large retailer that wants its own database; explain the cost and the trade-off of a dedicated database, agree what they really need, and record it in TENANCY.md.
-
-**At home:** Company settings and members (instruction 5), the optional per-company single sign-on (6), the cross-tenant suite (7), deploy and test (8), screenshots, tag and push; practice questions; the reading for class 7.
+**At home:** Instructions 5 to 8.
 
 **Claude plan:** Claude Pro (Claude Code). A second Neon database for the dedicated company fits Neon's Free plan. **Free route:** test that company A's tools against company B's data return the same "not found" as a missing row.
 
-**Read before class 7** (at home; class 7 opens with a recall, and its book catch-up slides are only a minimum):
-
-- Step 08: Search by Meaning with pgvector: Answers That Cite or Abstain: [19.13 How does a search find a rule by its meaning?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/retrieval-from-zero/); [19.14 Where does a search by meaning go wrong?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/embeddings-and-pgvector-in-depth/); [19.15 What if the policies do not answer the question?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/answers-that-cite-or-abstain/); [19.16 How do you know the search still works?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/measuring-retrieval/); [Field guide F4, Embeddings and vectors from zero](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/field-guide-business-data-and-retrieval/#f4-embeddings-and-vectors-from-zero); [19.8 What if a query forgets its company filter?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/row-level-security/); [19.9 What if the last call's company is still set?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/one-company-per-transaction/)
-
-**If you read only one:** [19.15 What if the policies do not answer the question?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/answers-that-cite-or-abstain/), because class 7 builds search that cites its source or says it doesn't know, and this lesson explains why abstaining is a feature.
-
 ### Class 7: Search by meaning that cites or abstains
 
-**Bootcamp:** [Step 08: Search by Meaning with pgvector: Answers That Cite or Abstain](../step-08-semantic-search-pgvector)
+**Steps:** [Step 08: Search by Meaning with pgvector: Answers That Cite or Abstain](../step-08-semantic-search-pgvector)
 
-**New words:** **embedding**, a list of numbers that stands for a passage's meaning; `bge-m3` on Workers AI makes 1,024 of them; **pgvector**, the Postgres add-on that stores embeddings and finds the closest ones; **passage**, a short piece of a document, with its document name and line; **cosine distance**, how far apart two meanings are; smaller is closer; **threshold and abstain**, below a chosen closeness, the search returns no answer instead of a weak one; **question set**, fixed questions with known answers that measure retrieval in CI.
+**Workspace:** [Class 7 workspace](classes/class-07.md): the reading, the time plan, today's prompts and the home work.
 
-**By the end of this class, you can:**
+**The job:** Stockroom's customers ask questions their tables can't answer: discount rules, returns, credit terms. You add pgvector to the same Neon database, embed two companies' policies with `bge-m3`, and build a search that cites the document and line or says it doesn't know. The checking you learn: a search is measured, not admired; pick the threshold from the question set's numbers and prove one company's search never returns another's policy.
 
-- store passages and embeddings in the same Neon tables, under the same row-level security, as the rest of the business data
-- build a search tool that cites document and line, or abstains when nothing is close enough
-- measure retrieval with a question set in CI, choose a threshold from the results, and defend one tenant-isolation decision
+**In class:** Instructions 1 to 5; an AI-free challenge and a defence rehearsal.
 
-**Deliverables:** `step-08-semantic-search-pgvector/`: a migration that enables pgvector and adds `policy_documents` and `policy_passages` under forced row-level security; two companies' sales policies loaded by `npm run embed`; `search_sales_policy` with citations or `abstained: true`; an admin tool to add documents; `evals/retrieval.json` running in CI, with found-in-the-top-three, abstentions and your threshold in `NOTES.md`; a test that one company's search never returns another's passage; deployed, with both screenshots; the milestone 2 defence; tagged and pushed.
+**At home:** Instructions 6 to 8, a second AI's review, **defence 2**.
 
-**Description:** Stockroom's customers ask questions their tables can't answer: discount rules, returns, credit terms. You add pgvector to the same Neon database, embed two companies' policies with `bge-m3`, and build a search that cites the document and line or says it doesn't know. A fixed question set then measures retrieval on every change. This class ends milestone 2, so it closes with a defence rehearsal. The checking you learn: a search is measured, not admired; pick the threshold from the question set's numbers and prove one company's search never returns another's policy.
-
-**In class:** Instructions 1 to 5 (copy, plan, pgvector and the passages, embedding the documents, search that cites or abstains). Then a defence rehearsal in pairs.
-
-**AI-free challenge (20 minutes, every AI app closed):** The instructor shows a failing test's output. Find the cause from the output and your own code alone.
-
-**At home:** Admin documents (instruction 6), the question set in CI (7), indexes, cost, deploy and test (8); a second AI's review; recording the defence; screenshots, tag and push; practice questions; the reading for class 8.
+**Submit after this class:** Milestone 2, through the [form](https://forms.gle/u1m8F7UjDJxk3J9M6) (in a class only; on your own or in the hackathon you submit once, at the end).
 
 **Claude plan:** Claude Pro (Claude Code). Workers AI's daily free allowance covers small documents. **Free route:** run the question set in CI with a deterministic stand-in embedder, and save the free allowance for real runs.
 
-**Read before class 8** (at home; class 8 opens with a recall, and its book catch-up slides are only a minimum):
-
-- Step 09: Generative UI with MCP Apps: [20.1 What is an MCP extension?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/what-an-mcp-extension-is/); [20.2 When does a screen beat text?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/when-a-screen-beats-text/); [20.3 How does a tool get a screen?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/how-an-mcp-app-works/); [20.6 What can the page reach?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/the-sandbox/); [20.9 What if the AI app shows no screens?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/a-text-answer-behind-every-screen/)
-- Step 10: Skills over MCP: [16.1 From a prompt you repeat to a skill](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/from-a-prompt-to-a-skill/); [20.11 How does a skill travel with the connector?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/skills-that-travel-with-the-server/); [20.12 Who approves a skill from a server?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/approving-a-skill-from-a-server/); [16.9 Installing is a trust decision](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/installing-is-a-trust-decision/)
-
-**If you read only one:** [20.3 How does a tool get a screen?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/how-an-mcp-app-works/), because class 8 returns React widgets from tools, and this lesson shows how a tool and its `ui://` resource fit together.
 
 ## Milestone 3: Screens and know-how
 
 ### Class 8: Screens in the chat and skills from the server
 
-**Bootcamp:** [Step 09: Generative UI with MCP Apps](../step-09-generative-ui-mcp-apps) and [Step 10: Skills over MCP](../step-10-skills-over-mcp)
+**Steps:** [Step 09: Generative UI with MCP Apps](../step-09-generative-ui-mcp-apps) and [Step 10: Skills over MCP](../step-10-skills-over-mcp)
 
-**New words:** **MCP App**, an interactive screen, built as a web page, that a tool returns and the AI app shows in the chat; **UI resource (`ui://`)**, the bundled widget the server publishes, linked to the tool that fills it; **sandbox**, the locked frame the widget runs in, which can't reach the page around it; **skill**, packaged instructions that teach the model how to use the server's tools for a task; **Skills over MCP**, the extension that lets a server serve skills, so users install nothing; **per-company skill**, a skill the server builds for one company from its own settings, listed only to that company; **private caching**, marking a result that depends on the caller so no shared cache serves it to someone else.
+**Workspace:** [Class 8 workspace](classes/class-08.md): the reading, the time plan, today's prompts and the home work.
 
-**By the end of this class, you can:**
+**The job:** Stockroom's customers find long text tables hard to read in a chat, and every customer sells a little differently. In step 09 your tools return real screens: React widgets that render inside Claude and ChatGPT, with the model choosing which one fits. The checking you learn: test every widget in both clients, and prove a company's playbook is never listed to another company.
 
-- return React widgets (an orders table, a sales chart, an order form) that render in Claude and ChatGPT and show only the signed-in company's data
-- let the model choose the widget from the user's request, with a text answer behind every screen
-- serve a shared skill and a per-company playbook from your signed-in server, and defend which belongs in a tool and which in a skill
+**In class:** Step 09: instructions 1 to 6. Step 10: instructions 1 and 2; an AI-free challenge and a defence rehearsal.
 
-**Deliverables:** `step-09-generative-ui-mcp-apps/`: three React widgets bundled as `ui://` resources, each tool re-checking the caller's company, deployed and tested in both clients; `step-10-skills-over-mcp/`: the shared `monthly-sales-review` skill, the per-company `company-playbook` skill and the admin-only `update_company_playbook` tool, with private caching and the support status in `NOTES.md`; both deployed, with screenshots; the milestone 3 defence; both tagged and pushed.
+**At home:** Step 09: instruction 7. Step 10: instructions 3 to 7, a second AI's review, **defence 3**.
 
-**Description:** Stockroom's customers find long text tables hard to read in a chat, and every customer sells a little differently. In step 09 your tools return real screens: React widgets that render inside Claude and ChatGPT, with the model choosing which one fits. In step 10 the server ships know-how as well as tools: a shared sales-review playbook and a playbook built for each company. This class ends milestone 3. The checking you learn: test every widget in both clients, and prove a company's playbook is never listed to another company.
-
-**In class:** Step 09 instructions 1 to 6 (copy, plan, the widget build, the first widget, more widgets, letting the model choose), tested in Claude. Step 10 instructions 1 and 2 (copy, check the extension's client support and plan). A short defence rehearsal at the end.
-
-**Client role-play (10 minutes):** your buddy plays a sales rep who has never seen your widgets; watch in silence while they use your widgets in Claude for one real task, note every hesitation, then change one thing.
-
-**AI-free challenge (20 minutes, every AI app closed):** Change one thing in one of your widgets yourself (a label, or what it shows when there is no data), rebuild it and show it in Claude.
-
-**At home:** Step 09's portability test in ChatGPT (instruction 7); the rest of step 10 (the skills, serving them, the per-company skill, tools versus skills, the tests); a second AI's review; recording the defence; screenshots, tags and pushes; practice questions; the reading for class 9. Optional and ungraded: once step 10 is done, a first timed sitting of the book's Connector sample exam, which step 22 compares with.
+**Submit after this class:** Milestone 3, through the [form](https://forms.gle/u1m8F7UjDJxk3J9M6) (in a class only; on your own or in the hackathon you submit once, at the end).
 
 **Claude plan:** Claude Pro (Claude Code). **Free route:** one prompt per widget, with the host theme through CSS variables and no external requests; test skills in the MCP Inspector (`skills/list`, `skills/get`) where a client doesn't support the extension yet.
 
-**Read before class 9** (at home; class 9 opens with a recall, and its book catch-up slides are only a minimum):
-
-- Step 11: Per-User State with Durable Objects: [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/); [17.9 How do you charge for a connector?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/charging-for-a-connector/); [18.11 Can one company's answer reach another by accident?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/one-order-slip-per-request/); [19.9 What if the last call's company is still set?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/one-company-per-transaction/)
-- Step 12: Background Work with Queues: [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/); [17.3 What should a tool say when it fails?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/errors-that-say-what-to-do-next/); [19.17 What if the database is slow or asleep?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/a-database-behind-a-stateless-server/); [19.6 How do you change tables that are in use?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/changing-the-tables-safely/); [14.8 Async and await](https://agentfactory.panaversity.org/building-ai-workers/structuring-programs/async-and-await/)
-- The book doesn't cover Durable Objects, Queues, Workflows or the Events extension yet, so read the **Official docs** list in each of these steps' Learn first section too.
-
-**If you read only one:** [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/), because class 9 adds state and background work to a stateless server, and this lesson explains why memory can't hold it.
 
 ## Milestone 4: State and long work
 
 ### Class 9: Per-user state and background imports
 
-**Bootcamp:** [Step 11: Per-User State with Durable Objects](../step-11-durable-objects) and [Step 12: Background Work with Queues](../step-12-queues)
+**Steps:** [Step 11: Per-User State with Durable Objects](../step-11-durable-objects) and [Step 12: Background Work with Queues](../step-12-queues)
 
-**New words:** **Durable Object**, one named object with its own storage; every request for that name reaches the same object; **strong consistency per key**, reads always see the latest write for that object; **alarm**, a timer a Durable Object sets to wake itself, for example to clear an old draft; **queue**, a list of messages a tool puts work on, consumed in the background in batches; **at-least-once delivery**, a message may arrive twice, so every write must be safe to repeat; **dead-letter queue**, where messages go after repeated failures, to be looked at by a person; **authority at run time**, re-checking a user's current membership and role right before a background write.
+**Workspace:** [Class 9 workspace](classes/class-09.md): the reading, the time plan, today's prompts and the home work.
 
-**By the end of this class, you can:**
+**The job:** Reps build an order over several messages, one customer's script once hammered the write tools, and new customers arrive with years of orders in a CSV file. In step 11 a Durable Object per user holds a draft order and an exact rate limit. The checking you learn: send the same message twice and prove nothing is written twice, and remove a user mid-import to prove the rest is refused.
 
-- keep a draft order and an exact per-user rate limit in a Durable Object named from the company and user, never from tool input
-- hand a bulk CSV import to Cloudflare Queues, with batches, retries, idempotent writes and a dead-letter queue
-- carry the tenant envelope on every message and refuse the remaining batches when the user is removed mid-import
+**In class:** Step 11: instructions 1 to 5. Step 12: instructions 1 to 4.
 
-**Deliverables:** `step-11-durable-objects/`: a `UserState` Durable Object per user with the draft-order tools (`add_to_draft`, `view_draft`, `clear_draft`, `submit_draft`), a rate limit on every write tool and an alarm for old drafts; `step-12-queues/`: `bulk_import_orders` and `get_import_status`, the `learn-mcp-step-12-order-imports` queue with a dead-letter queue, an `imports` table, idempotent consumer writes and the mid-import removal test; both deployed, with screenshots; both tagged and pushed.
-
-**Description:** Reps build an order over several messages, one customer's script once hammered the write tools, and new customers arrive with years of orders in a CSV file. In step 11 a Durable Object per user holds a draft order and an exact rate limit. In step 12 a tool hands a bulk import to a queue and answers straight away, while the same Worker imports the rows in batches. The checking you learn: send the same message twice and prove nothing is written twice, and remove a user mid-import to prove the rest is refused.
-
-**In class:** Step 11 instructions 1 to 5 (copy, plan, the object, the draft tools, the rate limit). Step 12 instructions 1 to 4 (copy, plan, the queues, sending work from a tool).
-
-**At home:** Step 11's alarm (6) and deploy and test (7); step 12's safe consumer (5), status (6) and deploy and test (7), including the removal test; screenshots, tags and pushes; practice questions; the reading for class 10.
+**At home:** Step 11: instructions 6 and 7. Step 12: instructions 5 to 7.
 
 **Claude plan:** Claude Pro (Claude Code). Durable Objects and Queues are included in Cloudflare's free plan. **Free route:** prove idempotency with a test that delivers the same batch twice.
 
-**Read before class 10** (at home; class 10 opens with a recall, and its book catch-up slides are only a minimum):
-
-- Step 13: Durable Jobs with Cloudflare Workflows: [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/); [14.8 Async and await](https://agentfactory.panaversity.org/building-ai-workers/structuring-programs/async-and-await/); [20.14 How does a program sign in with no person?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/machines-with-no-person/); [17.3 What should a tool say when it fails?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/errors-that-say-what-to-do-next/)
-- Step 14: Long-Running Work with Tasks: [20.14 How does a program sign in with no person?, section "What is the Tasks extension?"](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/machines-with-no-person/#what-is-the-tasks-extension); [14.8 Async and await](https://agentfactory.panaversity.org/building-ai-workers/structuring-programs/async-and-await/); [20.1 What is an MCP extension?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/what-an-mcp-extension-is/)
-- Step 15: Events: [field guide F0](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/field-guide-mcp-apps/#f0-the-extensions-and-versions-this-chapter-was-checked-against); [Field guide: change notifications (`subscriptions/listen`, `listChanged`)](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#change-notifications); [20.14 How does a program sign in with no person?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/machines-with-no-person/); [17.7 What if a record tells the AI what to do?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/untrusted-output/); [20.1 What is an MCP extension?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/what-an-mcp-extension-is/)
-- The book doesn't cover Durable Objects, Queues, Workflows or the Events extension yet, so read the **Official docs** list in each of these steps' Learn first section too.
-
-**If you read only one:** [20.14 How does a program sign in with no person?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/machines-with-no-person/), because class 10 runs long jobs after the request has gone, and this lesson covers the identity they run under and the Tasks extension.
-
 ### Class 10: Durable jobs, Tasks and Events
 
-**Bootcamp:** [Step 13: Durable Jobs with Cloudflare Workflows](../step-13-cloudflare-workflows), [Step 14: Long-Running Work with Tasks](../step-14-tasks) and [Step 15: Events](../step-15-events)
+**Steps:** [Step 13: Durable Jobs with Cloudflare Workflows](../step-13-cloudflare-workflows), [Step 14: Long-Running Work with Tasks](../step-14-tasks) and [Step 15: Events](../step-15-events)
 
-**New words:** **Workflow**, a job of ordered, durable steps that survives a crash and picks up where it left off; **`step.do`, `step.sleep`, `step.waitForEvent`**, a saved step, a wait, and a wait for an outside event such as an approval; **task**, the MCP Tasks extension's standard handle for long work the client can track, fetch and cancel; **fallback tools**, plain tools that do the same job for clients without an extension; **event**, a message the server sends when something happens, such as `order.created`; **subscription**, a client's request to hear about events, kept per company; **event ID**, a unique ID on each event, so a client that gets it twice can ignore the copy.
+**Workspace:** [Class 10 workspace](classes/class-10.md): the reading, the time plan, today's prompts and the home work.
 
-**By the end of this class, you can:**
+**The job:** Year-end reports take minutes and wait for a manager's approval, Stockroom wants its long jobs to appear as standard MCP tasks, and managers want to hear when something happens instead of asking every hour. You build the report as a Cloudflare Workflow, put the Tasks extension on top of it, and add events with a fallback tool. The checking you learn: demote the approver between approval and publish, and prove the report is not published.
 
-- run a multi-step sales report as a Cloudflare Workflow that waits for a manager's approval and survives a crash
-- expose it as an MCP task with progress and cancellation, keeping plain tools as the fallback
-- send events through a queue so a slow client never blocks a write, and refuse every task, run or event that belongs to another company
+**In class:** Step 13: instructions 1 to 5. Step 14: instructions 1 to 4; an AI-free challenge and a defence rehearsal.
 
-**Deliverables:** `step-13-cloudflare-workflows/`: the `generate_sales_report` Workflow with `start_sales_report`, `get_report_status` and `approve_report`, and the demotion test; `step-14-tasks/`: the report as an MCP task with progress, cancellation and a `TaskStatus` widget, and the removal test; `step-15-events/`: `order.created` and `sales.threshold_reached`, subscriptions per company, delivery through a queue, event IDs, and `list_recent_events`; each deployed, with screenshots and the support status in `NOTES.md`; the milestone 4 defence; all three tagged and pushed.
+**At home:** Step 13: instruction 6. Step 14: instructions 5 and 6. All of step 15, a second AI's review, **defence 4**.
 
-**Description:** Year-end reports take minutes and wait for a manager's approval, Stockroom wants its long jobs to appear as standard MCP tasks, and managers want to hear when something happens instead of asking every hour. You build the report as a Cloudflare Workflow, put the Tasks extension on top of it, and add events with a fallback tool. This class carries the most new ideas, so it may run over two meetings, and it ends milestone 4. The checking you learn: demote the approver between approval and publish, and prove the report is not published.
-
-**In class:** Part A: step 13 instructions 1 to 5 (copy, plan, the Workflow, the tools, the approval). Part B: step 14 instructions 1 to 4 (copy, client support and plan, the task, progress and cancellation). Then a defence rehearsal.
-
-**Client role-play (10 minutes):** your buddy plays an admin at one of Stockroom's customers; agree who may approve a year-end report and what happens if the approver leaves mid-run, before you build the approval.
-
-**AI-free challenge (20 minutes, every AI app closed):** The instructor shows a failed Workflow run. Say which step failed, why, and what the retry will and won't repeat.
-
-**At home:** Step 13's deploy and test (6) with the demotion test; step 14's widget (5) and tests (6) with the removal test; all of step 15; a second AI's review; recording the defence; screenshots, tags and pushes; practice questions; the reading for class 11.
+**Submit after this class:** Milestone 4, through the [form](https://forms.gle/u1m8F7UjDJxk3J9M6) (in a class only; on your own or in the hackathon you submit once, at the end).
 
 **Claude plan:** Claude Pro (Claude Code). Workflows are included in Cloudflare's free plan, and a waiting run uses no CPU. Tasks is generally available in Claude for Pro and higher plans; check the client support matrix for ChatGPT, and for Events in both. **Free route:** test task and event delivery in the MCP Inspector where your client doesn't support the extension, and the fallback tools in both clients.
 
-**Read before class 11** (at home; class 11 opens with a recall, and its book catch-up slides are only a minimum):
-
-- Step 16: Security Hardening for MCP Servers: [17.7 What if a record tells the AI what to do?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/untrusted-output/); [17.8 How do you put a connector online safely?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/securing-a-remote-server/); [18.6 Is this token real, and is it for this connector?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/a-token-made-for-one-door/); [18.7 What may each person do?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/permission-per-tool/); [18.4 What if someone copies the code?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/two-guards-for-the-code/); [20.5 Does hiding a tool protect it?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/hidden-is-not-protected/); [20.7 What if the data holds page code?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/untrusted-text-on-the-screen/); [Field guide F8, More input during a call](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#more-input-during-a-call); [19.10 What can still leak when the rows are safe?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/where-the-guarantee-stops/)
-
-**If you read only one:** [17.7 What if a record tells the AI what to do?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/untrusted-output/), because class 11 hardens the server, and prompt injection through tool results is the threat specific to MCP.
 
 ## Milestone 5: Production
 
 ### Class 11: Harden the server
 
-**Bootcamp:** [Step 16: Security Hardening for MCP Servers](../step-16-security-hardening)
+**Steps:** [Step 16: Security Hardening for MCP Servers](../step-16-security-hardening)
 
-**New words:** **threat model**, a written list of who could attack the server, how, and what stops them; **token audience**, the server a token was issued for; a token for another server is refused; **prompt injection**, instructions hidden in data, such as an imported customer name, that try to steer the model; **elicitation**, the server asking the person to confirm, through the AI app, before a costly or irreversible action; **sealed request state**, the confirmation's details, signed with an HMAC and bound to the company, user, tool, arguments and an expiry; **audit log**, a record of who did what, for which company, kept without secrets or row data.
+**Workspace:** [Class 11 workspace](classes/class-11.md): the reading, the time plan, today's prompts and the home work.
 
-**By the end of this class, you can:**
+**The job:** A large retailer's security team sends Stockroom a questionnaire before it will connect anything. You write the threat model first, then harden tokens and permissions, add elicitation confirmations to destructive actions, validate input, handle untrusted text safely, and add an audit log. The checking you learn: attack your own server the way the threat model says someone could, and keep the test that shows the attack failing.
 
-- write a threat model for the whole server and fix each risk with a test that proves it
-- refuse tokens for another audience, cut every tool down to least privilege, and confirm every destructive action through elicitation with a sealed request state and a two-call fallback
-- show that injected text can't cause a write, and that secrets never reach logs or tool results
+**In class:** Instructions 1 to 4.
 
-**Deliverables:** `step-16-security-hardening/`: `SECURITY.md` with the threat model, each risk, its fix and the test that proves it; tests for a wrong-audience token, cross-company access, injected text in imported names, oversized or malformed input, and secrets in logs; elicitation confirmations on every destructive tool, with tests that a changed, expired or cross-company confirmation is refused; an audit log; deployed, with screenshots of a refused request; tagged and pushed.
-
-**Description:** A large retailer's security team sends Stockroom a questionnaire before it will connect anything. You write the threat model first, then harden tokens and permissions, add elicitation confirmations to destructive actions, validate input, handle untrusted text safely, and add an audit log. Every fix gets a test. The checking you learn: attack your own server the way the threat model says someone could, and keep the test that shows the attack failing.
-
-**In class:** Instructions 1 to 4 (copy, the threat model, tokens and permissions, elicitation confirmations). The threat model is drafted in pairs before Claude proposes any fix.
-
-**At home:** Input and output (instruction 5), secrets, limits and audit (6), and the tests that prove it (7); deploy, screenshots, tag and push; practice questions; the reading for class 12.
+**At home:** Instructions 5 to 7.
 
 **Claude plan:** Claude Pro (Claude Code). **Free route:** keep the sealed confirmation in every later step, because a free model refactoring may "simplify" it away.
 
-**Read before class 12** (at home; class 12 opens with a recall, and its book catch-up slides are only a minimum):
-
-- Step 17: Testing, Evals and Observability: [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/); [17.10 How do you see what a connector did?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/watching-a-connector/); [Field guide F7, Seeing the server's spans](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#f7-seeing-the-servers-spans); [18.13 How do you prove companies stay apart?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/proving-the-sign-in-keeps-companies-apart/); [18.16 Who did what, for which company?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/watching-who-did-what/); [MCP Apps field guide F1, Testing a page](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/field-guide-mcp-apps/#f1-testing-a-page); [15.10 Architecture is the control](https://agentfactory.panaversity.org/building-ai-workers/code-review/architecture-is-the-control/); [16.8 Watching it run: telemetry](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/watching-it-run/)
-- Step 18: Deploying and Testing on claude.ai, Claude Desktop and ChatGPT: [17.8 How do you put a connector online safely?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/securing-a-remote-server/); [Field guide F6, Deploying to Cloudflare Workers](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#f6-deploying-to-cloudflare-workers); [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/); [20.16 How do today's products do this?, "How to show your connector's screen in your app"](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/how-todays-tools-realize-it/#how-to-show-your-connectors-screen-in-your-app); [MCP Apps field guide F1, Testing a page](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/field-guide-mcp-apps/#f1-testing-a-page)
-
-**If you read only one:** [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/), because class 12 builds the tests, evals and release checks that make an agent's code trustworthy.
-
 ### Class 12: Test, evaluate, observe and release
 
-**Bootcamp:** [Step 17: Testing, Evals and Observability](../step-17-testing-and-observability) and [Step 18: Deploying and Testing on claude.ai, Claude Desktop and ChatGPT](../step-18-deploy-and-test)
+**Steps:** [Step 17: Testing, Evals and Observability](../step-17-testing-and-observability) and [Step 18: Deploying and Testing on claude.ai, Claude Desktop and ChatGPT](../step-18-deploy-and-test)
 
-**New words:** **unit and integration tests**, tests of one function, and tests that call the server over MCP, all in the Workers runtime; **eval**, a set of realistic requests with the tool and widget the model should choose; **structured log and trace**, machine-readable records of each tool call, and the path of one request through the server; **architecture check**, a script in CI that fails any change crossing one of the boundaries in `ARCHITECTURE.md`; **environments**, separate staging and production, each with its own data and secrets; **rollback**, returning production to the last good release in one step; **cross-client test plan**, the same checks run in claude.ai, Claude Desktop and ChatGPT before a release.
+**Workspace:** [Class 12 workspace](classes/class-12.md): the reading, the time plan, today's prompts and the home work.
 
-**By the end of this class, you can:**
+**The job:** Stockroom ships changes every week and is going live with paying customers. In step 17 you add tests that run the Worker the way Cloudflare does, an eval set that checks the model picks the right tool in each client, logs and traces, and an architecture check, because from here on coding agents write most of your changes. The checking you learn: break a boundary on purpose and see the check stop it; run the cross-client plan before every release.
 
-- test the server in the Workers runtime, run an eval set of 30 realistic requests, and add structured logs and traces
-- write down the server's boundaries in `ARCHITECTURE.md` and block any change that crosses one
-- release through staging and production with a CI pipeline, a rollback plan and a cross-client test plan, and defend one tenant-isolation decision
+**In class:** Step 17: instructions 1 to 4 and 6. Step 18: instructions 1 to 3; an AI-free challenge and a defence rehearsal.
 
-**Deliverables:** `step-17-testing-and-observability/`: unit, integration and isolation tests; `evals/` with 30 prompts and results from the automated run (or a complete manual pass in both clients) and the manual pass; structured logs and traces; `ARCHITECTURE.md` and `scripts/check-architecture.sh` with the failure it printed for your deliberate driver import; `OBSERVABILITY.md`; a CI workflow; `step-18-deploy-and-test/`: staging and production, a CI/CD pipeline that tests before it deploys, a release checklist with rollback steps and a cross-client test plan, with screenshots from production; the milestone 5 defence; both tagged and pushed.
+**At home:** Step 17: instructions 5 to 8 and the manual eval pass. Step 18: instructions 4 to 6, a second AI's review, **defence 5**.
 
-**Description:** Stockroom ships changes every week and is going live with paying customers. In step 17 you add tests that run the Worker the way Cloudflare does, an eval set that checks the model picks the right tool in each client, logs and traces, and an architecture check, because from here on coding agents write most of your changes. In step 18 you set up staging and production, a pipeline that tests before it deploys, and a release you can roll back. This class may run over two meetings, and it ends milestone 5. The checking you learn: break a boundary on purpose and see the check stop it; run the cross-client plan before every release.
-
-**In class:** Part A: step 17 instructions 1 to 4 (copy, plan, the tests, the eval set) and the deliberate boundary break from instruction 6. Part B: step 18 instructions 1 to 3 (copy, plan, the environments). Then a defence rehearsal.
-
-**AI-free challenge (20 minutes, every AI app closed):** The instructor gives you an incident: an excerpt of logs and a trace. Find the request, the tool, the company and the cause.
-
-**At home:** Step 17's observability (5), the rest of the architecture check (6), CI and deploy (7), and the manual eval pass in both clients; step 18's CI/CD (4), the cross-client test plan (5) and the release (6); a second AI's review; recording the defence; screenshots, tags and pushes; practice questions; the reading for class 13.
+**Submit after this class:** Milestone 5, through the [form](https://forms.gle/u1m8F7UjDJxk3J9M6) (in a class only; on your own or in the hackathon you submit once, at the end).
 
 **Claude plan:** Claude Pro (Claude Code). The automated eval calls the Claude API, which costs a little per run. A custom domain must be bought from a registrar. **Free route:** with no API credits, run all 30 eval prompts by hand in both clients, record first-pass and final results, still write the `npm run evals` script, and give the reason in `NOTES.md`. The checklist doesn't require a custom domain, so you may keep the `workers.dev` URL and say so in `NOTES.md`.
 
-**Read before class 13** (at home; class 13 opens with a recall, and its book catch-up slides are only a minimum):
-
-- Step 19: Generative UI: An Intent-Driven Sales Dashboard: [20.10 Should the AI design the screen?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/screens-the-ai-designs/); [20.15 How do the pieces fit together?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/how-the-pieces-fit/); [20.4 Who does a click act as?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/who-a-click-acts-as/); [20.7 What if the data holds page code?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/untrusted-text-on-the-screen/); [Lab 20b, a full interactive app](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/lab-review-workspace/)
-- Step 20: Billing and Distribution: Charging for Your Server and Listing It: [17.9 How do you charge for a connector?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/charging-for-a-connector/); [20.15 How do the pieces fit together?, "Where does the check of who has paid go?"](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/how-the-pieces-fit/#where-does-the-check-of-who-has-paid-go); [17.5 When is a connector worth writing?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/built-in-custom-skill-or-connector/); [20.16 How do today's products do this?, "Product reference"](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/how-todays-tools-realize-it/#product-reference); [MCP Apps field guide F2, The interactive-connector checklist](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/field-guide-mcp-apps/#f2-the-interactive-connector-checklist)
-
-**If you read only one:** [20.10 Should the AI design the screen?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/screens-the-ai-designs/), because class 13 builds a dashboard composed from approved parts, and this lesson explains the three kinds of screen.
 
 ## Milestone 6: A product
 
 ### Class 13: An intent-driven dashboard you can charge for
 
-**Bootcamp:** [Step 19: Generative UI: An Intent-Driven Sales Dashboard](../step-19-generative-ui-dashboard) and [Step 20: Billing and Distribution: Charging for Your Server and Listing It](../step-20-billing-and-distribution)
+**Steps:** [Step 19: Generative UI: An Intent-Driven Sales Dashboard](../step-19-generative-ui-dashboard) and [Step 20: Billing and Distribution: Charging for Your Server and Listing It](../step-20-billing-and-distribution)
 
-**New words:** **intent over navigation**, the user says what they want, and the model chooses and fills the screen; **approved parts**, a library of small widgets the model composes a screen from, each part checked by the server; **plan check on every call**, every tool call checked against the company's plan and usage before it runs; **usage metering**, counting each company's calls, here in a Durable Object named from the company; **webhook**, a call Stripe makes to your server when a payment changes, verified by its signature; **directory review**, what Claude's and ChatGPT's directories check before they list a server.
+**Workspace:** [Class 13 workspace](classes/class-13.md): the reading, the time plan, today's prompts and the home work.
 
-**By the end of this class, you can:**
+**The job:** Stockroom's customers' managers don't want to learn a dashboard: they want to ask "how did we do last quarter?" and get the right screen. That is the feature Stockroom will sell on, so you also make it chargeable. The checking you learn: try to trick your own billing (a non-admin upgrade, another company's session, a duplicate event, a burst of calls) and prove each attempt fails.
 
-- build a dashboard where the model composes the screen from approved widgets and fills it with live Neon data, scoped to the caller's company
-- add Stripe plans in test mode, verify webhooks, and check every call against the company's plan and usage
-- prove the billing can't be tricked, and prepare the directory submissions for Claude and ChatGPT
+**In class:** Step 19: instructions 1 to 4. Step 20: instructions 1 to 3.
 
-**Deliverables:** `step-19-generative-ui-dashboard/`: a widget library, intents wired to the UI, and an evaluation of which parts the model picks, tested in both clients; `step-20-billing-and-distribution/`: three plans in Neon, Stripe Checkout and a verified webhook, per-company limits counted in a Durable Object and checked on every call, `get_my_plan` with its widget, a URL-mode elicitation for upgrades, the billing tests, and `DISTRIBUTION.md`; both deployed, with screenshots; both tagged and pushed.
-
-**Description:** Stockroom's customers' managers don't want to learn a dashboard: they want to ask "how did we do last quarter?" and get the right screen. That is the feature Stockroom will sell on, so you also make it chargeable. In step 19 the model composes a screen from approved parts. In step 20 you add plans and payment with Stripe in test mode, usage limits on every call, and the materials for Claude's and ChatGPT's directories. The checking you learn: try to trick your own billing (a non-admin upgrade, another company's session, a duplicate event, a burst of calls) and prove each attempt fails.
-
-**In class:** Step 19 instructions 1 to 4 (copy, design the dashboard, the widget library, intents to the UI), tested in Claude. Step 20 instructions 1 to 3 (copy, design the plans, Stripe in test mode).
-
-**Client role-play (10 minutes):** your buddy plays the owner of one of Stockroom's customers; present your three plans and their prices, and answer the owner's objections.
-
-**At home:** The [business-value sheet](#the-business-value-sheet) for Stockroom's plans, in step 20's `NOTES.md`. Step 19's evaluation (5) and polish (6) in both clients; step 20's plan check (4), the billing tests (5), the directory materials (6), deploy and test (7); screenshots, tags and pushes; practice questions; the capstone brief and the reading for class 14.
+**At home:** Step 19: instructions 5 and 6. Step 20: the business-value sheet and instructions 4 to 7; then, if there is time, read step 21's brief and choose your client (it can wait for class 14).
 
 **Claude plan:** Claude Pro (Claude Code). Stripe in test mode is free; never use live keys. You don't have to submit to the directories. **Free route:** prove the usage limit with a local test of concurrent calls (for example 20 calls at once against a limit of 10).
 
-**Read before class 14** (at home; class 14 opens with a recall, and its book catch-up slides are only a minimum):
-
-- Step 21: Capstone: A Complete MCP App for a Real Client: [17.5 When is a connector worth writing?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/built-in-custom-skill-or-connector/); [20.15 How do the pieces fit together?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/how-the-pieces-fit/); [18.9 How does one connector serve many companies?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/what-a-tenant-is/); [19.7 Shared tables, or a database per company?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/three-ways-to-keep-data-apart/); [Lab 20b, a full interactive app](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/lab-review-workspace/); [17.10 How do you see what a connector did?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/watching-a-connector/)
-
-**If you read only one:** [17.5 When is a connector worth writing?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/built-in-custom-skill-or-connector/), because the capstone grades your judgment, and this lesson is how you decide what is worth building for a client.
-
 ### Class 14: Capstone: a complete MCP app for a client
 
-**Bootcamp:** [Step 21: Capstone: A Complete MCP App for a Real Client](../step-21-capstone-mcp-app)
+**Steps:** [Step 21: Capstone: A Complete MCP App for a Real Client](../step-21-capstone-mcp-app)
 
-**New words:** **brief to architecture**, turning a client's needs into the simplest design that meets them; **core and extras**, every capstone builds the same core, then adds only the extras the client needs, each justified; **graceful fallback**, a plain-tool way to do the job where a client doesn't support an extension yet; **handover**, the notes, setup steps and demo a client needs to run the product without you; **acceptance test**, the client's own check that the product does what they asked.
+**Workspace:** [Class 14 workspace](classes/class-14.md): the reading, the time plan, today's prompts and the home work.
 
-**By the end of this class, you can:**
+**The job:** This time you don't extend the sales server. You start Stockroom's next product, an AI-native inventory and purchasing app, from a brief instead of ready-made prompts, or you bring a client of your own. The checking you learn: the client's acceptance tests and the cross-tenant suite decide when it is done, not Claude.
 
-- turn a client's brief into an architecture with the bootcamp's core and only the extras the client needs, each justified with its cost
-- build, secure, evaluate and ship a complete multi-tenant MCP app on a clean base
-- validate it with a client, price it, hand it over, and defend it
+**In class:** Instructions 1 to 4 started: the design challenged in groups, and an AI-free challenge.
 
-**Deliverables:** `step-21-capstone-mcp-app/`: Stockroom Inventory (or a product for your own client) with every Core row of the requirements table and at least two justified extras; at least two sample companies and the cross-tenant suite; `NOTES.md` with the architecture, evaluation results, setup steps, demo script, price and the required-reading paragraph; `CLIENT.md` with discovery notes, proposal, price, demo feedback and acceptance test results; screenshots of at least three screens; a demo video of up to three minutes; the capstone defence of up to ten minutes; tagged and pushed.
+**At home:** The rest of instruction 4, instructions 5 to 9, the demo video, the required reading, **defence 6**.
 
-**Description:** This time you don't extend the sales server. You start Stockroom's next product, an AI-native inventory and purchasing app, from a brief instead of ready-made prompts, or you bring a client of your own. You design the architecture first, decide which extras the client really needs and what each costs to run, build on a clean base, ship, evaluate, price it and hand it over. The capstone grades your judgment, not how many technologies you use. The checking you learn: the client's acceptance tests and the cross-tenant suite decide when it is done, not Claude.
-
-**In class:** Instructions 1 and 2 (copy as a skeleton, design the product in plan mode): each student presents the architecture and the extras they chose to a small group, who challenge every extra. Then instruction 3 (a clean base) and the start of 4.
-
-**AI-free challenge (20 minutes, every AI app closed):** The instructor gives you an unexpected client requirement. In 15 minutes, write its impact: the tables, tools, tests and running cost it changes.
-
-**At home:** The [business-value sheet](#the-business-value-sheet) and the customer adoption plan for your client, in `CLIENT.md`. Instructions 4 to 9 (data model and tools, screens, the extras, ship and evaluate, the product and handover, validation with a client), the demo video, the required reading and its paragraph, a second AI's review, the defence, tag and push. The capstone takes more than one week; agree a date with your instructor.
+**Submit after this class:** Milestone 6, through the [form](https://forms.gle/u1m8F7UjDJxk3J9M6) (in a class only; on your own or in the hackathon you submit once, at the end).
 
 **Claude plan:** Claude Pro (Claude Code), plus whatever your extras need (most fit the free plans). **Free route:** name every paid feature you leave out and its free substitute in `NOTES.md`, as Quratulain did when she replaced a live broker connection with a CSV import.
 
-**Read before class 15** (at home; class 15 opens with a recall, and its book catch-up slides are only a minimum):
-
-- Step 22: Know the Exam: [The FDE 2027 Master Plan: Exam 3, PCDV-F Connectors](https://agentfactory.panaversity.org/fde-2027-master-plan/#exam-3-pcdv-f-connectors); [Exam 4, PCDV-F Full](https://agentfactory.panaversity.org/fde-2027-master-plan/#exam-4-pcdv-f-full); [Developer foundations exams](https://agentfactory.panaversity.org/appendices/exams/developer-foundations/); [PCDV-F Connector sample exam](https://agentfactory.panaversity.org/appendices/exams/developer-foundations/connector-sample-exam/); [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/); [12.5 Context, sessions and choosing the effort](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/context-sessions-effort/); [16.2 Choosing the right piece](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/choosing-the-right-piece/)
-- Step 23: Revise Your Weak Domains: [13.10 When it breaks: reading an error](https://agentfactory.panaversity.org/building-ai-workers/programming-fundamentals/reading-an-error/); [13.11 Tests first: the TDG loop](https://agentfactory.panaversity.org/building-ai-workers/programming-fundamentals/tests-first/); [15.7 Checks that block](https://agentfactory.panaversity.org/building-ai-workers/code-review/checks-that-block/); [16.3 Writing a skill with the expert](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/writing-a-skill-with-the-expert/); [16.4 Who starts a skill: you or the agent](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/commands-and-who-may-start-them/)
-- Step 24: Timed Practice and Booking: [PCDV-F Connector sample exam](https://agentfactory.panaversity.org/appendices/exams/developer-foundations/connector-sample-exam/); [The FDE 2027 Master Plan: Exam 3](https://agentfactory.panaversity.org/fde-2027-master-plan/#exam-3-pcdv-f-connectors); [Exam 4](https://agentfactory.panaversity.org/fde-2027-master-plan/#exam-4-pcdv-f-full); [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/)
-
-**If you read only one:** [Developer foundations exams](https://agentfactory.panaversity.org/appendices/exams/developer-foundations/), because class 15 prepares you for PCDV-F's Connector Exam, and this page lists its sample exams.
 
 ## Milestone 7: Exam ready
 
 ### Class 15: Get exam-ready
 
-**Bootcamp:** [Step 22: Know the Exam](../step-22-know-the-exam), [Step 23: Revise Your Weak Domains](../step-23-revise-weak-domains) and [Step 24: Timed Practice and Booking](../step-24-timed-practice)
+**Steps:** [Step 22: Know the Exam](../step-22-know-the-exam), [Step 23: Revise Your Weak Domains](../step-23-revise-weak-domains) and [Step 24: Timed Practice and Booking](../step-24-timed-practice)
 
-**New words:** **domain**, one of the exam guide's eight areas, such as Tools and MCP or Security and Safety; **blueprint**, the guide's 24 objectives, each mapped to evidence in your fork; **sitting**, one timed attempt at an exam, with no AI; **fault drill**, Claude plants one fault on a throwaway branch of your server; you diagnose it without AI from its symptoms; **readiness gate**, two sittings in a row at 85 percent or better, with no domain below 75 percent; **mock**, a fixed 70-question practice exam of questions you have never seen.
+**Workspace:** [Class 15 workspace](classes/class-15.md): the reading, the time plan, today's prompts and the home work.
 
-**By the end of this class, you can:**
+**The job:** Building the server was the foundation; the exam also needs you to read a short scenario about someone else's server and choose the best next step, fast, with no AI. In class you learn the exams and how their questions think, map the blueprint to your fork, build the scorer, and sit the book's Connector sample exam for the first time. The checking you learn: a score is evidence like a passing test, so every score in `trend.md` matches its screenshot or the scorer's output.
 
-- explain what PCDV-F's Connector Exam and CCDV-F test, map the blueprint to your fork, and score your practice answers by domain with a scorer you built
-- raise your weakest domains by breaking and fixing your own server in fault drills
-- meet the sample exam's readiness gate, sit two mocks, and decide from the evidence which exam to book and when
+**In class:** Step 22: instructions 1 to 4 and 7, then sitting 1 of the Connector sample exam (instruction 8), timed, without AI.
 
-**Deliverables:** `step-22-know-the-exam/`: `exam-facts.md`, `blueprint.md`, the TypeScript `scorer/` with tests, `practice-answers.md` and `practice-scores.md`, `patterns.md`, `sitting-1.png`, `missed.md` and `baseline.md`; `step-23-revise-weak-domains/`: `revision-plan.md`, at least four fault drills and both Domain 3 drills in `drills.md` with their sealed answers and tests, `guide-gap.md`, `my-questions.md` and `pace-drill.md`; `step-24-timed-practice/`: `exam-plan.md`, later sittings, `trend.md`, both mocks' answers and reviews, and the booking note for Stockroom in `NOTES.md`. All three tagged and pushed.
+**At home:** The rest of step 22, all of step 23, and all of step 24: the sittings, Mock A and Mock B (in the skill's timed mode or on paper), the booking decision.
 
-**Description:** Building the server was the foundation; the exam also needs you to read a short scenario about someone else's server and choose the best next step, fast, with no AI. In class you learn the exams and how their questions think, map the blueprint to your fork, build the scorer, and sit the book's Connector sample exam for the first time. Then the work spreads over at least two weeks at home, because sittings are at least three days apart: fault drills on throwaway branches of your own server, sittings until you meet the readiness gate, and the two mocks. The checking you learn: a score is evidence like a passing test, so every score in `trend.md` matches its screenshot or the scorer's output.
-
-**In class:** Step 22 instructions 1 to 4 and 7 (the exams, the blueprint, the scorer, how the questions think), then sitting 1 of the Connector sample exam (instruction 8), timed, with every AI app closed. A fault drill is demonstrated live on one student's server.
-
-**At home:** The rest of step 22 (scoring the practice answers, the guide's practice list, the baseline); step 23's revision plan, fault drills, Domain 3 drills, one guide gap built, your own questions and the pace drill; step 24's sittings until the gate is met, Mock A, Mock B at least three days later (supervised if your instructor runs a sitting), and the booking decision.
+**Submit after this class:** Milestone 7 (exam ready), through the [form](https://forms.gle/u1m8F7UjDJxk3J9M6) (in a class only; on your own or in the hackathon you submit once, at the end).
 
 **Claude plan:** Claude Pro (Claude Code) for the scorer and the drills. The guide gap in step 23 needs a Claude API key and costs a few cents. **Free route:** build the scorer and run the drills with your free agent; write the guide gap's code, mark it *not run*, and explain from the docs what the output would show.
-
-**Read before the exam:** no new reading. Re-read the lessons your missed practice, sample-exam and mock questions point to.
 
 # Part 3: Grading, help and rules
 
@@ -866,7 +621,7 @@ Each step from 1 to 20 is graded out of 10 and passes at 7 (the capstone, step 2
 
 **The capstone (class 14)** is graded out of 20 and passes at 14, with at least 7 of the first 10. It also needs its defence, a three-minute demo video, and a paragraph in `NOTES.md` on the required reading, [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/).
 
-**Exam preparation (class 15)** is pass or fail on the evidence in each step's `work/` folder. Meeting the readiness gate isn't required to pass; an honest plan to meet it is. Copying a sample exam or mock question into your files or into an AI fails the step, and so does an invented score.
+**Exam preparation (class 15)** is pass or fail on the evidence in each step's `work/` folder. Meeting the readiness gate isn't required to pass; an honest plan to meet it is. Copying a sample exam or mock question into your files or into an AI chat fails the step (sitting a mock in the practice-questions skill's timed mode is allowed), and so does an invented score.
 
 **Class rules.** Your instructor sets these for the class; `SUBMITTING.md` doesn't.
 
@@ -874,7 +629,7 @@ Each step from 1 to 20 is graded out of 10 and passes at 7 (the capstone, step 2
 - **Resubmitting.** A failed step can be resubmitted at most twice: fix it, tag the fixed commit `step-NN-done-v2` (then `-v3`), push, and tell your instructor. Tags never move.
 - **Appeals.** If you think a grade is wrong, ask for a second grader within 7 days of getting it. The second grade is final.
 
-**Submitting.** You submit **once**, through the [submission form](https://forms.gle/u1m8F7UjDJxk3J9M6): your fork's URL, the last step you completed, its live `/mcp` URL and your latest defence link. You can update your response as you finish more steps. Everything else is judged from your fork: code, tags, `NOTES.md` and screenshots.
+**Submitting.** In a class, you submit **after each milestone**: after classes 3, 7, 8, 10, 12, 14 and 15, update your response to the [submission form](https://forms.gle/u1m8F7UjDJxk3J9M6) with your fork's URL, the last step you completed, its live `/mcp` URL and your latest defence link. Each step is still tagged `step-NN-done` and graded on its own. If you study on your own or in the hackathon, you submit **once**, at the end. Everything else is judged from your fork: code, tags, `NOTES.md` and screenshots ([SUBMITTING.md, section 8](../SUBMITTING.md#8-submit-your-work)).
 
 ## If you get stuck or fall behind
 
@@ -905,7 +660,7 @@ Help me understand the problem and guide me through fixing it, one step at a tim
 - **You keep the code, not Claude.** Claude never commits or pushes; you read every change and commit it yourself.
 - **No secrets in git.** Keys go in `.dev.vars` (never committed) and Worker secrets (`cf workers secrets update`). If you commit one, rotate it first, then clean it up.
 - **Bootcamp accounts only.** Use Cloudflare, Neon and Stripe (test mode) accounts made for the bootcamp, never a client's or an employer's.
-- **Never paste a sample exam or mock question into an AI.**
+- **Never paste a sample exam or mock question into an AI.** Sit the mocks on paper or in the practice-questions skill's timed mode.
 - **Never open a pull request** to the bootcamp's repository. Your work stays in your fork; questions go in an issue.
 
 ## What you need

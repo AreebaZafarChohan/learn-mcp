@@ -4,6 +4,8 @@ Some work is too big or too slow for one tool call but splits into many small, i
 
 > 🏬 **Stockroom's ask:** New customers arrive with years of orders in a CSV file. Stockroom wants imports that run in the background, retry what fails and report bad rows, while the chat keeps answering.
 
+> 🎓 **In a class?** This step is part of **class 9 of 15**, with step 11. Open the [class 9 workspace](../docs/classes/class-09.md) for the day's plan and prompts. In class: instructions 1 to 4. At home: instructions 5 to 7. Studying on your own, or in the hackathon? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+
 ## Learn first
 
 This bootcamp is the hands-on companion to [The AI Agent Factory](https://agentfactory.panaversity.org/). Study these lessons from the book **before** you start building this step:
@@ -15,6 +17,10 @@ This bootcamp is the hands-on companion to [The AI Agent Factory](https://agentf
 - [19.17 What if the database is slow or asleep?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/a-database-behind-a-stateless-server/). Writing to Neon from many short-lived consumers.
 - [19.6 How do you change tables that are in use?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/changing-the-tables-safely/). Applying each change once, which is the same idea as an idempotent consumer.
 - [14.8 Async and await](https://agentfactory.panaversity.org/building-ai-workers/structuring-programs/async-and-await/). Work that finishes after the reply.
+
+**Optional reading.** Not required, and it adds nothing to the submission checklist:
+
+- [Event-Driven Agentic Architecture](https://www.oreilly.com/library/view/event-driven-agentic-architecture/0642572422523/) (Milen Kovachev, O'Reilly early release with chapters 1 and 2 so far; one author's view, and the O'Reilly book needs a subscription). Why direct calls between agents lose work, when putting a queue between them is worth the extra parts, event contracts, and correlation and causation ids. Its free [companion code](https://github.com/milenvk/agentic-eda) is in Python on Kafka, not this bootcamp's stack, but it shows the ideas this step builds: a contract checked where a message comes in, and a consumer that handles the same message twice without doing the work twice.
 
 **Official docs.** Keep these open while you build:
 
@@ -128,7 +134,7 @@ Deploy, then give me a sample CSV with a few deliberately bad rows and prompts t
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Fifteen scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain.
+> 📝 **Practice in the CCDV-F 1.1 style.** Fifteen scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 12` and it asks one question at a time, marks your answer from the key and explains it, offers this step's book quiz questions, and can write new questions on the step's topics. In a class, practice questions are home work.
 
 **1.** A queue consumer inserts imported rows into Neon. Some batches are delivered twice, and duplicate orders appear. What should the consumer do? *Choose one.*
 

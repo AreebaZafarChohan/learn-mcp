@@ -4,6 +4,8 @@ Build one complete, client-ready MCP app with the simplest design that meets a c
 
 > 🏬 **Stockroom's ask:** Stockroom's sales assistant is selling, and its customers now want inventory and purchasing too. This time Stockroom hands you a brief instead of prompts. (You may bring a client of your own instead.)
 
+> 🎓 **In a class?** This step is part of **class 14 of 15**. Open the [class 14 workspace](../docs/classes/class-14.md) for the day's plan and prompts. In class: instructions 1 to 4 started: the design challenged in groups, and an AI-free challenge. At home: the rest of instruction 4, instructions 5 to 9, the demo video, the required reading, **defence 6**. Class learners submit **milestone 6** after class 14. Studying on your own, or in the hackathon? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+
 > **Note:** Some extensions (Skills over MCP, Tasks and Events) may still be rolling out in Claude or ChatGPT. Check the [client support matrix](https://modelcontextprotocol.io/extensions/client-matrix). If you choose one of them, make sure the app still works through plain tools where a client doesn't support them yet.
 
 ## Learn first
@@ -71,7 +73,7 @@ Every earlier step taught one technology on the same sales server, with the prom
 | Long-running work, standard face | Extra | A month-end stock valuation report that clients can track | Tasks, backed by a Workflow (14) |
 | Telling the client when something happens | Extra | `stock.low`, `po.approved` and `delivery.received` events | Events (15) |
 | Safe against attack | Core | A threat model, token audience checks, least-privilege tools, elicitation confirmations before destructive actions, and an injection test on supplier and order notes | Security hardening (16) |
-| Proven and observable | Core | Unit and integration tests, an eval set for tool and screen choice, structured logs and traces | Testing, evals and observability (17) |
+| Proven and observable | Core | Unit and integration tests, an eval set for tool and screen choice, structured logs and traces, and a `VERIFICATION.md` at all four levels, with an oracle built from the client's acceptance tests | Testing, evals and observability (17) |
 | Production | Core | Staging and production environments, CI/CD and a release checklist with rollback | Deploy and test (18) |
 | A price | Core | A monthly price with the Cloudflare and Neon costs behind it, in CLIENT.md and NOTES.md | Billing and distribution (20) |
 | Self-serve plans and billing | Extra | Plans per company with usage limits checked on every call, and Stripe test-mode checkout, for a product sold to many companies (a bespoke build for one client is usually invoiced instead) | Billing and distribution (20) |
@@ -148,7 +150,7 @@ Read the extras we chose in NOTES.md. Build each one the way its step taught it,
 **7. Ship and evaluate.**
 
 ```text
-Write SECURITY.md with a threat model and a test for each risk, add unit and integration tests, structured logs and traces, then set up staging and production environments with CI/CD. Then write an evaluation of 25 realistic prompts from a stockroom worker and a manager, with the expected tools and screens, and help me run it in claude.ai, Claude Desktop and ChatGPT and record the results in NOTES.md.
+Write SECURITY.md with a threat model and a test for each risk, add unit and integration tests, structured logs and traces, then set up staging and production environments with CI/CD. Then write an evaluation of 25 realistic prompts from a stockroom worker and a manager, with the expected tools and screens, and help me run it in claude.ai, Claude Desktop and ChatGPT and record the results in NOTES.md. Then help me verify the product at the four levels in docs/agentic-app-verification.md: I will choose the oracle cases from the client's acceptance tests and work out each answer myself, you drive a real browser against staging as my test users only, and you draft VERIFICATION.md without changing code until I have read the mismatches.
 ```
 
 **8. Make it a product and prepare the handover.**
@@ -170,7 +172,7 @@ Help me write CLIENT.md for a real small business, or a classmate playing one: d
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Fifteen scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain.
+> 📝 **Practice in the CCDV-F 1.1 style.** Fifteen scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 21` and it asks one question at a time, marks your answer from the key and explains it, offers this step's book quiz questions, and can write new questions on the step's topics. In a class, practice questions are home work.
 
 **1.** A capstone brief asks for inventory tools, purchase-order screens and per-company data. A student adds Queues, Workflows, Events and pgvector "to show everything". How is this judged? *Choose one.*
 
@@ -327,6 +329,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] It works in ChatGPT (custom MCP server)
 - [ ] Every Core row is implemented, and at least two Extra rows, each justified in NOTES.md (with a fallback where a client doesn't support an extension yet)
 - [ ] NOTES.md has the architecture, evaluation results, setup steps, demo script and price
+- [ ] `VERIFICATION.md` covers all four levels of [verification](../docs/agentic-app-verification.md) for the commit you tag, with its oracle cases taken from the client's acceptance tests
 - [ ] CLIENT.md has the discovery notes, proposal, price, demo feedback and acceptance test results
 - [ ] Project defence recorded (up to ten minutes: it works, one tool end to end, one tenant-isolation decision, one change you made; see [SUBMITTING.md](../SUBMITTING.md#10-defend-your-project)) and its link added to this step's NOTES.md
 - [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing at least three different screens chosen from intent in **Claude** and **ChatGPT**

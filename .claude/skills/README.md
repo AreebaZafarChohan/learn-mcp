@@ -18,3 +18,12 @@ folders and update the commit hash above.
 **Known difference:** `build-mcp-server/references/deploy-cloudflare-workers.md` still uses Cloudflare's
 `McpAgent` class, which Cloudflare has since deprecated. The bootcamp steps use the stateless
 `createMcpHandler` instead, and their prompts say so; follow the step prompts where they differ.
+
+## The bootcamp's own skills
+
+`work-checker` and `practice-questions` are copies of the bootcamp's own skills in [`skills/`](../../skills/),
+which is their source. They are here so that the Code tab of Claude Desktop, the `claude` CLI and cloud
+sessions on your fork have them already. Claude project threads and the chat tab don't load this folder,
+so learners upload `skills/work-checker-skill.zip` and `skills/practice-questions-skill.zip` to their Claude
+account once ([Step 00, instruction 2](../../step-00-readiness-check/README.md#build-it-with-claude-code)).
+Edit them in `skills/`, never here, then copy them over and rebuild the zips.
