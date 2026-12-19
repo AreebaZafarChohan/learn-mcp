@@ -2,6 +2,8 @@ https://learn-mcp-step-04.areebazafar715.workers.dev/mcp
 
 # Step 04 notes
 
+Defence video: https://youtu.be/U8S1mOyV9Qc
+
 ## Current status (documentation reconciliation, 2026-12-10)
 
 This is the current summary. It does not delete the dated sections below. Where

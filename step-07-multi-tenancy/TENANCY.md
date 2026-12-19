@@ -468,7 +468,13 @@ enterprise customer its own compute, roles, backups and PITR, and no copy of any
 credential decision (§5 and §16). A separate branch is not recommended: it starts as a copy of
 the shared data and inherits the parent's role passwords.
 
-No resource has been created; this remains a design decision only.
+**Status update (2026-12-19):** this is no longer only a design decision. The enterprise
+Hyperdrive binding is configured in `cloudflare.config.ts` and bound by the deployed Worker
+version (verified through the Cloudflare API on 2026-12-18), and the learner's recorded live
+routing check showed an enterprise request executing on `stockroom_enterprise` as
+`stockroom_app`. That routing check is user-reported and was not independently reproduced.
+The dedicated database's provisioning details are operator-side and are not recorded in this
+repository.
 
 ### Provisioning a runtime role
 
@@ -614,9 +620,9 @@ registered at the IdP (taken from the installed plugin).
 
 ## 11. KV isolation
 
-**IMPLEMENTED (Prompt 5); the binding is `TENANT_KV`.** No KV namespace exists in
-the real account: `cloudflare.config.ts` declares the binding with a pending namespace ID
-(only the local test runtime has a namespace).
+**IMPLEMENTED (Prompt 5); the binding is `TENANT_KV`.** The namespace exists in the Cloudflare
+account (`e11668aea9a544db87fb8e1cb92b3a31`, title `learn-mcp-step-07-tenants`; verified
+2026-12-18), and the deployed Worker binds the same ID. The local test runtime simulates KV.
 
 - **Key:** `org:<orgId>:settings`, built only by `tenantKey(ctx, "settings")`.
 - **Value:** the validated settings object plus a schema version and the time it was cached.
@@ -697,8 +703,11 @@ Step 07 must not claim these are solved. It can close them only with live eviden
 
 Company settings arrived as `db/migrations/0008_company_settings.sql`: RLS enabled and forced,
 its own tenant policy with `USING` and `WITH CHECK`, connector grants for SELECT/INSERT/UPDATE
-only, and a self-check. It has **not** been applied to any database. A row-level cross-tenant
-matrix entry for it is still pending.
+only, and a self-check. It **is applied** on the two scratch databases used by the cross-tier
+tests (each `schema_migrations` holds versions 1 to 8, and the forced RLS, policy and grants
+were verified from the catalogs). Whether the production branch has it applied was not
+verified. A row-level cross-tenant matrix entry for it in the disposable-database suite is
+still pending.
 
 ### Running the all-tenant migration (IMPLEMENTED; never executed)
 
@@ -762,12 +771,12 @@ isolation behavior), **unexecuted** (written but skipped without a database), **
 | # | README Prompt 7 scenario | Status | Evidence |
 | --- | --- | --- | --- |
 | 1 | Two companies, one shared | Executed (unit) + unexecuted (integration) | `test/tenancy/identity.test.ts`; `test-integration/rls-matrix.test.ts` |
-| 2 | Two companies, one dedicated | Missing (data isolation); unit-only (binding selection) | No dedicated database; fake bindings in `test/tenancy/routing.test.ts`, `test/tenant-db.test.ts` |
+| 2 | Two companies, one dedicated | Executed (scratch Worker runtime, 6/6) for data isolation; unit-only for binding selection | `test/tenancy/cross-tier-isolation.test.ts` (two real scratch databases); fake bindings in `test/tenancy/routing.test.ts`, `test/tenant-db.test.ts` |
 | 3 | Through every tool: identity arguments | Executed | `test/tenancy/identity.test.ts`: 12 tools × 8 fields |
 | 4 | Through every resource / prompt | Not applicable | None registered |
 | 5 | Guessed order IDs | Unexecuted (shared); missing (dedicated) | Matrix business-tool checks; `it.todo` entries |
 | 6 | Note and resource URIs | Not applicable | Notes removed at step 5; no resources |
-| 7 | KV keys | Executed (tool lifecycle) for read isolation and refused-update non-invalidation; unit-only for foreign/malformed values and KV failures; write-path invalidation pending a database | `test/tenancy/identity.test.ts` ("company settings cache isolation"); `test/tenancy/settings.test.ts` |
+| 7 | KV keys | Executed (tool lifecycle) for read isolation and refused-update non-invalidation; write-path invalidation now executed against the scratch databases (update clears only the caller's key, the other tenant's key is preserved, the next read is fresh and the following read cached); unit-only for foreign/malformed values and KV failures | `test/tenancy/identity.test.ts` ("company settings cache isolation"); `test/tenancy/settings.test.ts`; `test/tenancy/cross-tier-isolation.test.ts` |
 | 8 | WHERE clause removed | Unexecuted (RLS); executed (static check) | Matrix planted bug; `test/query-security.test.ts` |
 | 9 | Switching to a company you don't belong to | Executed | Foreign-company token → 403 |
 | 10 | Access after removal | Executed | Removal → 403 on the next request |
@@ -779,8 +788,8 @@ The existing-database suite passed **6 of 6**: the restricted role; each company
 own orders, customers, products and settings; foreign-ID access is blocked; a WHERE-less query
 is blocked by RLS; a foreign settings update affects no row; and the tenant context is restored
 after each sequential context. It runs in **one outer transaction with rollback cleanup**, so it
-changed no data. Real PostgreSQL **concurrency** and **enterprise-tier** isolation remain
-**NOT VERIFIED**.
+changed no data. Real PostgreSQL **concurrency** remains **NOT VERIFIED**, and enterprise-tier
+isolation is verified only in the scratch Worker-runtime suite below, not against production.
 
 **Shared RLS matrix:** written (`test-integration/rls-matrix.test.ts`), **not executed**: it needs
 `TEST_DATABASE_URL`, and no verified disposable database exists.
@@ -791,12 +800,19 @@ executed** for the same reason.
 **Missing-WHERE protection:** the static query check runs and fails the mutant, and WHERE-less
 query protection has now been verified against the existing Step 07 Neon PostgreSQL database
 (`test-integration/existing-db-rls.test.ts`, 6/6 passed as `stockroom_app`). The broader
-disposable-database RLS matrix remains unexecuted. Real PostgreSQL concurrency and
-enterprise-tier isolation remain **NOT VERIFIED**.
+disposable-database RLS matrix remains unexecuted. Real PostgreSQL concurrency remains
+**NOT VERIFIED**; enterprise-tier isolation is covered only by the scratch suite below.
 
-**Dedicated-tier isolation:** the enterprise binding and database do not exist, so
-shared→dedicated and dedicated→shared attempts are **missing**; only binding selection is
-unit-tested with fakes.
+**Dedicated-tier isolation:** `test/tenancy/cross-tier-isolation.test.ts` passed **6/6** in the
+learner's terminal on 2026-12-19, against two real scratch databases driven through the Worker
+runtime. It covers the four cross-tier isolation cases (each tier reads only its own database;
+shared→dedicated and dedicated→shared foreign customer attempts are refused with "was not
+found", so existence is not revealed) and both settings-cache cases (a successful update
+invalidates only the updating tenant's KV key, the other tenant's key is preserved, the next
+read returns the new values with `cached: false` and the following read `cached: true`; a
+refused member update preserves the cache). This is scratch Worker-runtime evidence, **not**
+live production verification: the deployed Worker was not exercised here. The RLS matrix on a
+dedicated database and real-PostgreSQL concurrency remain unexecuted.
 
 **KV isolation:** key prefix, foreign-value rejection and failure behavior are unit-tested with a
 fake KV; no test drives them through the settings tools in the lifecycle.

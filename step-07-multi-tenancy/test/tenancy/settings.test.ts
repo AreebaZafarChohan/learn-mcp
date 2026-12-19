@@ -205,3 +205,49 @@ describe("the settings cache", () => {
     ).resolves.toBeUndefined();
   });
 });
+
+describe("PostgreSQL result mapping", () => {
+  // PostgreSQL folds an unquoted alias to lowercase, so `AS updatedAt` comes
+  // back as `updatedat` and the mapper falls back to its defaults. These
+  // tests fail if the quoting in the SQL is ever removed.
+  const CAMEL_CASE_ALIASES = [
+    "fiscalYearStartMonth",
+    "salesThreshold",
+    "updatedAt",
+  ];
+
+  it("quotes every camelCase alias in both statements", () => {
+    for (const sql of [READ_SETTINGS_SQL, UPSERT_SETTINGS_SQL]) {
+      for (const alias of CAMEL_CASE_ALIASES) {
+        expect(sql).toContain(`AS "${alias}"`);
+        expect(sql).not.toContain(`AS ${alias}`);
+      }
+    }
+  });
+
+  it("maps the driver's Date timestamp to an ISO string", async () => {
+    const updatedAt = new Date("2026-12-18T12:34:56.789Z");
+    const db = fakeQueryable(() => [
+      { ...STORED, updatedAt } as unknown as SqlRow,
+    ]);
+
+    const settings = await readCompanySettings(db, "org-a");
+
+    expect(settings?.updatedAt).toBe("2026-12-18T12:34:56.789Z");
+    expect(settings?.fiscalYearStartMonth).toBe(1);
+    expect(settings?.salesThreshold).toBe("1000.00");
+  });
+
+  it("keeps an ISO string and maps a missing timestamp to null", async () => {
+    const iso = "2026-12-16T00:00:00.000Z";
+    const db = fakeQueryable(() => [{ ...STORED, updatedAt: iso }]);
+    await expect(readCompanySettings(db, "org-a")).resolves.toMatchObject({
+      updatedAt: iso,
+    });
+
+    const none = fakeQueryable(() => [{ ...STORED, updatedAt: null }]);
+    await expect(readCompanySettings(none, "org-a")).resolves.toMatchObject({
+      updatedAt: null,
+    });
+  });
+});

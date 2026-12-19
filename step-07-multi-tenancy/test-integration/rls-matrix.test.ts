@@ -432,7 +432,18 @@ describe.skipIf(!hasDatabase)("the RLS data matrix against real PostgreSQL", () 
         WHERE schemaname IN ('public', 'staging')
         ORDER BY 1, 2`);
 
-      expect(rows).toHaveLength(7);
+      expect(
+        rows.map((row) => `${row.schemaname}.${row.tablename}`).sort(),
+      ).toEqual([
+        "public.categories",
+        "public.company_settings",
+        "public.customers",
+        "public.order_items",
+        "public.orders",
+        "public.products",
+        "staging.flat_sales",
+        "staging.flat_sales_1nf",
+      ]);
       for (const row of rows) {
         expect(row.roles).toContain("public");
         expect(String(row.qual)).toContain("app.tenant_id");

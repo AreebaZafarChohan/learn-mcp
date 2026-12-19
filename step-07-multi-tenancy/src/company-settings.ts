@@ -68,9 +68,12 @@ const cachedSettingsSchema = companySettingsSchema.extend({
  * Every read names the company as `$1`, even though RLS also enforces it:
  * the policy is the second guard, not the first.
  */
+// PostgreSQL folds an unquoted alias to lowercase, so every camelCase alias
+// is quoted; otherwise the result keys would be `fiscalyearstartmonth` and
+// the mapper below would silently fall back to its defaults.
 export const READ_SETTINGS_SQL =
-  "SELECT currency, fiscal_year_start_month AS fiscalYearStartMonth, " +
-  "sales_threshold AS salesThreshold, updated_at AS updatedAt " +
+  "SELECT currency, fiscal_year_start_month AS \"fiscalYearStartMonth\", " +
+  "sales_threshold AS \"salesThreshold\", updated_at AS \"updatedAt\" " +
   "FROM public.company_settings WHERE org_id = $1 LIMIT 1";
 
 /** The company is `$1`, and the row is replaced in place when it exists. */
@@ -83,17 +86,36 @@ export const UPSERT_SETTINGS_SQL =
   "fiscal_year_start_month = EXCLUDED.fiscal_year_start_month, " +
   "sales_threshold = EXCLUDED.sales_threshold, " +
   "updated_at = now() " +
-  "RETURNING currency, fiscal_year_start_month AS fiscalYearStartMonth, " +
-  "sales_threshold AS salesThreshold, updated_at AS updatedAt";
+  "RETURNING currency, fiscal_year_start_month AS \"fiscalYearStartMonth\", " +
+  "sales_threshold AS \"salesThreshold\", updated_at AS \"updatedAt\"";
+
+/**
+ * The driver returns `timestamptz` as a `Date`, but a fake or a different
+ * driver may hand back a string, so each shape is handled: a Date (or a
+ * parseable string) becomes an ISO string, an unparseable string is kept as
+ * it is, and a missing value stays null.
+ */
+function toIsoTimestamp(value: unknown): string | null {
+  if (value === null || value === undefined) return null;
+
+  if (value instanceof Date) {
+    return Number.isNaN(value.getTime()) ? null : value.toISOString();
+  }
+
+  if (typeof value === "string") {
+    const parsed = new Date(value);
+    return Number.isNaN(parsed.getTime()) ? value : parsed.toISOString();
+  }
+
+  return String(value);
+}
 
 function toSettings(row: Record<string, unknown>): CompanySettings {
   return {
     currency: String(row.currency ?? ""),
     fiscalYearStartMonth: Number(row.fiscalYearStartMonth ?? 0),
     salesThreshold: String(row.salesThreshold ?? ""),
-    updatedAt: row.updatedAt === null || row.updatedAt === undefined
-      ? null
-      : String(row.updatedAt),
+    updatedAt: toIsoTimestamp(row.updatedAt),
   };
 }
 

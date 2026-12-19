@@ -58,4 +58,4 @@ Files are in `assets/evidence-img/`; `claude.png` and `chatgpt.png` at the proje
 
 - **What I learned:** I learned how to build a multi-tenant MCP application where tenant identity comes from authenticated context, with shared database isolation through PostgreSQL Row-Level Security and dedicated database routing for enterprise tenants.
 - **Biggest challenge:** The biggest challenge was understanding and verifying tenant isolation across the application, D1, Neon, and the live MCP Worker while ensuring that database permissions and RLS policies actually protected each company's data.
-- **What I would improve:** If I built this again, I would plan the security verification and integration tests earlier, automate more cross-tenant checks, and establish dedicated-tenant test scenarios before deployment.
+- **What I will learn next on my own:** how to build dedicated-tenant test fixtures earlier, and how to automate cross-tier checks (including KV cache invalidation) so isolation is proven before deployment instead of after it.
