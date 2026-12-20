@@ -1,0 +1,50 @@
+{
+  "name": "learn-mcp-step-08",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "cf dev",
+    "build": "vite build",
+    "deploy": "cf deploy",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:node": "vitest run --config vitest.node.config.ts",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "typecheck": "cf workers types && tsc && tsc -p test",
+    "db:migrate": "node scripts/db-migrate.ts",
+    "db:migrate:tenants": "node scripts/db-migrate-tenants.ts",
+    "db:seed": "node scripts/db-seed.ts",
+    "embed": "node scripts/embed.ts",
+    "eval:retrieval": "node scripts/eval-retrieval.ts",
+    "eval:retrieval:real": "node scripts/eval-retrieval.ts --real",
+    "eval:expanded": "node scripts/eval-expanded.ts",
+    "eval:expanded:real": "node scripts/eval-expanded.ts --real",
+    "eval:retrieval:db": "node scripts/eval-retrieval-db.ts",
+    "eval:analyze-report": "node scripts/analyze-eval-report.ts",
+    "eval:evidence:blind": "node scripts/eval-blind-evidence.ts",
+    "eval:independent:validate": "node scripts/validate-independent.ts"
+  },
+  "dependencies": {
+    "@better-auth/cimd": "1.7.29",
+    "@better-auth/mcp": "1.7.29",
+    "@better-auth/oauth-provider": "1.7.29",
+    "@better-auth/sso": "1.7.29",
+    "@modelcontextprotocol/server": "2.4.0",
+    "agents": "0.34.1",
+    "better-auth": "1.7.29",
+    "pg": "8.23.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2.0.3",
+    "@cloudflare/vitest-plugin": "1.11.1",
+    "@modelcontextprotocol/client": "2.4.0",
+    "@types/node": "26.6.11",
+    "@types/pg": "8.23.1",
+    "cf": "^1.1.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "vitest": "5.1.2"
+  }
+}

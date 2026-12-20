@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "participants": [
+    {
+      "participantId": "",
+      "role": "",
+      "personRef": "",
+      "independent": false,
+      "declaredPriorExposure": false,
+      "declaredConflicts": false,
+      "consentMaterial": false,
+      "consentConfidentiality": false,
+      "overlapApproved": false
+    }
+  ]
+}

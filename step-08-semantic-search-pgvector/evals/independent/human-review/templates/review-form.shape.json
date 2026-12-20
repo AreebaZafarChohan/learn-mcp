@@ -1,0 +1,12 @@
+{
+  "reviewerId": "",
+  "companyId": "",
+  "expectedOutcome": "",
+  "expectedDocumentId": null,
+  "expectedLine": null,
+  "requiredConditions": [],
+  "evidenceText": "",
+  "rationale": "",
+  "confidence": "",
+  "escalate": false
+}

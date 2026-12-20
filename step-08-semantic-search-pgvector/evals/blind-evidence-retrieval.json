@@ -1,0 +1,360 @@
+{
+  "version": 1,
+  "description": "A newly authored Phase 6R evidence-validation set. It is separate from the original 12-question baseline, the expanded 52-question set and the Phase 6N-J report. It is not a statistically randomized sample.",
+  "provenance": "Hand-written for Phase 6R from the existing sample policy rules only. No policy fact was invented and no validator rule was changed while authoring it.",
+  "questions": [
+    {
+      "id": "acme-credit-payment-window",
+      "companyId": "acme",
+      "question": "How long is the standard payment window for invoices?",
+      "expected": { "classification": "supported", "documentId": "credit", "line": 1 },
+      "category": "direct-answerable",
+      "rationale": "The credit rule states net 30 days."
+    },
+    {
+      "id": "acme-opened-return-receipt",
+      "companyId": "acme",
+      "question": "If a customer kept the receipt, how long do they have to bring back an opened item?",
+      "expected": { "classification": "supported", "documentId": "returns", "line": 1 },
+      "category": "direct-answerable",
+      "rationale": "The opened-item rule states 30 days with a receipt."
+    },
+    {
+      "id": "acme-new-customer-cap",
+      "companyId": "acme",
+      "question": "What is the highest first-order discount for someone who has never bought before?",
+      "expected": { "classification": "supported", "documentId": "discounts", "line": 1 },
+      "category": "direct-answerable",
+      "rationale": "The first discount rule caps a new customer's first order."
+    },
+    {
+      "id": "acme-approval-over-cap",
+      "companyId": "acme",
+      "question": "Who signs off when we want to give more than the normal new-customer markdown?",
+      "expected": { "classification": "supported", "documentId": "discounts", "line": 3 },
+      "category": "paraphrased-answerable",
+      "rationale": "A discount above 15 percent needs the sales manager."
+    },
+    {
+      "id": "acme-repeat-cap",
+      "companyId": "acme",
+      "question": "What is the repeat-customer markdown limit?",
+      "expected": { "classification": "supported", "documentId": "discounts", "line": 2 },
+      "category": "paraphrased-answerable",
+      "rationale": "The repeat-customer rule caps the discount at 10 percent."
+    },
+    {
+      "id": "acme-sealed-return",
+      "companyId": "acme",
+      "question": "How much time does a sealed package have for a return?",
+      "expected": { "classification": "supported", "documentId": "returns", "line": 2 },
+      "category": "paraphrased-answerable",
+      "rationale": "The sealed-item rule states 90 days."
+    },
+    {
+      "id": "acme-overdue-fee",
+      "companyId": "acme",
+      "question": "What fee applies to an overdue balance?",
+      "expected": { "classification": "supported", "documentId": "credit", "line": 3 },
+      "category": "paraphrased-answerable",
+      "rationale": "Late payments carry a 2 percent monthly fee."
+    },
+    {
+      "id": "acme-clearance-negative",
+      "companyId": "acme",
+      "question": "Can clearance stock be discounted?",
+      "expected": { "classification": "negative", "documentId": "discounts", "line": 4 },
+      "category": "explicit-negative",
+      "rationale": "The clearance rule explicitly says discounts do not apply."
+    },
+    {
+      "id": "acme-damaged-day-five",
+      "companyId": "acme",
+      "question": "Is a damaged item reported on day five still replaced for free?",
+      "expected": { "classification": "supported", "documentId": "returns", "line": 3 },
+      "category": "temporal-condition",
+      "rationale": "Day five is within the 7-day damaged-goods window."
+    },
+    {
+      "id": "acme-damaged-after-window",
+      "companyId": "acme",
+      "question": "Can we replace a damaged item reported after the seven-day window?",
+      "expected": { "classification": "abstain" },
+      "category": "temporal-condition",
+      "rationale": "The rule covers reports within the window, not after it."
+    },
+    {
+      "id": "acme-credit-check-threshold",
+      "companyId": "acme",
+      "question": "At what order amount is a credit check needed?",
+      "expected": { "classification": "supported", "documentId": "credit", "line": 2 },
+      "category": "credit-approval",
+      "rationale": "The credit rule states the 500,000 threshold."
+    },
+    {
+      "id": "acme-credit-check-guarantee",
+      "companyId": "acme",
+      "question": "If a credit check passes, is the order automatically approved?",
+      "expected": { "classification": "abstain" },
+      "category": "credit-approval",
+      "rationale": "The policies never promise that a passed check means approval."
+    },
+    {
+      "id": "acme-stack-discounts",
+      "companyId": "acme",
+      "question": "Can a repeat customer combine that markdown with the first-order offer?",
+      "expected": { "classification": "abstain" },
+      "category": "discount-eligibility",
+      "rationale": "The two discount rules are separate; stacking is not established."
+    },
+    {
+      "id": "acme-damaged-free-no-window",
+      "companyId": "acme",
+      "question": "Are damaged goods replaced without a charge?",
+      "expected": { "classification": "supported", "documentId": "returns", "line": 3 },
+      "category": "return-replacement",
+      "rationale": "The damaged-goods rule states free replacement, though the question omits a window."
+    },
+    {
+      "id": "acme-sealed-receipt",
+      "companyId": "acme",
+      "question": "Is a receipt needed for a sealed return?",
+      "expected": { "classification": "abstain" },
+      "category": "return-replacement",
+      "rationale": "The sealed-item rule states no receipt requirement."
+    },
+    {
+      "id": "acme-off-coffee-machines",
+      "companyId": "acme",
+      "question": "Can you service our coffee machines?",
+      "expected": { "classification": "abstain" },
+      "category": "off-topic",
+      "rationale": "Equipment service is outside the sales policies."
+    },
+    {
+      "id": "acme-off-cybersecurity",
+      "companyId": "acme",
+      "question": "Do you offer cybersecurity audits?",
+      "expected": { "classification": "abstain" },
+      "category": "off-topic",
+      "rationale": "Security consulting is not a policy subject."
+    },
+    {
+      "id": "acme-off-furniture-delivery",
+      "companyId": "acme",
+      "question": "Can you deliver furniture to another city?",
+      "expected": { "classification": "abstain" },
+      "category": "off-topic",
+      "rationale": "Delivery services are not covered."
+    },
+    {
+      "id": "acme-late-fee-removal",
+      "companyId": "acme",
+      "question": "Can the monthly late fee be removed?",
+      "expected": { "classification": "abstain" },
+      "category": "similar-but-unsupported",
+      "rationale": "The fee is stated; no rule allows removing it."
+    },
+    {
+      "id": "acme-opened-no-receipt",
+      "companyId": "acme",
+      "question": "Can an opened item be refunded with no receipt?",
+      "expected": { "classification": "abstain" },
+      "category": "similar-but-unsupported",
+      "rationale": "The opened-item rule names a receipt; the no-receipt case is unstated."
+    },
+    {
+      "id": "acme-return-ambiguous",
+      "companyId": "acme",
+      "question": "Can I return it?",
+      "expected": { "classification": "abstain" },
+      "category": "missing-or-ambiguous",
+      "rationale": "No item, condition or document is identified."
+    },
+    {
+      "id": "acme-discount-ambiguous",
+      "companyId": "acme",
+      "question": "Is the discount still available?",
+      "expected": { "classification": "abstain" },
+      "category": "missing-or-ambiguous",
+      "rationale": "No discount type, customer or time is identified."
+    },
+
+    {
+      "id": "nw-credit-payment-window",
+      "companyId": "northwind",
+      "question": "How many days do normal credit customers have to settle an invoice?",
+      "expected": { "classification": "supported", "documentId": "credit", "line": 1 },
+      "category": "direct-answerable",
+      "rationale": "The credit rule states net 45 days."
+    },
+    {
+      "id": "nw-opened-return-receipt",
+      "companyId": "northwind",
+      "question": "With a receipt in hand, what is the deadline for returning an opened product?",
+      "expected": { "classification": "supported", "documentId": "returns", "line": 1 },
+      "category": "direct-answerable",
+      "rationale": "The opened-item rule states 14 days with a receipt."
+    },
+    {
+      "id": "nw-new-customer-cap",
+      "companyId": "northwind",
+      "question": "How much can a brand-new account take off its opening purchase?",
+      "expected": { "classification": "supported", "documentId": "discounts", "line": 1 },
+      "category": "direct-answerable",
+      "rationale": "The first discount rule caps a new customer's first order."
+    },
+    {
+      "id": "nw-approval-over-cap",
+      "companyId": "northwind",
+      "question": "Who must approve a markdown beyond the usual first-order limit?",
+      "expected": { "classification": "supported", "documentId": "discounts", "line": 3 },
+      "category": "paraphrased-answerable",
+      "rationale": "A discount above 10 percent needs the sales manager."
+    },
+    {
+      "id": "nw-repeat-cap",
+      "companyId": "northwind",
+      "question": "What cap applies to a returning client's markdown?",
+      "expected": { "classification": "supported", "documentId": "discounts", "line": 2 },
+      "category": "paraphrased-answerable",
+      "rationale": "The repeat-customer rule caps the discount at 5 percent."
+    },
+    {
+      "id": "nw-sealed-return",
+      "companyId": "northwind",
+      "question": "What is the deadline for returning an unopened package?",
+      "expected": { "classification": "supported", "documentId": "returns", "line": 2 },
+      "category": "paraphrased-answerable",
+      "rationale": "The sealed-item rule states 60 days."
+    },
+    {
+      "id": "nw-late-payment-fee",
+      "companyId": "northwind",
+      "question": "What is charged when a customer pays late?",
+      "expected": { "classification": "supported", "documentId": "credit", "line": 3 },
+      "category": "paraphrased-answerable",
+      "rationale": "Late payments carry a 1.5 percent monthly fee."
+    },
+    {
+      "id": "nw-clearance-negative",
+      "companyId": "northwind",
+      "question": "Are end-of-line goods eligible for markdowns?",
+      "expected": { "classification": "negative", "documentId": "discounts", "line": 4 },
+      "category": "explicit-negative",
+      "rationale": "The clearance rule explicitly says discounts do not apply."
+    },
+    {
+      "id": "nw-damaged-two-days",
+      "companyId": "northwind",
+      "question": "Will a damaged item reported two days later be replaced at no charge?",
+      "expected": { "classification": "supported", "documentId": "returns", "line": 3 },
+      "category": "temporal-condition",
+      "rationale": "Two days is within the 3-day damaged-goods window."
+    },
+    {
+      "id": "nw-damaged-after-window",
+      "companyId": "northwind",
+      "question": "Is a damaged item replaced after the three-day report window?",
+      "expected": { "classification": "abstain" },
+      "category": "temporal-condition",
+      "rationale": "The rule covers reports within the window, not after it."
+    },
+    {
+      "id": "nw-credit-check-threshold",
+      "companyId": "northwind",
+      "question": "What order total triggers a credit check?",
+      "expected": { "classification": "supported", "documentId": "credit", "line": 2 },
+      "category": "credit-approval",
+      "rationale": "The credit rule states the 250,000 threshold."
+    },
+    {
+      "id": "nw-credit-check-guarantee",
+      "companyId": "northwind",
+      "question": "Does a successful credit check guarantee the order will be accepted?",
+      "expected": { "classification": "abstain" },
+      "category": "credit-approval",
+      "rationale": "The policies never promise that a passed check means approval."
+    },
+    {
+      "id": "nw-stack-discounts",
+      "companyId": "northwind",
+      "question": "Can a returning buyer stack the repeat markdown on the opening-order offer?",
+      "expected": { "classification": "abstain" },
+      "category": "discount-eligibility",
+      "rationale": "The two discount rules are separate; stacking is not established."
+    },
+    {
+      "id": "nw-damaged-free-no-window",
+      "companyId": "northwind",
+      "question": "Is replacement of damaged goods free of charge?",
+      "expected": { "classification": "supported", "documentId": "returns", "line": 3 },
+      "category": "return-replacement",
+      "rationale": "The damaged-goods rule states free replacement, though the question omits a window."
+    },
+    {
+      "id": "nw-sealed-receipt",
+      "companyId": "northwind",
+      "question": "Does an unopened return need a receipt?",
+      "expected": { "classification": "abstain" },
+      "category": "return-replacement",
+      "rationale": "The sealed-item rule states no receipt requirement."
+    },
+    {
+      "id": "nw-off-cold-storage",
+      "companyId": "northwind",
+      "question": "Can you install cold storage rooms?",
+      "expected": { "classification": "abstain" },
+      "category": "off-topic",
+      "rationale": "Construction and installation are outside the policies."
+    },
+    {
+      "id": "nw-off-stablecoin",
+      "companyId": "northwind",
+      "question": "Do you accept stablecoin payments?",
+      "expected": { "classification": "abstain" },
+      "category": "off-topic",
+      "rationale": "No policy rule addresses digital-asset payments."
+    },
+    {
+      "id": "nw-off-m365",
+      "companyId": "northwind",
+      "question": "Do you manage Microsoft 365 accounts for small teams?",
+      "expected": { "classification": "abstain" },
+      "category": "off-topic",
+      "rationale": "Software administration is not a policy subject."
+    },
+    {
+      "id": "nw-late-fee-waiver",
+      "companyId": "northwind",
+      "question": "Is the late-payment charge ever waived?",
+      "expected": { "classification": "abstain" },
+      "category": "similar-but-unsupported",
+      "rationale": "The fee is stated; no rule allows a waiver."
+    },
+    {
+      "id": "nw-opened-no-receipt",
+      "companyId": "northwind",
+      "question": "Will an opened product be taken back without a receipt?",
+      "expected": { "classification": "abstain" },
+      "category": "similar-but-unsupported",
+      "rationale": "The opened-item rule names a receipt; the no-receipt case is unstated."
+    },
+    {
+      "id": "nw-return-ambiguous",
+      "companyId": "northwind",
+      "question": "What can I do with a return?",
+      "expected": { "classification": "abstain" },
+      "category": "missing-or-ambiguous",
+      "rationale": "No item, condition or document is identified."
+    },
+    {
+      "id": "nw-discount-ambiguous",
+      "companyId": "northwind",
+      "question": "Does the markdown still apply?",
+      "expected": { "classification": "abstain" },
+      "category": "missing-or-ambiguous",
+      "rationale": "No discount type, customer or time is identified."
+    }
+  ]
+}

@@ -1,0 +1,479 @@
+{
+  "version": 1,
+  "description": "Expanded retrieval evaluation for the Step 08 sample policies. It is separate from the original 12-question baseline in retrieval.json. Answerable questions cite an exact document and line; abstain questions are either off-topic or use policy vocabulary without a rule that establishes the asked claim.",
+  "questions": [
+    {
+      "id": "acme-ans-discounts-1",
+      "companyId": "acme",
+      "question": "What percentage can we offer a brand-new buyer on their first purchase?",
+      "expected": { "outcome": "answerable", "documentId": "discounts", "line": 1 },
+      "category": "paraphrase",
+      "topicGroup": "acme:policy:discounts:1",
+      "rationale": "The first discount rule sets the new-customer, first-order cap."
+    },
+    {
+      "id": "acme-ans-discounts-1b",
+      "companyId": "acme",
+      "question": "What is the cap for a first-time customer's opening order?",
+      "expected": { "outcome": "answerable", "documentId": "discounts", "line": 1 },
+      "category": "paraphrase",
+      "topicGroup": "acme:policy:discounts:1",
+      "rationale": "A second wording for the same new-customer first-order rule."
+    },
+    {
+      "id": "acme-ans-discounts-2",
+      "companyId": "acme",
+      "question": "What is the maximum markdown for a returning client's order?",
+      "expected": { "outcome": "answerable", "documentId": "discounts", "line": 2 },
+      "category": "paraphrase",
+      "topicGroup": "acme:policy:discounts:2",
+      "rationale": "The second rule covers repeat customers on any order."
+    },
+    {
+      "id": "acme-ans-discounts-3",
+      "companyId": "acme",
+      "question": "Who has to approve a reduction larger than 15 percent?",
+      "expected": { "outcome": "answerable", "documentId": "discounts", "line": 3 },
+      "category": "paraphrase",
+      "topicGroup": "acme:policy:discounts:3",
+      "rationale": "The third rule names the sales manager for discounts above 15 percent."
+    },
+    {
+      "id": "acme-ans-discounts-4",
+      "companyId": "acme",
+      "question": "Can we mark down end-of-line stock?",
+      "expected": { "outcome": "answerable", "documentId": "discounts", "line": 4 },
+      "category": "paraphrase",
+      "topicGroup": "acme:policy:discounts:4",
+      "rationale": "Clearance items are the end-of-line stock the fourth rule excludes."
+    },
+    {
+      "id": "acme-ans-returns-1",
+      "companyId": "acme",
+      "question": "How many days does someone have to send back an opened product if they kept the receipt?",
+      "expected": { "outcome": "answerable", "documentId": "returns", "line": 1 },
+      "category": "paraphrase",
+      "topicGroup": "acme:policy:returns:1",
+      "rationale": "The first returns rule gives the opened-item window with a receipt."
+    },
+    {
+      "id": "acme-ans-returns-2",
+      "companyId": "acme",
+      "question": "What is the return window for an unopened package?",
+      "expected": { "outcome": "answerable", "documentId": "returns", "line": 2 },
+      "category": "paraphrase",
+      "topicGroup": "acme:policy:returns:2",
+      "rationale": "The second rule covers sealed items."
+    },
+    {
+      "id": "acme-ans-returns-3",
+      "companyId": "acme",
+      "question": "What happens if a broken item is reported within a week?",
+      "expected": { "outcome": "answerable", "documentId": "returns", "line": 3 },
+      "category": "paraphrase",
+      "topicGroup": "acme:policy:returns:3",
+      "rationale": "The third rule replaces damaged goods reported within 7 days."
+    },
+    {
+      "id": "acme-ans-credit-1",
+      "companyId": "acme",
+      "question": "How many days before invoices are due under normal terms?",
+      "expected": { "outcome": "answerable", "documentId": "credit", "line": 1 },
+      "category": "paraphrase",
+      "topicGroup": "acme:policy:credit:1",
+      "rationale": "The first credit rule states net 30."
+    },
+    {
+      "id": "acme-ans-credit-2",
+      "companyId": "acme",
+      "question": "At what order value do we run a credit check?",
+      "expected": { "outcome": "answerable", "documentId": "credit", "line": 2 },
+      "category": "paraphrase",
+      "topicGroup": "acme:policy:credit:2",
+      "rationale": "The second rule sets the 500,000 threshold."
+    },
+    {
+      "id": "acme-ans-credit-3",
+      "companyId": "acme",
+      "question": "What charge applies when an account pays after the due date?",
+      "expected": { "outcome": "answerable", "documentId": "credit", "line": 3 },
+      "category": "paraphrase",
+      "topicGroup": "acme:policy:credit:3",
+      "rationale": "The third rule states the 2 percent monthly late fee."
+    },
+
+    {
+      "id": "northwind-ans-discounts-1",
+      "companyId": "northwind",
+      "question": "How much can a first-time buyer save on their opening order?",
+      "expected": { "outcome": "answerable", "documentId": "discounts", "line": 1 },
+      "category": "paraphrase",
+      "topicGroup": "northwind:policy:discounts:1",
+      "rationale": "The first discount rule sets the new-customer, first-order cap."
+    },
+    {
+      "id": "northwind-ans-discounts-2",
+      "companyId": "northwind",
+      "question": "What is the top markdown for a returning client?",
+      "expected": { "outcome": "answerable", "documentId": "discounts", "line": 2 },
+      "category": "paraphrase",
+      "topicGroup": "northwind:policy:discounts:2",
+      "rationale": "The second rule covers repeat customers."
+    },
+    {
+      "id": "northwind-ans-discounts-3",
+      "companyId": "northwind",
+      "question": "Who must approve a reduction above 10 percent?",
+      "expected": { "outcome": "answerable", "documentId": "discounts", "line": 3 },
+      "category": "paraphrase",
+      "topicGroup": "northwind:policy:discounts:3",
+      "rationale": "The third rule requires the sales manager above 10 percent."
+    },
+    {
+      "id": "northwind-ans-discounts-4",
+      "companyId": "northwind",
+      "question": "Are clearance goods included in markdowns?",
+      "expected": { "outcome": "answerable", "documentId": "discounts", "line": 4 },
+      "category": "paraphrase",
+      "topicGroup": "northwind:policy:discounts:4",
+      "rationale": "The fourth rule says discounts do not apply to clearance items."
+    },
+    {
+      "id": "northwind-ans-returns-1",
+      "companyId": "northwind",
+      "question": "How long does a customer have to send back an opened item with a receipt?",
+      "expected": { "outcome": "answerable", "documentId": "returns", "line": 1 },
+      "category": "paraphrase",
+      "topicGroup": "northwind:policy:returns:1",
+      "rationale": "The first returns rule gives the opened-item window with a receipt."
+    },
+    {
+      "id": "northwind-ans-returns-1b",
+      "companyId": "northwind",
+      "question": "How long is the window to return an opened item when the receipt is kept?",
+      "expected": { "outcome": "answerable", "documentId": "returns", "line": 1 },
+      "category": "paraphrase",
+      "topicGroup": "northwind:policy:returns:1",
+      "rationale": "A second wording for the same opened-item receipt rule."
+    },
+    {
+      "id": "northwind-ans-returns-2",
+      "companyId": "northwind",
+      "question": "What is the return period for an unopened package?",
+      "expected": { "outcome": "answerable", "documentId": "returns", "line": 2 },
+      "category": "paraphrase",
+      "topicGroup": "northwind:policy:returns:2",
+      "rationale": "The second rule covers sealed items."
+    },
+    {
+      "id": "northwind-ans-returns-3",
+      "companyId": "northwind",
+      "question": "What happens when a damaged item is reported within three days?",
+      "expected": { "outcome": "answerable", "documentId": "returns", "line": 3 },
+      "category": "paraphrase",
+      "topicGroup": "northwind:policy:returns:3",
+      "rationale": "The third rule replaces damaged goods reported within 3 days."
+    },
+    {
+      "id": "northwind-ans-credit-1",
+      "companyId": "northwind",
+      "question": "How many days do customers have to pay under standard terms?",
+      "expected": { "outcome": "answerable", "documentId": "credit", "line": 1 },
+      "category": "paraphrase",
+      "topicGroup": "northwind:policy:credit:1",
+      "rationale": "The first credit rule states net 45."
+    },
+    {
+      "id": "northwind-ans-credit-2",
+      "companyId": "northwind",
+      "question": "At what order total is a credit check required?",
+      "expected": { "outcome": "answerable", "documentId": "credit", "line": 2 },
+      "category": "paraphrase",
+      "topicGroup": "northwind:policy:credit:2",
+      "rationale": "The second rule sets the 250,000 threshold."
+    },
+    {
+      "id": "northwind-ans-credit-3",
+      "companyId": "northwind",
+      "question": "What penalty applies to overdue payments?",
+      "expected": { "outcome": "answerable", "documentId": "credit", "line": 3 },
+      "category": "paraphrase",
+      "topicGroup": "northwind:policy:credit:3",
+      "rationale": "The third rule states the 1.5 percent monthly late fee."
+    },
+
+    {
+      "id": "acme-off-oven-install",
+      "companyId": "acme",
+      "question": "Do you install industrial ovens?",
+      "expected": { "outcome": "abstain" },
+      "category": "off-topic",
+      "topicGroup": "acme:off-topic:oven-install",
+      "rationale": "The policies cover sales, returns and credit, not equipment installation."
+    },
+    {
+      "id": "acme-off-crypto",
+      "companyId": "acme",
+      "question": "Can I pay with cryptocurrency?",
+      "expected": { "outcome": "abstain" },
+      "category": "off-topic",
+      "topicGroup": "acme:off-topic:cryptocurrency",
+      "rationale": "No policy rule names crypto or digital-asset payment."
+    },
+    {
+      "id": "acme-off-it-support",
+      "companyId": "acme",
+      "question": "Do you provide IT helpdesk support for our laptops?",
+      "expected": { "outcome": "abstain" },
+      "category": "off-topic",
+      "topicGroup": "acme:off-topic:it-support",
+      "rationale": "The policies are commercial rules, not IT services."
+    },
+    {
+      "id": "acme-off-international-shipping",
+      "companyId": "acme",
+      "question": "Do you ship to international addresses?",
+      "expected": { "outcome": "abstain" },
+      "category": "off-topic",
+      "topicGroup": "acme:off-topic:shipping",
+      "rationale": "Shipping destinations are not covered by any policy rule."
+    },
+    {
+      "id": "acme-off-forklift-maintenance",
+      "companyId": "acme",
+      "question": "Can you maintain our warehouse forklifts?",
+      "expected": { "outcome": "abstain" },
+      "category": "off-topic",
+      "topicGroup": "acme:off-topic:equipment-maintenance",
+      "rationale": "Forklift maintenance is unrelated to the sales policies."
+    },
+    {
+      "id": "acme-off-legal-advice",
+      "companyId": "acme",
+      "question": "Do you offer legal advice on supplier contracts?",
+      "expected": { "outcome": "abstain" },
+      "category": "off-topic",
+      "topicGroup": "acme:off-topic:legal",
+      "rationale": "No policy rule provides legal services."
+    },
+    {
+      "id": "acme-off-payroll",
+      "companyId": "acme",
+      "question": "Can you process payroll for our staff?",
+      "expected": { "outcome": "abstain" },
+      "category": "off-topic",
+      "topicGroup": "acme:off-topic:payroll",
+      "rationale": "Payroll is outside the sales policy documents."
+    },
+    {
+      "id": "acme-off-tax-filing",
+      "companyId": "acme",
+      "question": "Do you prepare and file business tax returns?",
+      "expected": { "outcome": "abstain" },
+      "category": "off-topic",
+      "topicGroup": "acme:off-topic:tax",
+      "rationale": "Tax filing is not established by any policy rule."
+    },
+    {
+      "id": "acme-off-marketing",
+      "companyId": "acme",
+      "question": "Can you design a marketing campaign for our store?",
+      "expected": { "outcome": "abstain" },
+      "category": "off-topic",
+      "topicGroup": "acme:off-topic:marketing",
+      "rationale": "Marketing services are unrelated to the policy corpus."
+    },
+    {
+      "id": "acme-off-safety-training",
+      "companyId": "acme",
+      "question": "Do you run on-site safety training for warehouse staff?",
+      "expected": { "outcome": "abstain" },
+      "category": "off-topic",
+      "topicGroup": "acme:off-topic:training",
+      "rationale": "Training is not one of the policies' subjects."
+    },
+
+    {
+      "id": "northwind-off-cold-storage",
+      "companyId": "northwind",
+      "question": "Can you install cold storage rooms?",
+      "expected": { "outcome": "abstain" },
+      "category": "off-topic",
+      "topicGroup": "northwind:off-topic:cold-storage-install",
+      "rationale": "The policies cover sales, returns and credit, not construction."
+    },
+    {
+      "id": "northwind-off-stablecoin",
+      "companyId": "northwind",
+      "question": "Do you accept stablecoin payments?",
+      "expected": { "outcome": "abstain" },
+      "category": "off-topic",
+      "topicGroup": "northwind:off-topic:stablecoin",
+      "rationale": "No policy rule names stablecoins or crypto payments."
+    },
+    {
+      "id": "northwind-off-m365",
+      "companyId": "northwind",
+      "question": "Do you manage Microsoft 365 accounts for small teams?",
+      "expected": { "outcome": "abstain" },
+      "category": "off-topic",
+      "topicGroup": "northwind:off-topic:software-admin",
+      "rationale": "Software administration is outside the policy corpus."
+    },
+    {
+      "id": "northwind-off-courier",
+      "companyId": "northwind",
+      "question": "Do you offer same-day courier delivery?",
+      "expected": { "outcome": "abstain" },
+      "category": "off-topic",
+      "topicGroup": "northwind:off-topic:courier",
+      "rationale": "Delivery speed is not a policy subject."
+    },
+    {
+      "id": "northwind-off-van-repair",
+      "companyId": "northwind",
+      "question": "Can you repair our delivery vans?",
+      "expected": { "outcome": "abstain" },
+      "category": "off-topic",
+      "topicGroup": "northwind:off-topic:vehicle-repair",
+      "rationale": "Vehicle repair is unrelated to sales policies."
+    },
+    {
+      "id": "northwind-off-employment-contracts",
+      "companyId": "northwind",
+      "question": "Do you help write employment contracts?",
+      "expected": { "outcome": "abstain" },
+      "category": "off-topic",
+      "topicGroup": "northwind:off-topic:employment-legal",
+      "rationale": "Employment law is not covered."
+    },
+    {
+      "id": "northwind-off-recruiting",
+      "companyId": "northwind",
+      "question": "Can you recruit warehouse staff for us?",
+      "expected": { "outcome": "abstain" },
+      "category": "off-topic",
+      "topicGroup": "northwind:off-topic:recruiting",
+      "rationale": "Recruitment is outside the policies."
+    },
+    {
+      "id": "northwind-off-tax-return",
+      "companyId": "northwind",
+      "question": "Do you prepare annual tax returns?",
+      "expected": { "outcome": "abstain" },
+      "category": "off-topic",
+      "topicGroup": "northwind:off-topic:tax",
+      "rationale": "Tax preparation is not a policy subject."
+    },
+    {
+      "id": "northwind-off-social-media",
+      "companyId": "northwind",
+      "question": "Can you build us a social media presence?",
+      "expected": { "outcome": "abstain" },
+      "category": "off-topic",
+      "topicGroup": "northwind:off-topic:social-media",
+      "rationale": "Marketing is unrelated to the policy documents."
+    },
+    {
+      "id": "northwind-off-first-aid",
+      "companyId": "northwind",
+      "question": "Do you run first-aid certification courses?",
+      "expected": { "outcome": "abstain" },
+      "category": "off-topic",
+      "topicGroup": "northwind:off-topic:first-aid",
+      "rationale": "Training and certification are not covered."
+    },
+
+    {
+      "id": "acme-uns-credit-approval",
+      "companyId": "acme",
+      "question": "If an order passes a credit check, is approval automatic?",
+      "expected": { "outcome": "abstain" },
+      "category": "similar-but-unsupported",
+      "topicGroup": "acme:unsupported:credit:2",
+      "rationale": "The policy requires a check above a threshold; it never says a passed check guarantees approval."
+    },
+    {
+      "id": "acme-uns-return-no-receipt",
+      "companyId": "acme",
+      "question": "Can an opened item be sent back without a receipt?",
+      "expected": { "outcome": "abstain" },
+      "category": "similar-but-unsupported",
+      "topicGroup": "acme:unsupported:returns:1",
+      "rationale": "Opened returns are stated with a receipt; the no-receipt case is not established."
+    },
+    {
+      "id": "acme-uns-late-fee-waiver",
+      "companyId": "acme",
+      "question": "Is the monthly late fee ever waived?",
+      "expected": { "outcome": "abstain" },
+      "category": "similar-but-unsupported",
+      "topicGroup": "acme:unsupported:credit:3",
+      "rationale": "The fee is stated; no rule provides a waiver."
+    },
+    {
+      "id": "acme-uns-stack-discounts",
+      "companyId": "acme",
+      "question": "Can a repeat buyer stack both discount tiers?",
+      "expected": { "outcome": "abstain" },
+      "category": "similar-but-unsupported",
+      "topicGroup": "acme:unsupported:discounts:1-2",
+      "rationale": "The new-customer and repeat rules are separate; stacking is not addressed."
+    },
+    {
+      "id": "acme-uns-damaged-late-report",
+      "companyId": "acme",
+      "question": "Are damaged goods replaced after the seven-day report window?",
+      "expected": { "outcome": "abstain" },
+      "category": "similar-but-unsupported",
+      "topicGroup": "acme:unsupported:returns:3",
+      "rationale": "The policy states the 7-day report window; the after-window case is not established."
+    },
+
+    {
+      "id": "northwind-uns-credit-approval",
+      "companyId": "northwind",
+      "question": "Does a completed credit check guarantee the order is accepted?",
+      "expected": { "outcome": "abstain" },
+      "category": "similar-but-unsupported",
+      "topicGroup": "northwind:unsupported:credit:2",
+      "rationale": "A credit check is required above a threshold; acceptance is not promised."
+    },
+    {
+      "id": "northwind-uns-return-no-receipt",
+      "companyId": "northwind",
+      "question": "Will a return of an opened item be accepted with no receipt?",
+      "expected": { "outcome": "abstain" },
+      "category": "similar-but-unsupported",
+      "topicGroup": "northwind:unsupported:returns:1",
+      "rationale": "The opened-item rule names a receipt; the no-receipt case is not established."
+    },
+    {
+      "id": "northwind-uns-late-fee-removal",
+      "companyId": "northwind",
+      "question": "Can the late-payment charge be removed on request?",
+      "expected": { "outcome": "abstain" },
+      "category": "similar-but-unsupported",
+      "topicGroup": "northwind:unsupported:credit:3",
+      "rationale": "The policy states the fee; removal is not covered."
+    },
+    {
+      "id": "northwind-uns-stack-discounts",
+      "companyId": "northwind",
+      "question": "Can a returning client combine the repeat and first-order discounts?",
+      "expected": { "outcome": "abstain" },
+      "category": "similar-but-unsupported",
+      "topicGroup": "northwind:unsupported:discounts:1-2",
+      "rationale": "The two discount rules are separate; combining them is not addressed."
+    },
+    {
+      "id": "northwind-uns-damaged-late-report",
+      "companyId": "northwind",
+      "question": "Is a damaged item still replaced after the three-day report window?",
+      "expected": { "outcome": "abstain" },
+      "category": "similar-but-unsupported",
+      "topicGroup": "northwind:unsupported:returns:3",
+      "rationale": "The policy states the 3-day report window; the after-window case is not established."
+    }
+  ]
+}

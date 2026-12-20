@@ -1,0 +1,12 @@
+# Cloudflare CLI (cf) build output and generated types
+.cloudflare/
+.wrangler/
+
+# Local-only secrets and operational configuration. Real fixture organization
+# IDs belong in the ignored local files, never in tracked files.
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.env
+.env.*
+!.env.example
