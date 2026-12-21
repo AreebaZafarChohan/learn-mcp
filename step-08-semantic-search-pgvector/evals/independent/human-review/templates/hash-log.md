@@ -8,7 +8,7 @@ key, and give a copy to the project owner.
 | --- | --- | --- | --- | --- |
 | `policies.ts` corpus (`sourceCorpusHash`) | `e4e55f2a852b62175052a5c56b1660e69ee8d72b08a1759b45560007f1ce61a0` | 2026-12-20 | operator | Matches `corpus-manifest.json` v2 |
 | `corpus-manifest.json` (v2) | `943f641d2591dbf37a13851f0fb1cedfa083e9638c8c096aa6ebd256f21cdcaa` | 2026-12-20 | operator | Supersedes v1 (`b76ec4d6efd1a6120a0d3156f43282e471cdedb881ab6908c74279bc4d66e67f`); corpus hashes unchanged |
-| Step 08 freeze commit | `<40-char commit>` |  | owner | Required before collection |
+| Step 08 freeze commit | `ab2d98af0f3724c8e141b2632a0e16718eb6b83a` | 2026-12-21 | owner | On `main`; local only, not pushed; verified at HEAD |
 | `questions.json` | `<sha256>` |  | operator |  |
 | `reviews.json` | `<sha256>` |  | operator | After adjudication |
 | `splits.json` | `<sha256>` |  | operator | Seed recorded in file |

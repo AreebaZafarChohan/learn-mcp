@@ -803,20 +803,13 @@ need separate approval or external execution.
 
 ## Production readiness review
 
-### Original README prompt matrix
+### Original README prompt status
 
-| Prompt | Title | Status | Evidence | Remaining work |
-| --- | --- | --- | --- | --- |
-| 1 | Copy the step 7 code and set it up as a new step | COMPLETE | Independent Worker identity and Step 08 D1, KV, Hyperdrive resources; typecheck and build pass | Deployment belongs to prompt 8 |
-| 2 | Plan retrieval | COMPLETE | This document records the retrieval, tenancy, threshold and evaluation design | No separate plan transcript |
-| 3 | Add pgvector and the passages | COMPLETE | Migration 0009 applied and verified on both databases, with forced RLS and vector(1024) columns | None |
-| 4 | Embed the documents | COMPLETE | `AI` binding, BGE-M3, dimension validation, deterministic test selection, real embeddings for four tenants | None |
-| 5 | Search that cites or abstains | PARTIAL | Tools implemented; real database run found 44/44 answerable citations but 0/60 correct abstentions | Abstention behavior is not effective |
-| 6 | Let admins add documents | COMPLETE | Admin gate, size bounds, splitting, embedding validation, atomic replacement, member-refusal test | No live MCP call |
-| 7 | Measure retrieval | PARTIAL | Baseline, expanded and database-backed evaluations exist and were measured | No defensible threshold or abstention rule |
-| 8 | Indexes, cost, deploy and test | PARTIAL | Storage measured; EXPLAIN measured; no HNSW; no deployment or client testing | HNSW decision, AI cost, deployment, client tests, submission |
-
-Reconciliation: 8 prompts, 5 COMPLETE, 3 PARTIAL, 0 BLOCKED, 0 NOT STARTED.
+The authoritative eight-prompt dashboard is
+[`STEP08-STATUS.md`](STEP08-STATUS.md): **4 COMPLETE** (1, 3, 4, 6) and
+**4 PARTIAL** (2, 5, 7, 8). The summary is repeated in the
+[Project completion dashboard](#project-completion-dashboard); this document
+does not keep a second full matrix.
 
 ### Authentication and OAuth
 
@@ -1061,6 +1054,31 @@ strategy is ready for production, and no experiment ran in this phase.
 `src/independent-eval.ts` validates future submissions: unique IDs and normalized text, known companies, valid document/line references, two distinct reviewers, required adjudication, sealed predictions, grouped split separation and both-company coverage. Its 13 tests use small schema fixtures, not a fabricated evaluation dataset.
 
 **No independent questions, labels or predictions exist yet.** Human authors, two reviewers per question, an adjudicator and a sealed-key custodian are still required, so the package status is **HUMAN INPUT REQUIRED**.
+
+## Project completion dashboard
+
+The authoritative project dashboard is [`STEP08-STATUS.md`](STEP08-STATUS.md).
+
+| Dimension | Status | Evidence | Blockers |
+| --- | --- | --- | --- |
+| Implementation (README prompts 1–8) | **PARTIAL** | 4 prompts complete, 4 partial; server, migrations, tools, evaluations and measurements exist | Abstention quality; Prompt 2 plan-mode evidence; deployment and client testing |
+| Human evaluation | **NOT STARTED** | Independent package, schemas and protocol prepared; canonical tracker is `evals/independent/PROGRESS-TRACKER.md` | No participants, questions, reviews, adjudication, sealed key or blind evaluation |
+| Final submission | **NOT READY** | Step 08 is not deployed or client-tested; no screenshots, `NOTES.md`, `step-08-done` tag or form entry | All submission artifacts |
+
+### The eight original README prompts
+
+| # | Exact README title | Status | Evidence | Blockers |
+| --- | --- | --- | --- | --- |
+| 1 | Start a new thread for this step in your bootcamp's Claude project, then copy your step 7 code into `step-08-semantic-search-pgvector/`. | **COMPLETE** | Independent Worker identity and Step 08 D1, KV and Hyperdrive resources; typecheck and build pass | Deployment is tracked in prompt 8 |
+| 2 | Switch to plan mode and plan retrieval. | **PARTIAL** | `RETRIEVAL.md` records the retrieval, tenancy, threshold and evaluation design | No preserved evidence that plan mode was actually used |
+| 3 | Add pgvector and the passages. | **COMPLETE** | Migration 0009 applied and verified on both databases; forced RLS; `vector(1024)` columns | None |
+| 4 | Embed the documents. | **COMPLETE** | `AI` binding, BGE-M3, dimension validation, deterministic test selection, real embeddings for the four tenant fixtures | None |
+| 5 | Search that cites or abstains. | **PARTIAL** | Tools implemented; real database run returned 44/44 answerable citations but 0/60 correct abstentions | Abstention is not effective |
+| 6 | Let admins add documents. | **COMPLETE** | Admin gate, bounds, splitting, embedding validation, atomic replacement and member-refusal tests | No live MCP call |
+| 7 | Measure retrieval. | **PARTIAL** | Baseline, expanded and database-backed evaluations measured; product-code experiment documented | No defensible threshold or abstention rule |
+| 8 | Indexes, cost, deploy and test. | **PARTIAL** | EXPLAIN and storage measured; no HNSW; cost methodology documented | AI cost unmeasured; no deployment or client tests |
+
+Prompt 2 is **PARTIAL** because a written design does not prove the plan-mode step. Prompt 8 remains **PARTIAL**. No production threshold was changed.
 
 ## Vector index decision
 

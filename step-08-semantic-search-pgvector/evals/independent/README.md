@@ -101,13 +101,13 @@ refuses a folder that contains both `predictions.json` and `key.json`.
 - `split-rule.md` — the deterministic group-aware split.
 - `dedup-policy.md` — normalization, duplicate and near-duplicate rules.
 - `feasibility.md` — sample-size arithmetic and limitations.
-- `FREEZE.md` — freeze record and the outstanding Git anchor.
+- `FREEZE.md` — freeze record and the recorded Git anchor (push pending).
 - `human-review/` — instructions, intake and checklist for participants.
 - `human-review/templates/` — blank forms for every record.
 
 ## Status
 
-Schemas, decisions and validation tooling are prepared locally. The dataset
-needs human authors and reviewers, a sealed key and a Git commit of Step 08.
-Until those exist, the status is **HUMAN INPUT REQUIRED** and the freeze is
-owner-blocked.
+Schemas, decisions and validation tooling are prepared locally. The Step 08
+freeze commit is verified and recorded; it has not been pushed. The dataset
+still needs human authors and reviewers and a sealed key. Until those exist,
+the status is **HUMAN INPUT REQUIRED**.

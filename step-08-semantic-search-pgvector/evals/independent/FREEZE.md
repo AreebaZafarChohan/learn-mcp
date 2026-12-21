@@ -36,13 +36,15 @@ there is no repository point to compare against.
 3. Record the commit hash and date here, and tell the operator.
 
 ```
-Freeze commit: <40-character commit hash>
-Recorded by:   <owner>
-Recorded on:   <YYYY-MM-DD>
+Freeze commit: ab2d98af0f3724c8e141b2632a0e16718eb6b83a
+Branch:        main
+Push status:   local only, not pushed
+Recorded by:   owner (hash supplied; verified against HEAD)
+Recorded on:   2026-12-21
 ```
 
-Until that line is filled, the freeze is **owner-blocked**. Collection may be
-prepared but the freeze is not anchored.
+The commit is verified as HEAD and as an ancestor of HEAD. The freeze is
+anchored locally; the push is still pending.
 
 ## What invalidates the freeze
 
@@ -66,4 +68,4 @@ against the value above and `human-review/templates/hash-log.md`.
 refuses a key built from a different corpus hash, so a key cannot silently pair
 with another freeze.
 
-> **Roman Urdu:** Manifest ab version 2 hai; is mein live organization IDs ki jagah symbolic references (`DB_EVAL_FIXTURE_ORG_...`) hain aur asli mapping sirf local ignored config mein hai. `policies.ts` ke saare 7 hashes wahi hain. Lekin Step 08 abhi Git mein commit nahi hua, is liye "20 December ko freeze hua" ka koi repository saboot nahi. Aap GitHub Desktop se sanitized diff review kar ke commit karein aur commit hash mujhe dein — main usay yahan likh dunga. Jab tak yeh nahi hota, freeze owner-blocked hai. Aur yaad rahe: `policies.ts` ya manifest mein koi bhi tabdeeli freeze ko khatam kar deti hai; tab naya manifest version aur nayi hashes chahiye.
+> **Roman Urdu:** Manifest ab version 2 hai; is mein live organization IDs ki jagah symbolic references (`DB_EVAL_FIXTURE_ORG_...`) hain aur asli mapping sirf local ignored config mein hai. `policies.ts` ke saare 7 hashes wahi hain. Step 08 ka freeze commit `ab2d98a` ab record ho chuka hai: yeh `main` par local commit hai aur abhi push nahi hua. `policies.ts` ya manifest mein koi bhi tabdeeli freeze ko khatam kar deti hai; tab naya manifest version aur nayi hashes chahiye.

@@ -139,7 +139,7 @@ named document and in `src/independent-eval.ts`.
 
 | Ref | Decision | Where |
 | --- | --- | --- |
-| F1 | Step 08 must be committed by the owner so the freeze has a Git anchor; until then the freeze is owner-blocked | `FREEZE.md` |
+| F1 | Step 08 freeze commit `ab2d98af0f3724c8e141b2632a0e16718eb6b83a` is verified at HEAD on `main` and recorded in `FREEZE.md`; the push remains pending | `FREEZE.md` |
 | F2 | Preserve the 20-rule corpus; do not force 900 questions or claim the confidence bounds; publish the feasibility assessment | `feasibility.md` |
 | F4 | An adjudication may record `unresolved`, with a reason; it is excluded from scoring and reported separately | `review-schema.json`, `scoring-map.md` |
 | F5 | The answer key has its own schema and lives outside the repository | `answer-key-schema.json` |
