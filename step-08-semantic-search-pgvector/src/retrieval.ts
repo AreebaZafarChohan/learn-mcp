@@ -408,10 +408,31 @@ function toSimilarity(value: SqlValue | undefined): number {
   return Math.min(1, Math.max(-1, parsed));
 }
 
-function toPolicyMatch(row: SqlRow): PolicyPassageMatch {
+/**
+ * Maps one SQL row to a citable passage, or null when its provenance is not
+ * trustworthy.
+ *
+ * A passage is citable only when it carries a non-empty document ID and a
+ * positive integer line number. Returning null here lets the caller drop the
+ * row instead of rendering a fabricated citation such as `[ line 0]`. No
+ * fallback value is invented: the row is simply not cited.
+ */
+function toPolicyMatch(row: SqlRow): PolicyPassageMatch | null {
+  const documentId = String(row.documentId ?? "").trim();
+  const rawLine = row.line;
+  const line =
+    typeof rawLine === "number"
+      ? rawLine
+      : typeof rawLine === "string"
+        ? Number(rawLine)
+        : NaN;
+
+  if (documentId === "") return null;
+  if (!Number.isInteger(line) || line <= 0) return null;
+
   return {
-    documentId: String(row.documentId ?? ""),
-    line: Number(row.line ?? 0),
+    documentId,
+    line,
     content: String(row.content ?? ""),
     similarity: toSimilarity(row.similarity),
   };
@@ -452,7 +473,10 @@ export async function searchPolicyPassages(
     limit,
   ]);
 
-  const selected = selectPassages(rows.map(toPolicyMatch), threshold, limit);
+  const matches = rows.map(toPolicyMatch).filter(
+    (match): match is PolicyPassageMatch => match !== null,
+  );
+  const selected = selectPassages(matches, threshold, limit);
   return {
     abstained: selected.abstained,
     threshold,

@@ -15,6 +15,13 @@ import {
   createUser,
   workerEnv,
 } from "../support/harness";
+import {
+  onlyMissingBindings,
+  parseScratchUrl,
+  ScratchGuardError,
+  supplied,
+  type ScratchTarget,
+} from "../support/scratch-guards";
 
 /**
  * Cross-tier isolation: a shared-tier tenant and a dedicated (enterprise)
@@ -44,25 +51,6 @@ import {
  * ("test" or "scratch" in the name), distinct from each other, and paired
  * correctly; a production URL is refused before anything connects.
  */
-
-const PLACEHOLDER_URL = "postgres://test:test@127.0.0.1:5432/test";
-
-/**
- * Production database names recorded in non-secret repository files.
- *
- * The shared database in this project is named `neondb`. No production
- * HOST is recorded outside secrets, so only the name can be denied here - and
- * that limitation is deliberate: a hostname is never guessed or invented.
- */
-const KNOWN_PRODUCTION_DATABASE_NAMES = ["neondb"] as const;
-
-/** One scratch database, identified only by non-secret parts. */
-type ScratchTarget = {
-  host: string;
-  port: string;
-  database: string;
-  role: string;
-};
 
 /**
  * Test-only values supplied as Miniflare bindings by vitest.config.ts. They
@@ -94,113 +82,12 @@ const ENTERPRISE_OWNER_URL = (
 const WORKER_ROLE = "stockroom_app";
 const OWNER_ROLE = "neondb_owner";
 
-/**
- * Fixed categories for the diagnostic summary. They say what kind of guard
- * failed, never a value: no host, database, username or URL is ever included.
- */
-type GuardCategory =
-  | "MISSING_BINDING"
-  | "MISSING_OR_MALFORMED"
-  | "HOST_MISMATCH"
-  | "DATABASE_NAME_REJECTED"
-  | "ROLE_MISMATCH"
-  | "TARGET_MISMATCH";
-
-/** A guard failure: a safe label plus a fixed category, never a value. */
-class GuardError extends Error {
-  constructor(
-    readonly label: string,
-    readonly category: GuardCategory,
-  ) {
-    super(`${label}: ${category}`);
-    this.name = "GuardError";
-  }
-}
+/** True only when both explicit Hyperdrive scratch URLs came from the shell. */
+const HYPERDRIVE_CONFIGURED =
+  (testVars.SCRATCH_HYPERDRIVE_CONFIGURED ?? "").trim() === "true";
 
 /** Every guard failure of this run, as generic labels only. */
 const guardFailures: string[] = [];
-
-/** False for an unset value and for vitest.config.ts's documented placeholder. */
-function supplied(raw: string): boolean {
-  return raw !== "" && raw !== PLACEHOLDER_URL;
-}
-
-/**
- * Parses a URL just enough to guard it. Only host, port, database name and
- * role are returned; the password is dropped here and never returned or
- * printed, and no value from the URL appears in any error message.
- */
-function parseScratch(
-  raw: string,
-  label: string,
-  expectedRole: string,
-): ScratchTarget {
-  let url: URL;
-  try {
-    url = new URL(raw);
-  } catch {
-    throw new GuardError(label, "MISSING_OR_MALFORMED");
-  }
-
-  if (url.protocol !== "postgres:" && url.protocol !== "postgresql:") {
-    throw new GuardError(label, "MISSING_OR_MALFORMED");
-  }
-
-  // The exact confirmed host, never a substring or a guess. In the Workers
-  // test runtime, Miniflare replaces a Hyperdrive binding's database host
-  // with a per-binding `<hex>.hyperdrive.local` address, so a Worker-visible
-  // URL can only ever pass if it names the confirmed host or that local
-  // Hyperdrive address. The owner URLs still have to name the confirmed host.
-  if (EXPECTED_HOST === "") {
-    throw new GuardError("SCRATCH_EXPECTED_HOST", "MISSING_OR_MALFORMED");
-  }
-  if (url.hostname.toLowerCase() !== EXPECTED_HOST) {
-    const localHyperdrive =
-      expectedRole === WORKER_ROLE &&
-      /^[0-9a-f]{32}\.hyperdrive\.local$/.test(url.hostname.toLowerCase());
-    if (!localHyperdrive) {
-      throw new GuardError(label, "HOST_MISMATCH");
-    }
-  }
-
-  const database = decodeURIComponent(url.pathname.replace(/^\//, ""));
-  if (database === "") {
-    throw new GuardError(label, "MISSING_OR_MALFORMED");
-  }
-
-  // A known production database name from this project
-  // (the shared database is `neondb`). A Neon
-  // branch keeps the parent's database name, so this also refuses a branch of
-  // production: only a separate, disposable database can pass.
-  if (
-    KNOWN_PRODUCTION_DATABASE_NAMES.some(
-      (known) => known.toLowerCase() === database.toLowerCase(),
-    )
-  ) {
-    throw new GuardError(label, "DATABASE_NAME_REJECTED");
-  }
-
-  // The same rule the other integration suites use: never a real database.
-  if (!/test|scratch/i.test(database)) {
-    throw new GuardError(label, "DATABASE_NAME_REJECTED");
-  }
-
-  // The required role: the Worker must be least privilege, the seeding
-  // connection must be the owner. The value is compared, never printed.
-  const role = decodeURIComponent(url.username);
-  if (role !== expectedRole) {
-    throw new GuardError(label, "ROLE_MISMATCH");
-  }
-
-  return {
-    host: url.hostname,
-    // PostgreSQL's port is the default when the URL omits it; Hyperdrive's
-    // Worker-visible URL spells 5432 out, so both sides normalize it.
-    port: url.port === "" ? "5432" : url.port,
-    database,
-    role,
-  };
-}
 
 /** Runs one guarded parse and keeps only its generic category on failure. */
 function guardedParse(
@@ -209,10 +96,10 @@ function guardedParse(
   expectedRole: string,
 ): ScratchTarget | null {
   try {
-    return parseScratch(raw, label, expectedRole);
+    return parseScratchUrl(raw, label, expectedRole, EXPECTED_HOST);
   } catch (error) {
     guardFailures.push(
-      error instanceof GuardError
+      error instanceof ScratchGuardError
         ? `${error.label}: ${error.category}`
         : `${label}: MISSING_OR_MALFORMED`,
     );
@@ -220,14 +107,29 @@ function guardedParse(
   }
 }
 
-/** Parses a supplied URL, or records a generic missing-binding label. */
+/**
+ * Parses a supplied URL, or records a generic missing-binding label.
+ *
+ * A Hyperdrive URL counts as supplied only when vitest.config.ts saw both
+ * explicit shell connection strings. The runtime's placeholder or
+ * `*.hyperdrive.local` address is not evidence that scratch databases exist.
+ */
 function targetOrNull(
   label: string,
   raw: string,
   expectedRole: string,
+  hyperdrive = false,
 ): ScratchTarget | null {
+  if (hyperdrive && !HYPERDRIVE_CONFIGURED) {
+    guardFailures.push(`${label}: MISSING_BINDING`);
+    return null;
+  }
   if (!supplied(raw)) {
     guardFailures.push(`${label}: MISSING_BINDING`);
+    return null;
+  }
+  if (EXPECTED_HOST === "") {
+    guardFailures.push("SCRATCH_EXPECTED_HOST: MISSING_BINDING");
     return null;
   }
   return guardedParse(label, raw, expectedRole);
@@ -276,10 +178,10 @@ function usesRemoteSentinelHost(raw: string): boolean {
 // True when at least one URL is present: the diagnostic summary is then shown
 // instead of an unexplained skip. With none present, the test skips silently.
 const anySupplied =
-  supplied(SHARED_HYPERDRIVE_URL) ||
-  supplied(ENTERPRISE_HYPERDRIVE_URL) ||
+  HYPERDRIVE_CONFIGURED ||
   supplied(SHARED_OWNER_URL) ||
-  supplied(ENTERPRISE_OWNER_URL);
+  supplied(ENTERPRISE_OWNER_URL) ||
+  EXPECTED_HOST !== "";
 
 // Owners first: a host failure then names the owner URL variables, which
 // separates "expected host wrong" from "Hyperdrive runtime target differs".
@@ -297,11 +199,13 @@ const sharedWorkerTarget = targetOrNull(
   "HYPERDRIVE",
   SHARED_HYPERDRIVE_URL,
   WORKER_ROLE,
+  true,
 );
 const enterpriseWorkerTarget = targetOrNull(
   "ENTERPRISE_HYPERDRIVE",
   ENTERPRISE_HYPERDRIVE_URL,
   WORKER_ROLE,
+  true,
 );
 
 const canRun =
@@ -349,9 +253,7 @@ if (guardFailures.length > 0) {
       `ENTERPRISE_HYPERDRIVE=${usesRemoteSentinelHost(ENTERPRISE_HYPERDRIVE_URL)}`,
   );
 
-  const onlyMissing = guardFailures.every((failure) =>
-    failure.endsWith(": MISSING_BINDING"),
-  );
+  const onlyMissing = onlyMissingBindings(guardFailures);
 
   // A supplied-but-invalid value fails closed; a merely incomplete
   // configuration keeps the existing skip behavior, with a generic reason.

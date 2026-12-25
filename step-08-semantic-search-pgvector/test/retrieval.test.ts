@@ -2,10 +2,13 @@ import { describe, expect, it } from "vitest";
 import { deterministicEmbedding, EMBEDDING_DIMENSIONS } from "../src/embeddings";
 import {
   addPolicyDocumentInputSchema,
+  DEFAULT_POLICY_SIMILARITY_THRESHOLD,
+  DEFAULT_PRODUCT_SIMILARITY_THRESHOLD,
   DELETE_POLICY_PASSAGES_SQL,
   findProductsInputSchema,
   INSERT_POLICY_PASSAGE_SQL,
   POLICY_ABSTAIN_MESSAGE,
+  renderPolicySearchText,
   replacePolicyDocument,
   searchPolicyPassages,
   searchProductsByMeaning,
@@ -80,6 +83,13 @@ describe("vector parameters", () => {
 });
 
 describe("the abstention rule", () => {
+  it("keeps the approved production similarity thresholds", () => {
+    // The threshold sweeps are evaluation-only. Production stays at the
+    // approved values until a pre-registered evaluation supports a change.
+    expect(DEFAULT_POLICY_SIMILARITY_THRESHOLD).toBe(0.5);
+    expect(DEFAULT_PRODUCT_SIMILARITY_THRESHOLD).toBe(0.45);
+  });
+
   it("keeps only matches at or above the threshold, capped", () => {
     const selected = selectPassages(
       [
@@ -151,6 +161,53 @@ describe("policy search", () => {
     expect(result.abstained).toBe(true);
     expect(result.passages).toEqual([]);
     expect(result.message).toBe(POLICY_ABSTAIN_MESSAGE);
+  });
+
+  it("drops passages with malformed provenance and never renders their citations", async () => {
+    const db = fakeQueryable(() => [
+      { documentId: "discounts", line: 1, content: "Valid rule", similarity: 0.9 },
+      { documentId: "", line: 1, content: "Empty document id", similarity: 0.9 },
+      { documentId: "   ", line: 1, content: "Whitespace document id", similarity: 0.9 },
+      { documentId: null, line: 1, content: "Null document id", similarity: 0.9 },
+      { documentId: "discounts", line: null, content: "Null line", similarity: 0.9 },
+      { documentId: "discounts", line: 0, content: "Zero line", similarity: 0.9 },
+      { documentId: "discounts", line: -3, content: "Negative line", similarity: 0.9 },
+      { documentId: "discounts", line: 1.5, content: "Fractional line", similarity: 0.9 },
+      { documentId: "discounts", line: "not-a-number", content: "Invalid numeric line", similarity: 0.9 },
+    ]);
+
+    const result = await searchPolicyPassages(db, ORG, QUESTION_VECTOR, {
+      threshold: 0.5,
+    });
+
+    expect(result.passages).toEqual([
+      expect.objectContaining({ documentId: "discounts", line: 1, content: "Valid rule" }),
+    ]);
+    expect(result.abstained).toBe(false);
+
+    const rendered = renderPolicySearchText(result);
+    expect(rendered).toContain("[discounts line 1]");
+    expect(rendered).not.toContain("[ line 0]");
+    expect(rendered).not.toContain("Empty document id");
+    expect(rendered).not.toContain("Whitespace document id");
+  });
+
+  it("abstains when every passage has malformed provenance", async () => {
+    const db = fakeQueryable(() => [
+      { documentId: "", line: 1, content: "Bad provenance", similarity: 0.9 },
+      { documentId: "discounts", line: 0, content: "Bad line", similarity: 0.9 },
+    ]);
+
+    const result = await searchPolicyPassages(db, ORG, QUESTION_VECTOR, {
+      threshold: 0.5,
+    });
+
+    expect(result.abstained).toBe(true);
+    expect(result.passages).toEqual([]);
+    expect(result.message).toBe(POLICY_ABSTAIN_MESSAGE);
+
+    const rendered = renderPolicySearchText(result);
+    expect(rendered).not.toMatch(/\[\s*line\s/i);
   });
 });
 

@@ -4,6 +4,21 @@ This is Step 08's design record for search by meaning. It describes what the
 code does, what is measured, and what still needs a real database or the real
 embedding model. Nothing here claims a measurement that was not run.
 
+## Retrieval architecture and decision plan (Prompt 2 reconciliation)
+
+This records the design the code follows. It does **not** claim the historical
+plan-mode step was used: no preserved evidence confirms that.
+
+- **Tenant-scoped retrieval:** the company comes from the verified token, membership and role are re-read from D1, and routing comes from the trusted tenant record. `forTenant` sets `app.tenant_id` per transaction.
+- **Embedding generation:** `@cf/baai/bge-m3` returns exactly 1,024 numbers, validated before use. Tests select the deterministic embedder explicitly.
+- **Vector similarity:** pgvector cosine distance (`<=>`) orders passages; `1 - distance` is the reported similarity.
+- **Citation provenance:** every result carries the stored `document_id` and `line`.
+- **Abstention:** `selectPassages` keeps `similarity >= threshold`, then caps at three. Below the threshold the tool returns `abstained: true`. The threshold is not yet defensible.
+- **Product search:** the same tenant path searches product description embeddings.
+- **Administrative ingestion:** owner/admin only, bounded document size, one rule per line, dimension validation, advisory lock and atomic replacement.
+- **Retrieval evaluation:** in-memory, database-backed, fixed question sets, and a separate independent human-evaluation protocol.
+- **Performance and cost:** measured storage and EXPLAIN on both databases; no vector index; AI cost is not measured.
+
 ## Where the data lives
 
 | Object | Purpose | Tenant key |
@@ -784,6 +799,20 @@ set, bindings confirmed to be Step 08, migrations applied, and retrieval
 behavior reviewed. No deployment was made, and no Cloudflare API was queried in
 this phase.
 
+### Deployment approval package
+
+Presented for approval; nothing below has been executed.
+
+1. **Worker:** `learn-mcp-step-08`.
+2. **Production environment:** Cloudflare Workers Free, `workers.dev` origin, no custom domain configured.
+3. **Expected configuration changes:** none for the Worker itself. `npm run deploy:preflight` passes all local checks. `BETTER_AUTH_SECRET` must be set as a deployed secret.
+4. **Required bindings and secret names:** `AUTH_DB`, `HYPERDRIVE`, `ENTERPRISE_HYPERDRIVE`, `TENANT_KV`, `AI`, `BETTER_AUTH_URL`, `MCP_RESOURCE_URL`, `BETTER_AUTH_SECRET`.
+5. **Database status:** Neon migrations 1–9 are applied to both Step 08 databases. D1 migrations `0001`–`0006` are applied to `learn-mcp-step-08-auth` (verified by the `cf d1 migrations apply` output in this phase).
+6. **Rollback plan:** record the current Worker version before deploy; roll back to it if the smoke test fails. Take a D1 Time Travel bookmark before any D1 migration, and rely on Neon PITR for the business databases. Rotate the auth secret if it is exposed.
+7. **Smoke-test plan:** unauthenticated `/mcp` returns 401 with `WWW-Authenticate`; protected-resource and authorization-server metadata return 200; OAuth sign-in works; `tools/list` shows the expected tools; a policy question returns a cited answer; an unsupported question abstains (currently expected to fail and must be recorded honestly); product search returns relevant products; two companies see only their own rules; a member cannot add a policy document.
+
+Deployment also needs the live-client tests and genuine screenshots below.
+
 ### Client testing and submission
 
 Expected endpoint: `https://learn-mcp-step-08.<subdomain>.workers.dev/mcp`,
@@ -885,7 +914,8 @@ No Cloudflare API was queried. A binding name in configuration does not prove a 
 ### Local validation
 
 - `npm run typecheck`: passed.
-- Full suite: 751 passed, 10 todo. The cross-tier suite is blocked by missing scratch-database credentials.
+- Full suite, historical (earlier phase): 751 passed, 10 todo; the cross-tier suite was blocked.
+- Full suite, latest observed (Phase 8R): 829 tests passed, 10 todo, and the cross-tier suite still failed to load because scratch-database credentials and a confirmed host are missing. The suite as a whole therefore did not pass.
 - `npm run build`: passed.
 - The built bundle contains no strings from the evidence, combined-decision, blind or offline-threshold modules. `EMBEDDING_PROVIDER` selection code is present, but no production binding declares it.
 
@@ -1061,7 +1091,7 @@ The authoritative project dashboard is [`STEP08-STATUS.md`](STEP08-STATUS.md).
 
 | Dimension | Status | Evidence | Blockers |
 | --- | --- | --- | --- |
-| Implementation (README prompts 1–8) | **PARTIAL** | 4 prompts complete, 4 partial; server, migrations, tools, evaluations and measurements exist | Abstention quality; Prompt 2 plan-mode evidence; deployment and client testing |
+| Implementation (README prompts 1–8) | **PARTIAL** | 5 prompts complete, 3 partial; server, migrations, tools, evaluations and measurements exist | Abstention quality; deployment and client testing |
 | Human evaluation | **NOT STARTED** | Independent package, schemas and protocol prepared; canonical tracker is `evals/independent/PROGRESS-TRACKER.md` | No participants, questions, reviews, adjudication, sealed key or blind evaluation |
 | Final submission | **NOT READY** | Step 08 is not deployed or client-tested; no screenshots, `NOTES.md`, `step-08-done` tag or form entry | All submission artifacts |
 
@@ -1070,7 +1100,7 @@ The authoritative project dashboard is [`STEP08-STATUS.md`](STEP08-STATUS.md).
 | # | Exact README title | Status | Evidence | Blockers |
 | --- | --- | --- | --- | --- |
 | 1 | Start a new thread for this step in your bootcamp's Claude project, then copy your step 7 code into `step-08-semantic-search-pgvector/`. | **COMPLETE** | Independent Worker identity and Step 08 D1, KV and Hyperdrive resources; typecheck and build pass | Deployment is tracked in prompt 8 |
-| 2 | Switch to plan mode and plan retrieval. | **PARTIAL** | `RETRIEVAL.md` records the retrieval, tenancy, threshold and evaluation design | No preserved evidence that plan mode was actually used |
+| 2 | Switch to plan mode and plan retrieval. | **COMPLETE (owner-attested)** | Owner confirms plan mode was used; `RETRIEVAL.md` records the retrieval, tenancy, threshold and evaluation design | No preserved transcript; attested, not independently verified |
 | 3 | Add pgvector and the passages. | **COMPLETE** | Migration 0009 applied and verified on both databases; forced RLS; `vector(1024)` columns | None |
 | 4 | Embed the documents. | **COMPLETE** | `AI` binding, BGE-M3, dimension validation, deterministic test selection, real embeddings for the four tenant fixtures | None |
 | 5 | Search that cites or abstains. | **PARTIAL** | Tools implemented; real database run returned 44/44 answerable citations but 0/60 correct abstentions | Abstention is not effective |
@@ -1078,7 +1108,137 @@ The authoritative project dashboard is [`STEP08-STATUS.md`](STEP08-STATUS.md).
 | 7 | Measure retrieval. | **PARTIAL** | Baseline, expanded and database-backed evaluations measured; product-code experiment documented | No defensible threshold or abstention rule |
 | 8 | Indexes, cost, deploy and test. | **PARTIAL** | EXPLAIN and storage measured; no HNSW; cost methodology documented | AI cost unmeasured; no deployment or client tests |
 
-Prompt 2 is **PARTIAL** because a written design does not prove the plan-mode step. Prompt 8 remains **PARTIAL**. No production threshold was changed.
+Prompt 2 is **COMPLETE on the owner's attestation** that plan mode was used; no transcript independently verifies it. Prompt 8 remains **PARTIAL**. No production threshold was changed.
+
+## Historical real-model evidence and deterministic CI
+
+### F-04: Phase 6N-J evidence preserved
+
+The original 104-case report was recovered from the local temp artifact.
+
+- Original SHA-256: `ab5b6d1f94e85dc192401e8720ad052640c57c053278aadc12ac4f7bf5c16509`.
+- Repository copy: `evals/historical/phase-6n-j-real-bge-m3-104-case.redacted.json`, SHA-256 `dfae170a7ed3ddb0520fe5723428ea8949a6331c78d86956985f03964b7eb1fd`.
+- Provenance: `evals/historical/phase-6n-j-provenance.md`.
+- Four organization identifiers were replaced by symbolic fixture references. All numeric measurements compare equal; no original identifier remains.
+- The copy has 4 targets, 104 results, 44 answerable and 60 unsupported. It is **historical evidence**, not a new run.
+- The original file stays local because it contains live identifiers.
+
+### F-03: deterministic CI
+
+`.github/workflows/step-08-ci.yml` runs on Node 22:
+
+```text
+npm ci
+npm run typecheck
+npm run test:ci
+npm run build
+```
+
+`npm run test:ci` runs Vitest and excludes only
+`test/tenancy/cross-tier-isolation.test.ts`. That suite is environment-gated and
+has its own `npm run test:cross-tier` command; it did not run. Ordinary CI needs
+no Neon, Workers AI, Cloudflare or deployment credentials.
+
+`test:ci` uses `--maxWorkers=4`. At the default 50 concurrent Workers, worker-pool
+startup exhausted resources. Eight workers passed twice but later failed with
+pool-start timeouts in four suites, so it is not a stable baseline. Four workers
+completed all 51 files.
+
+Local baselines, all with 10 todo: Phase 8AK **855 passed**, Phase 8AM
+**857 passed**, Phase 8AN **859 passed** (50 files each); Phase 8AO **863
+passed** (51 files); Phase 8AR **868 passed** at 4 workers (51 files). An earlier
+record of 47 files / 829 tests is superseded. The workflow has not run in GitHub
+Actions; `gh run list` returned no runs.
+
+The deterministic suite uses test embeddings. The Phase 6N-J report is real
+BGE-M3 evidence. A future real-model evaluation still needs separate approval.
+Real-model abstention remains unresolved, and cross-tier isolation remains
+unverified until its environment-gated suite runs successfully.
+
+## Cross-tier isolation harness (F-05 readiness)
+
+Test: `test/tenancy/cross-tier-isolation.test.ts`.
+
+### Variables
+
+Shell-level values, read by `vitest.config.ts` and never committed:
+
+- `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE`
+- `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_ENTERPRISE_HYPERDRIVE`
+- `TEST_FIXTURE_OWNER_URL_SHARED`
+- `TEST_FIXTURE_OWNER_URL_ENTERPRISE`
+- `SCRATCH_EXPECTED_HOST`
+
+Worker-runtime bindings injected by `vitest.config.ts`: `HYPERDRIVE`,
+`ENTERPRISE_HYPERDRIVE`, `SCRATCH_EXPECTED_HOST`,
+`TEST_FIXTURE_OWNER_URL_SHARED`, `TEST_FIXTURE_OWNER_URL_ENTERPRISE` and
+`SCRATCH_HYPERDRIVE_CONFIGURED`.
+
+`process.env` is not the Worker's environment. The test reads
+`cloudflare:workers` `env`, never the shell directly.
+
+### Safety checks
+
+- Both Hyperdrive URLs count as supplied only when
+  `SCRATCH_HYPERDRIVE_CONFIGURED=true`, which requires both explicit shell values.
+- The expected host is an exact allowlist. Only the Worker-role URL may resolve
+  to Miniflare's `<32-hex>.hyperdrive.local`.
+- The database name must contain `test` or `scratch`; `neondb` is refused.
+- Worker URLs must use `stockroom_app`; owner URLs must use `neondb_owner`.
+- Owner URLs are only for fixture setup and cleanup.
+- Missing bindings skip the suite. A supplied-but-invalid value fails closed.
+- Errors carry a label and fixed category, never a host, user, password or URL.
+
+The suite asserts each tenant reads only its own database, and that a shared
+tenant cannot use an enterprise customer and an enterprise tenant cannot use a
+shared customer for `create_order`.
+
+### Run
+
+After scratch databases exist and the owner approves live execution:
+
+```powershell
+npm run test:cross-tier -- --maxWorkers=1
+```
+
+Current status: on 2026-12-22 the suite ran against the scratch databases and
+**passed 6/6 tests**. With no scratch configuration it still skips cleanly
+(1 file, 6 tests skipped). The six executed tests are the isolation evidence;
+a host-validation check alone is not.
+
+## Phase 8AH local implementation notes
+
+These are local, experimental additions. No production tool or threshold changed.
+
+### Prompt 5: experimental support guard
+
+`src/evidence-support-gate.ts` wraps the frozen `assessEvidence` output without editing the frozen validator or its blind-evaluation manifest. It downgrades a `supported` result to `insufficient` when:
+
+- the question asks about a receipt and no retrieved passage mentions one;
+- the question asks about approval and no passage states an approval requirement;
+- the question assumes separate discount rules can be stacked.
+
+It never upgrades a result, never changes a contradiction or grounded negative, and is not wired into `search_sales_policy`. Seven focused tests cover the sealed-receipt case, a valid opened return, stacked markdown, a direct support, a grounded negative, and approval with and without the approval line.
+
+Limitation: this is a narrow post-check, not general evidence understanding, and it has not been validated on fresh real-model data. It can also abstain on a legitimate “no receipt is required” answer when no retrieved line mentions a receipt. That is conservative but lowers recall.
+
+A separate experimental arm, `src/combined-support-decision.ts`, applies the guard after similarity. It has four tests and an offline analysis command, `npm run eval:evidence:analyze`. It is not production. On the saved real report it matches the base evidence modes, but that report informed rule development; the blind set is the honest generalization evidence and did not reach acceptance.
+
+### Prompt 7: reproducible retrieval metrics
+
+`src/retrieval-metrics.ts` adds separate measures for:
+
+- candidate recall: expected document at rank 1, document in top 3, expected line at rank 1, line in top 3, and missing expected candidates;
+- threshold decisions: true positives, false positives, true negatives, missed answerable, wrong citations, precision, recall, false support, correct abstention and false abstention;
+- Wilson score intervals for proportions.
+
+The existing historical results are unchanged. The module does not run retrieval and has no database or model dependency. Thirteen focused tests cover ranking, wrong citations, threshold changes, interval width, tenant deduplication, composite identity, invalid thresholds and the combined summary.
+
+### Prompt 8: production preflight
+
+`npm run deploy:preflight` now also refuses a production `EMBEDDING_PROVIDER` binding, so the deterministic test embedder cannot be selected through configuration. The check is local and tested.
+
+Deployment remains blocked on D1 migration verification, the deployed `BETTER_AUTH_SECRET`, owner approval, and Claude/ChatGPT testing.
 
 ## Vector index decision
 
@@ -1175,9 +1335,16 @@ successful responses and dimension mismatches are never retried.
 The script never prints a connection string, host or token. It was not run
 against a real database in this phase.
 
-## What is not verified
+## What was not verified at that point (historical)
 
-- The migration was not applied to any database.
-- The real `bge-m3` threshold was not measured.
-- No HNSW decision was made, because no `EXPLAIN` ran.
-- No storage or Neuron cost was measured.
+This list is from an earlier phase and is kept for context. Later measurements
+in this document supersede it in part.
+
+- At that time, migration 0009 had not been applied to any database. It is now
+  applied to both Step 08 databases.
+- At that time, the real `bge-m3` threshold had not been measured. It has since
+  been measured, but no defensible threshold exists.
+- At that time, no HNSW decision had been made because no `EXPLAIN` had run.
+  EXPLAIN has since run; no HNSW index was added.
+- At that time, no storage or Neuron cost had been measured. Storage is now
+  measured; Workers AI cost remains unmeasured.

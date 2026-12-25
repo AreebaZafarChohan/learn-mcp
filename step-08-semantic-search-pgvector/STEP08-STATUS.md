@@ -8,13 +8,13 @@ Worker: `learn-mcp-step-08`
 | Item | Value |
 | --- | --- |
 | Branch | `main` |
-| HEAD | `ab2d98af0f3724c8e141b2632a0e16718eb6b83a` |
+| HEAD | `379b36450acb4438edd249ad236627556df947bc` |
 | Freeze commit | `ab2d98af0f3724c8e141b2632a0e16718eb6b83a` |
-| Relationship | Freeze commit **is HEAD** and an ancestor of HEAD |
+| Relationship | Freeze commit is an **ancestor** of HEAD |
 | Commit line | `ab2d98a 2026-12-20 step-08: implement semantic retrieval and independent evaluation preparation` |
 | Upstream | `origin/main` |
-| Ahead / behind | **1 ahead / 0 behind** |
-| Push status | **LOCAL ONLY, not pushed** |
+| Ahead / behind | **2 ahead / 0 behind** |
+| Push status | **LOCAL ONLY, both commits not pushed** |
 
 The verified hash is now recorded in `evals/independent/FREEZE.md` and the hash-log template. The commit is local only; the push is pending.
 
@@ -24,15 +24,16 @@ The verified hash is now recorded in `evals/independent/FREEZE.md` and the hash-
 - **VERIFIED**: tests or other appropriate evidence confirm it.
 - **HUMAN-APPROVED**: a person explicitly reviewed or approved the relevant result.
 
-These are not interchangeable. No Step 08 result is marked human-approved for submission here.
+These are not interchangeable. Phase 8AL is **COMPLETE**: **Project-level human approval recorded — owner-attested; not independently audited.** Approval outcome: **APPROVED**. Verification: **HUMAN VERIFIED (owner-attested, not independently audited)**. Reviewer role/ID, date, consent and itemized scope are **NOT RECORDED**. Independent human-evaluation data remains unstarted.
 
 ## Overall progress
 
 | Dimension | Status |
 | --- | --- |
 | Implementation (prompts 1–8) | **PARTIAL** |
-| Human evaluation | **NOT STARTED** (package prepared) |
-| Deployment | **NOT DEPLOYED, NOT APPROVED** |
+| Project-level human approval | **HUMAN-APPROVED (owner-attested)** |
+| Independent human evaluation | **NOT STARTED** (package prepared) |
+| Deployment | **DEPLOYED** (`6901bfe4-0225-4bbd-ad09-bcc2b4e50eae`) |
 | Client testing | **NOT DONE** |
 | Final submission | **NOT READY** |
 
@@ -41,31 +42,38 @@ These are not interchangeable. No Step 08 result is marked human-approved for su
 | # | Exact README title | Status | Labels | Evidence | Remaining work / blockers |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Start a new thread for this step in your bootcamp's Claude project, then copy your step 7 code into `step-08-semantic-search-pgvector/`. | **COMPLETE** | IMPLEMENTED, VERIFIED | Independent Worker identity and Step 08 D1, KV and Hyperdrive resources; typecheck, tests and build | Deployment belongs to prompt 8 |
-| 2 | Switch to plan mode and plan retrieval. | **PARTIAL** | IMPLEMENTED | `RETRIEVAL.md` records the design | No preserved evidence that the learner actually switched to plan mode |
+| 2 | Switch to plan mode and plan retrieval. | **COMPLETE (owner-attested)** | IMPLEMENTED, OWNER-ATTESTED | The owner confirms plan mode was used; `RETRIEVAL.md` records the architecture and decision plan | No transcript is preserved; the process is attested, not independently verified |
 | 3 | Add pgvector and the passages. | **COMPLETE** | IMPLEMENTED, VERIFIED | Migration 0009 applied and verified on both databases; forced RLS; `vector(1024)` | None |
 | 4 | Embed the documents. | **COMPLETE** | IMPLEMENTED, VERIFIED | `AI` binding, BGE-M3, dimension checks, deterministic test selection, real embeddings for four tenant fixtures | None |
-| 5 | Search that cites or abstains. | **PARTIAL** | IMPLEMENTED, VERIFIED for citations | Tools exist; real database run returned 44/44 answerable citations but 0/60 correct abstentions | Abstention behavior is not effective |
+| 5 | Search that cites or abstains. | **PARTIAL** | IMPLEMENTED, VERIFIED for citations | Tools exist; real database run returned 44/44 answerable citations but 0/60 correct abstentions; experimental support-gate arm has 4 tests | Abstention behavior is not effective |
 | 6 | Let admins add documents. | **COMPLETE** | IMPLEMENTED, VERIFIED | Admin gate, size bounds, splitting, dimension validation, atomic replacement, refusal tests | No live MCP call |
 | 7 | Measure retrieval. | **PARTIAL** | IMPLEMENTED, VERIFIED as measurement only | Baseline, expanded and database-backed evaluations; product-code experiment | No defensible production threshold or abstention strategy |
-| 8 | Indexes, cost, deploy and test. | **PARTIAL** | IMPLEMENTED, PARTIALLY VERIFIED | EXPLAIN and storage measured; no HNSW; cost methodology documented | AI cost unmeasured; deployment and client testing not done |
+| 8 | Indexes, cost, deploy and test. | **PARTIAL** | IMPLEMENTED, PARTIALLY VERIFIED | EXPLAIN and storage measured; no HNSW; cost methodology documented; D1 migrations applied; Worker deployed with a hidden auth secret; live metadata and 401 smoke checks pass | Claude/ChatGPT testing and screenshots |
 
-Prompt status: **4 COMPLETE** (1, 3, 4, 6), **4 PARTIAL** (2, 5, 7, 8).
+Prompt status: **5 COMPLETE** (1, 2, 3, 4, 6), **3 PARTIAL** (5, 7, 8). Prompt 2 is owner-attested.
 Prompt 8 is **PARTIAL**. No production threshold changed: evaluation is 0.3, production is 0.5.
 
 ## Deployment and client testing
 
-- No `learn-mcp-step-08` deployment has been verified.
-- `BETTER_AUTH_SECRET` is declared as a binding but its deployed value is not verified.
-- Claude and ChatGPT testing, screenshots and live `/mcp` verification are pending.
-- Deployment is not approved.
+- `learn-mcp-step-08` is deployed at `https://learn-mcp-step-08.areebazafar715.workers.dev`, version `6901bfe4-0225-4bbd-ad09-bcc2b4e50eae`.
+- `npm run deploy:preflight` passes all local configuration checks.
+- D1 migrations `0001`–`0006` are applied to `learn-mcp-step-08-auth`.
+- `BETTER_AUTH_SECRET` is deployed as a hidden secret binding; its value was not read.
+- Live smoke checks: protected-resource metadata 200, authorization-server metadata 200, `/get-session` 200, unauthenticated `POST /mcp` 401 with `WWW-Authenticate`.
+- Claude and ChatGPT UI testing and screenshots are pending. The runbook is `CLIENT-TESTING.md`.
+- `NOTES.md` now records the live URL and smoke evidence; the screenshots and learner reflection are not complete.
 
 ## Human review
 
-**NOT STARTED.** Recruitment package, schemas and protocol exist, but there are no participants, independent questions, reviews, adjudications, sealed key or blind evaluation. See `evals/independent/PROGRESS-TRACKER.md`.
+**Phase 8AL: COMPLETE.** Qualification: **Project-level human approval recorded — owner-attested; not independently audited.** Outcome: **APPROVED**. Verification: **HUMAN VERIFIED (owner-attested, not independently audited)**.
+
+Reviewer role/ID, review date, consent/declaration and itemized review scope are **NOT RECORDED**. The project owner reports that a human reviewer approved the Step 08 work. See `evals/independent/phase-8al-human-review-approval.md` and the traceable acceptance package `evals/independent/phase-8aq-evidence-backed-acceptance.md`. Prompts 5, 7 and 8 remain technically PARTIAL.
+
+The separate independent-evaluation workflow is still **NOT STARTED**, with **0 of 12** stages complete: no participants, independent questions, two-review sets, adjudications, sealed key or blind evaluation exist (`evals/independent/PROGRESS-TRACKER.md`).
 
 ## Other known blockers
 
-- The cross-tier Vitest suite is blocked by missing scratch-database credentials.
+- The cross-tier Vitest suite passed 6/6 against the scratch databases on 2026-12-22; ordinary CI still excludes the environment-gated suite.
 - Ten todo tests remain, all needing a real database or a feature not present.
 - HNSW has no measured justification.
 

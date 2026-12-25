@@ -7,7 +7,10 @@
     "dev": "cf dev",
     "build": "vite build",
     "deploy": "cf deploy",
+    "deploy:preflight": "node scripts/deploy-preflight.ts",
     "test": "vitest run",
+    "test:ci": "vitest run --exclude test/tenancy/cross-tier-isolation.test.ts --maxWorkers=4",
+    "test:cross-tier": "vitest run test/tenancy/cross-tier-isolation.test.ts",
     "test:watch": "vitest",
     "test:node": "vitest run --config vitest.node.config.ts",
     "test:integration": "vitest run --config vitest.integration.config.ts",
@@ -22,6 +25,7 @@
     "eval:expanded:real": "node scripts/eval-expanded.ts --real",
     "eval:retrieval:db": "node scripts/eval-retrieval-db.ts",
     "eval:analyze-report": "node scripts/analyze-eval-report.ts",
+    "eval:evidence:analyze": "node scripts/analyze-evidence-decisions.ts",
     "eval:evidence:blind": "node scripts/eval-blind-evidence.ts",
     "eval:independent:validate": "node scripts/validate-independent.ts"
   },

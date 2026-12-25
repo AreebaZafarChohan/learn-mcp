@@ -321,7 +321,10 @@ describe("identity from the connection", () => {
       expect(result.structuredContent).toBeUndefined();
       expect(textOf(result)).toContain("business database");
     });
-  });
+    // This path deliberately waits for an unreachable enterprise connection.
+    // `createDatabaseClient` allows 10s for it, which is longer than Vitest's
+    // 5s default; the extra time covers the real refusal, not a hidden hang.
+  }, 15_000);
 
   it("refuses add_policy_document to a member", async () => {
     // Bob is a member of the company. The admin check runs before any
