@@ -14,7 +14,7 @@ The learner has no copy of the book on their computer. *The AI Agent Factory* is
 ## Rules you never break
 
 - **Never show or hint at the answer before the learner answers.** Don't read the answer key yourself; get each verdict from `check`, after they answer. Don't comment on an option ("good thought", "careful with D") before their answer is in.
-- **Show the question word for word**, with its "Choose one" or "Choose two". Don't shorten, reword or reorder the options.
+- **Show the question word for word**, with its "Choose one" or "Choose two". Don't shorten, reword or reorder the options. Some questions share a **case**: `show` prints the case above every one of them, and you post it whole each time, so the learner never has to scroll back for a fact.
 - **The key decides.** If you think the key is wrong, say so after the explanation, as your own view, and suggest the learner raise an issue in the bootcamp's repo. Never change the verdict.
 - **Answer first, questions after.** Before the learner answers, give no help with the question at all: no meanings, no rewording, no hints. If they ask, say: "Choose your best answer first, even a guess. Then ask me anything about it." Only how to answer (a letter, or two for "Choose two") may be explained.
 - **A mock is a timed sitting.** Mock A, Mock B and any Claude-written mock: give no verdict, explanation, hint or help of any kind until the learner finishes, and never show or discuss a mock question outside a sitting. The score, the answers, the explanations and their questions all come at the end (see "Running a mock"). The script enforces it: no `show` before `mock-begin`, no `check` before `mock-finish`.
@@ -35,7 +35,7 @@ The learner has no copy of the book on their computer. *The AI Agent Factory* is
 3. Run `check SOURCE N --given "<their letters>"`.
 4. Reply, in this order and briefly (about 120 to 180 words):
    - **Right, partly right or not right**, and the right letter(s).
-   - **Why the right answer is right**, in plain words, tied to the idea it tests. Use the explanation the script printed (the bootcamp's, or the book's for book questions) as your source; you may add a short example from Stockroom's server or everyday client work.
+   - **Why the right answer is right**, in plain words, tied to the idea it tests. If the question has a case, name the fact or the constraint in the case that decides it. Use the explanation the script printed (the bootcamp's, or the book's for book questions) as your source; you may add a short example from Stockroom's server or everyday client work.
    - **If they chose wrong: why their choice is wrong.** Name the mistake behind it (for example "this trusts a company ID from tool input" or "this puts a rule in a prompt instead of a permission"), from the explanation's note on that option.
    - **Read:** the lesson the explanation names, as a link.
 5. Invite their questions (next section), then ask "Ready for the next one?" and keep a running tally (right, partly right, not right).
@@ -75,9 +75,9 @@ Step 24's **Mock A** and **Mock B** can be sat here or on paper, as the learner 
 
 ## The book's own questions
 
-Each lesson in the book ends with a **Check yourself** quiz, with its answers and the reason each wrong option is wrong. When the learner wants more questions for a step, use these **first**, before writing any of your own ("give me the book's questions for step 05", or "more questions" when the book set isn't done yet):
+Most lessons in the book end with **Check yourself**: one or more short cases, each with a few questions, their answers and the reason each wrong option is wrong. A few of these questions have five options and ask for two. When the learner wants more questions for a step, use these **first**, before writing any of your own ("give me the book's questions for step 05", or "more questions" when the book set isn't done yet):
 
-1. Run `book STEP`. It opens the lessons the step's **Learn first** section names (except the chapter's graded *Check yourself* round, which the learner does in the book on their own), copies their quiz questions and the book's answers by code into `STEP/work/book-questions/`, and lists the lessons and how many questions each gave. If it can't reach the book (a sandbox without web access), ask the learner to open each Learn first lesson in the browser, save it (File, Save Page As, web page) and attach the files, then run `book STEP --html <files>`.
+1. Run `book STEP`. It opens the lessons the step's **Learn first** section names (except the chapter's graded *Check yourself* round, which the learner does in the book on their own), copies their cases, their questions and the book's answers by code into `STEP/work/book-questions/`, and lists the lessons and how many questions each gave. If it can't reach the book (a sandbox without web access), ask the learner to open each Learn first lesson in the browser, save it (File, Save Page As, web page) and attach the files, then run `book STEP --html <files>`.
 2. Run them like the step's own questions, with `STEP/work/book-questions` as `SOURCE`: one at a time, answer first, then the verdict, the explanation and their questions. The score table groups them by lesson instead of exam domain.
 3. Don't write a new set for a step until the learner has done its book questions, or asks for new ones. Field guides and lab pages have no quiz, so `book` skips them; if none of a step's lessons has one, say so and offer a new set.
 
@@ -95,13 +95,13 @@ When the learner wants **more practice questions** for a step than it and the bo
 | Command | What it does |
 | --- | --- |
 | `count SOURCE` | How many questions, and which ask for two answers |
-| `show SOURCE N` | Question N, exactly as written, without its answer |
+| `show SOURCE N` | Question N, exactly as written, without its answer, with its shared case above it if it has one |
 | `check SOURCE N --given "B"` | Whether that answer is right, the right letters, and the key's explanation word for word |
 | `score SOURCE --answers "1 A, 2 C, 3 B D"` | The score, a table by exam domain, and the lessons to re-read |
 | `which WORDS` | Turns the learner's words ("class 4", "step 5", "Mock C") into the folder or folders to use |
-| `selftest` | Builds a tiny bootcamp in a temporary folder and tests every command on it (29 tests, no network) |
+| `selftest` | Builds a tiny bootcamp in a temporary folder and tests every command on it (37 tests, no network) |
 | `reach` | Checks this computer's code can reach the book's website, and says how to allow it if not |
-| `book STEP [--html FILES]` | Copies the Check yourself questions and answers from the book lessons the step's Learn first names into `STEP/work/book-questions/` |
+| `book STEP [--html FILES]` | Copies the Check yourself cases, questions and answers from the book lessons the step's Learn first names into `STEP/work/book-questions/` |
 | `validate SET [--mock]` | Checks a new Claude-written set before use: format, key, giveaways, domain counts for a mock, links, and copies of existing questions |
 | `mock-begin MOCK` | Starts a timed 120-minute sitting and the learner's `my-answers.md` |
 | `mock-answer MOCK N --given "B"` | Records an answer, with no verdict; prints progress and time used |

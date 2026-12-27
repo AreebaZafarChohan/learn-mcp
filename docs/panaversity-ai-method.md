@@ -13,6 +13,7 @@ One idea sits under all five steps: **AI does most of the work, and a person dec
 ## Contents
 
 - [The five steps at a glance](#the-five-steps-at-a-glance)
+- [What each step leaves behind](#what-each-step-leaves-behind)
 - [Your first time](#your-first-time)
 - [Words you need](#words-you-need)
 - [How much of the method to use](#how-much-of-the-method-to-use)
@@ -36,6 +37,31 @@ One idea sits under all five steps: **AI does most of the work, and a person dec
 | **3. Write the four-part brief** | Outcome, context, format and constraints, with the checks the work must pass. | Each step's prompts under **Build it with Claude Code** are briefs written for you. Read each one before you paste it, so you know what "done" means. In the capstone, you write your own. |
 | **4. Improve the work with the Dr. Gilsdorf method** | Grade and improve the work in rounds toward 9.5 out of 10, run the checks, and get an independent review from a second AI. | Before you commit each step, use the [end-of-step prompt](#a-prompt-for-the-end-of-each-step). The step's tests and checklist are the pass-or-fail checks. For milestone steps (4, 8, 10, 15, 18 and 21), ask a second AI to review your code too. |
 | **5. Check and commit** | A person checks the final result, approves it and saves it as the official version. | Test the deployed server in Claude and ChatGPT, read the diff in GitHub Desktop, then commit, tag `step-NN-done` and push it yourself. Write what you learned in the step's `NOTES.md`, and submit as [SUBMITTING.md](../SUBMITTING.md) says. |
+
+## What each step leaves behind
+
+Every step leaves behind something the next step can use and you can check: a file, test results, an approved plan or a saved version of the work. The next step, and the next thread, starts from these records rather than from a long chat. Together they show what was meant, what was done, what was checked and who approved it.
+
+| Step | What it leaves behind | Check it before |
+| --- | --- | --- |
+| **1. Define** | Your "Done when" sentence, at the top of the step's `NOTES.md` | You start the brief |
+| **2. Set up** | Your Claude project's instructions and the fork's `CLAUDE.md`, which loads `AGENTS.md` | The first thread starts (set up once, improved when needed) |
+| **3. Brief** | The step's prompts, and the plan Claude writes before a big change. Ask for the plan first, and read it before you say go | Claude does the work |
+| **4. Improve** | The code with its tests passing, the checklist results, Claude's grades and, for a milestone step, the second AI's review; from step 17, also `ARCHITECTURE.md` and `VERIFICATION.md` | You commit |
+| **5. Check and commit** | The commit and its `step-NN-done` tag, with what you learned in `NOTES.md` | You submit |
+
+Check the plan and the evidence first. When the plan is right and the checks pass, you don't need to understand every detail of the code. But before you commit, read every changed line in GitHub Desktop, looking for changes you didn't expect, secrets or private data, and work outside the plan. Grades guide the improvement, tests give the evidence, and you approve: a 9.8 with one failed test is not ready.
+
+When Claude makes the same mistake twice, improve your Claude project's instructions. When it gets the same procedure wrong again and again, turn the procedure into a skill. When a mistake must never happen again, act the first time: add a check that blocks it and a test that shows if it ever comes back. New instructions make a mistake less likely, not impossible, so run the checks again after every correction. You approve changes to the instructions, skills, rules and checks before Claude uses them in its next job. For a client's live app, the person the client names approves them.
+
+The book explains this in [What does each step leave behind?](https://agentfactory.panaversity.org/claude-and-chatgpt-2/new-way-of-working/how-the-panaversity-team-works/#what-does-each-step-leave-behind). Anthropic's [AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) describes the same habit for large software teams. It is one company's view, about its own products, but the habit works for one person too. This bootcamp goes one step further, as the book does: the playbook teaches how AI builds software, and here you also learn how people build, govern, verify and improve the MCP apps that AI Workers use to do a business's work, with the same loop.
+
+**Build, govern, verify and improve.** The five steps are how you work with AI. Building, governing, verifying and improving are your responsibilities for what you make with them, and you use the five steps for each. The book's [How do you build an AI Worker for any profession?](https://agentfactory.panaversity.org/claude-and-chatgpt-2/new-way-of-working/how-the-panaversity-team-works/#how-do-you-build-an-ai-worker-for-any-profession) follows one example, the bank reconciliation in an accountant's month-end close, through the four parts of the loop. In this bootcamp you do each part for the MCP apps that AI Workers use:
+
+- **Build** in steps [1](../step-01-hello-world/README.md), [2](../step-02-tool-design/README.md), [3](../step-03-resources-and-prompts/README.md), [9](../step-09-generative-ui-mcp-apps/README.md) and [19](../step-19-generative-ui-dashboard/README.md): the server, its tools and its screens.
+- **Govern** in steps [4](../step-04-auth/README.md), [7](../step-07-multi-tenancy/README.md) and [16](../step-16-security-hardening/README.md): sign-in, companies and roles, keeping companies apart, and confirmations before risky actions.
+- **Verify** in steps [17](../step-17-testing-and-observability/README.md) and [18](../step-18-deploy-and-test/README.md): tests, evals, the four levels of verification and the release gate.
+- **Improve** in steps [17](../step-17-testing-and-observability/README.md) and [18](../step-18-deploy-and-test/README.md): every failure becomes an eval case, and each release is reviewed against `REVIEW.md` and can be rolled back.
 
 ## Your first time
 
@@ -110,6 +136,15 @@ You set it up once, in [Step 00](../step-00-readiness-check/README.md), followin
 5. **Work in threads,** one new thread for each step, inside the step's folder.
 6. **Open the same folder in VS Code** if you want to read or edit the files yourself, beside Claude.
 
+**Local or cloud? Choose by the job.** Work locally when you want more control: you can watch the work as it happens, stop it and correct it. That suits most steps here, because you are learning the work as you do it. Use a cloud session for work that can run on its own in the background, when you have checks that show whether it is right and the files may be stored there. For example, it can review your finished steps against their checklists while you do something else. Either way, you read the changes before they join your work.
+
+Know two limits before you choose the cloud:
+
+- **Your keys aren't there.** A cloud session works on a copy of your fork, so files Git ignores, such as `.dev.vars`, don't reach it. Keep work that needs those keys local, and never commit a key to get around this.
+- **Your permission rules may not apply.** A Claude project's cloud threads [don't use the permission rules](https://code.claude.com/docs/en/claude-projects) in the repo's `.claude/settings.json`. A rule that blocks a commit or a push on your computer won't block it there, so check the branch before you merge it.
+
+[How the creator of Claude Code works](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/how-the-creator-of-claude-code-works/) shows an expert who works mostly in the cloud, and the safeguards behind it.
+
 **The method outlasts the tools.** These are the tools we use as of November 2026. If one changes, keep the role and swap the tool.
 
 | Role | Our tool today |
@@ -142,10 +177,12 @@ A **four-part brief** is one message, in plain sentences, that answers four ques
 | **Format** | What shape should it come back in, and where does it go next? |
 | **Constraints** | What rules must the result follow, and how far may Claude go without checking with you? |
 
-Five habits make a brief work:
+Seven habits make a brief work, in Claude, ChatGPT and other strong models:
 
 - **End the outcome with a "Done when" sentence.** It tells Claude when to stop, and gives you a test.
 - **Describe the result, not the steps.** Write a step only when it is a control: something required by a rule, a law or a system that uses the result (for example, "set the tenant per transaction with `set_config`").
+- **Spend your words on what the files can't tell Claude.** Say who will use the result, how long it should be, what to show as proof and what to leave out. Claude can read the rest itself.
+- **Offer your theory as a theory.** When something is wrong, write "I suspect the token check. Test that against at least one other explanation before you change anything, and show me the test that proves the cause." Otherwise Claude may fix the cause you named and not the real one.
 - **Name the source that wins.** Say which version of the rules to follow, such as the 2026-07-28 MCP spec and this repo's `AGENTS.md`, and what to do when it is silent.
 - **Ask for what it couldn't verify.** End with a list of anything Claude couldn't check, so you know where to start your review.
 - **Decide how the work will be graded.** Write two kinds of checks. Pass-or-fail checks decide whether the work is acceptable: the tests pass, the cross-tenant suite passes, the server works in Claude and ChatGPT. Graded areas measure quality, each with what a 10 means, such as "Clarity: a learner can read every file". The book calls this agreed list of checks a [Review Contract](https://agentfactory.panaversity.org/managing-ai-workers/the-review-contract/agree-the-checks/).
@@ -165,13 +202,19 @@ A first version is rarely the best one, and many small rounds of improvement are
 1. **Claude runs the checks and grades the work out of 10** in each area, with the best model your plan offers. Every grade cites its evidence: a test result, a file and line, a screenshot.
 2. **Claude improves it until each area reaches 9.5 and every check passes.** It improves a little, checks and grades again, and repeats. A grade goes up only when the code changed or new evidence came in.
 3. **A second AI reviews it independently** (for milestone steps, and whenever you want a second opinion), ChatGPT first. Open the same local folder in **Codex**, OpenAI's coding agent, and tell it to review only and change no files: it then reads your code, the step's README and the test results exactly as they are. If you can't use Codex, ask Claude to make a zip of the step folder (without `.dev.vars`, `node_modules/`, `.cloudflare/` and `.wrangler/`) and give the zip to ChatGPT on the web. Either way, don't show it Claude's grades, so the reviewer judges the work for itself. Codex can read every file in the folder, so keep only bootcamp test keys in `.dev.vars`. Ask for findings, each with the problem, its evidence, how serious it is and a fix.
+
+   ```text
+   Check this step's work against the step's README, its submission checklist and the test results. Don't rely on what its author says was checked. For each requirement, say: met, not met, or could not be checked, and give the evidence. Then list each problem, with how serious it is and a fix. Don't change any files.
+   ```
+
 4. **Paste the review back into Claude,** which weighs each finding, fixes the ones that hold up, and says why it rejected any others.
 5. **Claude runs every check again on the final version,** because a fix can break something that passed before. Only then does the work go to Step 5.
 
-Three habits keep the rounds honest:
+Four habits keep the rounds honest:
 
 - **Say what each grade means,** for example that "security" means every tool scopes its data to the caller's company.
 - **Limit the rounds,** to three for example, so Claude improves the code and not just the score. At the limit, Claude stops and lists what it couldn't fix. A graded area below 9.5 can be accepted, with the gap written in `NOTES.md`. A failed check can't: the step isn't done until it passes. A cross-tenant leak or a security failure always stops the work.
+- **Say how much testing you want.** Newer models check more by default, and running every test after every small fix is slow. Ask Claude to run the tests for what it changed after each fix, then the full suite once at the end. The full run always happens before you commit, and it always includes the tests that keep companies' data apart.
 - **Check what may go to another AI.** Each reviewer is one more company that sees the work. In this bootcamp the data is made up, but keys never leave `.dev.vars`. On client work, follow the client's rules.
 
 The grades are a guide, not proof: a 9.5 doesn't show the code is correct, and two AIs agreeing doesn't either. That is why the tests decide, and you make the final call in Step 5. The method is named after Dr. Gilsdorf, who taught Zia Khan business communication in an MBA class at Arizona State University, and who taught that you improve what you write by going over it again and again.
@@ -189,6 +232,8 @@ AI can be confidently wrong, so the last word belongs to a person. You decide wh
 **On a team project** (outside this bootcamp, or in your own startup), work on a feature branch that Claude creates at the start, push your commits there, and open a pull request to the project owner, who reviews and merges it. Protect the `main` branch, so nothing reaches it without that review. For production software, the automated checks run on the exact version you release.
 
 **Learn from each step.** After each step, take five minutes to ask what Claude got wrong more than once, what the prompt was missing, and which check caught a real problem. Write the answers in the step's `NOTES.md`, and put lasting lessons in your Claude project's instructions, so the next step starts with them. Read those changes before you keep them, because they shape every later step. (Don't edit the bootcamp's own files, such as `AGENTS.md` or a step's `README.md`: that causes conflicts when you sync your fork.)
+
+**When a new model comes out, change very little.** Your briefs, your checks and your approvals stay the same, because they say what the job needs, not how one model behaves. Try an old brief unchanged on three to five jobs whose right answers you know, such as prompts from steps you have finished. Compare the quality, the time and the cost. Then add or remove a line only for a problem you saw.
 
 ## One bootcamp step, start to finish
 

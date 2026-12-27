@@ -149,102 +149,131 @@ Answer all ten on paper first, with a timer. Then open the keys. Under each ques
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. Add your score to `step-22-know-the-exam/work/practice-scores.md` with the others. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 23` and it asks one question at a time, marks your answer from the key and explains it, offers this step's book quiz questions, and can write new questions on the step's topics. In a class, practice questions are home work.
+> 🖥️ **[Answer these questions on their own page](https://panaversity.github.io/learn-mcp/practice/step-23.html)**: a case stays on the screen beside its questions, and you see the answer and the reasons after each one.
 
-**1.** A tool fetches a supplier's price list from an outside API and returns it to the model. Sometimes the API returns HTML from a maintenance page, and the tool passes it on. What should the tool do? *Choose one.*
+> 📝 **Practice in the CCDV-F 1.1 style.** Ten questions, written like the exam's: each has four options and one right answer. The first five are on one case: read it, and look for the fact or the constraint that decides each question. The other five stand alone. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. These questions were renewed on 27 December 2026, so if you answered them before that day, answer them again. If you miss one, read the book section its answer names. Add your score to `step-22-know-the-exam/work/practice-scores.md` with the others. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 23` and it asks one question at a time, marks your answer from the key and explains it, offers this step's book quiz questions, and can write new questions on the step's topics. In a class, practice questions are home work.
 
-- **A.** Pass it on, so the model can read the maintenance message and tell the user what happened
-- **B.** Validate the response against a schema, and return a clear, recoverable error when it fails
-- **C.** Retry the call up to three times, then pass on whatever came back last
-- **D.** Return an empty price list, so the model doesn't see any confusing text from the supplier
+#### Case 1: Parts for the boatyards
 
-**2.** A helper function either returns an order or throws, and three tools call it. One tool forgot to catch the error and returned a stack trace to the model. Which design makes this mistake hard to repeat? *Choose one.*
+> Hobart Boat Parts, a Stockroom customer in Australia, sells engine parts to 60 boatyards. Its own staff and the boatyards ask Claude about parts, prices and stock through Stockroom's server.
+>
+> Every evening the supplier sends one file with about 900 prices, and an import puts them into Neon. When a file has mistakes, the supplier corrects it and sends it again, once a day at most. Orders go to the supplier through its order service. That service writes its list of orders at midnight.
+>
+> A search tool finds fitting notes, which show how to fit a part. A mechanic holds the part against the drawing in the note, and sees at once if it is the wrong note.
+>
+> **Constraints**
+>
+> 1. A boatyard pays Hobart's cost price plus 15 percent, and its contract lets it check that cost. It must not learn who the supplier is. Until the end of October the figure was 12 percent.
+> 2. Old and new prices must never be on sale on the same day.
+> 3. The order service knows each order by its reference. If a reference comes a second time, it makes no new order, and gives its first answer again.
+> 4. When the search says "not found", the job stops until the supplier's office replies the next day.
 
-- **A.** Return a result that is the order or a typed error, so every caller must handle both
-- **B.** Log the stack trace on the server, and have that tool return "Something went wrong"
-- **C.** Add a comment to the helper reminding each caller to catch the error it may throw
-- **D.** Remove the error and return `null`, so callers can check for it if they want to
+**1.** In tonight's file, 3 of the 900 lines have no valid price. What should the import do? *Choose one.*
 
-**3.** A tool's code calls `saveOrder(order)` without `await` and then returns "saved". Sometimes the order is never saved. What is the defect? *Choose one.*
+- **A.** Store none of the lines, and report all three problems
+- **B.** Stop at the first problem, store nothing, and report it
+- **C.** Store the good lines, and report all three problems
+- **D.** Store every line, with last night's price on those three
 
-- **A.** The database is too slow, so the save must be moved to a Queue for every order
-- **B.** The tool should return the order instead of "saved", so the model can check it
-- **C.** The save is still running when the tool returns, so its error is never seen
-- **D.** The tool needs a retry around `saveOrder`, so a failed save is tried again
+**2.** A part's record holds its selling price, cost price, stock and supplier. What should `find_part` return when a boatyard asks about a part? *Choose one.*
 
-**4.** A server's tests and type check run in CI, but a pull request that edits an existing test to make it pass gets merged. What would block this? *Choose one.*
+- **A.** Selling price, stock and cost price
+- **B.** Selling price, stock and supplier's name
+- **C.** All four, with the supplier marked private
+- **D.** Selling price and stock, nothing more
 
-- **A.** A reviewer who reads every test change carefully before approving any pull request
-- **B.** A longer test suite, so that the edited test is a smaller part of the whole run
-- **C.** A rule in `AGENTS.md` telling coding agents never to edit an existing test
-- **D.** A separate required check that fails when an existing test is removed or changed
+**3.** At three in the afternoon, a tool sends an order for a propeller shaft to the supplier. The connection breaks before an answer comes. What should the tool do? *Choose one.*
 
-**5.** An AI reviewer runs on every pull request and reports dozens of style nits, while missing a change that prints a token. What should the team change first? *Choose one.*
+- **A.** Send the order again, with a new reference
+- **B.** Send the order again, with the same reference
+- **C.** Look for the order in the supplier's list of orders
+- **D.** Report that the order failed, and let the user decide
 
-- **A.** The review rules file: what failure means here, what to skip, and how to report
-- **B.** The model, to the largest one available, and its effort, to the highest level
-- **C.** The number of reviewers, to three AI reviewers, so one of them notices the token
-- **D.** The reviewer's severity threshold, so it reports only high-severity findings
+**4.** The team tried four thresholds (the lowest similarity that the search accepts) on 50 questions. The notes answer 40 of them and don't answer the other 10.
 
-**6.** An eval shows the model calls `list_orders` when users ask for totals. The team rewrites `get_sales_summary`'s description and the eval passes. How do they keep the gap closed? *Choose one.*
+```text
+Threshold   Right note found   "Not found" when no note exists
+0.40        40 of 40           2 of 10
+0.50        40 of 40           6 of 10
+0.60        35 of 40           10 of 10
+0.70        27 of 40           10 of 10
+```
 
-- **A.** Pin the new description in a comment, so nobody changes it without reading the comment
-- **B.** Keep the eval cases in CI, so a later description change that brings the gap back fails the build
-- **C.** Ask users to report wrong answers, so the team can re-run the eval when problems appear
-- **D.** Add an instruction to every other tool's description telling the model not to use it for totals
+Which threshold should the team choose? *Choose one.*
 
-**7.** A server's policies total 40 short pages for each company, change weekly, and answers must cite the source. Which grounding approach fits best? *Choose one.*
+- **A.** 0.60
+- **B.** 0.40
+- **C.** 0.70
+- **D.** 0.50
 
-- **A.** Paste all 40 pages into every request, so the model always has everything
-- **B.** Fine-tune a model on the policies each week, so it remembers them without context
-- **C.** Retrieve matching passages, cite them, and say "not found" below a threshold
-- **D.** Put each company's policies in a skill, and load it when a policy question comes up
+**5.** In December, a coding agent's pull request makes the price code add 15 percent. Two existing tests expect 12 percent and fail. A required check blocks any edit to an existing test, unless a person adds a label. What should the reviewer ask for? *Choose one.*
 
-**8.** A tool result includes an internal note: "staff only: customer is on the watch list". The tool's answer is shown to the user through the model. What is the problem? *Choose one.*
+- **A.** Keep both tests, and add two new ones for 15 percent
+- **B.** Change the two tests, with a written reason and a label
+- **C.** Put 12 percent back in the code, and keep both tests
+- **D.** Merge the code now, and make the failing check advisory
 
-- **A.** None, as long as the tool description tells the model not to repeat staff-only notes
-- **B.** The note should move into structured content, which the user doesn't see
-- **C.** The tool should mark the note as a resource, so the host hides it from the user
-- **D.** Anything a tool returns can reach the user, so private fields stay on the server
+#### Single questions
 
-**9.** A tool calls Neon and sometimes fails because the branch was asleep; a second try a moment later works. Another failure is "invalid order ID". How should the tool's retry logic treat them? *Choose one.*
+**6.** A helper function either returns an order or throws, and three tools call it. One tool forgot to catch the error and returned a stack trace to the model. Which design makes this mistake hard to repeat? *Choose one.*
 
-- **A.** Retry both kinds until they succeed, because every failure might be a passing problem
-- **B.** Retry the wake-up failure after a short wait, and return the invalid ID as an error
-- **C.** Retry neither, and return both as the same error so the model can decide what to do
-- **D.** Retry the invalid ID once with a different format, and return the wake-up failure
+- **A.** Return a value that is either the order or a typed error
+- **B.** Return a short, friendly message in place of each error
+- **C.** Write above the helper that each caller must catch errors
+- **D.** Return `null` in place of the error, and let callers check it
 
-**10.** A developer reads SDK code with `await client.callTool({ name, arguments })` and a returned object with `isError` and `content`. A call returns `isError: true`. What does this mean? *Choose one.*
+**7.** A tool calls `saveOrder(order)` without `await`, and then returns "saved". Now and then an order is missing, and no error is in the log. What should the developer change? *Choose one.*
 
-- **A.** The tool ran, then reported a failure in its result that the model can act on
-- **B.** The network request failed, so the call never reached the server at all
-- **C.** The server crashed, so the client should reconnect before calling another tool
-- **D.** The client rejected the call, because the arguments didn't match the schema
+- **A.** Send every order through a queue before it is saved
+- **B.** Return the order in place of "saved"
+- **C.** Wait for the save, and return only after it has ended
+- **D.** Call `saveOrder` a second time when an order is missing
+
+**8.** CI runs four steps in one job: the type check, the tests, a style check and a search for secrets. On Monday a pull request failed in the tests. On Tuesday, with the tests repaired, the same request failed because it prints a key. What should the team change, so that the first run shows both problems? *Choose one.*
+
+- **A.** Run the search for secrets as the first step of the job
+- **B.** Let the job go on after a failed step, and pass at the end
+- **C.** Ask developers to run all four checks before they push
+- **D.** Give each of the four checks a required job of its own
+
+**9.** An eval showed that the model called `list_orders` when users asked for totals. The team wrote a better description for `get_sales_summary`, and now the eval passes. Descriptions change every week. How should the team make sure that this fault doesn't come back? *Choose one.*
+
+- **A.** With a comment above the description that tells its story
+- **B.** With these prompts in the eval that runs before each release
+- **C.** With a form in which users can report a wrong total
+- **D.** With "not for totals" in the description of every other tool
+
+**10.** A program calls `await client.callTool({ name, arguments })`. It gets a result with `isError: true` and the text "The date must be in the future". What should the program do with it? *Choose one.*
+
+- **A.** Give the text to the model, which can correct the call
+- **B.** Send the same call again after a short wait
+- **C.** Connect to the server again, and then repeat the call
+- **D.** Stop, and report that the server can't be reached
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all ten</summary>
 
-**1. B.** Check what comes in at the boundary, and fail with an error the model can act on. (A) hands untrusted text to the model, (C) still passes the bad page on after the retries, and (D) reports wrong data as success. *Domain 6, Prompt and Context Engineering (6.3 Structured Output and Defensive Parsing). Read:* [14.5 What a schema holds, and what it lets through](https://agentfactory.panaversity.org/building-ai-workers/structuring-programs/schema-rules/)
+**1. A.** The new prices go on sale together or not at all (constraint 2). The supplier sends one correction a day, so it needs every problem in one report. (B) would find one problem each evening, so three problems would take three days. (C) is the usual way when each line stands alone. Here it would put 897 new prices on sale beside three old ones. (D) mixes old and new prices, and it hides the problem from the supplier. *Domain 6, Prompt and Context Engineering (6.3 Structured Output and Defensive Parsing). Read:* [14.6 Errors as design](https://agentfactory.panaversity.org/building-ai-workers/structuring-programs/errors-as-design/)
 
-**2. A.** When the error is part of the type, the type checker reminds every caller. (B) fixes one tool and hides useful errors, (C) relies on memory, and (D) makes the failure easy to ignore. *Domain 6, Prompt and Context Engineering (6.3 Structured Output and Defensive Parsing). Read:* [14.6 Errors as design](https://agentfactory.panaversity.org/building-ai-workers/structuring-programs/errors-as-design/)
+**2. A.** The contract lets a boatyard check the cost price, and the supplier's name must stay with Hobart (constraint 1). (B) gives away the one field that boatyards must not see, and leaves out one that they may check. (C) still sends the name to the model, and anything a tool returns can reach the user. (D) is what most shops would choose, because a cost price is usually private. These customers have a right to see it. *Domain 2, Applications and Integration (2.2 Application Boundary and Surface Behavior). Read:* [17.7 What if a record tells the AI what to do?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/untrusted-output/)
 
-**3. C.** Without `await`, the reply goes out before the save finishes, and a failure is lost. (A) and (D) treat a symptom, and (B) doesn't make the save finish. *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [14.8 Async and await](https://agentfactory.panaversity.org/building-ai-workers/structuring-programs/async-and-await/)
+**3. B.** The service makes no second order for the same reference, and it gives its first answer again (constraint 3). So sending it again is safe, and it also brings the missing answer. (A) makes a second order if the first one did arrive. (C) is the careful way when a repeat makes a second order and the list is always up to date. This list is written at midnight, so an order from this afternoon isn't on it. (D) says something that the tool doesn't know. The order may have arrived. *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [Idempotent requests](https://docs.stripe.com/api/idempotent_requests)
 
-**4. D.** A check that blocks catches it every time, and a separate job reports it even when other checks fail. (A) and (C) rely on people or words, and (B) doesn't detect the change. *Domain 2, Applications and Integration (2.3 Configuration and SDLC Integration). Read:* [15.7 Checks that block](https://agentfactory.panaversity.org/building-ai-workers/code-review/checks-that-block/)
+**4. D.** A mechanic sees a wrong note at once, so it costs little. A note that exists but isn't found stops the job for a day (constraint 4). At 0.50 no note is missed, and fewer wrong notes come back than at 0.40. (A) is the better choice when a wrong note does harm, because it never gives a note where none exists. Here it would stop five jobs in 40 for nothing. (B) finds the same 40 notes, but gives a wrong note for eight of the ten other questions. (C) hides 13 notes that exist, and stops no more wrong notes than 0.60. *Domain 6, Prompt and Context Engineering (6.4 Grounding and Source Citation). Read:* [19.15 What if the policies do not answer the question?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/answers-that-cite-or-abstain/)
 
-**5. A.** A reviewer finds what its rules say failure means. (B) and (C) add cost without direction, and (D) filters the output without telling the reviewer what counts as severe here. *Domain 2, Applications and Integration (2.3 Configuration and SDLC Integration). Read:* [15.5 Rules the reviewer reads](https://agentfactory.panaversity.org/building-ai-workers/code-review/rules-the-reviewer-reads/)
+**5. B.** The contract has changed, so the code is right and the two tests are out of date (constraint 1). The label is made for this: a person decides that a test has to change, and the reason is written down. (A) leaves two tests that can never pass together with the new ones. (C) is right when the tests hold the agreed rule and the agent broke it. Here the tests hold the old rule, which has ended. (D) lets this change through, and after it every later change that breaks a price. *Domain 2, Applications and Integration (2.3 Configuration and SDLC Integration). Read:* [15.7 Checks that block](https://agentfactory.panaversity.org/building-ai-workers/code-review/checks-that-block/)
 
-**6. B.** Regression evals in CI keep a fix fixed. (A) relies on people, (C) waits for users, and (D) spreads guidance across tools and can confuse other choices. *Domain 6, Prompt and Context Engineering (6.2 Prompt Revision). Read:* [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/)
+**6. A.** The error is part of the type, so the type check fails for a caller that doesn't handle it. (B) is right for the text that a tool shows in the end. In the helper, it hides what went wrong, and a caller could take the message for an order. (C) helps the next reader, but nothing happens when somebody forgets it. (D) also makes the type checker ask. It is right when "no order" is the only case. Here the caller would not learn what failed. *Domain 6, Prompt and Context Engineering (6.3 Structured Output and Defensive Parsing). Read:* [14.6 Errors as design](https://agentfactory.panaversity.org/building-ai-workers/structuring-programs/errors-as-design/)
 
-**7. C.** Retrieval keeps context small, stays fresh as documents change, and lets every answer cite or abstain. (A) costs tokens on every call, (B) can't cite, and (D) loads all 40 pages for any policy question and gives no line to cite. *Domain 6, Prompt and Context Engineering (6.4 Grounding and Source Citation). Read:* [19.13 How does a search find a rule by its meaning?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/retrieval-from-zero/)
+**7. C.** Without `await`, the tool answers while the save is still running, so the save can stop early and its error reaches nobody. (A) is right for slow work that may end later. The message to the queue would need an `await` too. (B) gives the model more to read. The order in the answer can still be one that was never saved. (D) is right after a failure that the program has seen. This tool never learns that the save failed. *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [14.8 Async and await, "What does `await` do?"](https://agentfactory.panaversity.org/building-ai-workers/structuring-programs/async-and-await/#what-does-await-do)
 
-**8. D.** What crosses the boundary into the model can reach the user. (A) trusts an instruction to keep a secret, (B) still sends it across the boundary, and (C) misreads how resources work. *Domain 2, Applications and Integration (2.2 Application Boundary and Surface Behavior). Read:* [17.7 What if a record tells the AI what to do?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/untrusted-output/)
+**8. D.** The steps of a job stop at the first failure. Jobs run on their own, so each one reports its own problem, and each one can block the merge. (A) shows the key on Monday. Then the failed tests would be hidden until Tuesday. (B) runs every step, but the job is green at the end, so nothing stops the merge. (C) saves time when people do it. The first run in CI would still stop at the tests. *Domain 2, Applications and Integration (2.3 Configuration and SDLC Integration). Read:* [15.7 Checks that block, "What are Brightline's checks?"](https://agentfactory.panaversity.org/building-ai-workers/code-review/checks-that-block/#what-are-brightlines-checks)
 
-**9. B.** Retry what is transient; return what needs a different input. (A) repeats a call that can't succeed, (C) hides which kind it was, and (D) gets both backwards. *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [19.17 What if the database is slow or asleep?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/a-database-behind-a-stateless-server/)
+**9. B.** A later change that brings the fault back then fails the eval before it reaches users. (A) helps a person who edits this one line. The next fault can come from the description of another tool. (C) finds faults that no test expects. This one is known, and users would meet it first. (D) can help in the one tool that was confused with it. In all of them, it makes each description longer and less clear. *Domain 6, Prompt and Context Engineering (6.2 Prompt Revision). Read:* [17.2 How does the model pick the right tool?, "How does a model choose a tool?"](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/a-tool-is-its-description/#how-does-a-model-choose-a-tool)
 
-**10. A.** A tool error is a result the model sees, separate from transport failures. (B) and (C) describe transport problems, and (D) would fail before the tool ran. *Domain 2, Applications and Integration (2.2 Application Boundary and Surface Behavior). Read:* [14.9 Reading SDK-shaped code](https://agentfactory.panaversity.org/building-ai-workers/structuring-programs/reading-sdk-code/)
+**10. A.** The server was reached, and it answered with a failure that the model can repair, here with another date. Checks on the input can come back in this way too. (B) is right when a service is busy for a moment. The same date would fail again. (C) is right when the connection is lost. Here a full result came back. (D) is right for a call that gets no result at all, after some tries. *Domain 2, Applications and Integration (2.2 Application Boundary and Surface Behavior). Read:* [Tools, "Error Handling"](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#error-handling)
 
 </details>
 

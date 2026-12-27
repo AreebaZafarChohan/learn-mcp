@@ -24,6 +24,7 @@ Quratulain was the first learner to finish this bootcamp, and she paid for nothi
 - [The six habits](#the-six-habits)
 - [The free tools](#the-free-tools)
 - [Which free models to use](#which-free-models-to-use)
+- [The two free routes today](#the-two-free-routes-today)
 - [Set up your free AI agent safely](#set-up-your-free-ai-agent-safely)
 - [The loop for every step](#the-loop-for-every-step)
 - [What free costs you](#what-free-costs-you)
@@ -144,6 +145,42 @@ How to use them:
 - **Switch, don't wait.** When a model starts returning errors or slows down mid-step, switch to another free model in the same session instead of waiting or paying. `NOTES.md` gives the new model the context in one read.
 - **Expect out-of-date advice.** Free models often suggest older ways of doing things that no longer work (in this bootcamp, an old `McpAgent` class and features the MCP standard has removed). Keep the official docs open. In code, the typecheck catches most of these, because it checks your code against the versions you actually installed.
 - **Trust nothing because it looks right.** Every change goes through the step's checks, and every change to sign-in, security or one company's data also gets your own read.
+
+## The two free routes today
+
+*As of 20 December 2026. Free models, offers and prices change every few weeks, and we update this section when they do. Check [OpenCode Zen](https://opencode.ai/docs/zen/) for today's free list before you start.*
+
+These are the two ways to run a free coding agent: a free model hosted on the internet, or a model on your own laptop.
+
+**Route 1: a free hosted model (easiest).**
+
+1. Download OpenCode Desktop: <https://opencode.ai/desktop>
+2. Open your fork's folder in it and type `/models`.
+3. Choose **DeepSeek V4.1 Flash 1214 Free**. OpenCode lists it as free for a limited time, with zero retention and nothing used for training.
+4. Give it the step's first prompt, as the step says.
+
+Use it for learning and practice: most of this bootcamp's steps.
+
+**Route 2: a local model (full privacy).** For a real client's code, or anything that must never leave your laptop:
+
+1. Download Ollama: <https://ollama.com/download>
+2. In a terminal, run `ollama run muse-glimmer-1.5`. The download is about 19 GB. When the chat prompt appears, type `/bye` to leave it; Ollama keeps running in the background.
+3. In OpenCode, type `/models` and choose `ollama/muse-glimmer-1.5:30b`. OpenCode finds a running Ollama on its own.
+
+Your code stays on your computer, and after the download it works without internet. It needs a strong computer: Ollama says a 32 GB Mac or a 24 GB graphics card. On a 16 GB laptop it won't run well, so use Route 1. It is also slower and weaker on long, multi-step work, so give it smaller pieces.
+
+**Which to use.** Start with Route 1. Switch to Route 2 for private or client work. Stockroom is a made-up client, so its work is safe on Route 1. A real client's code is not, unless the client has approved the provider.
+
+**How free compares with a paid model.** Claude Opus 5.6, the paid comparison, costs $4 per million input tokens and $20 per million output tokens ([Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing)). Published benchmark figures, higher is better:
+
+| Benchmark | Claude Opus 5.6 (paid) | DeepSeek V4.1 Flash 1214 (free, hosted) | Muse Glimmer 1.5 (free, local) |
+| --- | --- | --- | --- |
+| Terminal-Bench 4.1 | 73.0 | 61.1 | 34.9 |
+| Terminal-Bench Science 0.1 | 79.3 | 46.5 | 18.1 |
+| OSWorld V2.1 | 89.9 | 83.3 | not compared |
+| DeepSWE v1.1 | not compared | about 80.5 | 74.1 |
+
+The first two Opus figures are from [Anthropic's launch page](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6), and the third is as [LLM Stats reports it](https://llm-stats.com/blog/research/claude-opus-5-6-sonnet-5-6-launch), from part of the OSWorld test set only. The DeepSeek figures were published with [DeepSeek's 14 December release](https://venturebeat.com/ai/deepseek-v4-1-flash-1214-arrives-as-open-weights-under-mit-license-with-autonomous-desktop-control/); the Glimmer figures are Meta's and [Artificial Analysis's](https://artificialanalysis.ai/models/muse-glimmer-1-5). Each vendor ran its own tests with its own settings, so read them as a rough guide. The paid model still leads on long, hard work, and the free hosted model comes close on much of it. Your own test matters more: give a new model a piece of a step you have already finished, and check its work with the step's checks.
 
 ## Set up your free AI agent safely
 
@@ -303,7 +340,7 @@ What, why, and what I did instead.
 
 This is the bootcamp Quratulain completed with this workflow. Below is how she did each step for $0, with corrections where the bootcamp's rules are stricter than her notes.
 
-**Your free agent.** [OpenCode](https://opencode.ai/docs/) with its [free models](https://opencode.ai/docs/models/), with [permissions](https://opencode.ai/docs/permissions/) set to ask before commands and edits. Codex on ChatGPT's free plan also works. Everything the bootcamp uses fits the free plans ([Costs and cleanup](costs-and-cleanup.md)). Check before step 1 that your free Claude and ChatGPT plans let you add a custom connector: see [Claude's help](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) and [OpenAI's page](https://developers.openai.com/api/docs/guides/custom-mcp-server).
+**Your free agent.** [OpenCode Desktop](https://opencode.ai/desktop) with a free model, hosted or local ([The two free routes today](#the-two-free-routes-today)), with [permissions](https://opencode.ai/docs/permissions/) set to ask before commands and edits. Codex on ChatGPT's free plan also works. Everything the bootcamp uses fits the free plans ([Costs and cleanup](costs-and-cleanup.md)). Check before step 1 that your free Claude and ChatGPT plans let you add a custom connector: see [Claude's help](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) and [OpenAI's page](https://developers.openai.com/api/docs/guides/custom-mcp-server).
 
 **Your checkers.** `npm run typecheck` and `npm test` after every change, the MCP Inspector against `http://localhost:8787/mcp` (`tools/list`, `tools/call`, `resources/read` and the raw responses), the cross-tenant suite from step 7, and screenshots from real Claude and ChatGPT sessions.
 
@@ -326,7 +363,7 @@ This is the bootcamp Quratulain completed with this workflow. Below is how she d
 - **12 Queues.** The import tool validates, sends batches of 50, and the consumer writes idempotently (a unique index skips re-delivered rows), with a dead-letter queue after three retries. Her test: a 1,000-row CSV imported, 40 bad rows reported with reasons, and re-delivery made no duplicates.
 - **13 Workflows.** A purchase-order workflow with `step.waitForEvent` (a three-day expiry), a retry-safe receive step and the tenant envelope on every run. Test: approve, deliver, and stock goes up exactly once. Waiting runs use no CPU on the free plan.
 - **14 Tasks.** Expose the step 13 Workflow as a real MCP task that the client checks with `tasks/get`. Her status tool is the fallback for clients without Tasks, not the Tasks implementation.
-- **15 Events.** Check the [client support matrix](https://modelcontextprotocol.io/extensions/client-matrix) first: in November 2026 it listed no Events support in Claude. Test delivery with the Inspector, and the `list_recent_events` fallback in both clients.
+- **15 Events.** Check the [client support matrix](https://modelcontextprotocol.io/extensions/client-matrix) first: in December 2026 it listed Events support in Claude Code (beta), but not in Claude on the web or Claude Desktop. Test delivery with the Inspector, and the `list_recent_events` fallback in both clients.
 - **16 Security hardening.** The threat model first (her `SECURITY.md` has risks R1 to R9), then token audience checks, least-privilege tools, confirmations sealed with an HMAC, and an injection test. Every risk has a test: tampered, expired and wrong-audience tokens get 401, and an injected string comes back fenced as untrusted data. Keep the sealed confirmation in every later step, because a free model refactoring may "simplify" it to a plain `confirm: true`.
 - **17 Testing and evals.** The test plan in `NOTES.md` first (unit, integration, isolation, evals, traces); about 84 tests in the Workers runtime; `evals/` with 30 realistic prompts and the expected tool or widget; structured logs with request ID, company, tool and outcome but no arguments or row data; traces from Workers observability. With no Claude API credits, run all 30 prompts by hand in claude.ai and ChatGPT, record first-pass and final results, still write the `npm run evals` script, and give the reason in `NOTES.md`. The step's checklist accepts this.
 - **18 Deploy.** Staging and production each get their own D1, KV and queues, all on the free plan; GitHub Actions runs tests, then staging, then a manual approval for production; `RELEASE.md` documents the rollback. Test both clients against the production URL.

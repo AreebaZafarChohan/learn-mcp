@@ -145,7 +145,9 @@ Plan about 7 to 9 hours, plus defence 3. This is a heavy week: finish the build 
 
 **1. Finish the work.** Step 09: instruction 7 (the portability test in ChatGPT), screenshots, tag `step-09-done` and push. Step 10: instructions 3 to 7 (write the skill, serve it, the per-company skill, tools versus skills, the tests), a second AI's review, **the defence**, screenshots, tag `step-10-done` and push. Optional and ungraded: once step 10 is done, a first timed sitting of the book's Connector sample exam (the step's *Check your progress* section), on your own.
 
-**2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then Claude tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
+**2. Practice questions,** on their own pages: [step 9](https://panaversity.github.io/learn-mcp/practice/step-09.html) and [step 10](https://panaversity.github.io/learn-mcp/practice/step-10.html). Answer each one on your own first, then read the answer and the reasons. At the end, copy the `Practice:` line into the step's `NOTES.md`.
+
+Or answer them in the **chat tab** of Claude Desktop with the practice-questions skill, when you want to ask about an answer. Each is shown one at a time; answer it on your own first, then Claude tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
 
 ```text
 Practice questions for class 8.

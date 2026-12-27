@@ -142,7 +142,9 @@ Plan about 4 to 6 hours. Short of time? See [what to cut first](../semester-edit
 
 **1. Finish the work.** Step 02: the ChatGPT half of instruction 7's test, both screenshots, tag `step-02-done` and push. Step 03: instructions 3 to 6 (resources, the prompt, tool, resource or prompt, deploy and test in both clients), screenshots, tag `step-03-done` and push.
 
-**2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then Claude tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
+**2. Practice questions,** on their own pages: [step 2](https://panaversity.github.io/learn-mcp/practice/step-02.html) and [step 3](https://panaversity.github.io/learn-mcp/practice/step-03.html). Answer each one on your own first, then read the answer and the reasons. At the end, copy the `Practice:` line into the step's `NOTES.md`.
+
+Or answer them in the **chat tab** of Claude Desktop with the practice-questions skill, when you want to ask about an answer. Each is shown one at a time; answer it on your own first, then Claude tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
 
 ```text
 Practice questions for class 2.

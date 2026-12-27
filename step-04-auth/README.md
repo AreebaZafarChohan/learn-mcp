@@ -160,147 +160,179 @@ Read Better Auth's SSO plugin docs and the "sign in with your company (SSO)" sec
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Fifteen scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 4` and it asks one question at a time, marks your answer from the key and explains it, offers this step's book quiz questions, and can write new questions on the step's topics. In a class, practice questions are home work.
+> 🖥️ **[Answer these questions on their own page](https://panaversity.github.io/learn-mcp/practice/step-04.html)**: a case stays on the screen beside its questions, and you see the answer and the reasons after each one.
 
-**1.** A Claude client calls an MCP server for the first time without a token. Which server response starts the sign-in flow correctly? *Choose one.*
+> 📝 **Practice in the CCDV-F 1.1 style.** Fifteen questions, written like the exam's: each has four options and one right answer. The first eight are on two cases about Stockroom's customers, four on each: read the case, and look for the fact or the constraint that decides each question. The other seven stand alone. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. These questions were renewed on 27 December 2026, so if you answered them before that day, answer them again before you run step 22's scorer. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 4` and it asks one question at a time, marks your answer from the key and explains it, offers this step's book quiz questions, and can write new questions on the step's topics. In a class, practice questions are home work.
+
+#### Case 1: Notes between three shifts
+
+> Gdansk Marine Supplies sells rope, paint and engine parts to ships in Poland. Its 60 people work in three shifts and use Stockroom's notes through Claude. At the end of a shift they write notes for the people who come next, and those people often correct them.
+>
+> All 60 have a work account in Okta, and nobody else has one. The IT team closes an account on a person's last day. Stockroom keeps its own list of members, and its server looks at that list on every call.
+>
+> Today people sign in through Okta in the browser, and then approve the app. Stockroom asks Okta only at that moment, and a sign-in is good for seven days. An access token lasts ten minutes and is renewed without a new sign-in. The next version will change how people connect.
+>
+> **Constraints**
+>
+> 1. In the next version, the IT team decides once, for everyone, which AI apps may use Stockroom. No member of staff is then asked to approve anything.
+> 2. A new person must be able to use the notes from the first hour.
+> 3. Only the office manager, Ewa, changes the list of members by hand. She does this on the last day of each month.
+
+**1.** In the next version, what should happen when a member of staff connects Claude to Stockroom for the first time? *Choose one.*
+
+- **A.** Sign-in at Okta, and then a consent screen from Stockroom
+- **B.** Sign-in with a Stockroom password, and then a consent screen
+- **C.** Sign-in at Okta, whose own token then goes with every call
+- **D.** Sign-in at Okta, where company policy gives consent
+
+**2.** Kasia starts on a Monday and signs in at eight. She is on no list yet. What should the sign-in server do? *Choose one.*
+
+- **A.** Add her to the company at once, and give her the role `member`
+- **B.** Hold her sign-in until Ewa has added her to the company
+- **C.** Show her all the companies, so that she can pick her own
+- **D.** Give her a personal company, until Ewa sends an invitation
+
+**3.** Which key should a note have in Workers KV? *Choose one.*
+
+- **A.** `org:<orgId>:role:<role>:note:<noteId>`
+- **B.** `user:<userId>:note:<noteId>`
+- **C.** `org:<orgId>:note:<noteId>`
+- **D.** `org:<orgId>:user:<userId>:note:<noteId>`
+
+**4.** The next version is not online yet. Marek's last day is Tuesday the 9th. He last signed in on Monday the 8th, and Claude on his own phone is still connected. What ends his access to the notes? *Choose one.*
+
+- **A.** Ewa's next change to Stockroom's list of its members
+- **B.** The end of his access token, ten minutes after work
+- **C.** The end of his sign-in, seven days after he made it
+- **D.** The end of his work account, on Tuesday evening
+
+#### Case 2: Two shops and nine people
+
+> Lahore Paper House sells paper and office goods in Pakistan, from a shop in Anarkali and a shop in Gulberg. In Stockroom it is one company with nine people. They work in both shops, often on the same day, and each of them reads and writes notes about both shops all day long.
+>
+> Farhan, the owner, and his sister Sana are the admins. They open the list of members about once a month. The server looks up a person's role on every call.
+>
+> When a shop closes, the last person there starts a program on the shop's computer. It counts the day's sales and saves the result as a note.
+>
+> **Constraints**
+>
+> 1. Every note shows the name of the person behind it, also when a program has saved it.
+> 2. Only an admin may see the list of members, and only Farhan makes someone an admin.
+> 3. The first consent screen asks for what most of the nine need on a normal day, and for nothing else. An app can ask for more later.
+
+**5.** Bilal asks Claude: "What did we write about the Gulberg printer?" How should `list_notes` learn which shop he means? *Choose one.*
+
+- **A.** From his member record, where Farhan entered his shop
+- **B.** From his last note, which the server looks up
+- **C.** From the token, after he picked the shop at sign-in
+- **D.** From an input of the tool, which the model fills in
+
+**6.** Hira packs orders. She asks Claude who else works at the company. What should `list_company_members` answer? *Choose one.*
+
+- **A.** "Only an admin can see this list. Ask Farhan or Sana."
+- **B.** "Your sign-in is no longer valid. Connect to Stockroom again."
+- **C.** "This needs one more permission. Approve it, then try again."
+- **D.** "There are no other members in this company at the moment."
+
+**7.** How should the program on the shop's computer sign in to the MCP server? *Choose one.*
+
+- **A.** As the shop, with one account that all nine people share
+- **B.** As the person who starts it, through the normal browser sign-in
+- **C.** As Farhan, with a refresh token kept on the computer
+- **D.** As itself, with client credentials and one narrow scope
+
+**8.** An app connects with no token. Which scopes should the 401 response name? *Choose one.*
+
+- **A.** No scopes, and each tool then asks for its own
+- **B.** `notes:read` and nothing more
+- **C.** `notes:read`, `notes:write` and `members:read`
+- **D.** `notes:read` and `notes:write`
+
+#### Single questions
+
+**9.** A Claude client calls an MCP server for the first time without a token. Which server response starts the sign-in flow correctly? *Choose one.*
 
 - **A.** A 200 response with an error message in the tool result asking the user to paste an access key
 - **B.** A 401 response whose `WWW-Authenticate` header points to the server's protected-resource metadata
 - **C.** A 403 response with a link to the login page in the body, which the client opens in a new tab
-- **D.** A redirect to the authorization server's login page, which the client follows to sign the user in
+- **D.** A redirect to the authorization server's login page, which the client then follows to sign the user in
 
-**2.** A server receives a valid, unexpired token whose audience is a different MCP server run by the same company. What should it do? *Choose one.*
+**10.** A server receives a valid, unexpired token whose audience is a different MCP server run by the same company. What should it do? *Choose one.*
 
 - **A.** Accept it, because the same authorization server signed it and the user is real
 - **B.** Accept it only for read-only tools, because reading data can't cause harm
 - **C.** Refuse it, because a token must have been issued for this server's own resource
 - **D.** Forward it to the other server and return that server's answer to the client
 
-**3.** Inside a tool handler, a developer needs the company ID to scope a query. The model already passes `orgId` as a tool argument, and it is usually right. Where should the company come from? *Choose one.*
+**11.** Claude is adding sign-in to a server. It edits files that are under git, runs `npm test` often, and sometimes runs `cf` commands that change a database online. The learner reads the whole diff before each commit. They now click "yes" to every question without reading it. Which permissions fit best? *Choose one.*
 
-- **A.** From the tool argument, after the server checks that it looks like a valid organization ID
-- **B.** From the tool argument if present, otherwise from the user's most recent company in D1
-- **C.** From a header the client sets on each request, because the client knows which company is selected
-- **D.** From the verified token, resolved by the server, never from anything the model sends
+- **A.** Edits and `npm test` run alone, and each `cf` command asks first
+- **B.** Every edit and every command asks first
+- **C.** Everything runs alone, on the learner's own computer
+- **D.** Edits, `npm test` and `cf` commands run alone, and deletes ask first
 
-**4.** An admin-only tool `list_company_members` is hidden from members' tool lists. A member's script calls it directly by name and gets the member list. What was missing? *Choose one.*
-
-- **A.** A role check in the handler on every call, because hiding a tool from a list doesn't stop a call
-- **B.** Requiring an admin-scoped OAuth token to list tools, so that members never learn the tool's name exists
-- **C.** Validating the tool's input with a strict Zod schema, so that unexpected calls are rejected early
-- **D.** Checking the user's role once at sign-in and storing it in the token for the client to enforce
-
-**5.** In the Code tab, a learner adding Better Auth wants to see every file change as a diff and accept or reject it before it lands, and to be asked before any command runs. Which permission mode fits? *Choose one.*
-
-- **A.** Accept edits, which shows each diff first and waits for the learner to approve it
-- **B.** Manual, which asks before editing files or running commands and shows each diff
-- **C.** Auto, which asks the learner about each action after a classifier has checked it
-- **D.** Plan, which applies the edits one at a time as soon as the learner approves each
-
-**6.** Notes are stored in KV under `note:<noteId>`. After sign-in is added, a user guesses another user's note ID and reads it. What is the best fix? *Choose one.*
-
-- **A.** Generate longer, random note IDs so they become practically impossible for another user to guess
-- **B.** Encrypt each note with a key derived from the note ID, so only the author can read it
-- **C.** Prefix keys with the company and owner, such as `org:<orgId>:user:<userId>:note:<id>`, from the token
-- **D.** Log every read of a note, so that the owner can see who looked at it and report misuse
-
-**7.** An AI app connects to a remote MCP server for the first time. Under the 2026-07-28 specification, which way of identifying the client to the authorization server is preferred? *Choose one.*
-
-- **A.** A client ID that is a URL to a document describing the client (a Client ID Metadata Document)
-- **B.** Dynamic Client Registration on every connection, creating a new client record each time
-- **C.** A shared client secret pasted into the app by each user from the server's settings page
-- **D.** A client ID taken from the app's TLS certificate, checked by the authorization server on each connection
-
-**8.** While debugging sign-in, Claude Code asks to read `.dev.vars`, which holds `BETTER_AUTH_SECRET`. The developer wants it to keep debugging but never read that file in any session. What should they set? *Choose one.*
+**12.** While debugging sign-in, Claude Code asks to read `.dev.vars`, which holds `BETTER_AUTH_SECRET`. The developer wants it to keep debugging but never read that file in any session. What should they set? *Choose one.*
 
 - **A.** A note in `CLAUDE.md` saying the agent must never open `.dev.vars` while it debugs
-- **B.** Add `.dev.vars` to `.gitignore`, so the agent's tools skip the file
+- **B.** An entry for `.dev.vars` in `.gitignore`, so the agent's tools skip the file
 - **C.** A sandbox for Bash commands, so that no shell command can open the file
 - **D.** A deny rule for reading `.dev.vars` in the project's Claude Code settings file
 
-**9.** A team debates storing users and sessions in D1 and the business data in the same D1 database. What is the reason the bootcamp keeps D1 for auth data only? *Choose one.*
+**13.** A server keeps its sign-in data in D1. Now it needs a place for the orders of 200 companies. The database itself must hide other companies' rows, even when a query forgets its filter. The team wants to change one set of tables, not 200. Where should the orders go? *Choose one.*
 
-- **A.** D1 has no foreign keys or transactions, so orders and their line items can't be kept consistent there
-- **B.** Better Auth refuses to start if it finds any tables it didn't create itself in the same database
-- **C.** Sign-in data and business records have different owners and needs, so they live in separate stores
-- **D.** D1 replicas are read-only, so Better Auth can write sessions but tools could never write any orders
+- **A.** In the D1 database that holds the sign-in data
+- **B.** In Workers KV, under keys that begin with the company's ID
+- **C.** In Postgres, in shared tables with row-level security
+- **D.** In D1, with a database of its own for each company
 
-**10.** An enterprise client wants an IT admin to decide once which employees may use the connector, without every employee clicking a consent screen. Which MCP feature is built for this? *Choose one.*
+**14.** A learner committed `.dev.vars` with the real `BETTER_AUTH_SECRET`, and pushed it to a public fork. The same secret is used by the deployed Worker. What should the learner do first? *Choose one.*
 
-- **A.** Enterprise-Managed Authorization, where the company's identity provider grants access for its employees
-- **B.** OAuth with a long-lived refresh token issued once per employee, so each one only ever consents a single time
-- **C.** Dynamic Client Registration, which registers the company's IT department as the only client
-- **D.** An allowlist of employee emails in the server's KV config, checked by the server after each user consents
+- **A.** Delete the file, and push a new commit without it
+- **B.** Make a new secret, and set it on the deployed Worker
+- **C.** Add `.dev.vars` to `.gitignore`, and push the change
+- **D.** Remove the file from the whole git history, and push that
 
-**11.** Where should `BETTER_AUTH_SECRET` live for the deployed Worker and for local development? *Choose one.*
+**15.** Each time Sadia opens ChatGPT, it asks her again to approve the server. In Claude she was asked only once. The developer wants to know whether her approval of ChatGPT was ever saved. Where should they look? *Choose one.*
 
-- **A.** In a text binding in `cloudflare.config.ts`, as that file is deployed with the Worker and stays private to the project
-- **B.** A Worker secret when deployed, and a git-ignored `.dev.vars` locally, with placeholders committed
-- **C.** In a table in the D1 auth database, so the secret sits with the sessions and users it is used to sign
-- **D.** In the code as a constant with a comment, so every copy of the Worker is sure to use the same value
-
-**12.** A learner wants to see which AI apps have connected to their server and which sessions are active. Where should they look? *Choose one.*
-
-- **A.** In the Worker's memory, by adding a tool that prints the list of clients the current copy has seen
-- **B.** In the tokens the clients send, by decoding one and reading the list of sessions it carries
-- **C.** In the Neon business database, as every sign-in writes a row to the `orders` table for that user
-- **D.** In the D1 auth database's users, sessions and OAuth tables, queried through `cf`
-
-**13.** A client company wants its staff to sign in with their Microsoft Entra accounts through Better Auth's SSO plugin. What does single sign-on give the server, and what does it leave to the server? *Choose one.*
-
-- **A.** It replaces the server's role checks, as the identity provider's groups now decide which tools each person may call
-- **B.** It removes the need for OAuth tokens to the MCP server, as the identity provider's session is accepted directly
-- **C.** It proves who they are through the company's identity provider, while the server still sets their company and role
-- **D.** It lets the server accept anyone whose email ends in the company's domain, without linking them to an organization
-
-**14.** Every user must belong to a company with a role such as `member` or `admin`. Which part of the stack provides this? *Choose one.*
-
-- **A.** Better Auth's SSO plugin, which links each person to the company that runs their identity provider
-- **B.** Better Auth's organization plugin: companies, their members, roles and invitations
-- **C.** A `company` field the user types at sign-up, which the tools then read from the user's profile
-- **D.** A separate Workers KV namespace per company that holds the list of its users and their roles
-
-**15.** After the OAuth flow, a server stores "this user is signed in" in a module-level variable and skips the token check on later calls. What goes wrong? *Choose one.*
-
-- **A.** Module memory is shared by every request that copy serves, so a later caller with no token skips the check
-- **B.** Nothing goes wrong, as every copy of the Worker shares the same module memory for as long as it is deployed
-- **C.** Only speed suffers, as copies without the variable must run the OAuth flow again before they can answer
-- **D.** The variable expires after one minute, as Workers clear module memory on a fixed schedule between requests
+- **A.** In the Worker's logs, at the last tool calls that Sadia has made
+- **B.** In the token that Claude sends, after decoding it
+- **C.** In D1, in the table with one row for each browser session
+- **D.** In D1, in the table with one row for each approval of an app
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all fifteen</summary>
 
-**1. B.** MCP servers act as OAuth resource servers: the 401 tells the client where to discover the authorization server. (A) asks for a shared key, (C) uses the code for "not allowed", and (D) treats the API like a web page. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [18.3 Where does the app send you to sign in?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/finding-the-door/)
+**1. D.** The IT team decides once for everyone, and nobody should be asked (constraint 1). This is Enterprise-Managed Authorization: Okta checks the company's policy, and Stockroom's sign-in server then makes its own token. (A) is the usual way with single sign-on, and it is right when each person should see and approve what an app may do. Here nobody should be asked. (B) is right for a company with no identity provider. Here it gives 60 people a second password that the IT team can't close. (C) sends a token that was made for another server. Stockroom's sign-in server has to make its own token for the MCP server. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [20.13 How does a company decide which employees connect?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/employees-through-their-company/)
 
-**2. C.** The audience check stops a token meant for one service being replayed at another. (A) and (B) trust a token issued for someone else, and (D) passes a user's token on, which the bootcamp forbids. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.6 Is this token real, and is it for this connector?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/a-token-made-for-one-door/)
+**2. A.** Everyone with a work account belongs to the company, so a sign-in through its Okta is proof enough. Waiting for Ewa would take until the end of the month (constraints 2 and 3). (B) is right when some people with a work account must stay out. Here Kasia would wait until the end of the month. (C) lets a person claim any company. The list at sign-in shows only companies where the person is a member already. (D) is this step's rule for a person with no company. Kasia has one, and she couldn't read its notes until Ewa's next change. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.14 How does a company come in, change and leave?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/a-companys-life/)
 
-**3. D.** The model's arguments are untrusted input, so identity comes only from the verified token. (A) and (B) let the model choose another company, and (C) trusts a value the caller controls. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.10 Which company is this request for?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/where-the-tenant-comes-from/)
+**3. C.** The next shift has to read and correct the notes, so they belong to the company. The company in the key, taken from the token, still keeps every other company out. (A) hides the notes of an admin from the members, and nothing in the case asks for that. (B) loses the company as well, so the notes of a person who works for two companies would mix. (D) is this step's own key, and it is right for private notes. Here the next shift would find an empty list. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.12 What can still leak after the token is checked?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/what-else-carries-the-company/)
 
-**4. A.** Authorization happens on the server, on every call. (B) hides the name better but still lets anyone who knows it call the tool, (C) checks the input's shape, not who is calling, and (D) leaves enforcement to the client and freezes the role at sign-in. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.7 What may each person do?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/permission-per-tool/)
+**4. C.** His sign-in ends on Monday the 15th, and he can't sign in again, because his work account is closed. Until then the server finds him on its own list, which Ewa changes only at the end of the month (constraint 3). (A) would end his access at the next call, because the server looks at the list each time. But it comes two weeks after his sign-in has ended. (B) changes nothing, because the app gets a new token without asking him. (D) stops his next sign-in at Okta. But today his app stays signed in until the 15th, and the server doesn't ask Okta in between. In the next version, Okta gives his app no new pass, so this would end his access soon. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [18.14 How does a company come in, change and leave?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/a-companys-life/)
 
-**5. B.** Manual (formerly "Ask permissions") asks before every edit and command, with a diff to accept or reject. (A) applies file edits without asking, (C) lets a classifier allow safe actions without asking, and (D) proposes a plan without editing source files. *These app details were checked against Anthropic's docs in December 2026, and the app's names may change.* *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/)
+**5. D.** A shop is not a tenant here. Everyone may read the notes of both shops, so the shop is only a filter, and the model can take it from the question. (A) fits people who each belong to one shop. These nine work in both. (B) gives him Anarkali's notes if he wrote his last note there. (C) is how the server learns the company, and it must be so for a company. For a shop, it would make people connect again on their way across town. *Domain 8, Tools and MCP (8.1 Tool Design and Response Shaping). Read:* [18.10 Which company is this request for?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/where-the-tenant-comes-from/)
 
-**6. C.** Building the key from the verified identity makes another user's note unreachable. (A) relies on secrecy, (B) uses a key anyone with the ID can derive, and (D) only records the leak. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.12 What can still leak after the token is checked?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/what-else-carries-the-company/)
+**6. A.** Hira is not an admin, and no new consent can change her role (constraint 2). The answer says who can help, so the model doesn't try again. (B) is for a token that is missing, wrong or expired. Hers is good, and a new sign-in would change nothing. (C) is right for a person whose role allows it and whose token lacks the scope. Hira would approve it and be refused again. (D) is not true, and the model would repeat it to her as a fact. *Domain 8, Tools and MCP (8.1 Tool Design and Response Shaping). Read:* [18.7 What may each person do?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/permission-per-tool/)
 
-**7. A.** The spec now prefers Client ID Metadata Documents over Dynamic Client Registration. (B) is the older approach, (C) spreads a secret to every user, and (D) describes certificate-based client authentication, which MCP clients don't use to identify themselves. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [18.5 Who is the app?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/who-is-the-app/)
+**7. B.** A person is there each time, and the note must show that person's name (constraint 1). The normal sign-in puts the person into the token. (A) shows the shop's name on the note, and nobody can tell who started the count. (C) puts Farhan's name on every count, and an admin's rights on a shop computer. (D) is the right way for a job that runs with nobody there. Its token names only the program, so the note could not name a person. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [20.14 How does a program sign in with no person?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/machines-with-no-person/)
 
-**8. D.** A deny rule is enforced by the tool whatever a prompt says. (A) is guidance the agent may not follow, (B) controls what git tracks, not what the agent reads, and (C) limits shell commands while the agent's file-reading tool can still open it. *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/)
+**8. D.** All nine write notes on a normal day, so writing belongs to the first screen. Only two of them open the list of members, once a month (constraint 3). (A) leads to one screen after another, as each tool is used for the first time. (B) looks like the least access. But it sends all nine to a second screen on their first morning. (C) asks seven people for a permission that their role can never use. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.7 What may each person do?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/permission-per-tool/)
 
-**9. C.** Keeping sign-in data apart from business data limits what one mistake or migration can touch, and business data moves to Neon with row-level security. (A) is false because D1 supports foreign keys and transactions, (B) is false, and (D) is false because writes go to the primary database, not a replica. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [19.1 Why move the data out of the code?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/why-a-database-now/)
+**9. B.** MCP servers act as OAuth resource servers: the 401 tells the client where to discover the authorization server. (A) asks for a shared key, (C) uses the code for "not allowed", and (D) treats the API like a web page. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [18.3 Where does the app send you to sign in?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/finding-the-door/)
 
-**10. A.** Enterprise-Managed Authorization lets the company's identity provider decide which employees connect. (B) still shows every employee a consent screen, (C) is about registering apps, not users, and (D) keeps the decision on the server and still makes each employee consent. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [20.13 How does a company decide which employees connect?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/employees-through-their-company/)
+**10. C.** The audience check stops a token that was made for one service from being used at another. (A) proves that the token is real, but not that it was made for this server. (B) still gives a stranger's token access to data, and reading can do harm too. (D) passes a user's token on to another service, which the MCP specification forbids. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.6 Is this token real, and is it for this connector?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/a-token-made-for-one-door/)
 
-**11. B.** Secrets go in Worker secrets and `.dev.vars`, never in committed files; `.dev.vars.example` shows the names with placeholders. (A) puts a secret in a committed config file that every fork can read, (C) stores the key next to the data it protects, so one leak exposes both, and (D) commits the secret to Git, where it stays in the history. *Domain 7, Security and Safety (7.3 API Key and Credential Handling). Read:* [Field guide F3, Better Auth from zero](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/field-guide-securing-connectors/#f3-better-auth-from-zero)
+**11. A.** An edit under git is easy to undo, and the learner reads the diff later. A change to a database online is hard to undo, so that question must stay, and it is seen when there are few others. (B) is a good start in a new repository, but this learner has stopped reading, so the dangerous question gets a "yes" as well. (C) belongs in a sandbox that can be thrown away, and never on your own machine. (D) lets a migration change the online database before anybody has seen the command. *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.3 Permissions, and plan before you act, "How do I choose a rung?"](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/#how-do-i-choose-a-rung)
 
-**12. D.** Better Auth keeps users, sessions and registered clients in D1, so the sign-in server's records are the place to read. (A) shows only one copy's memory, which other copies don't share; (B) expects a token to hold a list of sessions; it describes one caller; and (C) mixes sign-in data with business data, which this bootcamp keeps apart. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [18.8 How do you read the sign-in server's records?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/tables-rows-and-relationships/)
+**12. D.** A deny rule is enforced by the tool whatever a prompt says. (A) is guidance the agent may not follow, (B) controls what git tracks, not what the agent reads, and (C) limits shell commands while the agent's file-reading tool can still open it. *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/)
 
-**13. C.** SSO answers "who is this?"; what they may do, and in which company, is still decided and checked by your server. (A) hands authorization to another system the server doesn't control, (B) skips the token your server checks on every request, and (D) trusts an email domain instead of a linked organization, which lets the wrong people in. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.2 How does signing in become a token?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/sign-in-in-one-picture/)
+**13. C.** Postgres checks each row against the company, so a forgotten filter shows nothing of another company. (A) keeps everything in one place, but D1 has no row-level security, so one forgotten filter shows every company's orders. (B) is fine for small notes that are read by key, but it has no tables, and only the code keeps the companies apart. (D) keeps the companies apart without a filter, but each change to the tables must then run 200 times. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [19.1 Why move the data out of the code?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/why-a-database-now/)
 
-**14. B.** The organization plugin models companies, membership and roles, which later steps use as the tenant. (A) handles how people sign in, not which company they belong to, (C) lets anyone claim any company, and (D) keeps membership in an eventually consistent store with no link to sign-in. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [Field guide F3, Better Auth from zero](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/field-guide-securing-connectors/#f3-better-auth-from-zero)
+**14. B.** Anyone may have copied the secret already, so the only cure is to make it useless. (A) takes the file out of the newest version, but the old commit still shows it. (C) stops the next mistake and should follow, but it changes nothing for a file that is already pushed. (D) is a good clean-up afterwards, but copies that others have made keep the old secret. *Domain 7, Security and Safety (7.3 API Key and Credential Handling). Read:* [18.15 The sign-in server you run, "How is it kept safe?"](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/the-sign-in-server-you-run/#how-is-it-kept-safe)
 
-**15. A.** Identity must come from the verified token on each request, because a copy's module memory is shared by every request it serves and is never tied to one caller. (B) is false: each copy has its own memory; (C) misses the security hole; a variable says nothing about who sent this request; and (D) invents a timer, and an expiry wouldn't make shared memory safe anyway. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.6 Is this token real, and is it for this connector?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/a-token-made-for-one-door/)
+**15. D.** The sign-in server writes a row for each approval, with the person, the app and the scopes. If ChatGPT has no row there, the approval was not saved. (A) shows which calls came in, but an approval is not a tool call. (B) describes Claude's own access, and says nothing about another app. (C) shows whether her browser is signed in, but one session can approve several apps or none. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [Field guide F2, Relational databases and D1 from zero](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/field-guide-securing-connectors/#f2-relational-databases-and-d1-from-zero)
 
 </details>
 

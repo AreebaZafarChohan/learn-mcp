@@ -128,147 +128,174 @@ Deploy, then give me prompts to try in Claude and ChatGPT that start a report, c
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Fifteen scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 13` and it asks one question at a time, marks your answer from the key and explains it, offers this step's book quiz questions, and can write new questions on the step's topics. In a class, practice questions are home work.
+> 🖥️ **[Answer these questions on their own page](https://panaversity.github.io/learn-mcp/practice/step-13.html)**: a case stays on the screen beside its questions, and you see the answer and the reasons after each one.
 
-**1.** A Workflow's first step reads a year of sales in pages, and the second step saves a report. The Worker is redeployed between the two steps. What happens when the run resumes? *Choose one.*
+> 📝 **Practice in the CCDV-F 1.1 style.** Fifteen questions, written like the exam's: each has four options and one right answer. The first eight are on two cases about Stockroom's customers, four on each: read the case, and look for the fact or the constraint that decides each question. The other seven stand alone. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. These questions were renewed on 27 December 2026, so if you answered them before that day, answer them again before you run step 22's scorer. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 13` and it asks one question at a time, marks your answer from the key and explains it, offers this step's book quiz questions, and can write new questions on the step's topics. In a class, practice questions are home work.
 
-- **A.** The run starts again from the first step, because a redeploy clears every saved result
-- **B.** The run fails, because a Workflow can't continue across two versions of the same Worker
-- **C.** The finished first step is not run again; its saved result is used, then the second step runs
-- **D.** The run pauses until the new version's code is checked against its saved state
+#### Case 1: Timber for the ferry
 
-**2.** Code outside any `step.do` in a Workflow sends an email to the manager. The manager gets the same email several times. Why? *Choose one.*
+> Riga Timber, in Latvia, sells sawn wood to builders in Sweden. For each export order, Stockroom's server starts one Workflow run. It reads the order, books a place on a ferry, gives the sales manager time to look at the order, and prints the customs papers.
+>
+> The ferry company has a booking service. It often takes some minutes to answer. It makes a new booking for every call, and it ignores any number that Stockroom sends along. No program can list the bookings, but the office can see them on the ferry company's website. Places are often gone within an hour. A booking can be cancelled free of charge for two days.
+>
+> **Constraints**
+>
+> 1. The customer has signed the order, and the rep has checked it. The manager has until noon the next day to stop it. If she hasn't, it goes out.
+> 2. The customs papers must show the address that was given with the ferry booking. For a different address, the office makes a new order.
 
-- **A.** The email provider retries on its side, so each send is delivered more than once
-- **B.** Code outside steps can run again on replay; put the send inside a named step
-- **C.** The manager's mail client shows one copy per alias, so one send looks like several
-- **D.** The manager's address appears in the params twice, so the loop sends to it twice
+**1.** Where in the run should the ferry booking come? *Choose one.*
 
-**3.** `start_sales_report` waits for the whole Workflow to finish before returning, and the tool call times out. What should it do instead? *Choose one.*
+- **A.** Before the wait for the manager, with a cancel step
+- **B.** Before the run begins, in the tool that starts the Workflow
+- **C.** After the wait for the manager, just before the customs papers
+- **D.** In a second run, which begins when the manager has decided
 
-- **A.** Start the Workflow instance and return its run ID straight away, for a status tool to check
-- **B.** Raise the client's tool call timeout to ten minutes, so the Workflow has time to finish
-- **C.** Stream partial results back as progress notifications, which keeps the tool call open until done
-- **D.** Start the Workflow, return at once, and push the finished report to the chat later as a notification
+**2.** The run waits for the manager with `step.waitForEvent`. At noon the next day the wait ends, and no event has come. What should the run do? *Choose one.*
 
-**4.** The report's final "publish" step must wait for a manager's approval, which may take two days. What should the Workflow use? *Choose one.*
+- **A.** Ask a second manager to decide
+- **B.** Go on, and print the customs papers
+- **C.** Remind her, and wait until the next noon
+- **D.** End the order, with a reason
 
-- **A.** A Durable Object alarm that checks Neon for approval and resumes the Workflow
-- **B.** `step.sleep` for two days, then read the approval from Neon and publish if found
-- **C.** A separate Queue message that the manager's approval tool sends to the Workflow
-- **D.** `step.waitForEvent`, which the `approve_report` tool satisfies by sending the event
+**3.** The booking step times out, and the server doesn't know whether the call worked. What should the run do next? *Choose one.*
 
-**5.** A step that writes the report to Neon fails halfway and is retried. The report table now has two partial copies. What should the step be? *Choose one.*
+- **A.** Pause until the office has checked the bookings
+- **B.** End here, and let the rep start a new run
+- **C.** Call again, with the run ID as the reference
+- **D.** Call again, with a longer wait after each try
 
-- **A.** Given a longer timeout, so it finishes before the platform retries it
-- **B.** Idempotent, for example an upsert keyed by the run ID, so a retry gives the same result
-- **C.** Moved out of the Workflow into the status tool, which writes the report when it is read
-- **D.** Marked as not retryable, so a failure stops the run and leaves the rows as they are
+**4.** The first step saved the order, with the customer's address. During the wait, the customer's address is changed in Neon. Which address should the step for the customs papers use? *Choose one.*
 
-**6.** `get_report_status` takes a run ID and returns the report. A user from another company passes a run ID they guessed and gets the report. What was missing? *Choose one.*
+- **A.** The one in Neon, after the office agrees
+- **B.** The one that the first step saved
+- **C.** The one that is in Neon at that time
+- **D.** The one in Neon, with a second booking
 
-- **A.** A longer run ID, so that guessing one becomes practically impossible
-- **B.** A check that the run's tenant matches the caller's company
-- **C.** A rate limit on the status tool, so guessing many run IDs takes too long
-- **D.** Run IDs built from a hash of the company and a timestamp
+#### Case 2: Statements for 900 shops
 
-**7.** Developers keep typing the same eight-line prompt to copy a step, changing only the step number each time. What is the best way to reuse it in Claude Code? *Choose one.*
+> Colombo Tea Packers, in Sri Lanka, sends each of its 900 shops a statement every month, by email. The accountant closes the month in Stockroom, by hand, when all the bills are in. That can be any day from the 1st to the 9th. She calls a tool for it, and each closing gets its own number. When she finds a mistake later, she opens the month again, corrects it, and closes it once more.
+>
+> Stockroom's server sends the statements with a Workflow. It uses an email service that takes up to 100 letters in one call. The service accepts or refuses the 100 as a whole.
+>
+> **Constraints**
+>
+> 1. The email service allows Stockroom 50 calls a day.
+> 2. The shops compare their statements. Either all of them get one on the same day, or none does.
+> 3. The statements go out on the day the month is closed, unless all of them have to wait. After a correction, every shop gets a new one, marked "corrected".
 
-- **A.** A command or skill in the repo's `.claude/` folder, taking the step number
-- **B.** Put the whole prompt in `CLAUDE.md`, so the agent runs it at the start of each session
-- **C.** A `SessionStart` hook that asks which step to copy whenever a session opens
-- **D.** A saved prompt in the team wiki, which each developer pastes in and edits
+**5.** How should the sending be divided into steps? *Choose one.*
 
-**8.** A learner is about to have Claude in the Code tab add a Workflow with five ordered steps across several files. They want to read and agree on the approach before any source file changes. What should they do? *Choose one.*
+- **A.** One step for each of the 900 shops
+- **B.** One step for all 900 shops together
+- **C.** One step for each 100 shops
+- **D.** One run for each shop, with one step
 
-- **A.** Choose Accept edits, then read each change in the diff view after it has landed
-- **B.** Ask Claude to describe its approach, then switch to Bypass permissions to save time
-- **C.** Choose Plan mode, review the plan Claude proposes, then switch to a mode that edits
-- **D.** Turn on Worktree, so the edits wait on their own branch until the learner reads them
+**6.** Before the first send, a step checks the shops' email addresses. Two of the 900 are not valid. What should the run do? *Choose one.*
 
-**9.** A status tool returns the Workflow's entire saved state, including every page of raw sales data. Answers get slow. What should it return? *Choose one.*
+- **A.** Send 898 today, and report the two shops in the status
+- **B.** Send nothing, and wait for the two corrections
+- **C.** Send 898 today, and the last two tomorrow
+- **D.** Send all 900, and see which ones come back
 
-- **A.** The saved state, paged into chunks of 100 rows, and a cursor for more
-- **B.** The last 50 log lines from the run, so the model can see how far it got
-- **C.** The full saved state, with long field names shortened to save tokens
-- **D.** The run's status, the current step, and the finished report when it is done
+**7.** What should start the Workflow each month? *Choose one.*
 
-**10.** A run fails at step three with "Neon timeout" and stops after its retries. Which tool response helps the model most? *Choose one.*
+- **A.** A schedule, at two in the morning on the 1st
+- **B.** A schedule on the 1st, and a sleep until the 9th
+- **C.** A schedule, at two in the morning on the 10th
+- **D.** The tool that the accountant uses for closing
 
-- **A.** "failed", so the model knows the job is over and can tell the user to try again later
-- **B.** The error text from Neon, so the model can explain the timeout to the user
-- **C.** The failed step, a plain reason, and what to do next, such as starting a new run
-- **D.** A status of "retrying", so the user waits for the run to recover
+**8.** On June 12 the accountant corrects May, and closes it again. A finished run for May already exists. What should the server do? *Choose one.*
 
-**11.** A Workflow step must retry an outside API in an hour, and nothing needs to run meanwhile. What should it use? *Choose one.*
+- **A.** Return the run that exists, since May has been sent
+- **B.** Start a new run, for the shops whose numbers changed
+- **C.** Start a new run, named after the new closing
+- **D.** Start a new run, with a random ID
 
-- **A.** A `setTimeout` of one hour inside a `step.do`, so the timer runs as part of the saved step
-- **B.** A loop inside a step that checks the clock until an hour has passed, then calls the API
-- **C.** `step.sleep` for an hour: the run pauses without using CPU and resumes after the wait
-- **D.** A cron trigger every hour that calls the API for every run that is waiting to retry
+#### Single questions
 
-**12.** A manager approved a report two days ago. They were removed from the company before the publish step runs. What should the publish step do? *Choose one.*
+**9.** A Workflow's `run` method first sends the manager a "started" email, and then calls its first step. For one run, the manager gets the email three times. What should the developer change? *Choose one.*
 
-- **A.** Re-check the approver's current membership and role just before publishing, and stop if they're gone
-- **B.** Publish, because the approval was valid when it was given and is saved in the Workflow's state
-- **C.** Publish, then send the remaining managers a note that the approver has since left the company
-- **D.** Restart the Workflow from the beginning, so a new manager approves the report from scratch
+- **A.** Set a variable after the send, and check it before the next one
+- **B.** Put the send in a named step, before the other steps
+- **C.** Let the first step make fewer retries when it fails
+- **D.** Put the run's ID in the subject, so that copies are easy to see
 
-**13.** A report Workflow waits in `step.waitForEvent` for an approval. How does the `approve_report` tool resume it? *Choose one.*
+**10.** `get_report_status` takes a run ID and returns the report. A user passes a run ID that belongs to another company, and gets that company's report. What should the developer add? *Choose one.*
 
-- **A.** It starts the Workflow again with an `approved` flag, so the new run skips straight to publishing
-- **B.** It writes `approved` to Workers KV, and a loop in the Workflow checks KV every few seconds
-- **C.** It redeploys the Worker, which wakes every waiting Workflow run so each one checks for approval
-- **D.** After checking the caller may approve, it sends that one run the event type the step is waiting for
+- **A.** A longer, random run ID, which nobody can guess
+- **B.** A check that the run and the caller have the same company
+- **C.** A limit on how often one user can call the status tool
+- **D.** A log line with the user and run ID for each status call
 
-**14.** A developer names Workflow steps with the time, such as `step.do("load-" + Date.now(), ...)`. After a restart, finished steps run again. Why? *Choose one.*
+**11.** Four developers on one repo type the same eight-line prompt whenever they copy a step. Only the step number changes. How should they share it in Claude Code? *Choose one.*
 
-- **A.** `Date.now()` is blocked in Workflows, so the name becomes empty and the step can't save its result
-- **B.** Saved results are matched by step name, so a name that changes never matches and the step reruns
-- **C.** Step names must be shorter than ten characters, and longer names make the step's result fail to save
-- **D.** Each restart deletes the saved results, and the time in the name has nothing to do with it
+- **A.** As a skill in the repo's `.claude/` folder, with the number as input
+- **B.** As a section in the repo's `CLAUDE.md`, with a place for the number
+- **C.** As a `SessionStart` hook in the repo, which asks for the number
+- **D.** As a skill in each developer's home folder, with the number as input
 
-**15.** A Workflow step returns the full year of raw sales rows, about 60 MB, so the next step can use them. What is the better design? *Choose one.*
+**12.** Claude is about to add a Workflow with five steps, across several files. The learner wants to agree on the approach before any file changes. What should they do in the Code tab? *Choose one.*
 
-- **A.** Return the rows as they are, as Workflows store any step result, whatever its size
-- **B.** Split the year into twelve steps that each return a month of rows, so each result stays under the limit
-- **C.** Keep the rows in a module variable, so the next step can read them without saving anything at all
-- **D.** Write the rows to Neon, returning a small reference from the step for the next step to read
+- **A.** Choose Accept edits, and read each change in the diff view
+- **B.** Choose Manual, and look at each edit when Claude asks for it
+- **C.** Choose Plan mode, and let Claude edit once the plan is right
+- **D.** Turn on Worktree, and read the finished changes on the branch
+
+**13.** A status tool returns the Workflow's whole saved state, with every page of raw orders in it. People only ask "Is my report ready?" and "What does it say?", and the answers have become slow. What should the tool return? *Choose one.*
+
+- **A.** The saved state in parts of 100 rows, with a cursor for more
+- **B.** The last 50 lines of the run's log, with the time of each
+- **C.** The whole saved state, with short names for all the fields
+- **D.** The status and current step, and the report once it is done
+
+**14.** A run may wait two weeks for an approval before it reads new data and publishes a report. What should `start_sales_report` pass to the Workflow, so that it can act for the right person at the end? *Choose one.*
+
+- **A.** The company, user and request IDs from the verified token
+- **B.** The user's access token, for the calls that come later
+- **C.** The user's name and role, as they are at the start
+- **D.** The database address and password for this company
+
+**15.** A Workflow loads 12 pages of orders in a loop and names each step `load-` plus the time of day. When the engine restarts in the middle of a run, the run loads finished pages again. What should the names be? *Choose one.*
+
+- **A.** `load-` and a random ID that is made for each page
+- **B.** `load-` and the page's number, from 1 to 12
+- **C.** `load-` and the version of the Worker that runs it
+- **D.** `load-` and the number of tries for this page
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all fifteen</summary>
 
-**1. C.** Durable execution saves each finished step's result, so a resumed run skips it. (A) and (B) describe a job with no durability, and (D) invents a check the platform doesn't make. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
+**1. A.** A place is gone within an hour, and the manager has until noon the next day. A booking made early can still be cancelled free if she stops the order. (B) makes the tool call wait for minutes, and a call that is cut off leaves a booking that no run knows about. (C) is the usual order, because a step that is hard to undo should come after a person's decision. Here there would be no place left. (D) also comes after her decision, when the places are gone. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [Sleeping and retrying](https://developers.cloudflare.com/workflows/build/sleeping-and-retrying/#register-rollback-handlers)
 
-**2. B.** Only a step's result is saved; code outside steps may run again when the run resumes. (A), (C) and (D) invent causes. *Domain 1, Agents and Workflows (1.3 Agent Pattern Diagnosis). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
+**2. B.** The order is signed and checked already, so no answer means that it goes out (constraint 1). The event is there to stop an order, not to allow it. (A) adds a decision that the company doesn't ask for. (C) gives her time that the rule doesn't give, and the ferry may leave. (D) is right for a step that needs a yes, such as a payment or a deletion. Here a yes was never needed. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [Events and parameters](https://developers.cloudflare.com/workflows/build/events-and-parameters/#wait-for-events)
 
-**3. A.** A tool starts long work and returns a handle the model can check. (B) still holds one call open for the whole job, and the server doesn't control the client's timeout, (C) keeps long work in one call, and (D) assumes a stateless server can push into the chat later, leaving the model with no handle. *Domain 8, Tools and MCP (8.1 Tool Design and Response Shaping). Read:* [20.14 How does a program sign in with no person?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/machines-with-no-person/)
+**3. A.** The first call may have made a booking, and only a person can see it. The run pauses until the office tells it what the website shows. A Workflow repeats a failed step by itself, so this step must be told not to. (B) moves the problem to the new run, which books a place again. (C) is the best cure when a service knows a number that it has seen before. This one ignores it. (D) is what a step does by itself, and it is fine when a second call does no harm. Here each call can book another place. *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [Rules of Workflows](https://developers.cloudflare.com/workflows/build/rules-of-workflows/#ensure-apibinding-calls-are-idempotent)
 
-**4. D.** Waiting for an outside event is what `step.waitForEvent` does, using no CPU while paused. (A) polls from a second system, (B) waits the full two days even when approval comes early and misses a late one, and (C) adds a second system for no gain. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [20.14 How does a program sign in with no person?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/machines-with-no-person/)
+**4. B.** The booking was made with the saved address, and the papers must match the booking (constraint 2). A saved step result stays the same for the whole run. (A) adds a person's check, but the papers still wouldn't match the booking. (C) is the better habit when a step acts on something that must be up to date, such as a person's role. Here the papers and the booking would differ. (D) pays for two places. A different address needs a new order (constraint 2). *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [19.5 Where does each fact belong?, "When is a copy not a copy?"](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/third-normal-form-in-detail/#when-is-a-copy-not-a-copy)
 
-**5. B.** Steps are retried, so each must give the same result if it runs twice. (A) doesn't stop retries after a real failure, (C) mixes reading with writing, and (D) leaves partial data. *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [19.6 How do you change tables that are in use?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/changing-the-tables-safely/)
+**5. C.** Nine steps make nine calls, which fits the day's limit (constraint 1). If one call fails, only that step runs again. (A) is the finest division, so a retry repeats the least work. But it needs 900 calls, and 50 are allowed. (B) makes all nine calls again when the last one fails, so many shops get the same letter twice. (D) gives each shop its own status, and also needs 900 calls. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [Rules of Workflows](https://developers.cloudflare.com/workflows/build/rules-of-workflows/#make-your-steps-granular)
 
-**6. B.** Every lookup checks ownership against the caller's company. (A) and (D) rely on IDs being hard to guess, and (C) slows guessing but doesn't stop a correct guess. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.12 What can still leak after the token is checked?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/what-else-carries-the-company/)
+**6. B.** All the shops get their statement on the same day, or none does (constraint 2). Nothing has gone out yet, so the run can still wait. (A) is good practice when the letters have nothing to do with each other, because two bad rows shouldn't hold up 898 good ones. (C) puts two shops a day behind the others, which the company wants to avoid. (D) loses more than two letters, because the service refuses the whole call that has a bad address in it. *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [19.9 What if the last call's company is still set?, "What is a transaction?"](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/one-company-per-transaction/#what-is-a-transaction)
 
-**7. A.** A shared, parameterised command or skill makes a repeated procedure one step. (D) still means pasting and editing by hand every time, (B) runs it when nobody asked, and (C) fires on every session instead of when someone wants a copy. *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [16.4 Who starts a skill: you or the agent](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/commands-and-who-may-start-them/)
+**7. D.** The numbers are ready only when she has closed the month, and the statements go out that same day (constraint 3). No date in the calendar tells the server when that is. (A) is the usual start for a monthly job that runs without a person. On the 1st, some bills may still be missing. (B) waits a fixed time, and it knows no more about the closing than a schedule does. (C) is late enough for the bills, but the statements should have gone out on the day of the closing. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [Trigger Workflows](https://developers.cloudflare.com/workflows/build/trigger-workflows/)
 
-**8. C.** Plan mode explores the code and proposes a plan without editing source files, so the approach is agreed first. (A) reviews after the change, (B) removes the checks it was meant to give, and (D) still edits files, only on another branch. *These app details were checked against Anthropic's docs in December 2026, and the app's names may change.* *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/)
+**8. C.** Every shop gets a new statement after a correction (constraint 3). The new closing makes this a different job, and a repeated call for the same closing still finds the same run. (A) protects the shops from a second copy when a call is repeated. But this is a new closing, not a repeated call. (B) sends fewer letters, but the rule asks for a new statement for every shop. (D) sends the corrected statements, but if the call is repeated, nothing stops a third set. *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [Rules of Workflows](https://developers.cloudflare.com/workflows/build/rules-of-workflows/#instance-ids-are-unique)
 
-**9. D.** Shape the result to what the model needs. (A) still feeds raw data to the model a page at a time, (B) gives noisy logs instead of a status and result, and (C) trims a little text while every page of raw data still comes back. *Domain 8, Tools and MCP (8.1 Tool Design and Response Shaping). Read:* [17.2 How does the model pick the right tool?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/a-tool-is-its-description/)
+**9. B.** The engine can restart during a run, and code outside the steps then runs again. A finished step is saved, so it isn't repeated. (A) works within one pass through the code, but the variable is empty after a restart. (C) helps when the step itself sends the email, and here the send is outside every step. (D) helps the manager to see that the emails belong together, but three still arrive. *Domain 1, Agents and Workflows (1.3 Agent Pattern Diagnosis). Read:* [Rules of Workflows](https://developers.cloudflare.com/workflows/build/rules-of-workflows/#avoid-doing-side-effects-outside-of-a-stepdo)
 
-**10. C.** A useful failure says where, why and what next. (A) is too thin, (B) passes on internals without saying what to do, and (D) misreports a run that has stopped. *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [17.3 What should a tool say when it fails?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/errors-that-say-what-to-do-next/)
+**10. B.** The ID says which run is meant, and the check decides whether this caller may see it. (A) makes a lucky guess very unlikely, and it is a good habit. But an ID can also be copied from a chat or a log, and then it opens the report. (C) slows down a script that tries many IDs, and one right ID is enough. (D) helps to find out later who read what. By then, the report has already gone to the other company. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.12 What can still leak after the token is checked?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/what-else-carries-the-company/)
 
-**11. C.** Durable sleeps are part of the Workflow, survive redeploys and cost nothing while waiting. (A) holds a step open past what a step should run, and the timer doesn't survive a restart, (B) burns CPU for an hour, and (D) rebuilds by hand the waiting a Workflow already gives you. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
+**11. A.** Each developer types one short command with the number, and a change to the skill reaches all four through Git. (B) is right for rules that count in every session. These eight lines would be loaded each time, also when nobody copies a step. (C) is right for something that must happen at the start of every session, such as loading the state of the branch. Copying a step is rare. (D) is right for a personal habit. Here four copies would soon differ. *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [16.4 Who starts a skill: you or the agent](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/commands-and-who-may-start-them/)
 
-**12. A.** Authority is checked at the moment of the consequential action, not only when the work began. (B) trusts a right that no longer exists, (C) publishes first and reports later, and (D) redoes all the work when the step only needed to stop. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [20.14 How does a program sign in with no person?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/machines-with-no-person/)
+**12. C.** In Plan mode, Claude reads the code and proposes the whole approach, and it edits no source file until the learner agrees. (A) is quick for small changes that are easy to undo. Here the learner would see the approach only after the files have changed. (B) shows each edit before it is made, which suits sensitive files. But the learner sees one edit at a time, not the approach, and the first file changes before the last one is known. (D) keeps the changes apart from other work, and here all of them would be written before the learner has agreed. *These app details were checked against Anthropic's docs in December 2026, and the app's names may change.* *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/)
 
-**13. D.** A waiting run resumes when an event of the expected type is sent to that instance. (A) starts a second run and leaves the first waiting, (B) replaces a durable wait with polling, and (C) has nothing to do with resuming a run. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
+**13. D.** This answers both questions, and nothing else goes through the model. (A) is right when people want to look through the orders themselves. Here the model would read page after page to find a status. (B) helps a developer who looks for a fault. A user's question needs one line of it, and the report isn't in there. (C) makes the answer a little shorter, but all the raw orders are still in it. *Domain 8, Tools and MCP (8.1 Tool Design and Response Shaping). Read:* [17.2 How does the model pick the right tool?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/a-tool-is-its-description/)
 
-**14. B.** Step names must be fixed, as the Workflow matches each step with its saved result by name. (A) invents a rule; the problem is a name that changes; (C) invents a length limit; and (D) is false; keeping results across restarts is the point of durable execution. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
+**14. A.** The IDs stay true for two weeks. Just before it publishes, the step uses them to read the person's role again. (B) puts a secret in the run's saved data, and the token will have run out long before the end. (C) saves a lookup, but the person may have lost this role in the meantime. (D) puts a password in the saved data. The tenant router finds the right database from the company's ID. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.12 What can still leak after the token is checked?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/what-else-carries-the-company/)
 
-**15. D.** Step results are saved and have size limits, so large data goes to storage and steps pass references. (A) ignores the limits on saved step results, (B) shrinks each result but still saves the raw data in the Workflow's state, and (C) keeps data in memory, lost the next time the run resumes on another machine. *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
+**15. B.** The Workflow finds a saved result by the step's name, so a page must get the same name each time. (A) is right for the key of a new record. Here the code runs again and makes new IDs, so no saved result is found. (C) stays the same until the next deploy, and it is the same for all 12 pages. (D) is useful in a log, but the number changes with each try, so the name changes too. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [Rules of Workflows](https://developers.cloudflare.com/workflows/build/rules-of-workflows/#name-steps-deterministically)
 
 </details>
 

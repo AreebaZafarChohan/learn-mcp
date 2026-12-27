@@ -128,147 +128,180 @@ Deploy, then give me prompts to try in Claude and ChatGPT that build a draft ord
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Fifteen scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 11` and it asks one question at a time, marks your answer from the key and explains it, offers this step's book quiz questions, and can write new questions on the step's topics. In a class, practice questions are home work.
+> 🖥️ **[Answer these questions on their own page](https://panaversity.github.io/learn-mcp/practice/step-11.html)**: a case stays on the screen beside its questions, and you see the answer and the reasons after each one.
 
-**1.** Two write calls from the same user arrive at the same moment, and a per-user rate limit stored in Workers KV lets both through when only one should pass. What change fixes it? *Choose one.*
+> 📝 **Practice in the CCDV-F 1.1 style.** Fifteen questions, written like the exam's: each has four options and one right answer. The first eight are on two cases about Stockroom's customers, four on each: read the case, and look for the fact or the constraint that decides each question. The other seven stand alone. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. These questions were renewed on 27 December 2026, so if you answered them before that day, answer them again before you run step 22's scorer. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 11` and it asks one question at a time, marks your answer from the key and explains it, offers this step's book quiz questions, and can write new questions on the step's topics. In a class, practice questions are home work.
 
-- **A.** Keep the count in a Durable Object named for the user, which takes calls in turn
-- **B.** Lower the KV expiry for the count to one second, so the stored value is always fresh
-- **C.** Check the rate limit twice in a row before allowing the write, so stale reads are caught
-- **D.** Keep the count in a module-level variable, because each user always reaches the same Worker
+#### Case 1: Offers for the hotels
 
-**2.** A developer names each user's Durable Object from a `userId` argument that the model passes to `add_to_draft`. What is the risk, and what is the fix? *Choose one.*
+> Recife Beach Goods, in Brazil, sells chairs, umbrellas and towels to 200 hotels. A hotel's order starts as a draft in Stockroom's server. In the morning a rep visits the hotel and enters the products and quantities from a phone. In the afternoon a colleague in the office opens the same draft, adds the prices, and sends the hotel a written offer.
+>
+> The two work under their own accounts. The phone network on the beach is poor. When no answer comes back, the rep's app sends the same call again, although the first one may have worked.
+>
+> When the hotel says yes, the office calls `submit_draft`, which writes the order to Neon.
+>
+> **Constraints**
+>
+> 1. A hotel has one open draft at a time. Only the rep changes its quantities, and only the office changes its prices.
+> 2. Every offer names its last day, between one and four weeks ahead. The hotel can say yes until the end of that day.
+> 3. The hotel pays the prices in the written offer, whatever happens to the price list later.
 
-- **A.** None, as long as the tool's schema checks that `userId` is a valid user ID format
-- **B.** The object may not exist yet; create it first in a separate tool call made by the model
-- **C.** The names may clash; add a random suffix and store it, so two users never collide
-- **D.** The model could reach another user's draft; name it from the verified company and user
+**1.** The drafts are kept in Durable Objects. For whom should the server create one? *Choose one.*
 
-**3.** A user builds a draft order over several messages, then disappears. Drafts pile up for months. Which Durable Object feature handles this? *Choose one.*
+- **A.** One for each hotel of the company, with its draft
+- **B.** One for the whole service, with a draft for each hotel
+- **C.** One for each chat, with the draft that began there
+- **D.** One for each signed-in user, with that user's drafts
 
-- **A.** A cron job in a separate Worker that lists every object in the namespace and deletes old ones
-- **B.** An alarm the object sets for itself, which clears the draft if it hasn't been touched for a day
-- **C.** A KV expiry on the draft's key, so storage forgets it automatically after twenty-four hours
-- **D.** A tool the model calls at the end of each conversation, telling the object to clear itself
+**2.** Many drafts are never submitted, and an alarm should clear them. When should a draft be cleared? *Choose one.*
 
-**4.** A team proposes storing all orders in Durable Objects, one per user, instead of Neon. Why does the bootcamp keep orders in Neon? *Choose one.*
+- **A.** As soon as the office has sent the offer
+- **B.** 24 hours after the last change to it
+- **C.** Four weeks after the rep began it
+- **D.** The day after the offer's last day
 
-- **A.** Durable Object storage has no transactions, so an order and its lines could be half saved
-- **B.** Each Durable Object can hold only 10 GB, which a busy user's orders would fill
-- **C.** Orders are business records, queried across users under row-level security, in Neon
-- **D.** Durable Objects can't run SQL, so orders couldn't be filtered or sorted
+**3.** The rep says, "Ten more chairs for this hotel." The draft has 30. How should the phone's call to the server give the quantity? *Choose one.*
 
-**5.** When a user hits the write limit, the tool returns `{"error":"429"}`. The model keeps retrying immediately. What should the tool say? *Choose one.*
+- **A.** As the new total, 40 chairs
+- **B.** As part of a full copy of the draft
+- **C.** As an addition, once the rep confirms
+- **D.** As an addition, 10 chairs
 
-- **A.** A named error code such as `RATE_LIMITED`, which the model already knows means it should wait
-- **B.** That the limit is reached, when the user can try again, and that retrying sooner won't work
-- **C.** An HTTP 429 status with a `Retry-After` header, so the client's own retry logic backs off first
-- **D.** The current usage count and the limit, so the model can work out for itself what to do
+**4.** A draft from Monday has umbrellas at 80 reais. On Tuesday the list price goes up to 90. On Wednesday the office submits the draft. What should `submit_draft` do about the price? *Choose one.*
 
-**6.** `submit_draft` writes the draft to Neon through `create_order` and then clears the draft. A network error happens after the order is saved but before the draft is cleared. The user retries. What should the design guarantee? *Choose one.*
+- **A.** Write the order at 80, from the draft
+- **B.** Write the order at 80, and update the list
+- **C.** Refuse, and ask the office to check it
+- **D.** Write the order at 90, from Neon
 
-- **A.** That the retry creates a second order, because the user asked to submit the draft again
-- **B.** That the retry fails until an admin clears the draft by hand, to avoid double orders
-- **C.** That the draft is cleared before the order is written, so a failure never leaves a draft behind
-- **D.** That the retry sees the order already exists for that draft, so it doesn't create it twice
+#### Case 2: Four shops in Peshawar
 
-**7.** A learner wants Claude to try two designs for the draft-order Durable Object at once, in two Code tab sessions on the same repository, without one session's edits touching the other's files. What should they turn on? *Choose one.*
+> Peshawar Tools and Hardware has four shops in Pakistan and 30 sellers. Each seller uses Stockroom's server from a chat app, with their own account. Two features are new.
+>
+> A builder who plans a large job gets a quote. Builders often come back weeks later, to any of the shops, and whoever is there goes on with the quote.
+>
+> A seller can also give a special discount while the customer stands at the counter. Each seller has ten of them a day. When a seller has none left, the shop's manager can still give one, from the manager's own account.
+>
+> **Constraints**
+>
+> 1. A seller never gets an eleventh discount, even from two devices at once. But a customer always gets the discount of a seller who has one left, even while Neon is down.
+> 2. The customer must know at once whether they get the discount. The order may show it some minutes later.
+> 3. Every morning the owner searches the open quotes of all shops by product, to decide what to buy.
+> 4. The tools that only read need a limit, just to stop a script that runs wild. A few calls too many do no harm, and Stockroom doesn't want to write or look after code for it.
+
+**5.** How should the server limit the calls to `search_products`? *Choose one.*
+
+- **A.** With one row for each user and minute in Neon
+- **B.** With Cloudflare's own rate limiting binding
+- **C.** With a counter for each user in Workers KV
+- **D.** With a counter in each user's Durable Object
+
+**6.** Where should the server keep the open quotes? *Choose one.*
+
+- **A.** In Workers KV, with the company in each key
+- **B.** In a Durable Object for each quote, with an alarm
+- **C.** In a Durable Object for each seller, like a draft order
+- **D.** In a Neon table, with the company on each row
+
+**7.** A seller has used all ten special discounts and calls `give_discount` again. What should the tool say? *Choose one.*
+
+- **A.** "None left today. Give a smaller one this time."
+- **B.** "Too many discounts. Try again in one minute."
+- **C.** "None left today. The shop manager can give this one."
+- **D.** "None left today. You can give one again tomorrow."
+
+**8.** `give_discount` first takes one of the ten in the seller's Durable Object, then writes to Neon. This time the write fails, and Neon confirms that nothing was stored. What should the server do? *Choose one.*
+
+- **A.** Count the discount only after Neon has saved it
+- **B.** Give the one back, and tell the seller to try again
+- **C.** Keep the one, and tell the seller that it has failed
+- **D.** Keep the one, and have the object repeat the write later
+
+#### Single questions
+
+**9.** `add_to_draft` takes a `userId` from the model and names the user's Durable Object with it. A reviewer stops the change. What should the name be made from? *Choose one.*
+
+- **A.** The same `userId`, once the schema has checked its format
+- **B.** The ID of the chat, so that each chat has its own draft
+- **C.** The email address that the model finds in the user's profile
+- **D.** The company and user IDs in the verified token
+
+**10.** A learner wants Claude to try two designs for the draft-order Durable Object at once, in two Code tab sessions on the same repository, without one session's edits touching the other's files. What should they turn on? *Choose one.*
 
 - **A.** Worktree for each session, so each one works on its own branch in its own folder
 - **B.** Plan mode in both sessions, so neither one writes until the learner has approved it
 - **C.** Split view, so the learner can watch both sessions edit the same folder side by side
 - **D.** Accept edits in only one session, so the other one asks before it changes any file
 
-**8.** A Durable Object wraps a slow call to an external API in `blockConcurrencyWhile` before updating the draft. Other calls for the same user now wait. Why? *Choose one.*
+**11.** Each user's Durable Object asks a slow tax service for a rate inside `blockConcurrencyWhile`, and then saves the draft. All other calls of that user now wait for the tax service. What should the developer change? *Choose one.*
 
-- **A.** The awaited call holds the object's storage lock, which also blocks other users' objects
-- **B.** One object serves all of a user's requests, and this code holds the rest until the slow work ends
-- **C.** The external API rate-limits by object name, so the other calls are rejected
-- **D.** The object restarts after each awaited call, so later requests wait for it to warm up
+- **A.** Give each call an object of its own, so that none has to wait
+- **B.** Call the service outside the block, then check the draft and save
+- **C.** Give the call to the service more time before it is cut off
+- **D.** Keep each tax rate in the object, so that it is asked for once
 
-**9.** A repository has two similar files, `draft-order.ts` and `draft-orders.ts`. Asked to fix the draft limit, Claude Code edits the wrong one. How should the developer prompt to avoid this? *Choose one.*
+**12.** A repository has two similar files, `draft-order.ts` and `draft-orders.ts`. Asked to fix the draft limit, Claude Code edits the wrong one. How should the developer prompt to avoid this? *Choose one.*
 
 - **A.** Describe the draft limit in more detail, so the agent can find the right code
 - **B.** Raise the effort level, so the agent spends longer searching for the right file to edit
 - **C.** Name the exact file with an @ reference, and ask for a plan before any change is made
 - **D.** Ask Claude to search the repo for every file mentioning the draft limit and update them all
 
-**10.** A test of the draft tools passes alone but fails when run with the rate-limit tests. Both use the same test user. What is the most likely cause? *Choose one.*
+**13.** A learner adds a `DraftOrder` Durable Object class and binds it to the Worker. The deploy stops with a message that this class was never created. What is missing? *Choose one.*
 
-- **A.** The tests run in parallel, and one Durable Object can't serve two test files at once
-- **B.** The test environment resets object storage between files, so the draft tests lose their setup
-- **C.** The tests share one object, so the rate-limit tests use up the draft tests' calls
-- **D.** Durable Objects keep state in memory only, so the draft tests read stale values
+- **A.** A migration file for its table, in the Neon migrations folder
+- **B.** A migration for its data, applied to the step's D1 database
+- **C.** A call in the Worker that creates the first object at the start
+- **D.** An `exports` entry for the class in `cloudflare.config.ts`
 
-**11.** A learner adds a `DraftOrder` Durable Object class and its binding, but the deploy fails, saying the new class needs a migration. What should they add? *Choose one.*
+**14.** A Durable Object can stop at any time and start again later. The next call must still see the last change to the draft, and the team wants no database write for each small change. Where should the object keep the draft? *Choose one.*
 
-- **A.** A SQL migration in the Neon migrations folder that creates a `draft_orders` table for the object
-- **B.** A new name for the class, as Durable Object classes can't share a Worker with the `/mcp` handler
-- **C.** A `nodejs_compat` flag in `cloudflare.config.ts`, as Durable Objects need Node.js APIs to start
-- **D.** An `exports` entry in `cloudflare.config.ts`: `DraftOrder: exports.durableObject({ storage: "sqlite" })`
+- **A.** In its own storage, saved before the reply goes out
+- **B.** In its class fields, which every call to it can read
+- **C.** In Workers KV, under a key with the company and user
+- **D.** In a Neon table, with a new row for each change
 
-**12.** How should `add_to_draft` reach the same user's draft object on every call, whichever copy of the Worker answers? *Choose one.*
+**15.** One Durable Object named `limits` counts the calls of every user in every company. With 50 companies, all write tools have become slow. What should the team change? *Choose one.*
 
-- **A.** Create the object with `newUniqueId()` on each call, so each call gets a fresh object with no old state
-- **B.** Build the name with the tenant helper from the verified IDs, then get the object with `idFromName`
-- **C.** Keep the object's stub in a module variable after the first call, so later calls reuse the same object
-- **D.** Pick one of ten objects at random for each call, so the load is spread across several objects
-
-**13.** Where does a draft order kept by a Durable Object survive the object being restarted or moved? *Choose one.*
-
-- **A.** In the object's own storage, written before it replies, since class fields are lost when it restarts
-- **B.** In the object's class fields, as a Durable Object keeps its memory for as long as its name exists
-- **C.** In Workers KV, written by the object after each change, so that any Worker can read the draft faster
-- **D.** In a global variable in the Worker, so the draft is available to every object that needs it
-
-**14.** A company's daily import quota must be shared by all of its users. How should the Durable Object for it be named? *Choose one.*
-
-- **A.** One object per user, named `org:<orgId>:user:<userId>`, so each user's imports are counted where they work
-- **B.** A counter in Workers KV per company, updated by each import before the import begins
-- **C.** One object per company, named from the company ID alone, such as `org:<orgId>:quota`
-- **D.** A counter in each copy of the Worker's memory, added up from all copies once a day
-
-**15.** To keep it simple, a developer puts every company's rate limits in one Durable Object named `limits`. Under load, every write slows down. Why? *Choose one.*
-
-- **A.** Durable Objects have a small fixed storage limit, so one object can't hold every company's rate limits
-- **B.** The object is in one region, and every request is slow because Workers can't reach other regions
-- **C.** Durable Objects charge for each key they store, so the object slows down once the bill rises
-- **D.** One object runs its requests one at a time, so a single object for everyone becomes a bottleneck
+- **A.** Keep the one object, and hold the counters in its memory
+- **B.** Move the counters to Workers KV, with a key for each user
+- **C.** Keep the one object, and place it close to the database
+- **D.** Use one object for each user, named from the token
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all fifteen</summary>
 
-**1. A.** A Durable Object gives strongly consistent per-key state, so two calls can't both read a stale count. (B) and (C) keep an eventually consistent read, and (D) is wrong, because users reach many copies. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
+**1. A.** The rep and the office colleague work on the same draft from two accounts, and a hotel has one draft at a time (constraint 1). The company comes from the token, and the server checks that the hotel is one of its customers. (B) puts different companies' drafts in one object, and makes every company wait for the same one. (C) splits a draft between the morning's chat and the afternoon's. (D) is this step's own design, and it is right when one person builds an order alone. Here the office would open an empty draft. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [Rules of Durable Objects](https://developers.cloudflare.com/durable-objects/best-practices/rules-of-durable-objects/#model-your-durable-objects-around-your-atom-of-coordination)
 
-**2. D.** Object names come from the tenant helper and the token, such as `org:<orgId>:user:<userId>`. (A) checks the format, not whose ID it is, (B) misses the risk, and (C) breaks routing to the same object. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.12 What can still leak after the token is checked?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/what-else-carries-the-company/)
+**2. D.** The hotel may still accept until its last day has ended (constraint 2), and after that nobody needs the draft. (A) removes the products and prices that `submit_draft` needs when the hotel says yes. (B) is a sensible rule for a draft that one person finishes in a day. Here the hotel is still thinking, and nothing changes in that time. (C) is far too late for a one-week offer. A four-week offer would be gone before its last day has ended. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [Alarms](https://developers.cloudflare.com/durable-objects/api/alarms/)
 
-**3. B.** An object can set an alarm for itself and clean up its own state. (A) needs a list of objects you don't keep, (C) uses the wrong store, and (D) depends on the model remembering. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
+**3. A.** The app may send the call twice, and setting the quantity to 40 twice still gives 40. Nobody else changes quantities (constraint 1), so 30 is still the right starting point. (B) also writes the old prices back, and the office may be changing them at that moment. (C) guards against a number that Claude misheard. But the confirmed call can still arrive twice. (D) is how a tool named `add_to_draft` usually works, and it is safe when several people add at once. Sent twice here, it gives 50 chairs. *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [Schema Reference, "idempotentHint"](https://modelcontextprotocol.io/specification/2026-07-28/schema#toolannotations-idempotenthint)
 
-**4. C.** Durable Objects hold small per-key state, while business records, reports across users and row-level security belong in Neon. (A) is false because Durable Object storage supports transactions, (B) misjudges the limit, which one user's orders would not reach, and (D) is false because SQLite-backed Durable Objects run SQL. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [19.1 Why move the data out of the code?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/why-a-database-now/)
+**4. A.** The price in the draft is what the hotel was promised (constraint 3). It is a fact about this offer, not an old copy of the list. (B) gives every other customer a price that was only promised to this hotel. (C) helps when nobody knows which price holds. Here it is known, and the hotel would wait for nothing. (D) is the careful choice when the list price at the time of the order counts, because a draft can be out of date. *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [19.5 Where does each fact belong?, "When is a copy not a copy?"](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/third-normal-form-in-detail/#when-is-a-copy-not-a-copy)
 
-**5. B.** A clear error says what happened and what to do next. (A) names the problem but not when to try again, (C) speaks to the HTTP client, which doesn't retry the model's tool calls, and (D) gives numbers without the reset time or the advice to stop retrying. *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [17.3 What should a tool say when it fails?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/errors-that-say-what-to-do-next/)
+**5. B.** The binding's count is approximate, and that is good enough here (constraint 4). It is built in, so there is no counter to write. (A) is exact, but it needs code and gives the database a write for every search. (C) needs code as well, and two calls at once can read the same old count. (D) is this step's way to count calls exactly. It is right when one call too many costs something, but it is more code to look after. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [Rate Limiting](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)
 
-**6. D.** Make the submit idempotent, for example with a draft or request ID stored with the order. (A) duplicates, (B) blocks the user, and (C) can lose the order. *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [19.6 How do you change tables that are in use?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/changing-the-tables-safely/)
+**6. D.** The owner searches all of them by product (constraint 3), and any seller may need one weeks later. A table can be searched, and its rows are safe under row-level security. (A) finds a value by its key. It has no search by product, and it can be out of date. (B) gives each quote a safe place, but a search by product would have to open every object. (C) fits a draft that one person finishes in a short time. Here another seller couldn't open it, and the owner would have to ask 30 objects. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [19.1 Why move the data out of the code?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/why-a-database-now/)
 
-**7. A.** With Worktree on, each session gets its own Git worktree and branch, so their edits stay apart. (B) stops both from building, (C) only changes how the sessions are shown, and (D) still lets both edit the same files. *These app details were checked against Anthropic's docs in December 2026, and the app's names may change.* *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.6 Many sessions at once: a coordinator, threads and side chats](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/many-sessions/)
+**7. C.** The customer is waiting (constraint 2), and the manager still can help. The model can tell the seller the one step that works now. (A) suggests something that the limit doesn't allow, because a smaller discount is also one of the ten. (B) is right for a limit on calls per minute. This limit is for the whole day, so the model would try again for nothing. (D) is true, and it is the usual message for a limit that resets. But it sends the customer away when there is a way to help today. *Domain 8, Tools and MCP (8.1 Tool Design and Response Shaping). Read:* [17.3 What should a tool say when it fails?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/errors-that-say-what-to-do-next/)
 
-**8. B.** Each object is one place where a key's requests are handled, and `blockConcurrencyWhile` holds the others until it finishes, so slow work inside it delays them all. (A), (C) and (D) are false. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
+**8. D.** The seller had one left, so the answer is yes (constraint 1), and the order may show it later (constraint 2). The object keeps the discount and writes it again with an alarm, and the same ID each time, so it is saved only once. (A) seems simpler, but two devices could both see nine used, both save, and make eleven. (B) is right when a discount counts only once it is in the order. Here the customer would stand at the counter without the yes that the rule promises. (C) is right for a limit that protects a server, where a failed call costs as much as a good one. Here the seller loses a discount that nobody got. *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [Rules of Durable Objects](https://developers.cloudflare.com/durable-objects/best-practices/rules-of-durable-objects/#make-alarm-handlers-idempotent)
 
-**9. C.** Give precise context and check the plan before edits. (A) adds detail but still leaves the agent to choose between two similar files, (B) costs more without removing the ambiguity, and (D) finds both files again and still leaves the agent to choose. *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/)
+**9. D.** The model can be led to send any ID, so the name has to come from something that it can't change. (A) proves that the ID looks right, not that it belongs to the caller. (B) suits notes that should end with a chat. A rep who comes back in a new chat would find an empty draft. (C) is also a value that passes through the model, and a changed address would lose the draft. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.12 What can still leak after the token is checked?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/what-else-carries-the-company/)
 
-**10. C.** Tests that share a user share one object, so state leaks between them; give each test its own user or reset the state. (A), (B) and (D) are false. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [13.11 Tests first: the TDG loop](https://agentfactory.panaversity.org/building-ai-workers/programming-fundamentals/tests-first/)
+**10. A.** With Worktree on, each session gets its own Git worktree and branch, so their edits stay apart. (B) stops both from building, (C) only changes how the sessions are shown, and (D) still lets both edit the same files. *These app details were checked against Anthropic's docs in December 2026, and the app's names may change.* *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.6 Many sessions at once: a coordinator, threads and side chats](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/many-sessions/)
 
-**11. D.** Durable Object classes are created, renamed and deleted through `worker.exports` in `cloudflare.config.ts` (it replaced Wrangler's `migrations` list), which tells Cloudflare about the class and its storage. (A) confuses the object's own storage with the business database; (B) is false; this bootcamp binds them in the same Worker; and (C) is not needed; Node.js compatibility is on by default from 2026-08-04, and it's unrelated. *Domain 2, Applications and Integration (2.3 Configuration and SDLC Integration). Read:* [Field guide F6, Deploying to Cloudflare Workers](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#f6-deploying-to-cloudflare-workers)
+**11. B.** The block holds every other call of this object until the slow work ends. Outside it, other calls can go on. The draft may change in the meantime, so the code checks it again before it saves. (A) ends the waiting, but the calls no longer share one draft. (C) helps when the service is cut off too early. Here it makes the others wait longer. (D) is a good addition when the same rate is needed often, but each new rate still blocks everyone. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [Rules of Durable Objects](https://developers.cloudflare.com/durable-objects/best-practices/rules-of-durable-objects/#use-blockconcurrencywhile-sparingly)
 
-**12. B.** The same name always leads to the same object, so `org:<orgId>:user:<userId>` from the token finds that user's draft. (A) loses the draft on every call, (C) keeps state in one copy's memory, which other copies don't have, and (D) scatters one user's draft across objects. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
+**12. C.** Give precise context and check the plan before edits. (A) adds detail but still leaves the agent to choose between two similar files, (B) costs more without removing the ambiguity, and (D) finds both files again and still leaves the agent to choose. *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/)
 
-**13. A.** A Durable Object can be evicted when idle; its storage persists, its in-memory fields don't. (B) assumes memory lives forever, which it doesn't, (C) adds a slower, eventually consistent copy and gives up the strong consistency, and (D) keeps state in memory the bootcamp forbids. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
+**13. D.** The `exports` entry tells Cloudflare that the class exists and which storage it has. A binding alone doesn't do this. (A) is how a new business table reaches Neon, but the object brings its own storage. (B) is how the sign-in tables are made, and the object doesn't use them. (C) isn't needed, because an object is there as soon as its name is used. The class has to be known before that. *Domain 2, Applications and Integration (2.3 Configuration and SDLC Integration). Read:* [Durable Object class exports](https://developers.cloudflare.com/durable-objects/reference/durable-objects-migrations/)
 
-**14. C.** Company-wide state gets one object per company, so every user's request goes through the same counter. (A) gives each user their own quota, so the company limit is never enforced, (B) can let two imports through at once, since KV is eventually consistent, and (D) loses counts and can't enforce a limit in time. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [18.12 What can still leak after the token is checked?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/what-else-carries-the-company/)
+**14. A.** The object's storage is still there after a restart, and it is always up to date. (B) is fast, and fine for a copy that can be built again. The fields are empty after a restart. (C) is good for settings that change rarely, but a read can bring the draft from before the last change. (D) is the right home for the finished order. For a draft, it means a database write for each small change. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [Rules of Durable Objects](https://developers.cloudflare.com/durable-objects/best-practices/rules-of-durable-objects/#understand-the-difference-between-in-memory-state-and-persistent-storage)
 
-**15. D.** Durable Objects scale by having many objects, one per key; a single object for everything becomes the bottleneck. (A) blames storage, but the slowdown comes from every request queuing for one object; (B) misreads it; the issue is one object serving everyone, not where it is; and (C) invents a pricing rule that slows objects down. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
+**15. D.** All calls go through one single-threaded object, so they queue behind each other. With one object for each user, a user waits only for their own calls. (A) makes each call shorter, but all of them still share one object, and a restart sets the counters to zero. (B) spreads the load, but two calls at once can read the same old count. (C) helps when the way to the database is the slow part. Here the queue in front of the object is. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [Rules of Durable Objects](https://developers.cloudflare.com/durable-objects/best-practices/rules-of-durable-objects/#do-not-use-a-single-durable-object-as-a-global-singleton)
 
 </details>
 

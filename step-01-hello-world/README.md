@@ -16,6 +16,10 @@ This bootcamp is the hands-on companion to [The AI Agent Factory](https://agentf
 - [Field guide F1, Cloudflare from zero](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#f1-cloudflare-from-zero-and-running-the-servers-on-your-computer). What a Worker is and how to run one locally.
 - [Field guide F2, The MCP Inspector](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#f2-the-mcp-inspector). Test the server before connecting a client.
 
+**Optional reading.** Not required, and it adds nothing to the submission checklist:
+
+- [The AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) (Louis Claxton, Anthropic, August 2026; one vendor's view of its own products, not a study). It describes six stages, from plan to maintain, each ending in a file people review. Read its **Build** section now: ask Claude for a plan before it writes code, keep a short `CLAUDE.md` ("When Claude makes a mistake twice, the correction goes into CLAUDE.md"), and remember that skills are advice, so a rule that must always hold needs a check that blocks. Your fork already has a `CLAUDE.md` and skills in `.claude/skills/`, and step 17 adds the check that blocks. One difference: the playbook lets Claude work with fewer approvals, but here you approve each command and commit by hand in GitHub Desktop. The article doesn't change what you build.
+
 **Official docs.** Keep these open while you build:
 
 - [MCP specification (2026-07-28)](https://modelcontextprotocol.io/specification/2026-07-28). The protocol itself: hosts, clients, servers and messages.
@@ -146,105 +150,134 @@ Review the code for anything unclear or unnecessary. Then write a short NOTES.md
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Fifteen scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 1` and it asks one question at a time, marks your answer from the key and explains it, offers this step's book quiz questions, and can write new questions on the step's topics. In a class, practice questions are home work.
+> 🖥️ **[Answer these questions on their own page](https://panaversity.github.io/learn-mcp/practice/step-01.html)**: a case stays on the screen beside its questions, and you see the answer and the reasons after each one.
 
-**1.** A developer builds a remote MCP server on Cloudflare Workers with `createMcpHandler`. The handler is created once at module level, as it should be. To save time, they also create one `McpServer` at module level and register the tools there, instead of building a fresh server inside the handler's factory for each request. Under load tests with many concurrent users, some responses contain another user's greeting. What is the cause? *Choose one.*
+> 📝 **Practice in the CCDV-F 1.1 style.** Fifteen questions, written like the exam's: each has four options and one right answer. The first eight are on two cases about Stockroom's customers, four on each: read the case, and look for the fact or the constraint that decides each question. The other seven stand alone. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. These questions were renewed on 27 December 2026, so if you answered them before that day, answer them again before you run step 22's scorer. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 1` and it asks one question at a time, marks your answer from the key and explains it, offers this step's book quiz questions, and can write new questions on the step's topics. In a class, practice questions are home work.
 
-- **A.** The Worker's free plan limits concurrent requests, so the runtime batches several users' calls into one reply
-- **B.** Objects at module level live as long as the isolate, so concurrent requests share the server and its request state
-- **C.** Streamable HTTP reuses one connection for all clients and matches replies by request ID, which can collide
-- **D.** The tools were registered without an output schema, so the client cannot tell which response belongs to which call
+#### Case 1: Two servers for a lamp seller
 
-**2.** A team wants its sales assistant to work in claude.ai on the web, in Claude Desktop and in ChatGPT, for every employee of a client company, with nothing installed on their laptops. Which design fits? *Choose one.*
+> Tashkent Lamps sells lamps to shops and architects in Uzbekistan and Turkey. Its stock program runs on one computer in the warehouse, and keeps the stock in a file there. That computer has Claude Desktop, but nobody can reach it from the internet. Only the storekeeper, Dilnoza, needs the stock numbers.
+>
+> The architects use claude.ai in a browser, or ChatGPT. For them, Stockroom plans a remote server, which has no sign-in yet. One of its tools will make a light plan: which lamps a room needs. A library written in C does the calculation, in about one second. There is no version of it for TypeScript or WebAssembly.
+>
+> **Constraints**
+>
+> 1. The stock file is never copied to another computer or service.
+> 2. The architects can't install anything on their computers.
+> 3. Delivery days are counted by the warehouse's own calendar and clock in Tashkent, for every customer.
+> 4. The price list goes only to known customers, because rival sellers would like to have it. Each architect also has a discount, and only that architect knows it.
 
-- **A.** A local MCPB bundle pushed to every laptop by IT through device management, so nobody installs it by hand
-- **B.** A remote server on the legacy HTTP+SSE transport, so older Claude Desktop builds connect without changes
-- **C.** A remote server that ChatGPT reaches by URL, with an MCPB bundle for Claude Desktop and claude.ai users
-- **D.** A remote server reached over Streamable HTTP at an HTTPS `/mcp` URL, added once as a connector in each AI app
+**1.** Dilnoza wants to ask Claude how many lamps of one type are left. What should Stockroom build for her? *Choose one.*
 
-**3.** A developer has just deployed a new MCP server, and Claude can't use its tools. They don't yet know whether the fault is in the server or in the connector setup. What should they do first? *Choose one.*
+- **A.** A remote Worker, with a copy of the stock file each night
+- **B.** A remote Worker, which reads the file over the internet
+- **C.** A local server over stdio on the warehouse computer
+- **D.** A remote Worker, with a tool that takes the file's path
 
-- **A.** Call the deployed `/mcp` URL with the MCP Inspector, list the tools and call one, to test the server on its own
-- **B.** Remove the connector from Claude and add it again, because a fresh connection usually clears a failed setup
-- **C.** Rewrite the tool descriptions so that Claude is more likely to call them when the user asks for something
-- **D.** Redeploy the Worker with a newer compatibility date, so the runtime picks up the latest MCP support
+**2.** Where should the tool for light plans run? *Choose one.*
 
-**4.** A tutorial shows an MCP client that sends `initialize`, stores an `Mcp-Session-Id` header and reuses it on every call. A developer is building a server to the 2026-07-28 specification. What should the server do about sessions? *Choose one.*
+- **A.** On the warehouse computer, which a Worker calls for each plan
+- **B.** On each architect's computer, as a bundle over stdio
+- **C.** On a container platform, behind a public `/mcp` URL
+- **D.** On a Cloudflare Worker, on the paid plan for more CPU time
 
-- **A.** Store each session ID in Workers KV, so that any copy of the Worker can look up the client's capabilities
-- **B.** Keep a map of session IDs in module scope, and clear entries that have not been used for an hour
-- **C.** Keep no session: each request carries its protocol version and client capabilities, and any copy can answer it
-- **D.** Pin each session to one Durable Object, so every request from that client reaches the same instance
+**3.** An architect asks when a lamp can be delivered, and the model calls `get_delivery_day`. What should this tool take as its input? *Choose one.*
 
-**5.** A server has two tools, `greet` and `get_time`. When users ask "what time is it in Lahore?", the model often calls `greet`. Both tools work when called directly. Which change most directly fixes the choice? *Choose one.*
+- **A.** The lamp, and a required IANA time zone
+- **B.** The lamp, and the date and time from the chat
+- **C.** The lamp only, and the server uses Tashkent time
+- **D.** The lamp, and an optional IANA time zone
+
+**4.** Before sign-in is added, some architects ask for a tool that gives the price of a lamp. What should the first version return? *Choose one.*
+
+- **A.** No price, until the server has sign-in for customers
+- **B.** The list price of the lamp, the same for everyone
+- **C.** The architect's own price, at a URL sent only to them
+- **D.** The architect's own price, by the name in the call
+
+#### Case 2: The first server on free plans
+
+> You are building Stockroom's first server, a Worker with two tools. `greet` returns a welcome in one of three languages. The marketing team changes these three texts on most days, and a new text may show a few minutes late. `get_order_service_status` asks Stockroom's old order service, which takes about three seconds to answer. In each call, the Worker itself computes for about 2 ms.
+>
+> You use the free plan of Cloudflare and the free plan of Claude. Stockroom expects up to 3,000 calls a day. This winter, its investors watch your demos at 17:00 in Toronto, which is 22:00 UTC.
+>
+> **Constraints**
+>
+> 1. You pay for a bigger plan only if the work or a demo would fail without it.
+> 2. Every step keeps its own Worker and its own URL, because the steps are graded later.
+> 3. Only you may deploy, and the marketing team must not have to wait for you.
+
+**5.** The step 2 Worker is now online, and you want to try its tools in Claude. What should you do? *Choose one.*
+
+- **A.** Remove the step 1 connector, then add the step 2 URL
+- **B.** Deploy the step 2 code to the step 1 Worker's URL
+- **C.** Add the step 2 URL, and turn step 1 off in the chat
+- **D.** Test step 2 in the MCP Inspector, and leave Claude as it is
+
+**6.** Stockroom asks what hosting this server needs for its first customers. What do you answer? *Choose one.*
+
+- **A.** The free plan of Workers is enough
+- **B.** A container, for the long waits
+- **C.** The paid plan, for more CPU time
+- **D.** The paid plan, for more calls a day
+
+**7.** Where should the three welcome texts be kept? *Choose one.*
+
+- **A.** In a module-level map, which a tool can update
+- **B.** In a constant in the code, at module level
+- **C.** In the old order service, next to its other texts
+- **D.** In Workers KV, which `greet` reads each time
+
+**8.** You finish a long load test at 18:00 UTC. The next demo is less than a day away. Now every call to the Worker fails. The error says that the free requests of your account are used up for today. What should you do? *Choose one.*
+
+- **A.** Move to the paid plan now, so that the calls work again
+- **B.** Do nothing, because the calls will work again before the demo
+- **C.** Deploy the same code tonight, as a new Worker with a new URL
+- **D.** Make each call compute less, and deploy the Worker again
+
+#### Single questions
+
+**9.** A Worker serves `/mcp` with `createMcpHandler`. To save time, a developer creates one `McpServer` at module level, and the factory returns that same object for every request. One call at a time works. When 20 people call at once, most calls fail with an internal error. What is the most likely cause? *Choose one.*
+
+- **A.** Twenty calls at once need more CPU time than the plan gives to one request
+- **B.** One server object can be connected to only one request at a time
+- **C.** Some calls reach a new copy of the Worker, where no tools are registered yet
+- **D.** The account has used up its free requests for the day
+
+**10.** A developer has just deployed a new MCP server and added it to Claude. Claude says that it can't reach the tools. The deploy itself ended without an error. What should the developer do first? *Choose one.*
+
+- **A.** Go back to the last version that worked, and then read the logs
+- **B.** Remove the connector from Claude, and add it again with the same URL
+- **C.** Rewrite the tool descriptions, so that they use the words of the users
+- **D.** List and call the tools at the deployed URL with the MCP Inspector
+
+**11.** A server has two tools, `greet` and `get_time`. When users ask "what time is it in Lahore?", the model often calls `greet`. Both tools work when called directly. Which change most directly fixes the choice? *Choose one.*
 
 - **A.** Rewrite each tool's description to say plainly what it does and when to use it, and name `get_time`'s timezone input
 - **B.** Add a server instruction listing example questions for each tool, and leave both tool descriptions unchanged
 - **C.** Set `readOnlyHint` on `get_time` only, so that the model prefers it for any question that just reads information
 - **D.** Add a `category` field to each tool's output schema, so that the model learns which tool answers time questions
 
-**6.** A learner asks Claude Code to scaffold a Worker. The first deploy fails with an error saying the `compatibilityDate` is in the future. The learner works in Karachi, and it is 2 a.m. local time. What went wrong? *Choose one.*
+**12.** A learner in Karachi (UTC+5) sets up a Worker at 2 a.m., and Claude writes the day's date into `compatibilityDate`. The deploy fails with an error that this date is in the future. What should the learner change? *Choose one.*
 
-- **A.** `cf` rejects every date that is less than seven days old, so the date must be set to last week
-- **B.** Compatibility dates must match the date in the account's region, which Cloudflare sets when the account is created
-- **C.** The date was set from the local calendar, which is ahead of UTC, so set `compatibilityDate` to today's date in UTC
-- **D.** The date must be the release date of the installed `cf` version, which the project's lockfile pins
+- **A.** The clock of the computer, to the time in UTC
+- **B.** The region of the account, to one near Pakistan
+- **C.** The date, to the day that it is now in UTC
+- **D.** The flags, to add `nodejs_compat` for this date
 
-**7.** A developer gives Claude Code a large first task in an unfamiliar repository: "build the MCP server and deploy it". Which way of working best limits the damage a wrong assumption could do? *Choose one.*
+**13.** A developer gives Claude Code a large first task in an unfamiliar repository: "build the MCP server and deploy it". Which way of working best limits the damage a wrong assumption could do? *Choose one.*
 
 - **A.** Run it in auto mode inside a sandboxed container, then review the full diff and the deploy log once it finishes
 - **B.** Ask for a plan first, read it against the step's requirements, and approve edits before they are made
 - **C.** Let it edit and test freely, but require approval for the final `cf deploy` command only
 - **D.** Split it into small prompts run one after another, and accept each result as soon as its tests pass
 
-**8.** A learner opens the Code tab in Claude Desktop to build step 1. They want Claude to edit the files in their local fork and run `cf dev` on their own machine. What should they choose before sending the first message? *Choose one.*
+**14.** A Worker needs a file of test keys that git ignores, so the file is only on the learner's computer. The learner wants Claude to run the Worker, fix what fails, and show each command before it runs. Where should this session run? *Choose one.*
 
-- **A.** A Cloud environment, then pick their fork as the repository the session works on
-- **B.** An SSH environment that points at the Cloudflare account which will host the Worker
-- **C.** Nothing, because every Code tab session works on whichever folder was opened last
-- **D.** The Local environment, then the fork's folder through the project folder control
-
-**9.** A student must prove that their stateless server never mixes users' data. Which test gives the strongest evidence? *Choose one.*
-
-- **A.** Calling `greet` once in Claude and once in ChatGPT, and checking that each reply looks correct
-- **B.** Sending 20 concurrent `tools/call` requests with different names, and checking each reply has its own name
-- **C.** Running the tests against `cf dev` with one test user, and checking every tool returns the right shape
-- **D.** Turning on Workers logs, and confirming that each request in the traces carries a different request ID
-
-**10.** A client asks why its MCP server should run on Cloudflare Workers rather than on one always-on virtual machine. The server will get a few calls a day at first and may grow fast. Which reason best fits this client? *Choose one.*
-
-- **A.** Workers come with OAuth for MCP built in, so the client gets sign-in without writing any auth code
-- **B.** Workers keep each user's recent data in memory between calls, so the database gets fewer reads as it grows
-- **C.** Workers start fast, scale with demand and cost almost nothing when idle, with no machine for the client to run
-- **D.** Workers give each request a reserved CPU core and memory, so response times stay flat however many calls arrive
-
-**11.** A teammate says, "Claude is the MCP server, and our Worker is the client that calls it." Which description of the roles is right? *Choose one.*
-
-- **A.** The Worker is the host, because it holds the tools and decides which of them the model may call
-- **B.** Claude is the server, because it receives the user's message and serves the model's answer back
-- **C.** Claude Desktop is the client and claude.ai is the host, so each Claude surface plays a different role
-- **D.** Claude is the host running an MCP client, and the Worker is the server that offers the tools
-
-**12.** A learner added their server as a custom connector in claude.ai on their laptop. They also want to call the tool from the Claude app on their phone. What do they need to do? *Choose one.*
-
-- **A.** Add the same `/mcp` URL again inside the mobile app, as each Claude app keeps its own separate list of connectors
-- **B.** Deploy a second copy of the Worker for phones, as a mobile app can't reach the `workers.dev` URL the browser uses
-- **C.** Nothing: a custom connector added once to the Claude account also works in Desktop or the mobile apps
-- **D.** Package the server as an MCPB bundle and install it on the phone, as the mobile apps can only run local servers
-
-**13.** A client wants a tool that reads files in a folder on each employee's laptop. Their sales assistant already runs as a remote server on Cloudflare Workers. What fits the laptop-files job? *Choose one.*
-
-- **A.** A local server over stdio, perhaps packaged as an MCPB bundle, running on each laptop
-- **B.** A new tool on the Worker that takes a file path, so the model can pass in the path the employee types
-- **C.** A Durable Object for each employee that mirrors the folder, giving strongly consistent state per person
-- **D.** The same Worker over Streamable HTTP with a longer timeout, so it has time to read the larger files
-
-**14.** The server runs locally with `npm run dev`, and the learner wants to see the tool list and call `greet` before deploying. What should they do? *Choose one.*
-
-- **A.** Point the MCP Inspector at the local `/mcp` URL that `cf dev` prints, then call `greet` there
-- **B.** Deploy first and add the server in Claude, as the Inspector can only connect to servers on a public HTTPS URL
-- **C.** Open the local `/mcp` URL in a browser tab, as a plain GET request to it returns the tools the server registered
-- **D.** Ask Claude Code whether the tools look right, as it can read the code and predict how a client would call them
+- **A.** In the cloud, on the learner's fork at GitHub
+- **B.** On the learner's computer, in the folder of the repository
+- **C.** On the learner's computer, in the home folder with all projects
+- **D.** In the cloud, with the test keys pasted into the first message
 
 **15.** Under the 2026-07-28 specification, a client wants to know whether a server supports MCP Apps before it shows a widget. How does it find out? *Choose one.*
 
@@ -258,33 +291,33 @@ Review the code for anything unclear or unnecessary. Then write a short NOTES.md
 <details>
 <summary>Open the answers only after you have answered all fifteen</summary>
 
-**1. B.** One isolate serves many requests, so anything at module level is shared between them. The factory must build a fresh server per request. (A) and (C) invent transport behaviour that doesn't exist, and (D) confuses output validation with request routing. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
+**1. C.** The file may not be copied (constraint 1), and nobody can reach its computer from outside. A program that runs on that computer can read it, and Claude Desktop can start one there. (A) is the better design when people in many places need the numbers and a copy is allowed. Constraint 1 forbids the copy. (B) needs a way in from the internet, and the warehouse computer has none. (D) gets a path that means nothing in Cloudflare's network, because the file is on another machine. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [Field guide F8, "The transport"](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#the-transport)
 
-**2. D.** claude.ai, Claude Desktop connectors and ChatGPT reach remote servers by an HTTPS URL, so one deployment serves every user. (A) still installs a local server on every laptop, only automatically, (B) uses the deprecated HTTP+SSE transport, and (C) splits the build and leaves claude.ai on the web, which can't run a bundle, unserved. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [17.1 How does an AI app ask a connector for help?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/mcp-in-one-picture/)
+**2. C.** A container can run a library written in C, and a remote server at a URL needs no installation (constraint 2). Clients see no difference between this server and a Worker. (A) can run the library too, but nobody can reach that computer from the internet. (B) can run native code, but the architects can't install it (constraint 2), and a browser can't start it. (D) solves the one second of calculation. But a native library with no WebAssembly version doesn't run there. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [Field guide F6, "When a server outgrows Workers"](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#when-a-server-outgrows-workers)
 
-**3. A.** The Inspector tests the server without any AI app, which tells you which half is broken. (B) and (D) are guesses that change things before you know the cause, and (C) assumes a tool-choice problem that hasn't been shown. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [Field guide F2, The MCP Inspector](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#f2-the-mcp-inspector)
+**3. C.** The answer depends on one clock only (constraint 3), and the server knows which one. An input that can't change the answer correctly is one more thing for the model to get wrong. (A) makes the model ask for something that must not change the answer. (B) lets the model send its own idea of the time, although the server has a clock. (D) is right for a tool like `get_time`, where each user wants their own time. Here another zone would give a wrong day. *Domain 8, Tools and MCP (8.1 Tool Design and Response Shaping). Read:* [17.2 How does the model pick the right tool?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/a-tool-is-its-description/)
 
-**4. C.** The 2026-07-28 spec removed protocol sessions and the `initialize` handshake; each request is self-describing. (A) and (D) rebuild a mechanism the spec dropped, and (B) also keeps state in memory, which breaks on a stateless platform. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
+**4. A.** Anyone who has the URL can call this server, and it can't tell who is calling. The price list is only for known customers (constraint 4), so the tool has to wait for sign-in. (B) is right when a catalogue already shows these prices to everyone. Here a rival could read the whole list, lamp by lamp. (C) treats an address as if it were a sign-in. Anyone who gets the URL can read the discount. (D) trusts a name that any caller can type, so it shows one architect's discount to another. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [17.8 How do you put a connector online safely?, "What guards the door?"](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/securing-a-remote-server/#what-guards-the-door)
 
-**5. A.** The model picks tools from their names, descriptions and input schemas, so the fix belongs there. (B) adds guidance elsewhere while the vague descriptions still mislead, (C) uses an annotation that describes side effects rather than purpose, and (D) changes the output, which the model sees only after it has chosen. *Domain 8, Tools and MCP (8.1 Tool Design and Response Shaping). Read:* [17.2 How does the model pick the right tool?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/a-tool-is-its-description/)
+**5. A.** The free plan of Claude allows one custom connector. Removing it changes only your Claude account, so the step 1 Worker stays online (constraint 2). (B) saves the change in Claude, but the step 1 server is then gone before it is graded. (C) is what you do on a paid plan, where several connectors fit. The free plan has no room for a second one. (D) is a good first check of the server. But it doesn't show how Claude chooses and calls the tools. *Domain 2, Applications and Integration (2.2 Application Boundary and Surface Behavior). Read:* [Get started with custom connectors using remote MCP](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
 
-**6. C.** Cloudflare reads the date in UTC, and a local date ahead of UTC is rejected. (A), (B) and (D) describe rules that don't exist. *Domain 2, Applications and Integration (2.3 Configuration and SDLC Integration). Read:* [Field guide F6, Deploying to Cloudflare Workers](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#f6-deploying-to-cloudflare-workers)
+**6. A.** The free plan allows 10 ms of CPU time in a request and 100,000 requests a day. The three seconds are spent waiting for the old service, and waiting isn't CPU time. (B) mixes up waiting and computing. A Worker may wait for another service. (C) would be right if the Worker itself computed for longer than 10 ms. It computes for 2 ms. (D) would be right for more than 100,000 calls a day. Stockroom expects 3,000. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [Field guide F1, "The free plan, in plain words"](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#the-free-plan-in-plain-words)
 
-**7. B.** A plan shows a wrong assumption before any code exists, and approvals match the agent's freedom to the blast radius. (A) contains the agent but finds the mistake only after it is built and deployed, (C) guards only the deploy, after the wrong assumption is built in, and (D) trusts tests the agent wrote from the same assumption, without ever seeing a plan. *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/)
+**7. D.** The texts change between deploys, and only you may deploy (constraint 3). A value in KV can change without a deploy, for example in Cloudflare's dashboard, every copy of the Worker can read it, and a short delay is allowed. (A) gives each copy of the Worker its own version, and a change is lost when a copy stops. (B) is the simplest place for texts that change only with the code. Here the marketing team would wait for your next deploy. (C) makes every welcome wait about three seconds, which is the time that this service needs. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
 
-**8. D.** A Local session runs on the learner's machine with direct access to the folder they pick. (A) runs in Anthropic's cloud on a copy from GitHub, not the local folder, (B) is for a remote machine you can log in to, not a hosting account, and (C) is false: the environment and folder are chosen for each session. *These app details were checked against Anthropic's docs in December 2026, and the app's names may change.* *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.2 The workspace: folder, session and where it runs](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/the-workspace/)
+**8. A.** The count of free requests starts again at midnight UTC. The demo is at 22:00 UTC, two hours before that, so it would fail without the paid plan (constraint 1). (B) is right, and costs nothing, when midnight UTC comes before the demo. This demo comes first. (C) doesn't help, because the limit counts the requests of the whole account. (D) is the cure for too much CPU time in a request. This error is about the number of requests. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [Field guide F1, "The free plan, in plain words"](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#the-free-plan-in-plain-words)
 
-**9. B.** Concurrency is where shared state shows up, so a test that runs many calls at once and checks each one is real evidence. (A) is one call at a time, (C) uses a single user so shared state can't show up, and (D) proves the requests are separate, not that their data stays separate. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [13.11 Tests first: the TDG loop](https://agentfactory.panaversity.org/building-ai-workers/programming-fundamentals/tests-first/)
+**9. B.** The factory must build a fresh server for each request. Here a second request arrives while the shared object is still connected to the first one, so the SDK refuses it: its error asks for a separate server instance for each connection. (A) is a real limit, but it counts for each request alone, so many calls at once don't add up. (C) can't happen here, because every new copy runs the same module code and registers the same tools. (D) would make every call fail until midnight UTC, also when people call one at a time. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [MCP Server · Cloudflare Agents docs, "Factory lifecycle"](https://developers.cloudflare.com/agents/model-context-protocol/apis/handler-api/#factory-lifecycle)
 
-**10. C.** Serverless Workers suit traffic that starts small and may grow, with nothing to manage. (A) overstates it: sign-in is code the server adds (Better Auth in step 4), and it doesn't answer this client's traffic question, (B) is wrong, because Workers keep nothing between calls, and (D) is false, because requests share machines under per-request CPU limits rather than reserved cores. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
+**10. D.** The Inspector talks to the server without Claude. If it works there, the fault is in the connector's settings, and if it fails, the fault is in the server. (A) is right for a server that people already use, but this one is new and has no earlier version. (B) can help when the server is known to work, but now it changes something before you know which half is broken. (C) is the cure when Claude sees the tools and picks the wrong one. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [Field guide F2, The MCP Inspector](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#f2-the-mcp-inspector)
 
-**11. D.** The AI app is the host, its MCP client opens the connection, and your Worker is the server that answers with tools. (A) gives the Worker the host's job, but the Worker only answers requests and the model chooses which tools to call; (B) mixes up serving a chat with serving MCP: Claude asks your server for tools, it doesn't offer tools to it; and (C) splits one role across two products, when each Claude app is a host that runs its own MCP client. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [17.1 How does an AI app ask a connector for help?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/mcp-in-one-picture/)
+**11. A.** The model picks tools from their names, descriptions and input schemas, so the fix belongs there. (B) adds guidance elsewhere while the vague descriptions still mislead, (C) uses an annotation that describes side effects rather than purpose, and (D) changes the output, which the model sees only after it has chosen. *Domain 8, Tools and MCP (8.1 Tool Design and Response Shaping). Read:* [17.2 How does the model pick the right tool?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/a-tool-is-its-description/)
 
-**12. C.** A custom connector belongs to the Claude account, not to one app, so it follows the learner to Desktop and mobile. (A) repeats work the account already did, since connectors are stored with the account; (B) invents a network limit: the phone reaches the same public HTTPS URL as the browser; and (D) confuses remote and local servers; MCPB bundles are for desktop apps, and this server is remote. *Domain 2, Applications and Integration (2.2 Application Boundary and Surface Behavior). Read:* [17.1 How does an AI app ask a connector for help?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/mcp-in-one-picture/)
+**12. C.** At 2 a.m. in Karachi it is still 9 p.m. of the day before in UTC, and Cloudflare reads the date in UTC. (A) leaves the wrong date in the file, so the next deploy fails in the same way. (B) changes nothing about the date, since a Worker runs in all of Cloudflare's cities. (D) is about code that needs Node.js functions, and the error doesn't speak of code. *Domain 2, Applications and Integration (2.3 Configuration and SDLC Integration). Read:* [Compatibility dates · Cloudflare Workers docs](https://developers.cloudflare.com/workers/configuration/compatibility-dates/)
 
-**13. A.** Only a process running on the laptop can read the laptop's files, which is the job local servers over stdio are for. (B) runs in Cloudflare's network, where a path on someone's laptop means nothing; (C) also runs in Cloudflare, and copying a laptop folder into it would need a local program anyway; and (D) treats a reach problem as a time problem; the remote server still can't see the laptop's disk. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [17.1 How does an AI app ask a connector for help?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/mcp-in-one-picture/)
+**13. B.** A plan shows a wrong assumption before any code exists, and approvals match the agent's freedom to the blast radius. (A) contains the agent but finds the mistake only after it is built and deployed, (C) guards only the deploy, after the wrong assumption is built in, and (D) trusts tests the agent wrote from the same assumption, without ever seeing a plan. *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/)
 
-**14. A.** The Inspector speaks MCP to any URL it can reach, including a local one, so it is the quickest check before a deploy. (B) skips the local check and publishes untested code, and the Inspector works with local URLs too, (C) expects a web page from an MCP endpoint, which answers MCP requests, not a browser's GET, and (D) replaces a real call with a prediction, which proves nothing about what the server returns. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [Field guide F2, The MCP Inspector](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#f2-the-mcp-inspector)
+**14. B.** The file is only on this computer, and a local session can be watched step by step. (A) is right for long work that goes on while the laptop is closed, but the copy from GitHub doesn't hold the ignored file. (C) finds the file too, but it lets the agent read and change all the other projects. (D) gives the session its keys by putting them into a chat, where secrets must never go. *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.2 The workspace: folder, session and where it runs, "Which machine?"](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/the-workspace/#which-machine)
 
 **15. D.** The 2026-07-28 spec has no handshake: capabilities travel on each request, and `server/discover` answers what the server supports, including extensions such as MCP Apps. (A) uses the handshake the 2026-07-28 spec removed, along with protocol sessions, (B) relies on the session header the same spec removed, and it never listed features, and (C) runs tools for real just to learn about them, which can change data and still guesses. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [Field guide F8, The protocol in detail](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#f8-the-protocol-in-detail)
 
