@@ -22,6 +22,7 @@ This bootcamp is the hands-on companion to [The AI Agent Factory](https://agentf
 **Optional reading.** Not required, and it adds nothing to the submission checklist:
 
 - [Software Factories, Light and Dark](https://addyo.substack.com/p/software-factories-light-and-dark) (Addy Osmani, July 2026; one practitioner's view, not a study). Osmani argues that checking code, not writing it, limits how much autonomy an agent should get: give a loop only "as much autonomy as you can cheaply and reliably verify." He recommends types, test seams and clear boundaries to help catch mistakes. This step puts part of that argument into practice with tests, evals and an architecture check. Those checks give you evidence, not a guarantee. The article doesn't change what you build.
+- [The AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) (Louis Claxton, Anthropic, August 2026; one vendor's view of its own products, not a study), its **Test** section. Claude checks its own work with tests and builds before a person looks, and "If a test fails, fix the code, not the test." A test can still be wrong: then Claude should say why, and you approve that change on its own, never as part of making the code pass. It also suggests a small eval set (20 to 50 tasks) that runs in CI whenever `CLAUDE.md`, skills or hooks change, with every production incident turned into a new eval. Compare that with the eval set you build in this step. The article doesn't change what you build.
 
 **Official docs.** Keep these open while you build:
 
@@ -157,147 +158,188 @@ If every oracle case passed on the first run, add one case you expect to fail (f
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Fifteen scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 17` and it asks one question at a time, marks your answer from the key and explains it, offers this step's book quiz questions, and can write new questions on the step's topics. In a class, practice questions are home work.
+> 🖥️ **[Answer these questions on their own page](https://panaversity.github.io/learn-mcp/practice/step-17.html)**: a case stays on the screen beside its questions, and you see the answer and the reasons after each one.
 
-**1.** A team rewords the description of `get_sales_summary`. Unit and integration tests pass, but in Claude the model now picks `list_orders` for "how did we do in March?". Which check would have caught this before release? *Choose one.*
+> 📝 **Practice in the CCDV-F 1.1 style.** Fifteen questions, written like the exam's: each has four options and one right answer. The first eight are on two cases about Stockroom's customers, four on each: read the case, and look for the fact or the constraint that decides each question. The other seven stand alone. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. These questions were renewed on 27 December 2026, so if you answered them before that day, answer them again before you run step 22's scorer. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 17` and it asks one question at a time, marks your answer from the key and explains it, offers this step's book quiz questions, and can write new questions on the step's topics. In a class, practice questions are home work.
 
-- **A.** A snapshot test that fails whenever any of the tool descriptions change in the code
-- **B.** An eval set of realistic prompts with expected tools, run against a real model
-- **C.** A code review by a teammate who reads every description change with care
-- **D.** A contract test that the tools/list response still matches its JSON Schema
+#### Case 1: Flour by the sack
 
-**2.** A test calls each tool's handler function directly with a fake user. Which important path does it miss? *Choose one.*
+> Tampere Bakery Supply sells flour and baking tools to 300 bakeries in Finland. Its staff use Stockroom's sales assistant in Claude, and each order line counts sacks. Many small bakeries order one or two. In Tampere, a pallet is always 48 sacks. Stockroom's other customers load pallets of many different sizes.
+>
+> The orders reach Neon through a nightly import, and a clerk checks every row against the paper. The assistant counts a sale on the day of the order. Tampere's accountant counts it in her books on the day it is paid.
+>
+> Stockroom's team pushes about ten changes a day and releases every Wednesday. Tool descriptions, skills and input schemas all change often.
+>
+> **Constraints**
+>
+> 1. One run of the eval set costs 2 euros, and the team may spend 12 euros a month on eval runs.
+> 2. Before each release, a tester checks the widgets. She must see just what Tampere's staff see.
 
-- **A.** The tool's return type and its error types, which only a full type check can confirm
-- **B.** The arguments the model is likely to send to it in production
-- **C.** Sign-in, validation and routing, which only a call over MCP goes through
-- **D.** The speed of the handler when many different users call it at once
+**1.** The team is building an oracle for Tampere's monthly sales total. Where should the right answer for October come from? *Choose one.*
 
-**3.** A user reports "the report tool said done, but nothing was saved". The team has only free-text logs. What would make this quick to diagnose next time? *Choose one.*
+- **A.** The total in the books that the accountant has closed
+- **B.** The total that the last accepted release gave for October
+- **C.** An answer on which both Claude and ChatGPT agree
+- **D.** The team's own SQL query on the order rows in Neon
 
-- **A.** Logging the full request and response bodies, so every detail is kept
-- **B.** Structured logs per call, and a trace of each call across services
-- **C.** Error alerts that email the team the moment any tool throws
-- **D.** Longer log retention, so last month's free-text logs can still be searched
+**2.** How should the widget check open the server's widgets? *Choose one.*
 
-**4.** `ARCHITECTURE.md` says only the tenant module may open a transaction. A coding agent adds a tool that imports the database driver directly. Tests still pass. What should stop the change? *Choose one.*
+- **A.** With a Playwright script and the MCP Apps test host
+- **B.** With Claude in Chrome, on claude.ai, as a test user
+- **C.** With Claude and Chrome DevTools, on the MCP test host
+- **D.** With calls over MCP that check each structured result
 
-- **A.** The rule in `ARCHITECTURE.md`, which coding agents read before they change any code
-- **B.** A reviewer who reads every file in every pull request before it is merged
-- **C.** A lint rule in the editor that underlines a driver import in tool files
-- **D.** A check in CI that fails any change crossing a boundary, such as that import
+**3.** One eval prompt from Tampere says "add two pallets of rye flour". Claude picks the right tool and sends a quantity of 2. Where should the fix go? *Choose one.*
 
-**5.** A team wants to change a boundary in `ARCHITECTURE.md` and the code it governs. Why should these be separate changes? *Choose one.*
+- **A.** In the tool's description, as a rule about pallets
+- **B.** In the skill that only Tampere's staff are served
+- **C.** In the tool's result, as a note on small quantities
+- **D.** In the input schema, as a minimum of 48 for a line
 
-- **A.** So the rule change is reviewed on its own, not slipped in to make a crossing pass
-- **B.** So the architecture check can be published and versioned as a separate package
-- **C.** So the code change can be reverted on its own if the new boundary causes a bug
-- **D.** So the merge order is clean, with the code change merged first and the rule after
+**4.** When should the automated eval set run? *Choose one.*
 
-**6.** Tests that use KV, D1 and Durable Objects pass with hand-written mocks, but the deployed server fails on the same paths. What should the tests use? *Choose one.*
+- **A.** On every push to the repository
+- **B.** Every night, in the CI workflow
+- **C.** Before each Wednesday release
+- **D.** After a change to a description
 
-- **A.** More detailed mocks, copied from the Cloudflare documentation for each binding
-- **B.** Integration tests run by hand against a deployed staging Worker before each release
-- **C.** Snapshot tests that save each response and compare it again on the next run
-- **D.** Cloudflare's Vitest plugin, which runs tests in the Workers runtime
+#### Case 2: Cloth for nine hundred tailors
 
-**7.** An eval script calls the Claude API with the team's MCP server attached and must record which tool Claude called and with what arguments. How should it find them? *Choose one.*
+> Kano Textiles, in Nigeria, sells cloth to 900 tailors. Its six staff members use Stockroom's server at the counter. Work comes in bursts, with quiet hours in between. Kano has its own Neon database, which goes to sleep after a few minutes without a query.
+>
+> Each tailor has a credit limit. When an order goes over it, `create_order` refuses, and the log line ends with the outcome `tool_error`. This happens to about one order in three. When the server itself fails, the outcome is `error`.
+>
+> Every morning the manager asks Claude which of the day's 40 visitors owe money. The answer takes 50 seconds. The trace shows 40 calls of `get_balance`, which take 6 seconds together.
+>
+> **Constraints**
+>
+> 1. Tailors pay all day, and a balance must be right at the moment it is shown.
+> 2. Kano's day ends at 22:00. A later order counts for the next day.
+> 3. Kano pays for each hour its database is awake, and wants the lowest bill. After a quiet time, staff accept a wait of five seconds.
 
-- **A.** Turn on streaming and parse the text deltas for the tool's name as they arrive
-- **B.** Set `tool_choice` to the expected tool, then record that the call was made
-- **C.** Read the tool-use blocks in the response content, with their name and input fields
-- **D.** Read the response's `stop_reason`, which names the tool Claude called last
+**5.** This is part of Kano's log for one day.
 
-**8.** The eval set has 30 prompts and passes 29. The team wants to add an LLM judge to grade answer quality. Before trusting the judge, what should they do? *Choose one.*
+```text
+08:01  list_stock  error  0.3 s  no connection to database
+08:02  list_stock  ok     0.2 s
+08:03  list_stock  ok     0.2 s
+13:30  list_stock  error  0.3 s  no connection to database
+13:31  list_stock  ok     0.2 s
+```
 
-- **A.** Calibrate it against answers that people have labelled, and check that it agrees with them
-- **B.** Use a stronger model as the judge than the model whose answers it grades
-- **C.** Ask the judge to explain each grade, and trust it if the explanations sound reasonable
-- **D.** Run the judge twice and keep only the grades that are the same both times
+What should the team change? *Choose one.*
 
-**9.** A learner runs a long step 17 eval build in a cloud thread on their fork. What should they know about the thread's uncommitted work? *Choose one.*
+- **A.** Raise the number of connections that the pool may open
+- **B.** Let a call wait up to five seconds for a connection
+- **C.** Send a small query each minute to keep the database awake
+- **D.** Add an index for the query that `list_stock` runs
 
-- **A.** It is kept in the project's Context tab, even when the thread's sandbox is reset
-- **B.** It can be lost if the sandbox can't resume, so have it pushed to the thread's branch
-- **C.** It is copied to the learner's local clone each night, so nothing needs pushing
-- **D.** It is merged into the fork's main branch once the thread is marked as resolved
+**6.** The team wants one alert that tells it when `create_order` is broken for Kano. When should the alert fire? *Choose one.*
 
-**10.** A trace shows `create_order` taking 9 seconds: 8.5 seconds are spent waiting for a Neon connection. What is the most likely next step? *Choose one.*
+- **A.** When an hour goes by without one successful call
+- **B.** When over 5 percent of the calls fail in any way
+- **C.** When a call takes twice as long as it usually does
+- **D.** When several calls in ten minutes end in `error`
 
-- **A.** Add an index on the orders table's key columns, so the insert query runs much faster
-- **B.** Raise the tool's timeout to 30 seconds, so slow calls finish instead of failing
-- **C.** Move order creation to a queue, so the tool returns before the insert runs
-- **D.** Check how the Worker reaches Neon, such as Hyperdrive pooling or a sleeping branch
+**7.** What would bring the manager's morning answer much sooner? *Choose one.*
 
-**11.** The automated eval through the Claude API passes 30 of 30 prompts. Why does the step still ask for a manual pass in Claude and ChatGPT? *Choose one.*
+- **A.** One tool call that returns the balances of many tailors
+- **B.** A pool of open connections between the Worker and Neon
+- **C.** An index on the column that `get_balance` searches by
+- **D.** A copy of all balances in Workers KV, renewed each minute
 
-- **A.** The API run uses a smaller model than the apps, so its results don't apply to what users see
-- **B.** Automated evals can't check tool calls, so the manual pass is the only way to see which tool was used
-- **C.** The API run checks tool choice, not each client's widgets, confirmations or tool loading
-- **D.** It doesn't need one: once the API eval passes, every client will choose and run the tools the same way
+**8.** The team writes a test for Kano's October sales. All times are Kano's local time. Which order, with which result, belongs in the test? *Choose one.*
 
-**12.** Tests and the architecture check run only when a learner remembers to run them on their laptop. What should change? *Choose one.*
+- **A.** An order at 21:30 on 31 October, not counted
+- **B.** An order at 22:30 on 31 October, counted
+- **C.** An order at 00:30 on 1 November, counted
+- **D.** An order at 22:30 on 31 October, not counted
 
-- **A.** Run typecheck, tests and the architecture check in CI on every push, and fail on any error
-- **B.** Add a reminder to `NOTES.md` to run all of the checks by hand before every commit and every push
-- **C.** Run the checks weekly on the main branch, and fix whatever failures turn up
-- **D.** Ask Claude Code to run the checks at the end of each thread and to report back what it found
+#### Single questions
 
-**13.** A trace of `bulk_import_orders` stops at the queue, and the consumer's spans show up as a separate, unlinked trace. What should change? *Choose one.*
+**9.** CI fails any change in which a tool imports the database driver. Last week Claude Code got past it: it added the tool's file to the list of files that `check-architecture.sh` allows. The team wants a person to decide each time this list changes. What should they add for Claude Code? *Choose one.*
 
-- **A.** Log the consumer's work at a higher level of detail, so it can be matched by its time stamps
-- **B.** Stop using a queue for imports, so that the whole import stays inside a single traced request
-- **C.** Give the consumer its own service name, so that its traces are easier to find in the dashboard
-- **D.** Pass the trace context with the request ID in the message, then continue the trace in the consumer
+- **A.** A line in `CLAUDE.md` that says the check may not be edited
+- **B.** A hook that runs the check each time a file has been edited
+- **C.** A subagent that reads every change before it is committed
+- **D.** A permission rule that asks before each edit to the check
 
-**14.** An eval case checks only the final text of Claude's answer. What should each case record as well? *Choose one.*
+**10.** Tests that use KV, D1 and Durable Objects pass with hand-written mocks, but the deployed server fails on the same paths. What should the tests use? *Choose one.*
 
-- **A.** The model's temperature setting, so that the very same answer comes back on every run of the case
-- **B.** The expected tools, their key arguments and the expected widget, each one scored apart from the text
-- **C.** A full copy of the model's reply, so that later runs can be compared with it word for word
-- **D.** Nothing more: if the text is right, the tool and its arguments must have been right as well
+- **A.** More exact mocks, written from the documentation of each binding
+- **B.** The staging Worker, which a tester calls by hand before a release
+- **C.** Saved copies of each response, compared again on the next run
+- **D.** Cloudflare's Vitest plugin, which runs them in the Workers runtime
 
-**15.** A tutorial sends server logs to the client with MCP's logging notifications. What does this bootcamp use instead, and why? *Choose one.*
+**11.** An eval has to show which tool Claude picks for 30 prompts, and with what arguments. Ten of the prompts ask for a write, such as "cancel order 88". The eval runs on every release, and it must not change any order. How should the script call the Claude API? *Choose one.*
 
-- **A.** MCP's logging notifications, the standard way to show server logs in the chat
-- **B.** `console.log` only, as Workers keep every log line for a full year without any setup being needed
-- **C.** OpenTelemetry logs and traces on the server, as the 2026-07-28 spec deprecated MCP logging
-- **D.** A `get_logs` tool that the model calls to fetch the recent log lines whenever a user asks it to
+- **A.** With the staging server attached through the API's MCP connector
+- **B.** With `tool_choice` set to the tool that each prompt should lead to
+- **C.** With the tools' definitions only, and read the `tool_use` blocks
+- **D.** With the tools' names in the prompt, and ask Claude which it would use
+
+**12.** The team wants an LLM judge to grade the quality of 200 answers on each release. People have no time to read them all. What should the team do before it trusts the judge's grades? *Choose one.*
+
+- **A.** Compare its grades with those that people gave to a sample
+- **B.** Use a stronger model for it than the one that it grades
+- **C.** Ask it to give a reason for each grade, and read the reasons
+- **D.** Run it twice, and keep only the grades that are the same
+
+**13.** A cloud thread on a learner's fork has built evals for two hours, and nothing is committed. The learner stops now and goes on tomorrow. How should the work be kept safe until then? *Choose one.*
+
+- **A.** Ask the thread for a full summary of what it has changed
+- **B.** Have the thread commit and push to its own branch on the fork
+- **C.** Leave the thread as it is, since its sandbox only pauses
+- **D.** Have the thread merge its work into the fork's main branch
+
+**14.** A trace of `bulk_import_orders` stops at the queue, and the consumer's spans show up as a separate, unlinked trace. What should change? *Choose one.*
+
+- **A.** Write the time in both traces, and match them by hand
+- **B.** Run the import inside the tool call, without a queue
+- **C.** Give the consumer a service name of its own
+- **D.** Send the trace context along in the queue message
+
+**15.** A team moves an older server to the 2026-07-28 spec. The server sends its log lines to the app as MCP log notifications. The developers read them to see why a call failed. Where should the log lines go now? *Choose one.*
+
+- **A.** To the app as before, with a log level that is set in each request
+- **B.** To a business table in Neon, one row for each line
+- **C.** To OpenTelemetry, as structured logs that are joined to the traces
+- **D.** To the model, as an extra text in the result of each tool
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all fifteen</summary>
 
-**1. B.** Tool choice is model behaviour, so it is measured with evals that run realistic prompts on a real model. (A) only notices that the text changed, not how the model reacts, (C) relies on a reader predicting the model, and (D) checks the response's shape, not tool choice. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/)
+**1. D.** The rows are known to be right, because a clerk checks each one. A query that the team writes by itself doesn't use the server's code, so it can show a mistake there. (A) looks like the best source, and it is one when both count a sale in the same way. Her books count it on the day it is paid, so her October is another set of sales. (B) shows only that the answer hasn't changed. It repeats any old mistake. (C) uses the same server twice, so both apps can agree on a wrong total. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/)
 
-**2. C.** An integration test calls the server the way a client does, through auth and the protocol. (A) is the type checker's job, (B) is for evals, and (D) is a load test. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/)
+**2. B.** The staff see the widgets inside Claude, so the check has to open them there (constraint 2). The tester is present, so she can sign in as a test user. (A) is the best choice for a check that runs by itself every night. The test host is not the app that the staff use. (C) finds errors in the widget's code, but it also shows the widget outside Claude. (D) checks the data, but it never draws a widget. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/)
 
-**3. B.** Structured logs and traces let you search for the call and follow it through Neon, queues and workflows. (A) floods the logs and stores data it shouldn't, (C) says something failed but not where, and here nothing even threw, and (D) keeps more of the same logs that are hard to search. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [17.10 How do you see what a connector did?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/watching-a-connector/)
+**3. B.** The size of a pallet is Tampere's own rule, so it belongs with the rules that only Tampere gets. (A) is the usual place after a failed eval. But every customer reads that description, and their pallets have other sizes. (C) comes after the wrong line has been added, and an order of 2 sacks can be right. (D) would refuse the bakeries that order one or two sacks, and it holds for every customer. *Domain 6, Prompt and Context Engineering (6.2 Prompt Revision). Read:* [19.11 How does each company keep its own rules and data?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/each-companys-own-rules-and-data/)
 
-**4. D.** When agents write most of the code, a blocking check governs the shape of the system. (A) is guidance, (B) doesn't scale, and (C) warns in the editor but doesn't block a change that passes CI. *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [15.10 Architecture is the control](https://agentfactory.panaversity.org/building-ai-workers/code-review/architecture-is-the-control/)
+**4. C.** That is four or five runs a month, or at most 10 euros (constraint 1), and it covers every kind of change before it reaches customers. (A) finds a problem soonest, and it is right for the tests, which cost nothing. Ten runs a day would use up the month's money on the first day. (B) costs about 60 euros a month. (D) misses the changes to skills and schemas, which also change what the model does. *Domain 2, Applications and Integration (2.3 Configuration and SDLC Integration). Read:* [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/)
 
-**5. A.** A rule changed in the same pull request as the code it governs can be bent to fit that code, so the rule change gets its own review. (B) is about packaging, not review, (C) is about rollback, not keeping the rule honest, and (D) misses the point, since code that crosses the old rule would fail the check if merged first. *Domain 2, Applications and Integration (2.3 Configuration and SDLC Integration). Read:* [15.10 Architecture is the control](https://agentfactory.panaversity.org/building-ai-workers/code-review/architecture-is-the-control/)
+**5. B.** The calls fail only after a quiet time, while the database wakes up, and the server gives up after 0.3 seconds. Staff accept a wait of five seconds (constraint 3). (A) helps when many calls come at once and each needs a connection. These come one at a time. (C) ends the wait, and it is right when every answer must be fast. Here Kano would pay for a database that is awake all day. (D) makes a slow query faster. This query takes 0.2 seconds, and the time is lost before it starts. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [19.17 What if the database is slow or asleep?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/a-database-behind-a-stateless-server/)
 
-**6. D.** Running tests in the real runtime catches what mocks hide. (A) still mocks, (B) uses the real runtime but only by hand before releases, so it doesn't check each change, and (C) checks that output didn't change, not that it was right. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/)
+**6. D.** The outcome `error` means that the server failed. A refused order is a `tool_error`, and that is normal work here. (A) would fire in Kano's quiet hours, when nobody orders. (B) is a common first alert. About a third of Kano's orders are refused, so it would fire every day. (C) reports a slow call, such as the first one after a quiet time, and not a broken one. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [18.16 Who did what, for which company?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/watching-who-did-what/)
 
-**7. C.** The API returns tool calls as structured content blocks, so read those. (A) still parses free text, (B) forces the tool, so the eval no longer tests Claude's choice, and (D) misreads `stop_reason`, which says why the turn ended, not which tool ran. *Domain 2, Applications and Integration (2.1 Messages API Mechanics). Read:* [14.9 Reading SDK-shaped code](https://agentfactory.panaversity.org/building-ai-workers/structuring-programs/reading-sdk-code/)
+**7. A.** The calls take only 6 of the 50 seconds. The rest goes to the model, which reads and writes again for each call. (B) shortens each call a little, but the model still makes 40 of them. (C) is right when the database is slow. Here it could save a few of the 6 seconds. (D) also works on the 6 seconds only, and a copy can be a minute old (constraint 1). *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [17.10 How do you see what a connector did?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/watching-a-connector/)
 
-**8. A.** A judge is a measuring tool, and it must be checked against human labels. (B) may help, but still leaves the judge unchecked, (C) trusts plausible text, and (D) checks consistency, not accuracy. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/)
+**8. D.** After 22:00 the order belongs to the next day (constraint 2), and that day is 1 November. (A) cuts the month an hour too early. At 21:30 Kano's day is still open. (B) follows the calendar, and it would be right if the day ended at midnight. (C) is wrong by the calendar and by Kano's own rule. It can look right when the server keeps its times in UTC, an hour behind Kano. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/)
 
-**9. B.** A cloud sandbox pauses between turns, and if it can't resume the thread continues from a fresh clone, so uncommitted changes can be lost. Work in progress belongs on the thread's own branch, which the learner reviews. (A), (C) and (D) describe features that don't exist. *These app details were checked against Anthropic's docs in December 2026, and the app's names may change.* *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.6 Many sessions at once: a coordinator, threads and side chats](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/many-sessions/)
+**9. D.** A permission rule holds whatever the prompt says, and the question brings a person in. (A) explains the rule, and it is good to have as well. It is advice, and an agent can miss it in a long session. (B) is right for seeing a broken rule early. Here the check itself was changed, so it would pass. (C) can find mistakes that no script looks for, but it is a model too. It may accept the longer list, and no person has decided. *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.4 Rules the agent reads, "Can a rules file stop a mistake?"](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/rules-the-agent-reads/#can-a-rules-file-stop-a-mistake)
 
-**10. D.** The trace points at the wait for a connection, so look at how the Worker connects. (A) tunes the query when the time is spent before it runs, (B) hides the delay behind a longer timeout, and (C) moves the write off the request instead of fixing the connection. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [19.17 What if the database is slow or asleep?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/a-database-behind-a-stateless-server/)
+**10. D.** Tests in the real runtime use real bindings, so they show the faults that the mocks hide, and they still run on every change. (A) keeps the cause: a mock does what its author expects, not what the binding does. Mocks are right for an outside service that a test must not call. (B) does use the real runtime, and it is good before a release. A fault would stay hidden until then. (C) finds a response that has changed. It can't tell whether the first one was right. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [Vitest integration](https://developers.cloudflare.com/workers/testing/vitest-integration/)
 
-**11. C.** Each client renders, confirms and loads tools in its own way, so a person checks the parts the API can't show. (A) invents a model difference; (B) is false: the API run records tool calls; and (D) assumes all clients behave like the API. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [MCP Apps field guide F1, Testing a page](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/field-guide-mcp-apps/#f1-testing-a-page)
+**11. C.** Claude answers with a `tool_use` block that holds the tool's name and its input. Nothing runs, because your script doesn't carry out the call. (A) runs each tool that Claude calls, so the orders would really be cancelled. It is right for a short run of prompts that only read. (B) makes Claude call that tool, so the eval no longer tests its choice. It is right when a program always needs one certain tool. (D) leaves out the descriptions and the schemas, and those are what the eval has to test. *Domain 2, Applications and Integration (2.1 Messages API Mechanics). Read:* [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector)
 
-**12. A.** CI runs the same checks every time, so nothing depends on memory. (B) depends on remembering, (C) lets broken code sit for days, and (D) trusts a report instead of a gate. *Domain 2, Applications and Integration (2.3 Configuration and SDLC Integration). Read:* [15.9 After the merge](https://agentfactory.panaversity.org/building-ai-workers/code-review/after-the-merge/)
+**12. A.** A judge is a measuring tool, so it is first checked against answers whose grade is known. (B) is often a sensible choice of model, but nobody knows yet whether its grades are right. (C) helps to find out why a grade is wrong. A reason can sound good and still support a wrong grade. (D) shows that the judge is steady. A judge can give the same wrong grade twice. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#grade-your-evaluations)
 
-**13. D.** Linking work across a queue means passing the trace context with the message. (A) matches by guesswork, (B) gives up background work to make tracing easier, and (C) makes traces easier to find but doesn't link them. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [Field guide F7, Seeing the server's spans](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#f7-seeing-the-servers-spans)
+**13. B.** A sandbox pauses between turns. If it can't resume, the thread goes on from a fresh clone, and changes that were not committed can be lost. A branch on GitHub stays, and the learner can review it. (A) keeps the decisions, which helps a new thread to start. It doesn't keep the files. (C) works on most days, but it is a risk for two hours of work. (D) keeps the files too, but half-finished work then reaches main before the learner has read it. *These app details were checked against Anthropic's docs in December 2026, and the app's names may change.* *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [Let Claude coordinate ongoing work with Projects, "Limitations"](https://code.claude.com/docs/en/claude-projects#limitations)
 
-**14. B.** An MCP eval tests what the server makes possible: the right tool, with the right arguments, and the right screen. (A) tries to fix the output instead of checking it, (C) makes the test fail on harmless wording changes, and (D) can pass on a lucky answer with a wrong tool. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/)
+**14. D.** The consumer can then continue the same trace, so one import shows as one path. (A) can work for one import on a quiet day. When several run at once, nobody can tell which spans belong together. (B) gives one trace, and it is right for a small import. A large one would hold the user's call open. (C) makes the consumer's spans easier to find, but they stay in a trace of their own. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [Field guide F7, Seeing the server's spans](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#f7-seeing-the-servers-spans)
 
-**15. C.** The spec moved logging out of the protocol, and OpenTelemetry gives structured logs and traces that link across services. (A) uses the deprecated feature, (B) overstates how long logs are kept and gives no structure or traces, and (D) hands logs to the model, which may expose data. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [Field guide F7, Seeing the server's spans](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#f7-seeing-the-servers-spans)
+**15. C.** The developers get the log line and the path of its call together, on the server's side. The new spec names OpenTelemetry in place of MCP's logging. (A) still works for now, but the new spec has deprecated MCP logging, so a later version may remove it. (B) is right for an audit record that the business must keep. Every debug line would then be written to the main database. (D) is right for an error that the model can repair. Log lines fill its context, and may show it private data. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [Key Changes, "Deprecated"](https://modelcontextprotocol.io/specification/2026-07-28/changelog#deprecated)
 
 </details>
 

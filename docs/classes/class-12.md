@@ -106,7 +106,7 @@ Copy my step-17 code into step-18-deploy-and-test/ and set it up as a new step b
 **2. Plan the production setup.**
 
 ```text
-Plan a production setup for this server on Cloudflare: separate dev, staging and production environments, custom domain (declared under domains in cloudflare.config.ts, so cf deploy attaches it), secrets, separate D1 and Neon databases per environment, and the Durable Object, Queues and Workflow from steps 11 to 13 bound in each environment.
+Plan a production setup for this server on Cloudflare: separate dev, staging and production environments, custom domain (declared under domains in cloudflare.config.ts, so cf deploy attaches it), secrets, separate D1 and Neon databases per environment, and the Durable Object, Queues and Workflow from steps 11 to 13 bound in each environment. Write the plan to step-18-deploy-and-test/plan.md, and wait for me to read and approve it before you change anything.
 ```
 
 **3. Configure environments.**
@@ -141,7 +141,9 @@ Plan about 7 to 10 hours, plus defence 5. This is a heavy week: finish the build
 
 **1. Finish the work.** Step 17: instruction 5 (observability), the rest of instruction 6 (the architecture check), instruction 7 (CI and deploy), instruction 8 (verification and `VERIFICATION.md`), the manual eval pass in both clients, screenshots, tag `step-17-done` and push. Step 18: instruction 4 (CI/CD), instruction 5 (the cross-client test plan), instruction 6 (the release), a second AI's review, **the defence**, screenshots, tag `step-18-done` and push.
 
-**2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then Claude tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
+**2. Practice questions,** on their own pages: [step 17](https://panaversity.github.io/learn-mcp/practice/step-17.html) and [step 18](https://panaversity.github.io/learn-mcp/practice/step-18.html). Answer each one on your own first, then read the answer and the reasons. At the end, copy the `Practice:` line into the step's `NOTES.md`.
+
+Or answer them in the **chat tab** of Claude Desktop with the practice-questions skill, when you want to ask about an answer. Each is shown one at a time; answer it on your own first, then Claude tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
 
 ```text
 Practice questions for class 12.

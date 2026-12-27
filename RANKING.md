@@ -2,79 +2,98 @@
 
 <img src="assets/ranking-hero-2026-12-08-dark.png" alt="AI Examination Board. Official All Pakistan AI Talent Ranking: All Pakistan FDE and AI-Native Startup Founders Ranking. Pakistan’s proven AI builders for a global economy. Get deployed as an FDE, launch your AI-native startup, get hired. MCP Apps, Self Improving AI Workers, AI-Native Founders Academy, Universal AI Apps and AI-Native Unicorns, Certification Exams." width="100%">
 
-**Ranking snapshot: December 19, 2026, 9:45 AM (PKT).** Results from **The AI Examination Board**.
+**Ranking snapshot: December 27, 2026, 10:04 PM (PKT).** Results from **The AI Examination Board**.
 
 ## Current Ranking
 
-The AI Examination Board reviewed each submitted fork step by step. Each bootcamp is graded out of 1000, and the **Total** adds up a learner’s bootcamp grades and certification exam scores, so learners who build further along the path rank higher. See [How the ranking works](#how-the-ranking-works) for the rules.
+The AI Examination Board reviewed each submitted fork step by step. Each bootcamp is graded out of 1000, except the first, [Put AI Workers to Work](https://github.com/panaversity/learn-ai-at-work), which is graded out of 500, and the **Total** adds up a learner’s bootcamp grades and certification exam scores, so learners who build further along the path rank higher. See [How the ranking works](#how-the-ranking-works) for the rules.
 
-| Rank | Name | Total | [CCDV-F exam](https://anthropic-partners.skilljar.com/claude-certified-developer-foundations-certification)† | [MCP Apps (Part I)](https://github.com/panaversity/learn-mcp) | [AI Workers (Part II)](https://github.com/panaversity/learn-self-improving-workers) | [Founders Academy](https://github.com/panaversity/learn-ai-native-startup) | [Ambient AI Workers](https://github.com/panaversity/learn-ambient-ai-workers) | [Composable AI Workers](https://github.com/panaversity/learn-composable-ai-workers) | [Physical AI Workers](https://github.com/panaversity/learn-physical-ai) | Last graded |
-| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| 🥇 1 | [Muhammad Junaid](https://github.com/mjunaidca) | **1706** | 776 | 930 | – | – | – | – | – | December 17, 2026 |
-| 🥈 2 | [Quratulain Bilal](https://github.com/Quratulain-bilal) | **1630** | – | 800\* | – | 830 | – | – | – | December 14, 2026 |
-| 🥉 3 | [Shabana Haider Ali](https://github.com/ShabanaHaider) | **980** | – | 980 | – | – | – | – | – | December 19, 2026 |
-| 🥉 3 | [Syeda Hafsa Fatima Ali Naqvi](https://github.com/hafsasyeda019-lgtm) | **980** | – | 980 | – | – | – | – | – | December 19, 2026 |
-| 5 | [Osama Minhas](https://github.com/osamaminhas0) | **970** | – | 970 | – | – | – | – | – | December 18, 2026 |
-| 6 | [Rida Naz](https://github.com/RidaNaz) | **965** | – | 965 | – | – | – | – | – | December 16, 2026 |
-| 6 | [Muhammad Qasim](https://github.com/Psqasim) | **965** | – | 965 | – | – | – | – | – | December 19, 2026 |
-| 8 | [Syeda Hoorain Ali](https://github.com/syeda-hoorain-ali) | **960** | – | 960 | – | – | – | – | – | December 14, 2026 |
-| 8 | [Muhammad Sarim](https://github.com/sarimofficial) | **960** | – | 960 | – | – | – | – | – | December 18, 2026 |
-| 8 | [Ayesha Nasir](https://github.com/AyeshaNasirWebDeveloper) | **960** | – | 960 | – | – | – | – | – | December 18, 2026 |
-| 8 | [Muhammad Ibrahim](https://github.com/Ibrahim-Tayyab) | **960** | – | 960 | – | – | – | – | – | December 18, 2026 |
-| 8 | [Shoaib Munir](https://github.com/shoaib76) | **960** | – | 960 | – | – | – | – | – | December 18, 2026 |
-| 8 | [Muhammad Naveed](https://github.com/NaveedTechLab) | **960** | – | 960 | – | – | – | – | – | December 19, 2026 |
-| 14 | [Wania Kazmi](https://github.com/Wania-Kazmi) | **955** | – | 955 | – | – | – | – | – | December 5, 2026 |
-| 14 | [Syeda Alishba Fatima](https://github.com/AlishbaFatima12) | **955** | – | 955 | – | – | – | – | – | December 14, 2026 |
-| 14 | [Naila Ameer](https://github.com/NailaOfficial) | **955** | – | 955 | – | – | – | – | – | December 19, 2026 |
-| 17 | [Azeem](https://github.com/Azeem-2) | **950** | – | 950 | – | – | – | – | – | December 8, 2026 |
-| 17 | [Humema Israr](https://github.com/humemaisrar-github-account) | **950** | – | 950 | – | – | – | – | – | December 14, 2026 |
-| 17 | [Muhammad Hamza Hanif](https://github.com/hamza0055) | **950** | – | 950 | – | – | – | – | – | December 14, 2026 |
-| 17 | [Uneeza Ismail](https://github.com/uneezaismail) | **950** | – | 950 | – | – | – | – | – | December 18, 2026 |
-| 21 | [Sunaina Ismail](https://github.com/Sunaina-ismail) | **945** | – | 945 | – | – | – | – | – | December 18, 2026 |
-| 21 | [Mujtaba Javed](https://github.com/mujios) | **945** | – | 945 | – | – | – | – | – | December 19, 2026 |
-| 23 | [Asadullah Shafique](https://github.com/asadullah48) | **940** | – | 940 | – | – | – | – | – | December 9, 2026 |
-| 23 | [Muhammad Usman Khan](https://github.com/MuhammadUsman-Khan) | **940** | – | 940 | – | – | – | – | – | December 18, 2026 |
-| 23 | [Syed Ali Hashmi](https://github.com/alihashmi2288) | **940** | – | 940 | – | – | – | – | – | December 19, 2026 |
-| 23 | [Moid Uddin](https://github.com/MOID-UDDIN) | **940** | – | 940 | – | – | – | – | – | December 19, 2026 |
-| 27 | [Aliza Ghaffar](https://github.com/AlizaGhaffar) | **935** | – | 935 | – | – | – | – | – | December 18, 2026 |
-| 27 | [Areeba Aijaz](https://github.com/AreebaAijaz) | **935** | – | 935 | – | – | – | – | – | December 19, 2026 |
-| 29 | [Noor ul ain](https://github.com/Noor-ul-ain001) | **930** | – | 930 | – | – | – | – | – | December 14, 2026 |
-| 29 | [Usman Ghani](https://github.com/usman-ghani030) | **930** | – | 930 | – | – | – | – | – | December 18, 2026 |
-| 31 | [Muhammad Ali](https://github.com/Ali-Gadit) | **925** | – | 925 | – | – | – | – | – | December 8, 2026 |
-| 31 | [Muhammad Talha](https://github.com/Muhammad-Talha33) | **925** | – | 925 | – | – | – | – | – | December 16, 2026 |
-| 31 | [Amna Saif](https://github.com/Amnagithub) | **925** | – | 925 | – | – | – | – | – | December 19, 2026 |
-| 31 | [Osaid Farooqui](https://github.com/Osaidf) | **925** | – | 925 | – | – | – | – | – | December 19, 2026 |
-| 35 | [Syeda Rohab Ali](https://github.com/Syeda-Rohab) | **920** | – | 920 | – | – | – | – | – | December 19, 2026 |
-| 36 | [Abdul Qadir Memon](https://github.com/abdul-qadirdeveloper) | **915** | – | 915 | – | – | – | – | – | December 14, 2026 |
-| 37 | [Zeeshan Aziz](https://github.com/zeeshan080) | **910** | – | 910 | – | – | – | – | – | December 3, 2026 |
-| 37 | [Mahad Khan](https://github.com/Mahad-Khan907) | **910** | – | 910 | – | – | – | – | – | December 8, 2026 |
-| 37 | [Muhammad Bin Zohaib](https://github.com/ProMBZ) | **910** | – | 910 | – | – | – | – | – | December 11, 2026 |
-| 40 | [Razia Sohail](https://github.com/Sohail-AI-Architect) | **895** | – | 895 | – | – | – | – | – | December 19, 2026 |
-| 41 | [Maryam Faizan](https://github.com/maryamfaizan53) | **885** | – | 885 | – | – | – | – | – | December 4, 2026 |
-| 41 | [Abu Bakar](https://github.com/abubakarzohaib141) | **885** | – | 885 | – | – | – | – | – | December 9, 2026 |
-| 41 | [Muhammad Huzaifa](https://github.com/MuhammadHuzaifa-qazi) | **885** | – | 885 | – | – | – | – | – | December 14, 2026 |
-| 44 | [Maryam Sohail Ahmed](https://github.com/maryamsohail32) | **880** | – | 880 | – | – | – | – | – | December 19, 2026 |
-| 45 | [Muhammad Usman](https://github.com/MuhammadUsmanGM) | **875** | – | 875 | – | – | – | – | – | December 18, 2026 |
-| 45 | [Amna Sahar](https://github.com/Amnasahar-freelancer) | **875** | – | 875 | – | – | – | – | – | December 19, 2026 |
-| 45 | [Rao Hamza Tariq](https://github.com/RaoHamzaTariq) | **875** | – | 875 | – | – | – | – | – | December 19, 2026 |
-| 48 | [Muhammad Soban Saud](https://github.com/Sobansaud) | **870** | – | 870 | – | – | – | – | – | December 8, 2026 |
-| 48 | [Alisha Zehra](https://github.com/alishazehra) | **870** | – | 870 | – | – | – | – | – | December 9, 2026 |
-| 48 | [Laiba Imran](https://github.com/laibaaimran22) | **870** | – | 870 | – | – | – | – | – | December 14, 2026 |
-| 48 | [Muhammad Hashir](https://github.com/Hashirattari11) | **870** | – | 870 | – | – | – | – | – | December 18, 2026 |
-| 48 | [Bilal Hassan](https://github.com/billalsulemankhan-desorta) | **870** | – | 870 | – | – | – | – | – | December 18, 2026 |
-| 53 | [Muhammad Shayan Imran](https://github.com/shayan509) | **865** | – | 865 | – | – | – | – | – | December 19, 2026 |
-| 54 | [Faizan Haroon](https://github.com/Pakheria) | **860** | – | 860 | – | – | – | – | – | December 16, 2026 |
-| 54 | [Rabeet Ahmer](https://github.com/Rabeet-Ahmer) | **860** | – | 860 | – | – | – | – | – | December 16, 2026 |
-| 56 | [Muhammad Maaz](https://github.com/mmaaz-497) | **855** | – | 855 | – | – | – | – | – | December 14, 2026 |
-| 57 | [Aimal Khan](https://github.com/aimal-khann) | **850** | – | 850 | – | – | – | – | – | December 8, 2026 |
-| 58 | [Syed Muhammad Anas](https://github.com/SaiyedMuhammadAnasMaududi) | **845** | – | 845 | – | – | – | – | – | December 8, 2026 |
-| 59 | [Muhammad Qasim Khan](https://github.com/QASIMkhan1212) | **830** | – | 830 | – | – | – | – | – | December 18, 2026 |
-| 60 | [Taha Shabbir](https://github.com/taha12-ok) | **825** | – | 825 | – | – | – | – | – | December 8, 2026 |
-| 60 | [Ahsen Adil](https://github.com/ahsen-adil) | **825** | – | 825 | – | – | – | – | – | December 16, 2026 |
-| 62 | [Talha Ali](https://github.com/talhaali-dev) | **820** | – | 820 | – | – | – | – | – | December 8, 2026 |
-| 62 | [Nimra Naz](https://github.com/nimranaz148) | **820** | – | 820 | – | – | – | – | – | December 9, 2026 |
-| 62 | [Mohummad Anees](https://github.com/maneeshanif) | **820** | – | 820 | – | – | – | – | – | December 16, 2026 |
-| 65 | [Faqeha Noor](https://github.com/faqehanoor) | **800** | – | 800 | – | – | – | – | – | December 16, 2026 |
+| Rank | Name | Total | [CCDV-F exam](https://anthropic-partners.skilljar.com/claude-certified-developer-foundations-certification)† | [AI at Work (first bootcamp)](https://github.com/panaversity/learn-ai-at-work), **out of 500** | [MCP Apps (Part I)](https://github.com/panaversity/learn-mcp) | [AI Workers (Part II)](https://github.com/panaversity/learn-self-improving-workers) | [Founders Academy](https://github.com/panaversity/learn-ai-native-startup) | [Ambient AI Workers](https://github.com/panaversity/learn-ambient-ai-workers) | [Composable AI Workers](https://github.com/panaversity/learn-composable-ai-workers) | [Physical AI Workers](https://github.com/panaversity/learn-physical-ai) | [AI vs. AI Cyber Defense](https://github.com/panaversity/learn-ai-vs-ai-cybersecurity) | Last graded |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 🥇 1 | [Maryam Faizan](https://github.com/maryamfaizan53) | **2585** | – | – | 885 | – | 885 | 815 | – | – | – | December 27, 2026 |
+| 🥈 2 | [Quratulain Bilal](https://github.com/Quratulain-bilal) | **2405** | – | – | 800\* | – | 850 | 755 | – | – | – | December 20, 2026 |
+| 🥉 3 | [Muhammad Junaid](https://github.com/mjunaidca) | **1706** | 776 | – | 930 | – | – | – | – | – | – | December 17, 2026 |
+| 4 | [Shabana Haider Ali](https://github.com/ShabanaHaider) | **980** | – | – | 980 | – | – | – | – | – | – | December 19, 2026 |
+| 4 | [Syeda Hafsa Fatima Ali Naqvi](https://github.com/hafsasyeda019-lgtm) | **980** | – | – | 980 | – | – | – | – | – | – | December 19, 2026 |
+| 6 | [Osama Minhas](https://github.com/osamaminhas0) | **970** | – | – | 970 | – | – | – | – | – | – | December 18, 2026 |
+| 7 | [Rida Naz](https://github.com/RidaNaz) | **965** | – | – | 965 | – | – | – | – | – | – | December 16, 2026 |
+| 7 | [Muhammad Qasim](https://github.com/Psqasim) | **965** | – | – | 965 | – | – | – | – | – | – | December 19, 2026 |
+| 7 | [Abdul Ahad Laiq](https://github.com/Abdulahad-laiq) | **965** | – | – | 965 | – | – | – | – | – | – | December 23, 2026 |
+| 10 | [Syeda Hoorain Ali](https://github.com/syeda-hoorain-ali) | **960** | – | – | 960 | – | – | – | – | – | – | December 14, 2026 |
+| 10 | [Muhammad Sarim](https://github.com/sarimofficial) | **960** | – | – | 960 | – | – | – | – | – | – | December 18, 2026 |
+| 10 | [Ayesha Nasir](https://github.com/AyeshaNasirWebDeveloper) | **960** | – | – | 960 | – | – | – | – | – | – | December 18, 2026 |
+| 10 | [Muhammad Ibrahim](https://github.com/Ibrahim-Tayyab) | **960** | – | – | 960 | – | – | – | – | – | – | December 18, 2026 |
+| 10 | [Shoaib Munir](https://github.com/shoaib76) | **960** | – | – | 960 | – | – | – | – | – | – | December 18, 2026 |
+| 10 | [Muhammad Naveed](https://github.com/NaveedTechLab) | **960** | – | – | 960 | – | – | – | – | – | – | December 19, 2026 |
+| 10 | [Mohammad Bilal](https://github.com/bilalinit) | **960** | – | – | 960 | – | – | – | – | – | – | December 21, 2026 |
+| 10 | [Ahmed Saeed](https://github.com/AhmedSaeed4) | **960** | – | – | 960 | – | – | – | – | – | – | December 21, 2026 |
+| 18 | [Wania Kazmi](https://github.com/Wania-Kazmi) | **955** | – | – | 955 | – | – | – | – | – | – | December 5, 2026 |
+| 18 | [Syeda Alishba Fatima](https://github.com/AlishbaFatima12) | **955** | – | – | 955 | – | – | – | – | – | – | December 14, 2026 |
+| 18 | [Naila Ameer](https://github.com/NailaOfficial) | **955** | – | – | 955 | – | – | – | – | – | – | December 19, 2026 |
+| 21 | [Azeem](https://github.com/Azeem-2) | **950** | – | – | 950 | – | – | – | – | – | – | December 8, 2026 |
+| 21 | [Humema Israr](https://github.com/humemaisrar-github-account) | **950** | – | – | 950 | – | – | – | – | – | – | December 14, 2026 |
+| 21 | [Muhammad Hamza Hanif](https://github.com/hamza0055) | **950** | – | – | 950 | – | – | – | – | – | – | December 14, 2026 |
+| 21 | [Uneeza Ismail](https://github.com/uneezaismail) | **950** | – | – | 950 | – | – | – | – | – | – | December 18, 2026 |
+| 25 | [Sunaina Ismail](https://github.com/Sunaina-ismail) | **945** | – | – | 945 | – | – | – | – | – | – | December 18, 2026 |
+| 25 | [Mujtaba Javed](https://github.com/mujios) | **945** | – | – | 945 | – | – | – | – | – | – | December 19, 2026 |
+| 25 | [Hafiz Naveed Uddin](https://github.com/hafiznaveedchuhan-ctrl) | **945** | – | – | 945 | – | – | – | – | – | – | December 23, 2026 |
+| 25 | [Asad Sharif](https://github.com/assadsharif) | **945** | – | – | 945 | – | – | – | – | – | – | December 25, 2026 |
+| 25 | [Mehreen Asghar Ali](https://github.com/Mehreen676) | **945** | – | – | 945 | – | – | – | – | – | – | December 25, 2026 |
+| 30 | [Asadullah Shafique](https://github.com/asadullah48) | **940** | – | – | 940 | – | – | – | – | – | – | December 9, 2026 |
+| 30 | [Muhammad Usman Khan](https://github.com/MuhammadUsman-Khan) | **940** | – | – | 940 | – | – | – | – | – | – | December 18, 2026 |
+| 30 | [Syed Ali Hashmi](https://github.com/alihashmi2288) | **940** | – | – | 940 | – | – | – | – | – | – | December 19, 2026 |
+| 30 | [Moid Uddin](https://github.com/MOID-UDDIN) | **940** | – | – | 940 | – | – | – | – | – | – | December 19, 2026 |
+| 34 | [Aliza Ghaffar](https://github.com/AlizaGhaffar) | **935** | – | – | 935 | – | – | – | – | – | – | December 18, 2026 |
+| 34 | [Areeba Aijaz](https://github.com/AreebaAijaz) | **935** | – | – | 935 | – | – | – | – | – | – | December 19, 2026 |
+| 34 | [Muhammad Hussnain](https://github.com/mhussnain35) | **935** | – | – | 935 | – | – | – | – | – | – | December 23, 2026 |
+| 34 | [Tayyab Aziz](https://github.com/TayyabAziz11) | **935** | – | – | 935 | – | – | – | – | – | – | December 25, 2026 |
+| 38 | [Noor ul ain](https://github.com/Noor-ul-ain001) | **930** | – | – | 930 | – | – | – | – | – | – | December 14, 2026 |
+| 38 | [Usman Ghani](https://github.com/usman-ghani030) | **930** | – | – | 930 | – | – | – | – | – | – | December 18, 2026 |
+| 38 | [Mahad Usman](https://github.com/Mahad-Usman-15) | **930** | – | – | 930 | – | – | – | – | – | – | December 21, 2026 |
+| 41 | [Muhammad Ali](https://github.com/Ali-Gadit) | **925** | – | – | 925 | – | – | – | – | – | – | December 8, 2026 |
+| 41 | [Muhammad Talha](https://github.com/Muhammad-Talha33) | **925** | – | – | 925 | – | – | – | – | – | – | December 16, 2026 |
+| 41 | [Amna Saif](https://github.com/Amnagithub) | **925** | – | – | 925 | – | – | – | – | – | – | December 19, 2026 |
+| 41 | [Osaid Farooqui](https://github.com/Osaidf) | **925** | – | – | 925 | – | – | – | – | – | – | December 19, 2026 |
+| 41 | [Mohsin Raza](https://github.com/Mohsinraza23) | **925** | – | – | 925 | – | – | – | – | – | – | December 25, 2026 |
+| 46 | [Syeda Rohab Ali](https://github.com/Syeda-Rohab) | **920** | – | – | 920 | – | – | – | – | – | – | December 19, 2026 |
+| 47 | [Abdul Qadir Memon](https://github.com/abdul-qadirdeveloper) | **915** | – | – | 915 | – | – | – | – | – | – | December 14, 2026 |
+| 47 | [Fatima](https://github.com/Fatima367) | **915** | – | – | 915 | – | – | – | – | – | – | December 27, 2026 |
+| 49 | [Zeeshan Aziz](https://github.com/zeeshan080) | **910** | – | – | 910 | – | – | – | – | – | – | December 3, 2026 |
+| 49 | [Mahad Khan](https://github.com/Mahad-Khan907) | **910** | – | – | 910 | – | – | – | – | – | – | December 8, 2026 |
+| 49 | [Muhammad Bin Zohaib](https://github.com/ProMBZ) | **910** | – | – | 910 | – | – | – | – | – | – | December 11, 2026 |
+| 52 | [Uzma Khan](https://github.com/Ujk-droid) | **905** | – | – | 905 | – | – | – | – | – | – | December 27, 2026 |
+| 53 | [Razia Sohail](https://github.com/Sohail-AI-Architect) | **895** | – | – | 895 | – | – | – | – | – | – | December 19, 2026 |
+| 54 | [Ilsa Fatima](https://github.com/IlsaFatima1) | **890** | – | – | 890 | – | – | – | – | – | – | December 21, 2026 |
+| 55 | [Abu Bakar](https://github.com/abubakarzohaib141) | **885** | – | – | 885 | – | – | – | – | – | – | December 9, 2026 |
+| 55 | [Muhammad Huzaifa](https://github.com/MuhammadHuzaifa-qazi) | **885** | – | – | 885 | – | – | – | – | – | – | December 14, 2026 |
+| 55 | [Abdul Samad](https://github.com/samade747) | **885** | – | – | 885 | – | – | – | – | – | – | December 25, 2026 |
+| 58 | [Maryam Sohail Ahmed](https://github.com/maryamsohail32) | **880** | – | – | 880 | – | – | – | – | – | – | December 19, 2026 |
+| 58 | [M Aamash](https://github.com/M-Aamash) | **880** | – | – | 880 | – | – | – | – | – | – | December 21, 2026 |
+| 58 | [Owais Qazi](https://github.com/osqazi) | **880** | – | – | 880 | – | – | – | – | – | – | December 27, 2026 |
+| 61 | [Muhammad Usman](https://github.com/MuhammadUsmanGM) | **875** | – | – | 875 | – | – | – | – | – | – | December 18, 2026 |
+| 61 | [Amna Sahar](https://github.com/Amnasahar-freelancer) | **875** | – | – | 875 | – | – | – | – | – | – | December 19, 2026 |
+| 61 | [Rao Hamza Tariq](https://github.com/RaoHamzaTariq) | **875** | – | – | 875 | – | – | – | – | – | – | December 19, 2026 |
+| 64 | [Muhammad Soban Saud](https://github.com/Sobansaud) | **870** | – | – | 870 | – | – | – | – | – | – | December 8, 2026 |
+| 64 | [Alisha Zehra](https://github.com/alishazehra) | **870** | – | – | 870 | – | – | – | – | – | – | December 9, 2026 |
+| 64 | [Laiba Imran](https://github.com/laibaaimran22) | **870** | – | – | 870 | – | – | – | – | – | – | December 14, 2026 |
+| 64 | [Muhammad Hashir](https://github.com/Hashirattari11) | **870** | – | – | 870 | – | – | – | – | – | – | December 18, 2026 |
+| 64 | [Bilal Hassan](https://github.com/billalsulemankhan-desorta) | **870** | – | – | 870 | – | – | – | – | – | – | December 18, 2026 |
+| 69 | [Muhammad Shayan Imran](https://github.com/shayan509) | **865** | – | – | 865 | – | – | – | – | – | – | December 19, 2026 |
+| 70 | [Faizan Haroon](https://github.com/Pakheria) | **860** | – | – | 860 | – | – | – | – | – | – | December 16, 2026 |
+| 70 | [Rabeet Ahmer](https://github.com/Rabeet-Ahmer) | **860** | – | – | 860 | – | – | – | – | – | – | December 16, 2026 |
+| 70 | [Muhammad Afnan](https://github.com/muhammadafnandood) | **860** | – | – | 860 | – | – | – | – | – | – | December 27, 2026 |
+| 73 | [Muhammad Maaz](https://github.com/mmaaz-497) | **855** | – | – | 855 | – | – | – | – | – | – | December 14, 2026 |
+| 74 | [Aimal Khan](https://github.com/aimal-khann) | **850** | – | – | 850 | – | – | – | – | – | – | December 8, 2026 |
+| 75 | [Syed Muhammad Anas](https://github.com/SaiyedMuhammadAnasMaududi) | **845** | – | – | 845 | – | – | – | – | – | – | December 8, 2026 |
+| 76 | [Ahmed](https://github.com/MrAhmed42) | **840** | – | – | 840 | – | – | – | – | – | – | December 23, 2026 |
+| 77 | [Muhammad Qasim Khan](https://github.com/QASIMkhan1212) | **830** | – | – | 830 | – | – | – | – | – | – | December 18, 2026 |
+| 78 | [Taha Shabbir](https://github.com/taha12-ok) | **825** | – | – | 825 | – | – | – | – | – | – | December 8, 2026 |
+| 78 | [Ahsen Adil](https://github.com/ahsen-adil) | **825** | – | – | 825 | – | – | – | – | – | – | December 16, 2026 |
+| 80 | [Talha Ali](https://github.com/talhaali-dev) | **820** | – | – | 820 | – | – | – | – | – | – | December 8, 2026 |
+| 80 | [Nimra Naz](https://github.com/nimranaz148) | **820** | – | – | 820 | – | – | – | – | – | – | December 9, 2026 |
+| 80 | [Mohummad Anees](https://github.com/maneeshanif) | **820** | – | – | 820 | – | – | – | – | – | – | December 16, 2026 |
+| 83 | [Faqeha Noor](https://github.com/faqehanoor) | **800** | – | – | 800 | – | – | – | – | – | – | December 16, 2026 |
+| 84 | [Umar Abdullah](https://github.com/UmarAbd-12) | **770** | – | – | 770 | – | – | – | – | – | – | December 25, 2026 |
 
 † **CCDV-F** is Anthropic’s Claude Certified Developer – Foundations exam, scored out of 1000 with 720 to pass. Exam scores count toward the Total like a bootcamp grade. Muhammad Junaid passed on December 17, 2026 with 776.
 
@@ -82,7 +101,13 @@ The AI Examination Board reviewed each submitted fork step by step. Each bootcam
 
 **Special mention:** **Quratulain Bilal** was the first learner to submit the bootcamp. Read how she did it for $0 of new spending in [The Quratulain Zero-Cost AI Workflow](docs/quratulain-zero-cost-ai-workflow.md).
 
-Congratulations to all sixty-five. Every learner on this list built and deployed real remote MCP servers with sign-in and a multi-tenant database, and most took their work all the way to a capstone. You cannot learn to drive by reading about it, and these learners learned by building.
+Congratulations to all eighty-four. Every learner on this list built and deployed real remote MCP servers with sign-in and a multi-tenant database, and most took their work all the way to a capstone. You cannot learn to drive by reading about it, and these learners learned by building.
+
+> **Note (December 27, 2026):** the ranking now counts the first bootcamp, [Put AI Workers to Work: The CCAO-F Bootcamp](https://github.com/panaversity/learn-ai-at-work). It is graded **out of 500**, not 1000, because it is the starting point of the path and needs no coding. Its grade is added to the Total as it is. Nobody’s grade in it is listed yet, and no other grade or rank changed.
+
+> **Note (December 22, 2026):** the ranking now has a column for a new bootcamp, [AI vs. AI in the Hackpocalypse: Hands-On Ethical Hacking and Cyber Defense](https://github.com/panaversity/learn-ai-vs-ai-cybersecurity). Its grade counts toward the Total like the others, and nobody has been graded in it yet. No grade or rank changed.
+
+> **Note (December 20, 2026):** steps that only wait on calendar time (a week away, a month of usage) no longer cost marks. Quratulain Bilal’s Founders Academy grade was rechecked under this rule, from 830 to 850, which takes her Total to 2405. No other grade changed.
 
 > **Note (December 17, 2026):** certification exam scores now count toward the Total, starting with CCDV-F (Claude Certified Developer – Foundations). Muhammad Junaid’s pass with 776 takes his Total to 1706. No bootcamp grade changed.
 
@@ -112,23 +137,23 @@ The ranking will bring together five areas of achievement:
 
 <img src="assets/ranking-five-areas-2026-12-08-dark.png" alt="Your path to the top of the ranking, through five areas: 1 MCP Apps (Part I bootcamp), 2 Self Improving AI Workers (Part II bootcamp), 3 AI-Native Founders Academy, 4 Certification Exams (Claude and Panaversity), 5 Universal AI Apps and AI-Native Unicorns (global markets)." width="100%">
 
-**Where the scores come from:** grades from [MCP Apps Part I](README.md), [Self Improving AI Workers Part II](https://github.com/panaversity/learn-self-improving-workers) and the four parts of The AI-Native Founders Academy ([Founders Academy](https://github.com/panaversity/learn-ai-native-startup), [Ambient AI Workers](https://github.com/panaversity/learn-ambient-ai-workers), [Composable AI Workers](https://github.com/panaversity/learn-composable-ai-workers) and [Physical AI Workers](https://github.com/panaversity/learn-physical-ai)); scores in Claude certification exams (such as CCDV-F) and Panaversity certification exams (such as PCDV-F); and, in the fifth area, Universal AI Apps deployed in global marketplaces and the AI-native businesses built around them.
+**Where the scores come from:** grades from [Put AI Workers to Work](https://github.com/panaversity/learn-ai-at-work) (out of 500), [MCP Apps Part I](README.md), [Self Improving AI Workers Part II](https://github.com/panaversity/learn-self-improving-workers) and the four parts of The AI-Native Founders Academy ([Founders Academy](https://github.com/panaversity/learn-ai-native-startup), [Ambient AI Workers](https://github.com/panaversity/learn-ambient-ai-workers), [Composable AI Workers](https://github.com/panaversity/learn-composable-ai-workers) and [Physical AI Workers](https://github.com/panaversity/learn-physical-ai)), and [AI vs. AI Cyber Defense](https://github.com/panaversity/learn-ai-vs-ai-cybersecurity); scores in Claude certification exams (such as CCDV-F) and Panaversity certification exams (such as PCDV-F and PCCD-F); and, in the fifth area, Universal AI Apps deployed in global marketplaces and the AI-native businesses built around them.
 
 A single-person AI-native unicorn is an ambitious goal, not a promised outcome or a claim about anyone listed here.
 
-**Current scope:** the Total counts the grades of six bootcamps: [MCP Apps Part I](https://github.com/panaversity/learn-mcp), [AI Workers Part II](https://github.com/panaversity/learn-self-improving-workers) and the four Academy parts ([Founders Academy](https://github.com/panaversity/learn-ai-native-startup), [Ambient AI Workers](https://github.com/panaversity/learn-ambient-ai-workers), [Composable AI Workers](https://github.com/panaversity/learn-composable-ai-workers) and [Physical AI Workers](https://github.com/panaversity/learn-physical-ai)). The first bootcamp ([Put AI Workers to Work](https://github.com/panaversity/learn-ai-at-work)) is not counted. Certification exam scores, starting with CCDV-F, are added to the Total, each out of 1000. Marketplace results will be added later; how they are weighted will be published first.
+**Current scope:** the Total counts the grades of eight bootcamps: [Put AI Workers to Work](https://github.com/panaversity/learn-ai-at-work) (the first bootcamp, out of 500), [MCP Apps Part I](https://github.com/panaversity/learn-mcp), [AI Workers Part II](https://github.com/panaversity/learn-self-improving-workers), the four Academy parts ([Founders Academy](https://github.com/panaversity/learn-ai-native-startup), [Ambient AI Workers](https://github.com/panaversity/learn-ambient-ai-workers), [Composable AI Workers](https://github.com/panaversity/learn-composable-ai-workers) and [Physical AI Workers](https://github.com/panaversity/learn-physical-ai)) and [AI vs. AI Cyber Defense](https://github.com/panaversity/learn-ai-vs-ai-cybersecurity). Certification exam scores, starting with CCDV-F, are added to the Total, each out of 1000. Marketplace results will be added later; how they are weighted will be published first.
 
 ## How the ranking works
 
 - **One rule for everyone.** Two feedback letters did not count project defence and demo videos, while the others did. To compare learners consistently, the current ranking excludes deductions for missing videos for everyone. Defences are still required: a milestone step does not pass without its defence, and The AI Examination Board still expects learners to record them.
-- **How the Total works.** Each bootcamp grade and each certification exam score is out of 1000, and the Total is their sum, so a learner with two graded bootcamps can reach 2000. Learners are ranked by Total; each bootcamp’s grade and each exam score is shown in its own column. An exam score counts only once the exam is passed.
-- **Who is listed.** Every learner with at least one bootcamp graded at 720 or more by The AI Examination Board is included, ranked by Total. A bootcamp grade below 720 is not shown or counted. The ranking exists to put proven builders forward, so such a grade stays private between the learner and the Board.
+- **How the Total works.** Each bootcamp grade and each certification exam score is out of 1000, except the first bootcamp (Put AI Workers to Work), which is out of 500. The Total is their sum, so a learner graded in the first bootcamp and MCP Apps can reach 1500. Learners are ranked by Total; each bootcamp’s grade and each exam score is shown in its own column. An exam score counts only once the exam is passed.
+- **Who is listed.** Every learner with at least one bootcamp graded at 720 or more (360 or more for the first bootcamp, which is out of 500) by The AI Examination Board is included, ranked by Total. A bootcamp grade below that line is not shown or counted. The ranking exists to put proven builders forward, so such a grade stays private between the learner and the Board.
 - **Public evidence, private feedback.** GitHub profiles are public so employers and clients can inspect the work. Detailed feedback and the reasons for individual grades remain private.
 - **A growing ranking.** Future assessments, certification results and marketplace and founder achievements will extend the ranking once their scoring rules are established.
 
 ## How to join the ranking
 
-Complete all 21 build steps, follow the instructions in [SUBMITTING.md](SUBMITTING.md), and submit your fork for assessment. You will join the ranking once The AI Examination Board has graded your work. Each further bootcamp you complete and submit adds its grade to your Total, and so does each certification exam you pass.
+Complete all 21 build steps, follow the instructions in [SUBMITTING.md](SUBMITTING.md), and submit your fork for assessment. You can also join through any other bootcamp that counts, by following that bootcamp's own SUBMITTING.md. You will join the ranking once The AI Examination Board has graded your work. Each further bootcamp you complete and submit adds its grade to your Total, and so does each certification exam you pass.
 
 ## Your next milestone
 

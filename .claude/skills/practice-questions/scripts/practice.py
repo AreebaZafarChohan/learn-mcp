@@ -28,7 +28,9 @@ import argparse, datetime as dt, difflib, glob, html as htmlmod, json, os, re, s
 from collections import defaultdict
 
 Q_RE = re.compile(r"^\*\*(\d+)\.\*\* ", re.M)
-A_RE = re.compile(r"^\*\*(\d+)\. ([A-D](?:, [A-D])*)\.\*\*\s*(.*)$", re.M)
+# A question from the book can have a fifth or sixth option, so letters run to F.
+A_RE = re.compile(r"^\*\*(\d+)\. ([A-F](?:, [A-F])*)\.\*\*\s*(.*)$", re.M)
+CASE_RE = re.compile(r"^#### Case \d+\b.*$", re.M)
 
 def find_step(n, root="."):
     hits = sorted(glob.glob(os.path.join(root, f"step-{int(n):02d}-*")))
@@ -56,8 +58,12 @@ def class_steps(n, root="."):
     line = next((l for l in open(p, encoding="utf-8") if l.startswith("**Steps:**")), "")
     return [find_step(x, root) for x in re.findall(r"step-(\d\d)-", line)]
 
-def load(source):
-    """Return (questions {n: text}, key {n: (letters, explanation)}, is_mock)."""
+def without_code(text):
+    """The same text with every fenced block blanked, so a log or a file shown in a question is never read as a heading."""
+    return re.sub(r"^```.*?^```", lambda m: re.sub(r"[^\n]", " ", m.group(0)), text, flags=re.M | re.S)
+
+def read_source(source):
+    """Return (questions text, answers text, is_mock) for a step folder, a set or a mock."""
     source = resolve(source).rstrip("/")
     qf, af = os.path.join(source, "questions.md"), os.path.join(source, "answers.md")
     if os.path.exists(qf) and os.path.exists(af):
@@ -67,19 +73,39 @@ def load(source):
         rd = os.path.join(source, "README.md")
         if not os.path.exists(rd): sys.exit(f"Can't find {rd} or a questions.md and answers.md in {source}.")
         t = open(rd, encoding="utf-8").read()
-        s = t.find("## Practice questions")
+        bare = without_code(t)
+        s = bare.find("## Practice questions")
         if s < 0: sys.exit(f"{rd} has no Practice questions section.")
-        e = t.find("\n## ", s + 5); sec = t[s:e if e > 0 else len(t)]
-        k = sec.find("### Answers")
+        e = bare.find("\n## ", s + 5); sec = t[s:e if e > 0 else len(t)]
+        k = without_code(sec).find("### Answers")
         if k < 0: sys.exit(f"{rd} has no Answers for its practice questions.")
         qtext, atext, mock = sec[:k], sec[k:], False
-    qs = {}
-    starts = [(int(m.group(1)), m.start()) for m in Q_RE.finditer(qtext)]
+    return qtext, atext, mock
+
+def cases_of(qtext):
+    """Return {question number: its case's text}, for the questions that share a case.
+
+    A case opens with "#### Case 1: Title" and holds for every question down to
+    the next heading, such as "#### Single questions" or the next case."""
+    bare = without_code(qtext); out = {}
+    heads = [m.start() for m in re.finditer(r"^#{2,4} ", bare, re.M)] + [len(qtext)]
+    for m in CASE_RE.finditer(bare):
+        end = next(h for h in heads if h > m.start())
+        nums = [(int(q.group(1)), q.start()) for q in Q_RE.finditer(bare, m.start(), end)]
+        if not nums: sys.exit(f"'{m.group(0)}' has no questions under it.")
+        text = qtext[m.start():nums[0][1]].strip()
+        for n, _ in nums: out[n] = text
+    return out
+
+def load(source):
+    """Return (questions {n: text}, key {n: (letters, explanation)}, is_mock)."""
+    qtext, atext, mock = read_source(source)
+    qs = {}; bare = without_code(qtext)
+    starts = [(int(m.group(1)), m.start()) for m in Q_RE.finditer(bare)]
     for i, (n, st) in enumerate(starts):
         end = starts[i + 1][1] if i + 1 < len(starts) else len(qtext)
-        block = qtext[st:end].strip()
-        block = re.split(r"\n(?:###|<details>|---)", block)[0].strip()
-        qs[n] = block
+        cut = re.search(r"\n(?:###|<details>|---)", bare[st:end])
+        qs[n] = qtext[st:st + cut.start() if cut else end].strip()
     key = {int(m.group(1)): (set(m.group(2).replace(" ", "").split(",")), m.group(3).strip()) for m in A_RE.finditer(atext)}
     if set(qs) != set(key):
         sys.exit(f"Questions and answers don't line up in {source}: questions {sorted(set(qs) - set(key))} have no answer, answers {sorted(set(key) - set(qs))} have no question.")
@@ -87,12 +113,12 @@ def load(source):
 
 def letters(text):
     # Only letters standing alone count, so "C because..." gives C, not A, B and C.
-    return {l.upper() for l in re.findall(r"(?<![A-Za-z])[A-Da-d](?![A-Za-z])", text)}
+    return {l.upper() for l in re.findall(r"(?<![A-Za-z])[A-Fa-f](?![A-Za-z])", text)}
 
 def parse_given(text):
     out = {}
-    for n, ls in re.findall(r"(\d+)\s*[.):=-]?\s*((?:[A-Da-d]\s*(?:,|and|&)?\s*)+)", text):
-        out[int(n)] = set(re.findall(r"[A-D]", ls.upper()))
+    for n, ls in re.findall(r"(\d+)\s*[.):=-]?\s*((?:[A-Fa-f](?![A-Za-z])\s*(?:,|and\b|&)?\s*)+)", text):
+        out[int(n)] = {l.upper() for l in re.findall(r"(?<![A-Za-z])[A-Fa-f](?![A-Za-z])", ls)}
     return out
 
 def domain_of(expl):
@@ -127,7 +153,7 @@ def read_sitting(path):
     if not os.path.exists(path): sys.exit(f"No sitting started: {path} doesn't exist. Run mock-begin first.")
     t = open(path, encoding="utf-8").read()
     start = re.search(r"^Started: (\S+)", t, re.M); fin = re.search(r"^Finished: (\S+)", t, re.M)
-    ans = {int(n): set(re.findall(r"[A-D]", l)) for n, l in re.findall(r"^(\d+)\. ([A-D](?:, [A-D])*)\s*$", t, re.M)}
+    ans = {int(n): set(re.findall(r"[A-F]", l)) for n, l in re.findall(r"^(\d+)\. ([A-F](?:, [A-F])*)\s*$", t, re.M)}
     return t, dt.datetime.fromisoformat(start.group(1)) if start else None, fin.group(1) if fin else None, ans
 
 def now():
@@ -159,7 +185,16 @@ BLUEPRINT = {"Domain 1": 2, "Domain 2": 16, "Domain 3": 9, "Domain 4": 10, "Doma
 GENERATED_MARK = "Claude-written"
 
 def options_of(block):
-    return dict(re.findall(r"^- \*\*([A-D])\.\*\* (.*)$", block, re.M))
+    return dict(re.findall(r"^- \*\*([A-F])\.\*\* (.*)$", block, re.M))
+
+def case_problems(cases):
+    """A case is long enough to give facts to weigh, short enough to read, and serves two questions or more."""
+    probs = []
+    for text in sorted(set(cases.values())):
+        name = text.split("\n")[0].lstrip("# "); words = len(text.split()); uses = list(cases.values()).count(text)
+        if uses < 2: probs.append(f"'{name}' has one question: write two or more on a case, or make it a single question")
+        if not 60 <= words <= 260: probs.append(f"'{name}' has {words} words with its constraints: keep a case between 60 and 260")
+    return probs
 
 def stem_of(block):
     return re.sub(r"^\*\*\d+\.\*\* ", "", block.split("\n")[0]).strip().lower()
@@ -177,6 +212,7 @@ def validate(source, as_mock):
     probs = []
     qtext = open(os.path.join(source, "questions.md"), encoding="utf-8").read()
     if GENERATED_MARK not in qtext[:600]: probs.append(f"questions.md must open with a note that the set is {GENERATED_MARK}, with the date, and that its keys aren't checked by an expert")
+    probs += case_problems(cases_of(qtext))
     if sorted(qs) != list(range(1, len(qs) + 1)): probs.append("questions aren't numbered 1, 2, 3 ... without gaps")
     longest = shortest = 0; spread = defaultdict(int); doms = defaultdict(int)
     for n in sorted(qs):
@@ -240,12 +276,35 @@ def learn_first_links(step):
         if u not in out: out.append(u)
     return out
 
-def page_quiz(html):
-    """The book page carries its Check yourself quiz as data: title, questions, options, answer, explanation, rationales."""
+def page_text(html):
+    """The page and the data it carries, which Next.js pushes in as JSON strings."""
     text = html
     for s in re.findall(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)', html):
         try: text += json.loads(s)
         except ValueError: pass
+    return text
+
+def plain(value):
+    """The page's data writes a text that starts with a dollar sign with two of them ("$$40")."""
+    if isinstance(value, dict): return {k: plain(v) for k, v in value.items()}
+    if isinstance(value, list): return [plain(v) for v in value]
+    return value[1:] if isinstance(value, str) and value.startswith("$$") else value
+
+def page_cases(text):
+    """The cases on a book page: each has a case, its constraints, and questions with options, answers and reasons."""
+    out = []
+    for m in re.finditer(r'"data":\s*\{', text):
+        try: d, _ = json.JSONDecoder().raw_decode(text, m.end() - 1)
+        except ValueError: continue
+        if not (isinstance(d, dict) and isinstance(d.get("case"), str) and isinstance(d.get("questions"), list)): continue
+        d = plain(d)
+        d["questions"] = [q for q in d["questions"] if isinstance(q, dict) and q.get("ask") and isinstance(q.get("options"), dict) and q.get("answer")]
+        if d["questions"] and d["title"] not in [x["title"] for x in out]: out.append(d)
+    return out
+
+def page_quiz(html):
+    """A book page's questions: (title, single questions, cases, path). A lesson ends with cases; some pages also have, or only have, single questions."""
+    text = page_text(html)
     title = re.search(r"<title>([^<|]+)", html)
     qs = []; path = None
     for m in re.finditer(r'"quiz":\s*\{', text):
@@ -254,8 +313,35 @@ def page_quiz(html):
         path = path or quiz.get("path")
         for q in quiz.get("questions") or []:
             if isinstance(q, dict) and q.get("question") and len(q.get("options") or []) == 4 and isinstance(q.get("answer"), int):
+                q = plain(q)
                 if q["question"] not in [x["question"] for x in qs]: qs.append(q)
-    return (htmlmod.unescape(title.group(1).strip()) if title else ""), qs, path
+    return (htmlmod.unescape(title.group(1).strip()) if title else ""), qs, page_cases(text), path
+
+def page_address(html, path):
+    """Where a saved page lives on the book's site, from its quiz's path or its canonical link."""
+    if path and path.endswith(".quiz.yaml"): return BOOK + path[:-len(".quiz.yaml")] + "/"
+    m = re.search(r'<link[^>]*rel="canonical"[^>]*href="(' + re.escape(BOOK) + r'[^"#?]*)"', html)
+    return m.group(1).rstrip("/") + "/" if m else BOOK
+
+def case_markdown(n, case):
+    """A case as the bootcamp writes one: a heading, the case in a quote, and its numbered constraints."""
+    body = case["case"].strip()
+    if case.get("constraints"): body += "\n\n**Constraints**\n\n" + "\n".join(f"{i}. {c}" for i, c in enumerate(case["constraints"], 1))
+    title = re.sub(r"^Case \d+: ", "", case["title"])
+    return f"#### Case {n}: {title}\n\n" + "\n".join(("> " + l).rstrip() for l in body.split("\n")) + "\n"
+
+def case_question(n, q):
+    """One question on a case: its own facts, an exhibit if it has one, what it asks, and its options."""
+    parts = [q.get("facts", "").strip(), "```text\n" + q["exhibit"].rstrip() + "\n```" if q.get("exhibit") else "", q.get("note", "").strip()]
+    parts = [x for x in parts if x]
+    many = isinstance(q["answer"], list) and len(q["answer"]) > 1
+    # A question that opens with an exhibit still needs its number on a line of words.
+    if not parts or parts[0].startswith("```"): parts.insert(0, q.get("topic", "This question").rstrip(".") + ".")
+    ask = q["ask"].strip() + (" *Choose two.*" if many else " *Choose one.*")
+    return f"**{n}.** " + "\n\n".join(parts + [ask]) + "\n\n" + "\n".join(f"- **{l}.** {o}" for l, o in q["options"].items()) + "\n"
+
+def one_line(text):
+    return " ".join(str(text).split())
 
 def cmd_book(step, html_files):
     pages = []
@@ -272,17 +358,28 @@ def cmd_book(step, html_files):
     if not pages: sys.exit("No book pages were read. Save each Learn first lesson from the browser (Save Page As, web page HTML) and pass the files with --html.")
     qlines, alines, n, used = [], [], 0, []
     L = "ABCD"
+    ncase = 0
     for url, html in pages:
-        title, qs, path = page_quiz(html)
-        if url is None:
-            url = BOOK + path[:-len(".quiz.yaml")] + "/" if path and path.endswith(".quiz.yaml") else BOOK
-        if not qs: print(f"No Check yourself questions found on {url}."); continue
-        used.append(f"- [{title or url}]({url}): {len(qs)} questions")
+        title, qs, cases, path = page_quiz(html)
+        if url is None: url = page_address(html, path)
+        if not qs and not cases: print(f"No Check yourself questions found on {url}."); continue
+        used.append(f"- [{title or url}]({url}): {len(qs) + sum(len(c['questions']) for c in cases)} questions" + (f", in {len(cases)} case{'s' if len(cases) > 1 else ''}" if cases else ""))
+        lesson = f"*Book lesson: {title or 'this lesson'}.*"
+        for c in cases:
+            ncase += 1; qlines.append(case_markdown(ncase, c))
+            for q in c["questions"]:
+                n += 1; right = q["answer"] if isinstance(q["answer"], list) else [q["answer"]]
+                qlines.append(case_question(n, q))
+                why = [f"({l}) {w.get('label', '')}: {w.get('why', '')}" for l, w in (q.get("wrong") or {}).items()]
+                read = q.get("read") or {}
+                link = f"[{read['title']}]({BOOK.rstrip('/')}{read['href']})" if read.get("title") and read.get("href") else f"[{title or 'the lesson'}]({url})"
+                alines.append(f"**{n}. {', '.join(sorted(right))}.** {one_line(q.get('because', ''))} {one_line(' '.join(why))} {lesson} Read: {link}\n")
+        if qs and ncase: qlines.append("#### Single questions\n")
         for q in qs:
             n += 1; right = L[q["answer"]]
             qlines.append(f"**{n}.** {q['question']} *Choose one.*\n\n" + "\n".join(f"- **{L[i]}.** {o}" for i, o in enumerate(q["options"])) + "\n")
             why = [f"({L[i]}) {r}" for i, r in enumerate(q.get("rationales") or []) if i != q["answer"] and r]
-            alines.append(f"**{n}. {right}.** {q.get('explanation', '')} {' '.join(why)} *Book lesson: {title or 'this lesson'}.* Read: [{title or 'the lesson'}]({url})\n")
+            alines.append(f"**{n}. {right}.** {q.get('explanation', '')} {' '.join(why)} {lesson} Read: [{title or 'the lesson'}]({url})\n")
     if not n: sys.exit("The pages had no Check yourself questions.")
     out = os.path.join(step, "work", "book-questions"); os.makedirs(out, exist_ok=True)
     head = f"# Book questions: {os.path.basename(step.rstrip('/'))}\n\n> 📖 The *Check yourself* questions from the book lessons this step's Learn first section names, copied by code on {now().date()} (UTC), with the book's own answers.\n\n"
@@ -359,10 +456,28 @@ def selftest():
         open(os.path.join(root, "page.html"), "w").write(page)
         c, o = run("book", "step-01-test", "--html", "page.html"); case("book copies a lesson's quiz from a saved page", "Saved 1 book questions" in o)
         c, o = run("check", "step-01-test/work/book-questions", "1", "--given", "C"); case("book questions keep the book's answer", "RIGHT. The answer is C" in o and "Lesson one" in o)
+        story = {"data": {"title": "The clinic's desk", "intro": "i", "case": "A clinic has two tools.", "constraints": ["No tool changes a record."], "minutes": 5, "questions": [
+            {"topic": "Price", "facts": "$$40 is shown.", "exhibit": "# a log\n## Practice questions\n**9.** not a question\n---", "ask": "What is wrong?", "options": {"A": "One", "B": "Two", "C": "Three", "D": "Four"}, "answer": ["B"], "because": "Two is wrong.", "wrong": {l: {"label": "Fine", "why": "It works."} for l in "ACD"}, "nearest": "A", "read": {"title": "Lesson two", "href": "/x/lesson-two/"}},
+            {"topic": "Two", "ask": "Which two help?", "options": {l: "Option " + l for l in "ABCDE"}, "answer": ["A", "E"], "because": "They help.", "wrong": {l: {"label": "No", "why": "It does not."} for l in "BCD"}, "nearest": "B"}]}}
+        page = '<html><title>Lesson two | Book</title><link rel="canonical" href="' + BOOK + 'x/lesson-two"/><script>self.__next_f.push([1,' + json.dumps(json.dumps(story)) + "])</script></html>"
+        open(os.path.join(root, "page2.html"), "w").write(page)
+        c, o = run("book", "step-01-test", "--html", "page2.html"); case("book copies a lesson's case and its questions", "Saved 2 book questions" in o and "in 1 case" in o)
+        c, o = run("show", "step-01-test/work/book-questions", "2"); case("show prints the case with every one of its questions", "Case 1: The clinic's desk" in o and "1. No tool changes a record." in o and "Which two help?" in o and "What is wrong?" not in o)
+        c, o = run("show", "step-01-test/work/book-questions", "1"); case("a log or file inside a question is shown whole", "$40 is shown" in o and "$$" not in o and "**9.** not a question\n---" in o and "**D.** Four" in o)
+        c, o = run("check", "step-01-test/work/book-questions", "2", "--given", "A, E"); case("a five-option question takes E", "RIGHT. The answer is A, E" in o and "x/lesson-two/" in o)
+        c, o = run("check", "step-01-test/work/book-questions", "1", "--given", "E"); case("a letter the question doesn't have is refused", c != 0 and "no option E" in o)
+        shared = "#### Case 1: The parts desk\n\n> " + "A shop asks for a count of parts. " * 10 + "\n\n"
+        two = os.path.join(root, "step-02-cases"); os.makedirs(two)
+        mixed = shared + qs.replace("**3.**", "#### Single questions\n\n**3.**")
+        open(os.path.join(two, "README.md"), "w").write(f"# Step 02\n\n## Practice questions\n\n{mixed}### Answers\n\n<details>\n\n{ans}</details>\n")
+        c, o = run("count", "step 2"); case("count says how many questions share a case", "2 of them are on 1 shared case" in o)
+        c, o = run("show", "step 2", "2"); c, o3 = run("show", "step 2", "3"); case("a step's case comes with its own questions only", "The parts desk" in o and "Single questions" not in o and "The parts desk" not in o3)
         ext = os.path.join(step, "work", "extra", "set-1"); os.makedirs(ext)
         open(os.path.join(ext, "questions.md"), "w").write("# Extra\n\n> 🤖 Claude-written on today.\n\n" + qs.replace("Scenario", "A different case about a clinic"))
         open(os.path.join(ext, "answers.md"), "w").write("# Answers\n\n" + ans.replace(f"Read: [Lesson one]({url})", "Read: none"))
         c, o = run("validate", "step-01-test/work/extra/set-1"); case("validate refuses answers with no book lesson link", c != 0 and "must link the book lesson" in o)
+        open(os.path.join(ext, "questions.md"), "w").write("# Extra\n\n> 🤖 Claude-written on today.\n\n#### Case 1: Too short\n\n> A shop.\n\n" + qs.replace("**2.**", "#### Single questions\n\n**2.**"))
+        c, o = run("validate", "step-01-test/work/extra/set-1"); case("validate refuses a case with one question or too few facts", c != 0 and "has one question" in o and "keep a case between" in o)
     finally:
         import shutil; shutil.rmtree(root, ignore_errors=True)
     print("# practice-questions self-test\n\n| Test | Result |\n| --- | --- |")
@@ -409,22 +524,25 @@ def main():
         print(f"READY: {a.source} passed every check."); return
     a.source = resolve(a.source)
     qs, key, mock = load(a.source)
+    cases = cases_of(read_source(a.source)[0])
     if a.cmd == "count":
         multi = [n for n, (l, _) in key.items() if len(l) > 1]
-        print(f"{len(qs)} questions in {a.source}{' (a mock exam: score a full timed sitting first)' if mock else ''}, numbered {min(qs)} to {max(qs)}. Choose-two questions: {', '.join(map(str, multi)) or 'none'}.")
+        print(f"{len(qs)} questions in {a.source}{' (a mock exam: score a full timed sitting first)' if mock else ''}, numbered {min(qs)} to {max(qs)}. {f'{len(cases)} of them are on {len(set(cases.values()))} shared case(s).' if cases else 'None shares a case.'} Choose-two questions: {', '.join(map(str, multi)) or 'none'}.")
     elif a.cmd in ("show", "check", "score") and mock and a.cmd != "show" and not sitting_finished(a.source):
         sys.exit("This is a mock: no answer is checked until the timed sitting is finished. Record answers with mock-answer, then run mock-finish.")
     elif a.cmd == "show" and mock and not os.path.exists(answers_file(resolve(a.source).rstrip("/"))):
         sys.exit("This is a mock: its questions are shown only during a timed sitting. Run mock-begin first, when the learner is ready for 120 minutes.")
     elif a.cmd == "show":
         need(qs, a.n)
-        print(f"Question {a.n} of {len(qs)}\n\n{qs[a.n]}")
+        # The case comes with every one of its questions, because an exam keeps it on the screen.
+        print(f"Question {a.n} of {len(qs)}\n\n" + (f"{cases[a.n]}\n\n" if a.n in cases else "") + qs[a.n])
     elif a.cmd == "check":
         need(qs, a.n)
         want, expl = key[a.n]; got = letters(a.given)
         if len(got) != len(want) and len(want) == 2: sys.exit(f"Question {a.n} asks for two answers; you gave {len(got)}. Ask the learner for exactly two letters.")
         if len(got) > 1 and len(want) == 1: sys.exit(f"Question {a.n} asks for one answer; you gave {', '.join(sorted(got))}. Ask the learner to choose one.")
-        if not got: sys.exit("No answer letter (A to D) found in --given.")
+        if not got: sys.exit("No answer letter (such as B) found in --given.")
+        if got - set(options_of(qs[a.n])): sys.exit(f"Question {a.n} has no option {', '.join(sorted(got - set(options_of(qs[a.n]))))}. Ask the learner for one of its letters.")
         verdict = "RIGHT" if got == want else ("PARTLY RIGHT (a choose-two question needs both letters, and only those)" if got & want else "NOT RIGHT")
         print(f"Question {a.n}: you answered {', '.join(sorted(got))}. {verdict}. The answer is {', '.join(sorted(want))}.\n\nThe key's explanation, word for word:\n\n{expl}")
     elif a.cmd == "score":
@@ -442,7 +560,8 @@ def main():
         if a.cmd == "mock-answer":
             if fin: sys.exit("This sitting is finished; answers can't change.")
             need(qs, a.n); got = letters(a.given)
-            if not got: sys.exit("No answer letter (A to D) found in --given.")
+            if not got: sys.exit("No answer letter (such as B) found in --given.")
+            if got - set(options_of(qs[a.n])): sys.exit(f"Question {a.n} has no option {', '.join(sorted(got - set(options_of(qs[a.n]))))}. Nothing is recorded.")
             if used >= MOCK_MINUTES: sys.exit(f"Time is up ({used} of {MOCK_MINUTES} minutes): this answer isn't recorded. Run mock-finish.")
             ans[a.n] = got; write_sitting(path, start, ans)
             left = [n for n in sorted(qs) if n not in ans]

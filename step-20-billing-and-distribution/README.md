@@ -136,147 +136,177 @@ Deploy, then walk me through a test-mode purchase, hitting a limit and upgrading
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Fifteen scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 20` and it asks one question at a time, marks your answer from the key and explains it, offers this step's book quiz questions, and can write new questions on the step's topics. In a class, practice questions are home work.
+> 🖥️ **[Answer these questions on their own page](https://panaversity.github.io/learn-mcp/practice/step-20.html)**: a case stays on the screen beside its questions, and you see the answer and the reasons after each one.
 
-**1.** A paid plan allows 1,000 report runs a month. Where must the check that a company is within its limit happen? *Choose one.*
+> 📝 **Practice in the CCDV-F 1.1 style.** Fifteen questions, written like the exam's: each has four options and one right answer. The first eight are on two cases about Stockroom's customers, four on each: read the case, and look for the fact or the constraint that decides each question. The other seven stand alone. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. These questions were renewed on 27 December 2026, so if you answered them before that day, answer them again before you run step 22's scorer. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 20` and it asks one question at a time, marks your answer from the key and explains it, offers this step's book quiz questions, and can write new questions on the step's topics. In a class, practice questions are home work.
 
-- **A.** In the widget, by hiding the run button once the limit is hit
-- **B.** In the Stripe plan, through metered billing for each report run
-- **C.** In the tool description, which tells the model the limit
-- **D.** On the server, on every call, against the company's usage count
+#### Case 1: Runs, reports and three plans
 
-**2.** A user asks to upgrade to the Pro plan from inside Claude. How should payment happen? *Choose one.*
+> Stockroom sells its sales assistant on three plans, paid by the month. Free has 15 report runs a month, Shop has 100, and Team has 2,000. A report takes one run for each month that it covers. Reports are made one after another, from a queue.
+>
+> For every run, Stockroom buys market prices from an outside service. The service is paid when the run starts, whether or not the report is ever finished. All the other tools cost almost nothing.
+>
+> Customers who use Claude add the assistant by its address. Customers who use ChatGPT find it in the plugin directory. A plugin that is listed there may not show plans or lead to a checkout.
+>
+> **Constraints**
+>
+> 1. In any month, Stockroom never pays for more runs than the company's plan allows.
+> 2. A person is asked to confirm a report only when it takes more than a tenth of the month's runs.
+> 3. A company that cancels keeps its plan until the end of the month.
 
-- **A.** A widget embeds Stripe's card element inside the chat frame
-- **B.** A URL-mode elicitation opens Stripe Checkout outside the chat
-- **C.** An OAuth sign-in to Stripe, then the server charges the account
-- **D.** The server charges the saved card after a form-mode yes or no
+**1.** A customer's report breaks off halfway, because of a fault in Stockroom's own code. What should happen to the runs that it took? *Choose one.*
 
-**3.** Stripe sends the same `checkout.session.completed` webhook twice, and a company is upgraded twice, extending its trial. What should the handler do? *Choose one.*
+- **A.** They stay counted, and the error message says so
+- **B.** They are given back, and the error message says so
+- **C.** They stay counted now, and are added to next month's runs
+- **D.** They are given back, and the report starts again by itself
 
-- **A.** Verify the signature, and record each event ID so repeats do nothing
-- **B.** Reject the second event with an error, so that Stripe stops sending it
-- **C.** Lock the company row with SELECT FOR UPDATE while applying the upgrade
-- **D.** Return 200 at once, and run the upgrade later in a queue consumer
+**2.** On the 12th, the owner of a shop cancels in Stripe. One of the shop's reports is still waiting in the queue. What should happen when its turn comes? *Choose one.*
 
-**4.** Two calls from the same company arrive at once when the company has one report run left. Both are allowed. Where should usage be counted? *Choose one.*
+- **A.** The server checks the plan again, and drops the report
+- **B.** The server makes the report, with no new check of the plan
+- **C.** The server holds the report until the owner has confirmed it
+- **D.** The server checks the plan again, and makes the report
 
-- **A.** In Workers KV under the company's key, read before each call
-- **B.** In Neon, with a query that counts runs this month on each call
-- **C.** In a Durable Object named from the company ID alone
-- **D.** In the user's token, which carries the remaining count
+**3.** On 20 March, a Shop customer in ChatGPT asks for a report and has no runs left. What should the tool answer? *Choose one.*
 
-**5.** A costly action will start a paid job. The client supports elicitation. What should happen before the server spends money? *Choose one.*
+- **A.** "This report can't be made now. Please try again later."
+- **B.** "You have no runs left. The Team plan has 2,000 a month."
+- **C.** "You have no runs left. Get more today, with Team, at this link."
+- **D.** "You have no runs left. You get 100 new ones on 1 April."
 
-- **A.** Start the job, and let the user cancel within a minute for a refund
-- **B.** A form elicitation that states the cost, with a two-call fallback
-- **C.** A message in the tool result telling the user what it cost after it ran
-- **D.** A note in the tool description telling the model to warn the user
+**4.** A manager at a Team customer asks for a report on the last twelve months. What should come before the report starts? *Choose one.*
 
-**6.** A learner keeps a personal `check-checklist` skill in `~/.claude/skills/` on their Mac. It works in local Code tab sessions but not in a cloud session on their fork. What is the most likely reason? *Choose one.*
+- **A.** A question from the model, because the tool's description asks for it
+- **B.** No question at all, and the reply shows how many runs are left
+- **C.** A page on Stripe, where the manager agrees to the cost
+- **D.** A form that states how many runs it takes, with a yes or a no
 
-- **A.** Cloud sessions load skills enabled for the Claude account, not `~/.claude/skills/`
-- **B.** Code tab skills work only once they are packaged and published inside a plugin
-- **C.** Cloud sessions run no skills at all, so the checklist has to be pasted as a prompt
-- **D.** The skill's folder has to be renamed so it sorts ahead of every built-in command
+#### Case 2: Nine branches, one contract
 
-**7.** Stockroom wants its server in Claude's directory. Which preparation does a reviewer expect? *Choose one.*
+> Tunis Auto Glass sells car windows from nine branches in Tunisia. In Stockroom it is one company, with one plan for all its branches. The head office gives each branch a share of the plan's monthly runs. On any day, it can move runs from one branch to another.
+>
+> The company pays for a year at a time, by bank transfer. The bank tells Stockroom's server nothing. Zied, Stockroom's bookkeeper, sees the transfers on the bank's website. A pack of 50 extra runs is a smaller purchase, and it is paid by card on Stripe's page.
+>
+> **Constraints**
+>
+> 1. All the branches together may never go past the plan's limit, not even by one run.
+> 2. Only the owner, Leila Gharbi, may spend the company's money. Branch managers may use every tool that costs nothing extra.
+> 3. The contract runs from January to December. It gives the company 14 more days to pay for the next year, with the full service.
 
-- **A.** A link to the GitHub repository, so the reviewer can read the source
-- **B.** A load test report showing the server handles 1,000 calls a minute
-- **C.** The checklist, privacy policy, terms, a test account and screenshots
-- **D.** A SOC 2 Type II audit report and a signed data processing agreement
+**5.** In December, the money for the next year arrives. How should the plan in Stockroom's database get its new end date? *Choose one.*
 
-**8.** A client company wants a server only for its own staff, with no public listing. What fits? *Choose one.*
+- **A.** Leila calls a tool in the chat to say that she has paid
+- **B.** Zied changes the date in the plan's row, with one short SQL query
+- **C.** A webhook brings the news, and the server checks its signature
+- **D.** Zied runs a script that checks who he is and records the change
 
-- **A.** A directory listing with sign-in limited to the company's email domain
-- **B.** A directory listing marked private, shown only to signed-in staff
-- **C.** A remote server whose URL is kept secret instead of using sign-in
-- **D.** A custom connector its staff add by URL, behind the company's sign-in
+**6.** Where should the server count the runs that the branches use? *Choose one.*
 
-**9.** To test billing, a developer adds a Stripe MCP server to Claude Code. Which configuration fits this bootcamp? *Choose one.*
+- **A.** In a Durable Object for each user, added up every night
+- **B.** In one Durable Object for the company, with nine counts
+- **C.** In Workers KV, with one key for each branch and each month
+- **D.** In nine Durable Objects, with one for each of the branches
 
-- **A.** A test-mode key at user scope, so it works the same in every project
-- **B.** A restricted live key with read-only permissions, at project scope
-- **C.** A test-mode key at project scope, saved in the committed `.mcp.json` file
-- **D.** A test-mode key at project scope, with every write set to ask before it runs
+**7.** The manager of the Sfax branch has used all his runs, and the other branches have none to give. He asks Claude to buy the pack of 50. What should the server do? *Choose one.*
 
-**10.** A founder prices the server's Pro plan. Which input matters most for setting usage limits? *Choose one.*
+- **A.** Open Stripe's page for him, and send the owner a message
+- **B.** Show him a form with the price, and buy it after his yes
+- **C.** Open Stripe's page for him with a URL-mode request
+- **D.** Refuse, and tell him who in the company can buy it
 
-- **A.** What each call costs to run, so limits keep usage within the price
-- **B.** How many tools the server has, so each tool gets an equal share
-- **C.** How many calls the average user makes, so most users never hit a limit
-- **D.** Which tools users call most, so the popular tools get higher limits
+**8.** It is 3 January, and the transfer for the new year has not come. What should the plan check do with the company's calls? *Choose one.*
 
-**11.** A company reaches its monthly report limit. What should the tool return? *Choose one.*
+- **A.** Let them all run, with the same limits as in December
+- **B.** Let them all run, with the limits of the Free plan
+- **C.** Let the reading tools run, and refuse all the reports
+- **D.** Refuse them all, with a link to the page about plans
 
-- **A.** An error with the code 402, so the client shows its standard payment-required screen
-- **B.** The report anyway, counting the extra run against next month's limit so the user isn't blocked
-- **C.** A clear message with the limit, when it resets and an upgrade link that opens outside of the chat
-- **D.** A message asking the model to retry later, so the report runs once the month resets
+#### Single questions
 
-**12.** The Stripe webhook handler parses the JSON body, then verifies the signature, and verification always fails. What is the fix? *Choose one.*
+**9.** A Stripe webhook says that a checkout has been paid. The server created that checkout for one company, and now it has to give the plan to that same company. How should the webhook handler find the company? *Choose one.*
 
-- **A.** Turn off the signature checks in test mode, and turn them back on before the server goes live
-- **B.** Verify the signature on the raw request body with the webhook secret, then parse the event
-- **C.** Verify the signature against the parsed object after converting it back to a JSON string
-- **D.** Check the request's IP address against Stripe's list instead of using the signature
+- **A.** By the company name that the buyer typed in the checkout form
+- **B.** By the session ID, which was saved for the company at the start
+- **C.** By the email address of the person who paid on Stripe's page
+- **D.** By the company in the user's token, as in every tool call
 
-**13.** A company cancels in Stripe's customer portal, but the server still treats it as Pro. What is missing? *Choose one.*
+**10.** Stripe sends the same `checkout.session.completed` event twice, a minute apart. The handler checks the signature, and both events are real. The company gets 100 extra runs twice. What should change? *Choose one.*
 
-- **A.** A nightly job that downgrades any company that hasn't paid an invoice in the last 30 days
-- **B.** Nothing: a cancellation takes effect only the next time the company's users sign in again
-- **C.** A `cancel_plan` tool the company's admin calls to tell the server it has cancelled
-- **D.** Handling the subscription update or cancel webhooks, so the stored plan follows Stripe
+- **A.** Save each event's ID with the change, and skip an ID that is known
+- **B.** Answer the second event with an error, so that Stripe stops sending it
+- **C.** Lock the company's row while the handler adds the runs
+- **D.** Answer with 200 at once, and let a queue add the runs
 
-**14.** A learner wants to test checkout on their build machine. Which keys should they use? *Choose one.*
+**11.** A learner keeps a skill in `~/.claude/skills/` on a Mac. It works in local sessions, but cloud sessions don't find it. The learner wants it in the cloud sessions of every repository, and doesn't want it in any repository. What should the learner do? *Choose one.*
 
-- **A.** Live keys and a small real payment, refunded later, to match production
-- **B.** Live keys, but kept only in `.dev.vars`, which is git-ignored and never leaves the laptop
-- **C.** Stripe test-mode keys and test cards in a bootcamp-only account, with live keys off it
-- **D.** No keys: mock Stripe in the tests, and try real checkout for the first time in production
+- **A.** Enable the skill for the learner's Claude account
+- **B.** Put the skill in a plugin, and enable it in the user settings
+- **C.** Paste the skill's steps into the first message of a session
+- **D.** Commit the skill to `.claude/skills/` in each repository
 
-**15.** A paid job needs a card on file. A developer proposes a form-mode elicitation asking for the card number. What should they do instead? *Choose one.*
+**12.** Stockroom has sent its server to Claude's directory. A reviewer wants to try each tool, and the server needs a sign-in. What should Stockroom give the reviewer? *Choose one.*
 
-- **A.** Use the form, but mark the card number field as sensitive so the client hides what is typed
-- **B.** URL-mode elicitation that opens Stripe Checkout, so card details never touch the chat
-- **C.** Ask for the card number in a widget instead, as widgets run in a sandbox the model can't read
-- **D.** Ask the model to collect the card number in the conversation and pass it to the tool
+- **A.** The sign-in of a small customer who has agreed to it
+- **B.** A video in which each tool is used and explained
+- **C.** A sign-in to a test company with sample orders
+- **D.** An address without a sign-in, with the same tools
+
+**13.** To test billing, a developer adds a Stripe MCP server to Claude Code. It needs a key, and only this developer and this project will use it. Which setup fits? *Choose one.*
+
+- **A.** A test-mode key at user scope, with every write set to ask first
+- **B.** A live key that can only read, at local scope for this project
+- **C.** A test-mode key at project scope, in the shared `.mcp.json`
+- **D.** A test-mode key at local scope, with every write set to ask first
+
+**14.** The webhook handler reads the body as JSON, and then checks Stripe's signature. The check fails for every event. The secret is the right one, and the server's clock is correct. What should change? *Choose one.*
+
+- **A.** Let the check accept events that are up to an hour old
+- **B.** Check the raw body first, and read it as JSON afterwards
+- **C.** Turn the JSON back into text, and check that text
+- **D.** Accept events that come from Stripe's own IP addresses
+
+**15.** The server goes live. The Worker creates checkout sessions and reads subscriptions. A separate program reads the payouts each night for the bookkeeper. Which Stripe keys should the two programs use? *Choose one.*
+
+- **A.** One key with the rights that both need, kept as a secret in each
+- **B.** One key with all rights, replaced on the first day of each month
+- **C.** Two keys, each with only the rights that its own program needs
+- **D.** A publishable key for the Worker, and a secret key for the report
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all fifteen</summary>
 
-**1. D.** The server checks each call against a current count. (A) hides a button that a direct tool call goes around, (B) bills extra use instead of stopping it, and (C) asks the model to enforce the limit. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [17.9 How do you charge for a connector?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/charging-for-a-connector/)
+**1. A.** The price service has already been paid for these runs. If they were given back, the company could use more paid runs than its plan allows (constraint 1). (B) is fair, and it is right when a report that fails costs nothing. Here the money is already spent. (C) moves the extra cost into next month, when the company would again get more runs than its plan allows. (D) pays the price service twice for one report, but counts the runs only once. *Domain 5, Model Selection and Optimization (5.3 Cost Diagnosis and Optimization). Read:* [17.9 How do you charge for a connector?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/charging-for-a-connector/)
 
-**2. B.** Payment happens on Stripe's page, reached by a URL-mode link, so card details and the payment approval stay outside the chat. (A) still takes card details inside the chat's frame, (C) confuses signing in with paying and charges with no approval on Stripe, and (D) approves a payment in form mode, which is meant for simple confirmations. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [20.15 How do the pieces fit together?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/how-the-pieces-fit/)
+**2. D.** Queued work always checks the plan again before it goes on. The check passes, because the shop keeps its plan until the end of the month (constraint 3). (A) is right when a cancellation ends the plan at once. This plan is still running. (B) gives the same report today, but it would also give one to a company whose plan has really ended. (C) asks for a yes that nobody needs, since the shop has paid for this month. *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [17.9 How do you charge for a connector?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/charging-for-a-connector/)
 
-**3. A.** Webhooks are verified and handled idempotently. (B) can lose a real retry, (C) only serializes the two upgrades so both still apply, and (D) moves the work but still applies each copy. *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [19.6 How do you change tables that are in use?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/changing-the-tables-safely/)
+**3. D.** It says what happened and when the customer can go on. It names no other plan and has no link, as the directory asks. (A) doesn't say why or until when, so the model may try again and again. (B) shows a plan, which a listed plugin may not do. It also doesn't say how to get more runs. (C) is the usual good answer, and it is right for a customer who uses Claude. A listed ChatGPT plugin may not name a plan or lead to a checkout. *Domain 2, Applications and Integration (2.2 Application Boundary and Surface Behavior). Read:* [17.3 What should a tool say when it fails?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/errors-that-say-what-to-do-next/)
 
-**4. C.** An exact count under concurrency needs strong consistency per company. (A) can be stale, (B) can race without locking, and (D) can't change during a token's life. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [18.11 Can one company's answer reach another by accident?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/one-order-slip-per-request/)
+**4. B.** The report takes 12 of 2,000 runs. That is far below a tenth, so nobody is asked (constraint 2). (A) asks when no question is needed. It also can't be relied on, because the model may leave it out. (C) is for a payment. The plan has already been paid for, and nothing is bought here. (D) is the right way to ask when one report takes a large share. On the Shop plan, 12 of 100 runs would need it. *Domain 8, Tools and MCP (8.1 Tool Design and Response Shaping). Read:* [17.9 How do you charge for a connector?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/charging-for-a-connector/)
 
-**5. B.** Confirm costs before spending, with sealed state and a fallback for other clients. (A) spends first and asks after, (C) is too late, and (D) relies on the model. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [Field guide F8, The protocol in detail](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#f8-the-protocol-in-detail)
+**5. D.** Only Zied can see this payment, so a person has to report it. A script checks who is asking and leaves a record. (A) takes the customer's word for a payment that only the bank's page can show. (B) changes the right row, but it skips the checks and leaves no record of who did it. (C) is right for a payment through Stripe, such as the pack of runs. No message comes from this bank. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [18.14 How does a company come in, change and leave?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/a-companys-life/)
 
-**6. A.** A cloud session runs on Anthropic's machines, so it can't read the Mac's `~/.claude/skills/` folder; it loads the account's skills, and skills committed in the repo's `.claude/skills/` travel with the fork. (B) and (D) are not requirements, and (C) is false. *These app details were checked against Anthropic's docs in December 2026, and the app's names may change.* *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [16.1 From a prompt you repeat to a skill](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/from-a-prompt-to-a-skill/)
+**6. B.** One object sees every run, one at a time. So it can keep the total exact and move runs between branches in one step (constraint 1). (A) finds out only at night that the company went past its limit during the day. (C) can be out of date for a short time, so two branches could both use the last run. (D) is simpler when every branch has a limit of its own. Here no object would see the total, and moving runs would change two objects. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
 
-**7. C.** Directory review needs the materials a reviewer checks. (A), (B) and (D) are not on the directory's review list. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [MCP Apps field guide F2, The interactive-connector checklist](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/field-guide-mcp-apps/#f2-the-interactive-connector-checklist)
+**7. D.** The server knows from its records that he is a branch manager, and only the owner may spend money (constraint 2). The answer tells him whom to ask. (A) tells the owner about the purchase, but he could still make it without her yes. (B) asks the wrong person, and a form is not the place for a payment. (C) is the right way to pay from a chat, but only for a person who may spend the company's money. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.7 What may each person do?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/permission-per-tool/)
 
-**8. D.** A custom connector serves one client without a public listing. (A) is still a public listing, (B) assumes the public directory has private entries, and (C) relies on a hidden URL instead of the company's sign-in. *Domain 8, Tools and MCP (8.3 Capability Mechanism Selection). Read:* [17.5 When is a connector worth writing?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/built-in-custom-skill-or-connector/)
+**8. A.** The contract gives the full service until 14 January, so the plan is still active (constraint 3). (B) takes away most of the runs, which the contract still promises. (C) is a mild way to remind a customer, but the contract promises the full service in these days. (D) is the usual answer to a company whose plan has ended. This plan has not ended yet. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [17.9 How do you charge for a connector?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/charging-for-a-connector/)
 
-**9. D.** Test mode, project scope and approval for writes keep a mistake harmless. (A) shares the key with every project, (B) still exposes live customers, and (C) commits a key to the repo for anyone who can read it. *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [16.9 Installing is a trust decision](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/installing-is-a-trust-decision/)
+**9. B.** The server wrote down which company the session is for when it created it, so the answer comes from its own record. (A) is useful on an invoice. As a key it is unsafe: a person typed it, so it can be misspelt, or be the name of another customer. (C) can fit two companies or none, since the payer may use a private address. (D) is right for tool calls. Stripe sends this event, so there is no user and no token. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.10 Which company is this request for?, "Where does the company come from?"](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/where-the-tenant-comes-from/#where-does-the-company-come-from)
 
-**10. A.** Limits protect costs, so start from the cost per call. (B), (C) and (D) set limits from tool counts or usage patterns without tying price to cost. *Domain 5, Model Selection and Optimization (5.3 Cost Diagnosis and Optimization). Read:* [17.9 How do you charge for a connector?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/charging-for-a-connector/)
+**10. A.** The second event has the same ID, so the handler sees that the work is done and changes nothing. (B) does the opposite. After an error, Stripe sends the event again. (C) is right when two changes happen at the same moment. Here they come one after the other, and both would still be added. (D) is good when the work is slow, and Stripe advises a quick answer. The queue would add the runs twice too. *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [Receive Stripe events in your webhook endpoint, "Handle duplicate events"](https://docs.stripe.com/webhooks#handle-duplicate-events)
 
-**11. C.** The user and the model need to know what happened and what they can do, and payment happens outside the chat. (A) gives the model nothing to act on, (B) ignores the plan, and (D) sends the model into retries that can't succeed. *Domain 8, Tools and MCP (8.1 Tool Design and Response Shaping). Read:* [17.9 How do you charge for a connector?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/charging-for-a-connector/)
+**11. A.** A cloud session can't read a folder on the Mac, but it loads the skills that are enabled for the account. (B) is right for sharing several pieces with a team. A plugin that is enabled only in the user settings doesn't load in the cloud either. (C) works for one session. It has to be done again each time, and the copies soon differ. (D) is the usual way when everybody who works on a repository needs the skill. The learner doesn't want it there. *These app details were checked against Anthropic's docs in December 2026, and the app's names may change.* *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [Extend Claude with skills, "Use skills in Cowork and cloud sessions"](https://code.claude.com/docs/en/skills#skills-in-cowork-and-cloud-sessions)
 
-**12. B.** The signature covers the exact bytes Stripe sent, so it is checked on the raw body. (A) builds a habit of skipping the check, (C) produces different bytes, so it still fails, and (D) trusts a weaker signal. *Domain 7, Security and Safety (7.3 API Key and Credential Handling). Read:* [17.9 How do you charge for a connector?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/charging-for-a-connector/)
+**12. C.** The reviewer uses the real sign-in and every tool, and sees nobody's business data. (A) shows real use, but a customer's records and customers would be open to a stranger, and a test could change them. (B) is good on a sales page. The reviewer has to run the tools, not watch them. (D) saves the reviewer a step. It isn't the server that users will get, and it is open to everybody who finds the address. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [Connector pre-submission checklist, "Understand how Anthropic reviews connectors"](https://claude.com/docs/connectors/building/review-criteria#understand-how-anthropic-reviews-connectors)
 
-**13. D.** Stripe tells the server about changes through webhooks, and the server's plan record follows them. (A) works around the events Stripe already sends, (B) ignores the change, and (C) trusts the customer to report it. *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [20.15 How do the pieces fit together?, "Where does the check of who has paid go?"](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/how-the-pieces-fit/#where-does-the-check-of-who-has-paid-go)
+**13. D.** Local scope keeps the server private to the developer and to this one project, and test mode means that a mistake costs nothing. (A) is right for a server that the developer uses everywhere. Here every other project would get it too. (B) can't change anything, but it lets the agent read the records of real customers. A billing test also has to write. (C) is right for a server that the whole team uses. That file is committed, so a key in it would be shared as well. *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp)
 
-**14. C.** Test mode exercises the whole flow with no money at stake, and keeps production credentials off a machine where code is being written. (A) moves real money and puts live keys at risk, (B) still keeps live keys on the build machine, and (D) never tests the real integration before users do. *Domain 7, Security and Safety (7.3 API Key and Credential Handling). Read:* [17.9 How do you charge for a connector?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/charging-for-a-connector/)
+**14. B.** Stripe signs the exact bytes that it sends, so the check needs those bytes. (A) helps when the clocks differ or an event comes late. The clock is correct here, and a longer time makes it easier to send an old event again. (C) gives other bytes, for example with other spaces, so the check still fails. (D) can be a second guard. It doesn't show that the content is unchanged. *Domain 7, Security and Safety (7.3 API Key and Credential Handling). Read:* [Receive Stripe events in your webhook endpoint, "Verify events are sent from Stripe"](https://docs.stripe.com/webhooks#verify-events)
 
-**15. B.** Card details go only to the payment provider; URL mode sends the user there. (A) still sends card data through the chat and the server, (C) puts card entry in the chat, and (D) puts card numbers in the model's context. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [Field guide F8, More input during a call](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#more-input-during-a-call)
+**15. C.** If one key leaks, it opens only what that program does, and it can be replaced without stopping the other. (A) is less work, but a leak from the nightly program could then create checkouts too. (B) makes the time after a leak shorter. Until the change, the key can do everything in the account. (D) mixes up two kinds of key. A publishable key is made for pages in a browser, and it can't read subscriptions. *Domain 7, Security and Safety (7.3 API Key and Credential Handling). Read:* [API keys, "Use one secret key per service or use case"](https://docs.stripe.com/keys#use-one-key-per-service)
 
 </details>
 

@@ -108,7 +108,9 @@ Plan about 4 to 6 hours. Short of time? See [what to cut first](../semester-edit
 
 **1. Finish the work.** Step 05: instruction 6 (the read-only tools), instruction 7 (deploy and test in both clients), the 1NF to 3NF walkthrough and ER diagram in `NOTES.md`, screenshots, tag `step-05-done` and push.
 
-**2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then Claude tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
+**2. Practice questions,** on its own page: [step 5](https://panaversity.github.io/learn-mcp/practice/step-05.html). Answer each one on your own first, then read the answer and the reasons. At the end, copy the `Practice:` line into the step's `NOTES.md`.
+
+Or answer them in the **chat tab** of Claude Desktop with the practice-questions skill, when you want to ask about an answer. Each is shown one at a time; answer it on your own first, then Claude tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
 
 ```text
 Practice questions for class 4.

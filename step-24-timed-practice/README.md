@@ -100,9 +100,9 @@ Extend step-22-know-the-exam/scorer/ with a "mock" command: given a folder such 
 
 Run its tests yourself.
 
-**6. Mock A, then Mock B.** The sample exam shuffles the same questions each time, so familiarity can lift your score. Before you book, sit the bootcamp's two fixed mocks: Mock A in this step's [`mock/`](mock/) folder, then Mock B in [`mock-b/`](mock-b/). Each has 70 questions in the CCDV-F guide's eight domains, in the same numbers as the Connector sample exam (2 on domain 1, 16 on domain 2, 9 on domain 3, 10 on domain 4, 2 on domain 5, 5 on domain 6, 13 on domain 7 and 13 on domain 8), and none of them is taken from the book's sample exam, from the other mock or from the practice questions. Every learner sits the same mocks, so scores can be compared.
+**6. Mock A, then Mock B.** The sample exam shuffles the same questions each time, so familiarity can lift your score. Before you book, sit the bootcamp's two fixed mocks: Mock A in this step's [`mock/`](mock/) folder, then Mock B in [`mock-b/`](mock-b/). Each has 70 questions in the CCDV-F guide's eight domains, in the same numbers as the Connector sample exam (2 on domain 1, 16 on domain 2, 9 on domain 3, 10 on domain 4, 2 on domain 5, 5 on domain 6, 13 on domain 7 and 13 on domain 8), and none of them is taken from the book's sample exam, from the other mock or from the practice questions. Half of each mock's questions are on eight shared cases: read the case first, and look for the fact or the constraint that decides each question. Every learner sits the same mocks, so scores can be compared. (Both mocks were renewed on 27 December 2026: Mock A is now Version 3, and Mock B is Version 2. If you sat one before that day, don't compare the two scores.)
 
-Don't open a mock's files until you sit it. Sit Mock A one of two ways, in one go, in 120 minutes: **in the practice-questions skill's timed mode** (say `Mock A` in a new chat: it starts the clock, shows one question at a time, records each answer with no verdict and no help of any kind, and writes `work/mock/my-answers.md`; download it into your folder in the chat tab), or **on paper**: close every AI app, open only [`mock/questions.md`](mock/questions.md), and write your answers in `work/mock/my-answers.md`, one line per question (`12. B`). Then run your scorer's `mock` command to write `work/mock/review.md`. Now open [`mock/answers.md`](mock/answers.md): under the scorer's table, for every question you missed, write in one line, in your own words, why the right answer is right. If you think a key is wrong, check it against the lesson it names and say what you found: a well-argued disagreement counts in your favour. Record your score overall and by domain in `trend.md`. If a domain falls short, revise it as in step 23. At least three days later, sit Mock B the same way, from [`mock-b/questions.md`](mock-b/questions.md), with your work in `work/mock-b/`. Mock B is your last unseen test before you book. Aim for **80 percent or better on Mock B, with no domain under 70 percent** (judge domains 1 and 5 together, as its answers page says). After a sitting in the skill, it goes through the questions you missed and answers your questions, but the one-line explanations under your `review.md` are still yours to write. Never paste or copy either mock's questions into an AI chat or a file yourself, and never look at a mock before you sit it: once seen, a mock can't measure you again.
+Don't open a mock's files until you sit it. Sit Mock A one of three ways, in one go, in 120 minutes: **on its own page** ([Mock A](https://panaversity.github.io/learn-mcp/practice/mock-a.html): close every AI app and your code; it runs the clock, keeps each case on the screen beside its questions, shows no answer before the end, and then gives you the lines to paste into `work/mock/my-answers.md`), **in the practice-questions skill's timed mode** (say `Mock A` in a new chat: it starts the clock, shows one question at a time, records each answer with no verdict and no help of any kind, and writes `work/mock/my-answers.md`; download it into your folder in the chat tab), or **on paper**: close every AI app, open only [`mock/questions.md`](mock/questions.md), and write your answers in `work/mock/my-answers.md`, one line per question (`12. B`). Then run your scorer's `mock` command to write `work/mock/review.md`. Now open [`mock/answers.md`](mock/answers.md): under the scorer's table, for every question you missed, write in one line, in your own words, why the right answer is right. If you think a key is wrong, check it against the lesson it names and say what you found: a well-argued disagreement counts in your favour. Record your score overall and by domain in `trend.md`. If a domain falls short, revise it as in step 23. At least three days later, sit Mock B the same way, on [its page](https://panaversity.github.io/learn-mcp/practice/mock-b.html), in the skill or from [`mock-b/questions.md`](mock-b/questions.md), with your work in `work/mock-b/`. Mock B is your last unseen test before you book. Aim for **80 percent or better on Mock B, with no domain under 70 percent** (judge domains 1 and 5 together, as its answers page says). After a sitting, the page or the skill goes through the questions you missed, but the one-line explanations under your `review.md` are still yours to write. Never paste or copy either mock's questions into an AI chat or a file yourself, and never look at a mock before you sit it: once seen, a mock can't measure you again.
 
 **7. Read the trend.**
 
@@ -121,102 +121,130 @@ Check every figure it quotes against your screenshots and `review.md` files. In 
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. Add your score to `step-22-know-the-exam/work/practice-scores.md` with the others. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 24` and it asks one question at a time, marks your answer from the key and explains it, offers this step's book quiz questions, and can write new questions on the step's topics. In a class, practice questions are home work. The skill never opens the book's sample exam, and runs Mock A and Mock B only as timed sittings (instruction 6).
+> 🖥️ **[Answer these questions on their own page](https://panaversity.github.io/learn-mcp/practice/step-24.html)**: a case stays on the screen beside its questions, and you see the answer and the reasons after each one.
 
-**1.** A year-end report runs the same five stages in the same order every time, and an auditor must see each stage. A teammate suggests an agent that decides its own steps. Which architecture fits? *Choose one.*
+> 📝 **Practice in the CCDV-F 1.1 style.** Ten questions, written like the exam's: each has four options and one right answer. The first five are on one case: read it, and look for the fact or the constraint that decides each question. The other five stand alone. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. These questions were renewed on 27 December 2026, so if you answered them before that day, answer them again. If you miss one, read the book section its answer names. Add your score to `step-22-know-the-exam/work/practice-scores.md` with the others. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 24` and it asks one question at a time, marks your answer from the key and explains it, offers this step's book quiz questions, and can write new questions on the step's topics. In a class, practice questions are home work. The skill never opens the book's sample exam, and runs Mock A and Mock B only as timed sittings (instruction 6).
 
-- **A.** An agent loop, because it can recover from errors and choose a different path
-- **B.** A fixed workflow of named steps, because the path is known and must be auditable
-- **C.** A set of subagents, one per stage, each deciding what its stage should do
-- **D.** A single tool call, because one call is easier to audit than many steps
+#### Case 1: Complaints from the pharmacies
 
-**2.** A coding session spends half its context reading search results while hunting for one function. Which pattern keeps the main context clean? *Choose one.*
+> Karachi Medical Stores, a Stockroom customer, delivers medicines to 300 pharmacies in Pakistan. When a pharmacy calls with a complaint, a clerk types it in. Claude first suggests its type, such as "late" or "damaged", and the clerk corrects a wrong type with one click. After the call, Claude looks for the cause.
+>
+> The cause can be in the pharmacy's order, bill or delivery. It can also be in the medicine's batch, or in what other pharmacies got from that batch. There are many thousands of these records. What one record shows decides which record to open next, and no two complaints are alike. The drivers record each delivery on a phone, and it is in the database within seconds.
+>
+> Staff also search 5,000 medicine leaflets. Every Monday the makers send all of them again, with a new date as each paragraph's first line. The other words rarely change. The loader embeds a paragraph again when its text differs from the stored text.
+>
+> **Constraints**
+>
+> 1. The type must be on the screen within 4 seconds, while the pharmacy is on the phone.
+> 2. When the words of a leaflet do change, staff must find the new text the same day.
+> 3. About 20 in 1,000 complaints are about medicines that must stay cold. A wrong cause there leaves spoiled medicine on sale. Any other wrong cause costs one phone call.
 
-- **A.** A subagent that searches in its own context, then hands back a short summary
-- **B.** A larger context window, so the search results fit with room to spare
-- **C.** A rule in the rules file telling the agent not to read search results
-- **D.** A second session that edits the same files while the first one searches
+**1.** You now build the part that looks for the cause of a complaint. Which design fits? *Choose one.*
 
-**3.** A developer uses the highest effort level for every task, including renaming a variable, and work feels slow and costly. What does the book suggest? *Choose one.*
+- **A.** Four subagents that each study one kind of record, and then a summary
+- **B.** One request to the model, with the pharmacy's own records in the prompt
+- **C.** A fixed workflow that opens the kinds of record in a set order
+- **D.** One agent that has read-only tools and picks each next lookup
 
-- **A.** Use medium effort for everything, as a fixed balance of speed and quality
-- **B.** Keep high effort, and batch small edits into larger tasks to spread the cost
-- **C.** Choose effort by task: low for small, clear edits, higher for plans and hard bugs
-- **D.** Leave effort as it is, but run fewer tasks each day to keep the cost down
+**2.** The team tests four settings for the step that suggests a complaint's type, on 200 old complaints.
 
-**4.** An eval prompt picks the right tool in four of five runs with the same model and the same prompt. A teammate calls the eval broken. What is the better reading? *Choose one.*
+```text
+Setting                        Right type    Time for one
+Fast model, low effort         178 of 200    2 seconds
+Default model, medium effort   187 of 200    7 seconds
+Default model, high effort     192 of 200    15 seconds
+Strongest model, high effort   197 of 200    31 seconds
+```
 
-- **A.** Set temperature to 0, so that the eval gives the same result every run
-- **B.** Drop this prompt from the set, since an unstable case can't be scored
-- **C.** Count the eval as passed, since the model chose right most of the time
-- **D.** Outputs vary between runs, so run each case several times, reporting a pass rate
+Which setting should they use? *Choose one.*
 
-**5.** A server re-embeds every policy passage for every company on each deploy, and the embedding bill grows each month. What is the fix? *Choose one.*
+- **A.** Strongest model, high effort
+- **B.** Fast model, low effort
+- **C.** Default model, medium effort
+- **D.** Default model, high effort
 
-- **A.** Switch to a cheaper embedding model, and keep re-embedding on each deploy
-- **B.** Embed only new or changed passages, keyed by their text, and keep the rest
-- **C.** Re-embed once a month on a schedule, instead of on each deploy
-- **D.** Store embeddings in KV instead of Neon, so the deploys no longer touch them
+**3.** Every Monday the loader embeds nearly all the leaflets again, and the bill is high. What should the team change? *Choose one.*
 
-**6.** A new model version is released, and the team wants to switch the eval pipeline and their recommended client model to it. What should they do first? *Choose one.*
+- **A.** Compare whole leaflets with each other, not paragraphs
+- **B.** Store the model's name beside each paragraph's embedding
+- **C.** Keep the date in a column of its own, outside the text
+- **D.** Load the leaflets once a month, not once a week
 
-- **A.** Switch in staging first, and watch the error rate for a week
-- **B.** Read the release notes, and switch if no breaks are listed
-- **C.** Pin the old model's ID, and skip the new release for now
-- **D.** Run the regression eval set on the new model and compare
+**4.** At noon a clerk asks about an order. `get_delivery` returns "not delivered", and Claude says so. But the pharmacy signed for the parcel at ten. What should the team look at first? *Choose one.*
 
-**7.** A user says, "the assistant said there are no orders this month". The trace shows `list_orders` returned 14 orders. Where is the failure? *Choose one.*
+- **A.** The description, which may confuse two tools
+- **B.** The sign-in, which may name the wrong company
+- **C.** The query, which may filter the delivery out
+- **D.** The reply, which doesn't say how old its records are
 
-- **A.** In the integration: the tool returned bad data, so fix the query
-- **B.** In the network: the result was lost on its way to the client
-- **C.** In how the model read a correct result; check the output shape
-- **D.** In the database: row-level security hid this month's orders
+**5.** The team can check 60 old complaints by hand, to test how well Claude finds the cause. Which 60 should they take? *Choose one.*
 
-**8.** A retrieval question set has 12 questions, all of which the policies answer. The search never abstains in CI. What is missing from the set? *Choose one.*
+- **A.** 60 drawn by chance from last month, with one score for them all
+- **B.** 30 about the most common type and 30 others, with a score for each group
+- **C.** 30 about cold medicines and 30 others, with a score for each group
+- **D.** 60 that Claude got wrong last month, with one score for them all
 
-- **A.** Questions the policies don't answer, which should come back as `abstain`
-- **B.** Longer questions, so the search has more words to match on
-- **C.** Questions in a second language, so the embeddings are tested more
-- **D.** Questions copied from the policies word for word, to test exact matches
+#### Single questions
 
-**9.** A test fails with a long stack trace. A learner pastes all of it into Claude and asks it to "fix everything". What should they read first? *Choose one.*
+**6.** A session has to change one function. To find it, Claude reads search results until half its context is full, and later it mixes up the files. How should the next search of this kind be done? *Choose one.*
 
-- **A.** The last line of the trace, because it shows the oldest call that started the problem
-- **B.** The error message plus the first frame in their own code, to see what failed where
-- **C.** The full trace from top to bottom, so nothing in it is missed
-- **D.** The test's name only, because it says which feature is broken
+- **A.** By a subagent, which gives back only the place it found
+- **B.** By the same session, with a model that has a larger context
+- **C.** By the same session, with `/compact` after the search
+- **D.** By a second session, which then also makes the change
 
-**10.** A learner wants Claude Code to add a discount rule. What does the tests-first loop ask them to do before Claude writes the code? *Choose one.*
+**7.** An eval sends each prompt once. For one prompt, the right tool was picked on Monday and the wrong one on Tuesday, with the same model and the same descriptions. The team wants to compare two versions of a description. What should it do with this eval? *Choose one.*
 
-- **A.** Write a failing test that states the rule, and have the agent pass it
-- **B.** Ask Claude Code to write both the code and its tests, then read the tests
-- **C.** Write the code by hand first, then ask the agent to add tests for it
-- **D.** Deploy the change to staging first, then test it by hand in the chat
+- **A.** Set the temperature to 0, and go on with one run for each prompt
+- **B.** Leave out each prompt whose result differs from day to day
+- **C.** Count a prompt as passed if it was right on one of the days
+- **D.** Run each prompt several times, and compare the pass rates
+
+**8.** A new model version is released, and the team wants to switch the eval pipeline and their recommended client model to it. What should they do first? *Choose one.*
+
+- **A.** Switch it on staging, and watch the error rate for a week
+- **B.** Read the release notes, and switch if they list no break
+- **C.** Keep the old model's ID, and look at the new one next year
+- **D.** Run the eval set on both models, and compare the results
+
+**9.** A tool fails in CI. The log has a clear error message, and then a stack of 60 lines. Most of them are from the test library and the SDK. What should the learner look at first? *Choose one.*
+
+- **A.** The last line of the stack, where the program started
+- **B.** The message, and the first line that is in the learner's own file
+- **C.** Every line from the top, so that no detail is missed
+- **D.** The lines from the SDK, to see what it expected
+
+**10.** A client gives a discount rule in words, with three worked examples. Claude Code will write the code, and other people will change it later. What should the learner do first? *Choose one.*
+
+- **A.** Turn the three examples into tests, and see them fail
+- **B.** Ask Claude for the code and its tests, and read both
+- **C.** Ask Claude for the code, and try the three examples by hand
+- **D.** Write the three examples into `CLAUDE.md` as a rule
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all ten</summary>
 
-**1. B.** When the steps are known and must be audited, a workflow fits better than an agent choosing its own path. (A) and (C) add freedom the job doesn't need, and (D) runs long work in one call. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [20.14 How does a program sign in with no person?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/machines-with-no-person/)
+**1. D.** Each finding decides the next lookup, so nobody can write the steps down beforehand. An agent works in this way: it looks at a result, and then decides the next step. (A) suits parts that can run on their own. Here a helper can't know which record to open before another one has reported. (B) is the simplest design, and it is right when the cause is always in the pharmacy's own records. Here it can be in the batch, or with another pharmacy. (C) is the better design when the steps are known, and it is easier to check. Here no single order suits two complaints. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [12.1 From a chat to a coding agent](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/from-chat-to-coding-agent/)
 
-**2. A.** A subagent works in its own context and returns a summary. (B) delays the problem, (C) stops the search, and (D) risks two sessions editing the same files. *Domain 1, Agents and Workflows (1.3 Agent Pattern Diagnosis). Read:* [12.6 Many sessions at once: a coordinator, threads and side chats](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/many-sessions/)
+**2. B.** Only this setting answers in time (constraint 1), and the clerk puts a wrong type right with one click. (A) is the right choice when nobody waits and nobody checks the type. Here the call would be over before the answer came. (C) is a sensible start for most work, but its answer comes three seconds too late. (D) fits a step that may take 15 seconds or more. *Domain 5, Model Selection and Optimization (5.1 Generation Mechanics and Model Options). Read:* [12.5 Context, sessions and choosing the effort](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/context-sessions-effort/)
 
-**3. C.** Effort is chosen per task. (A) still uses one level for every task, (B) keeps paying for the highest effort and makes changes harder to review, and (D) gives up work to avoid choosing. *Domain 5, Model Selection and Optimization (5.1 Generation Mechanics and Model Options). Read:* [12.5 Context, sessions and choosing the effort](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/context-sessions-effort/)
+**3. C.** The date is part of each paragraph's text, so every paragraph looks changed. Without it, the loader embeds only the few paragraphs whose words are new. (A) makes the bill no smaller, because the date changes every leaflet too. (B) is good practice, and it shows what to embed again after a change of model. The model hasn't changed here. (D) cuts the bill, but a changed leaflet could stay out of the search for weeks (constraint 2). *Domain 5, Model Selection and Optimization (5.3 Cost Diagnosis and Optimization). Read:* [19.5 Where does each fact belong?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/third-normal-form-in-detail/)
 
-**4. D.** Generation is not deterministic, so evals report rates over repeated runs. (A) assumes a setting makes output fully repeatable, which it doesn't, (B) throws away a case that shows real variation, and (C) hides the failure rate instead of reporting it. *Domain 5, Model Selection and Optimization (5.1 Generation Mechanics and Model Options). Read:* [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/)
+**4. C.** A delivery at ten is in the database long before noon, so the tool should have found it. The first place to look is the query, which may leave out some of the deliveries. (A) would matter if Claude had called the wrong tool, or none. It called the right one and repeated its answer. (B) would matter if the order were hidden, or belonged to someone else. The tool did find this order. (D) is the first thing to add when records reach the database hours later. Here they arrive within seconds. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [17.10 How do you see what a connector did?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/watching-a-connector/)
 
-**5. B.** Find the cost driver and remove the repeated work. (A) lowers the price but keeps the repeated work, (C) cuts the repeats but leaves new policies unsearchable for weeks, and (D) moves the vectors without stopping the re-embedding. *Domain 5, Model Selection and Optimization (5.3 Cost Diagnosis and Optimization). Read:* [19.14 Where does a search by meaning go wrong?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/embeddings-and-pgvector-in-depth/)
+**5. C.** The mistakes that do harm are in a very small group (constraint 3). Drawn by chance, 60 complaints would hold about one of them, so the group needs its own share and its own score. (A) shows best how often Claude is right in a normal month. It would say almost nothing about the cold medicines. (B) tests Claude well where most of the complaints are. The mistakes that do harm are in the rarest group, not the largest. (D) helps to find out why Claude fails, but it can't show how often Claude is right. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/)
 
-**6. D.** Plan for behaviour change across releases with regression evals. (A) watches errors, which miss changes in tool choice, (B) trusts notes over measurement, and (C) delays without evidence. *Domain 5, Model Selection and Optimization (5.2 Model Tier Selection and Release Planning). Read:* [15.9 After the merge](https://agentfactory.panaversity.org/building-ai-workers/code-review/after-the-merge/)
+**6. A.** The search results stay in the subagent's own context, and the main session gets one short answer. (B) gives more room, but the files that don't matter are still in it. (C) is right when the context is already full. The summary may lose details that the change needs. (D) is right when the search and the change are one separate task. Here the main session knows the change, and the second one would have to be told. *Domain 1, Agents and Workflows (1.3 Agent Pattern Diagnosis). Read:* [12.6 Many sessions at once: a coordinator, threads and side chats, "Which kind of helper do I use?"](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/many-sessions/#which-kind-of-helper-do-i-use)
 
-**7. C.** The trace shows the tool returned the right data, so the failure is in how the model read it. (A), (B) and (D) blame layers the trace clears. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [17.10 How do you see what a connector did?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/watching-a-connector/)
+**7. D.** A model's choice can differ between runs, so one run says little. Rates from several runs show whether the new version is really better. (A) no longer works: the newest version of the Claude API refuses `temperature` with an error. Where 0 was allowed, the answers were still not always the same. (B) leaves out the prompts on which a better description could show its effect. (C) makes the eval green, and it hides a tool that is wrong half the time. *Domain 5, Model Selection and Optimization (5.1 Generation Mechanics and Model Options). Read:* [Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests)
 
-**8. A.** A golden set must test the not-found case too. (B), (C) and (D) may help, but none tests abstaining. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [19.16 How do you know the search still works?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/measuring-retrieval/)
+**8. D.** The eval shows where the new model picks other tools or answers differently, before any user meets it. (A) is a good later step. A wrong tool gives no error, so the rate would look fine. (B) tells what the maker has changed. It can't know how your own prompts and tools behave. (C) is right for the days until the test is done. After that, it gives up better results without a reason, and old models are retired. *Domain 5, Model Selection and Optimization (5.2 Model Tier Selection and Release Planning). Read:* [15.9 After the merge](https://agentfactory.panaversity.org/building-ai-workers/code-review/after-the-merge/)
 
-**9. B.** Read what failed and where, in your own code, before asking for a fix. (A) misreads the order, (C) spends time on framework frames before finding the cause, and (D) says nothing about the cause. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [13.10 When it breaks: reading an error](https://agentfactory.panaversity.org/building-ai-workers/programming-fundamentals/reading-an-error/)
+**9. B.** The message says what went wrong, and that line says where the learner's code took part in it. (A) shows how the run began. In this kind of stack, the newest call is at the top. (C) is right when the first look has found nothing. It costs a lot of time on code that isn't the learner's. (D) is right when the learner's own line looks correct. An SDK is used by many people, so the cause is seldom there. *Domain 4, Eval, Testing, and Debugging (4.2 Failure-Mode Diagnosis). Read:* [13.10 When it breaks: reading an error](https://agentfactory.panaversity.org/building-ai-workers/programming-fundamentals/reading-an-error/)
 
-**10. A.** A failing test written first states what "done" means, and the agent works to it. (B) lets the author grade itself, (C) and (D) test after the fact. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [13.11 Tests first: the TDG loop](https://agentfactory.panaversity.org/building-ai-workers/programming-fundamentals/tests-first/)
+**10. A.** The client's own figures now decide when the work is done, and they check each later change too. A test that fails first shows that it really tests the rule. (B) is quick, and it is fine for code that can do little harm. The tests would repeat the way in which Claude understood the rule. (C) shows that the code is right today. Nothing repeats the check after the next change. (D) is right for rules on how to write all the code. It checks nothing. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [13.11 Tests first: the TDG loop, "Why write the tests first?"](https://agentfactory.panaversity.org/building-ai-workers/programming-fundamentals/tests-first/#why-write-the-tests-first)
 
 </details>
 

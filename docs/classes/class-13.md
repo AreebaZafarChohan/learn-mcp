@@ -129,7 +129,9 @@ Plan about 10 to 15 hours. This is the heaviest week: finish step 20 before anyt
 
 **1. Finish the work.** Step 19: instruction 5 (evaluate) and instruction 6 (reflect and polish) in both clients, screenshots, tag `step-19-done` and push. Step 20: the [business-value sheet](../student-guide.md#the-business-value-sheet) in `NOTES.md`, instruction 4 (the plan on every call), instruction 5 (the billing tests), instruction 6 (the directory materials), instruction 7 (deploy and test), screenshots, tag `step-20-done` and push; then, if there is time, read step 21's brief and choose your client (it can wait for class 14).
 
-**2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then Claude tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
+**2. Practice questions,** on their own pages: [step 19](https://panaversity.github.io/learn-mcp/practice/step-19.html) and [step 20](https://panaversity.github.io/learn-mcp/practice/step-20.html). Answer each one on your own first, then read the answer and the reasons. At the end, copy the `Practice:` line into the step's `NOTES.md`.
+
+Or answer them in the **chat tab** of Claude Desktop with the practice-questions skill, when you want to ask about an answer. Each is shown one at a time; answer it on your own first, then Claude tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
 
 ```text
 Practice questions for class 13.

@@ -137,7 +137,9 @@ Plan about 4 to 6 hours. Short of time? See [what to cut first](../semester-edit
 
 **1. Finish the work.** Step 11: instruction 6 (the alarm), instruction 7 (deploy and test), screenshots, tag `step-11-done` and push. Step 12: instruction 5 (consume it safely), instruction 6 (report status), instruction 7 (deploy and test, with the removal test), screenshots, tag `step-12-done` and push.
 
-**2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then Claude tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
+**2. Practice questions,** on their own pages: [step 11](https://panaversity.github.io/learn-mcp/practice/step-11.html) and [step 12](https://panaversity.github.io/learn-mcp/practice/step-12.html). Answer each one on your own first, then read the answer and the reasons. At the end, copy the `Practice:` line into the step's `NOTES.md`.
+
+Or answer them in the **chat tab** of Claude Desktop with the practice-questions skill, when you want to ask about an answer. Each is shown one at a time; answer it on your own first, then Claude tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
 
 ```text
 Practice questions for class 9.

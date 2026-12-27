@@ -154,7 +154,9 @@ Plan about 8 to 12 hours, plus defence 4. This is a heavy week: finish the build
 
 **1. Finish the work.** Step 13: instruction 6 (deploy and test, with the demotion test), screenshots, tag `step-13-done` and push. Step 14: instruction 5 (show it in the UI), instruction 6 (test it, with the removal test), screenshots, tag `step-14-done` and push. Step 15: all of step 15 (instructions 1 to 6), a second AI's review, **the defence**, screenshots, tag `step-15-done` and push.
 
-**2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then Claude tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
+**2. Practice questions,** on their own pages: [step 13](https://panaversity.github.io/learn-mcp/practice/step-13.html), [step 14](https://panaversity.github.io/learn-mcp/practice/step-14.html) and [step 15](https://panaversity.github.io/learn-mcp/practice/step-15.html). Answer each one on your own first, then read the answer and the reasons. At the end, copy the `Practice:` line into the step's `NOTES.md`.
+
+Or answer them in the **chat tab** of Claude Desktop with the practice-questions skill, when you want to ask about an answer. Each is shown one at a time; answer it on your own first, then Claude tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
 
 ```text
 Practice questions for class 10.

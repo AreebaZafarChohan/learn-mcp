@@ -139,147 +139,176 @@ Run the migrations against the production branch, deploy, and give me prompts to
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Fifteen scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 6` and it asks one question at a time, marks your answer from the key and explains it, offers this step's book quiz questions, and can write new questions on the step's topics. In a class, practice questions are home work.
+> 🖥️ **[Answer these questions on their own page](https://panaversity.github.io/learn-mcp/practice/step-06.html)**: a case stays on the screen beside its questions, and you see the answer and the reasons after each one.
 
-**1.** A Worker opens a new direct connection to Postgres on every request. Under load, the database refuses new connections. What change fits a Worker? *Choose one.*
+> 📝 **Practice in the CCDV-F 1.1 style.** Fifteen questions, written like the exam's: each has four options and one right answer. The first eight are on two cases about Stockroom's customers, four on each: read the case, and look for the fact or the constraint that decides each question. The other seven stand alone. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. These questions were renewed on 27 December 2026, so if you answered them before that day, answer them again before you run step 22's scorer. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 6` and it asks one question at a time, marks your answer from the key and explains it, offers this step's book quiz questions, and can write new questions on the step's topics. In a class, practice questions are home work.
 
-- **A.** Keep one connection in a module-level variable and reuse it for every request in every isolate
-- **B.** Connect through Hyperdrive, which pools connections to the database for many short requests
-- **C.** Raise the database's connection limit until the errors stop, then monitor it each week
-- **D.** Retry each refused connection with backoff, so requests get through once the load drops
+#### Case 1: Tyres for garages and buses
 
-**2.** Row-level security is enabled on `orders`, but the migration role that owns the table still sees every company's rows in a test. What is missing? *Choose one.*
+> Accra Tyre Depot sells tyres in Ghana. Its salespeople tell Claude about most orders, and `create_order` saves them. Some still write orders on paper forms. These reach the office up to a week later, and are entered with the number and the date on the form.
+>
+> Garages pay the price in `products`. Fourteen large customers, such as Volta Buses, have their own prices in the table `price_agreements`. Some of them pay in US dollars. An order in dollars also holds the exchange rate of its day.
+>
+> **Constraints**
+>
+> 1. Customers wait gladly for a tyre that is out of stock. It comes from the port within a week, and nobody cancels an order because of it.
+> 2. A salesperson may not change a price or give a discount.
+> 3. Each morning Efua, in the office, reads every order that has come into the system since the morning before.
+> 4. The bank wants one sales figure for each month, in Ghana's own money, the cedi.
 
-- **A.** A `WITH CHECK` clause, which makes the policy apply to reads as well as writes
-- **B.** An index on `org_id`, which the policy needs before it can filter any rows
-- **C.** `FORCE ROW LEVEL SECURITY`, so the policies apply even to the table's owner
-- **D.** A second policy for the owner role that repeats the first one word for word
+**1.** In which order should `list_orders` give Efua its pages? *Choose one.*
 
-**3.** A server sets the company with `SET app.tenant_id = '…'` on a pooled connection at the start of each request. Occasionally, a request sees another company's rows. Why, and what is the fix? *Choose one.*
+- **A.** By the date of the order, with the newest date first
+- **B.** By the number of the order, with the highest first
+- **C.** By the time when the order was entered, newest first
+- **D.** By the name of the customer, and then by order date
 
-- **A.** It lasts for the session, so the next request on that connection inherits it; set it per transaction
-- **B.** Postgres caches the setting per user, so each company must connect with its own database user
-- **C.** The setting is read before the query runs, so the query must also filter on `org_id` by hand
-- **D.** Hyperdrive runs requests in parallel on a single connection, so the setting must be locked first
+**2.** A garage orders four kinds of tyre, and one of them is not in stock. What should `create_order` do? *Choose one.*
 
-**4.** A `list_orders` tool returns up to 5,000 rows at once. Claude truncates its answers and loses track of the user's question. Which change fits the model best? *Choose one.*
+- **A.** Save the three lines that are in stock, and report the fourth
+- **B.** Save the order and lower the stock of the tyre below zero
+- **C.** Save the order with all four lines, and mark one as waiting
+- **D.** Save nothing, and return an error that names the missing tyre
+
+**3.** A salesman tells Claude: "Ten tyres for Volta Buses, at 900 each." Where should `create_order` get the `unit_price`? *Choose one.*
+
+- **A.** From the tool's input, after a check with Zod
+- **B.** From the last order of this customer for the tyre
+- **C.** From the present price of the tyre in `products`
+- **D.** From the customer's row in `price_agreements`
+
+**4.** What should `get_sales_summary` return for March, when some orders are in dollars? *Choose one.*
+
+- **A.** One total in cedis, with each order at its own stored rate
+- **B.** One total in cedis, with every order at the rate of today
+- **C.** One total in cedis and one in dollars, and nothing added up
+- **D.** All orders with amount and rate, so that the model adds them
+
+#### Case 2: Boots, tents and hotel orders
+
+> Bergen Outdoor sells boots and tents in Norway, in four shops and to hotels. Its orders are in Stockroom's shared tables on Neon, with row-level security. Neon has a production branch, and a demo branch with invented companies. Both have the same tables.
+>
+> Three checks run on each pull request. The role check reads the rights of the database roles. The data matrix calls every tool as one company, through the connector role, and looks for rows of another company. The query check runs the tools' queries on test data, as a role that skips row-level security, and looks for the same.
+>
+> **Constraints**
+>
+> 1. By contract, nobody may copy the data of Bergen's customers, not even for a day.
+> 2. Shop staff may not open hotel orders. They see the numbers of these orders on boxes in the shop, and they should bring questions about them to Ingrid.
+> 3. The new table `postcodes` will hold each company's own delivery price for each postcode. Companies change their prices when they like, and rivals use Stockroom too.
+
+**5.** A new migration changes how shoe sizes are stored. Where should the team try it first? *Choose one.*
+
+- **A.** On a laptop's Postgres, filled from a production backup
+- **B.** On the production branch, in a transaction that is undone
+- **C.** On a new branch, made from the production branch
+- **D.** On a new branch, made from the demo branch
+
+**6.** An assistant in a shop asks Claude about order 4471, which is for a hotel. What should `get_order` answer? *Choose one.*
+
+- **A.** "4471 is for a hotel, with 20 tents, not yet sent."
+- **B.** "You need one more permission for 4471. Approve it."
+- **C.** "4471 is a hotel order. Please ask Ingrid about it."
+- **D.** "There is no order 4471. Check the number again."
+
+**7.** A pull request takes the company out of the `WHERE` clause in `list_orders`. Nothing else changes. Which checks fail? *Choose one.*
+
+- **A.** None of the three checks
+- **B.** Only the data matrix
+- **C.** The query check and the matrix
+- **D.** Only the query check
+
+**8.** A migration adds the table `postcodes`. How should it be protected? *Choose one.*
+
+- **A.** No right to read, and a view of the owner role on top of it
+- **B.** An `org_id` that stays empty, and the same policy as on `orders`
+- **C.** An `org_id` in each row, and the same policy as on `orders`
+- **D.** One policy that lets every company read, and no right to write
+
+#### Single questions
+
+**9.** A Worker opens a new connection to Postgres for each request. In the busy hour, the database refuses new connections. The queries themselves are fast. What should the team change? *Choose one.*
+
+- **A.** Open one connection at module level, and use it for every request
+- **B.** Connect through Hyperdrive, which shares a pool of connections
+- **C.** Raise the number of connections that the database allows
+- **D.** Try a refused connection again, with a longer wait each time
+
+**10.** Row-level security is enabled on `orders`, with one policy for all roles. The connector role sees only the rows of its company. The role that owns the table has no `BYPASSRLS` right, but in a test it still sees every company's rows. What is missing? *Choose one.*
+
+- **A.** `WITH CHECK` in the policy, with the same condition as `USING`
+- **B.** The setting `FORCE ROW LEVEL SECURITY` on `orders`
+- **C.** An index on `org_id`, so that the policy finds its rows
+- **D.** A policy on `orders` that names the owner's role
+
+**11.** A program takes a connection from its own pool for each request, and sets the company with `SET app.tenant_id = '…'`, which the row-level security policies read. The pool does not reset a connection when it comes back. Sometimes a request that forgot this line sees another company's rows. Which change closes the gap? *Choose one.*
+
+- **A.** Set the company for one transaction only, in a helper that every tool uses
+- **B.** Set the company again before each query, on whichever connection is free
+- **C.** Add the company to the `WHERE` clause of each query, and keep the rest
+- **D.** Clear the company at the end of each request, as the last line of its code
+
+**12.** A `list_orders` tool returns up to 5,000 rows at once. Claude truncates its answers and loses track of the user's question. Which change fits the model best? *Choose one.*
 
 - **A.** Return all rows, but as CSV text instead of JSON, so the same data takes fewer characters
-- **B.** Return the first 5,000 rows, and the rest only when the user explicitly asks for everything
+- **B.** Return the first 5,000 rows, and the rest only when the user explicitly asks for all of the orders
 - **C.** Keep the 5,000 rows, but add a `fields` input so the model can drop columns it doesn't need
 - **D.** Return a page of rows with a cursor and a short summary, with filters to narrow the request
 
-**5.** A `create_order` tool inserts an order and then its order lines. If a line fails, the order header stays in the database with no lines. What should the tool do? *Choose one.*
+**13.** Claude shows its plan for row-level security. It names `orders`, `order_items`, `customers` and `products`, and says that the tests will run as the owner of the tables. The learner knows that each company has its own `categories` too. What should the learner do now? *Choose one.*
 
-- **A.** Insert the lines first and the header last, so that a failure leaves no header behind
-- **B.** Run the header and lines in one transaction, so they all succeed or none are saved
-- **C.** Delete orphaned headers with a nightly job that finds orders with no lines
-- **D.** Catch the line error, then delete the header in the same handler before returning the error
+- **A.** Correct the plan: add the table, and name the connector role
+- **B.** Accept the plan, and look for the missing table in the diff
+- **C.** Accept the plan, because the tests will find a missing table
+- **D.** Ask Claude to think harder, and to check its own plan again
 
-**6.** The bootcamp has learners work on their local clone, where `cf`, the `.dev.vars` file and their Cloudflare login live. In a Claude project, how does a thread work on that folder? *Choose one.*
+**14.** A developer added a Postgres MCP server to Claude Code for all of their repositories, with the owner role's connection string for the main branch. They need it for one job: trying out migrations on the branch of the present step. Which setup is better? *Choose one.*
 
-- **A.** It runs as a Claude Code session on the learner's computer, through Remote Control
-- **B.** It clones the folder into a cloud container, then copies the edits back at the end
-- **C.** It reads the folder through the project's Context tab, which keeps it up to date
-- **D.** It runs in the cloud and asks the learner to paste each command's output into it
+- **A.** For this repository only, with the owner's connection string as now
+- **B.** For this repository only, with a role for the step's branch alone
+- **C.** For all repositories, with a role that can only read the main branch
+- **D.** For all repositories, with a prompt that names the allowed branch
 
-**7.** A developer connects a Neon MCP server to Claude Code at user scope, with the project owner's connection string, so it works in every repository. What is the better setup for this bootcamp? *Choose one.*
+**15.** Row-level security is forced on `orders`, and each call sets its company in its own transaction. The pool in front of the database keeps query results for 60 seconds. Company B sometimes gets rows of company A from `SELECT * FROM orders LIMIT 20`. What is the cause, and what should change? *Choose one.*
 
-- **A.** User scope is right, because one server for every repository is simplest to keep up
-- **B.** Keep user scope, but tell the agent in each prompt which branch it is allowed to touch
-- **C.** Keep user scope, but give the server a read-only role on the project's main branch
-- **D.** Project scope, with a credential for this step's branch only, asking before writes
-
-**8.** Hyperdrive's query caching is on. Company A and company B run the identical query text, `SELECT * FROM orders LIMIT 20`, and B sometimes sees A's orders. What is the cause and fix? *Choose one.*
-
-- **A.** Row-level security is skipped for cached queries; add `WHERE org_id` to every query instead
-- **B.** Hyperdrive caches connections per company; give each company its own connection string
-- **C.** The cache keys on the query text, not the company in the transaction; turn caching off
-- **D.** The query has no `ORDER BY`, so rows come back in a random order each time; add one to fix it
-
-**9.** A team wants evidence that row-level security protects every table, including ones added later. Which test design gives it? *Choose one.*
-
-- **A.** A test that reads one order as its own company and checks the row comes back correctly
-- **B.** A code review checklist item asking reviewers to look for `org_id` in every new query
-- **C.** A data matrix that tries every table and route as another company, with planted bugs
-- **D.** A log check that searches production logs each week for any row with two companies
-
-**10.** A `get_order` tool returns "Order not found" for a missing order and "You don't have access" for another company's order. Why is this a leak, and what is the fix? *Choose one.*
-
-- **A.** It isn't a leak, because the user still can't read the order's contents in either case
-- **B.** It reveals that another company's order exists; return the same "not found" for both
-- **C.** It is a leak only if the message names the other company; keep both, and log each access denial
-- **D.** The tool should throw an exception for both cases, so the client shows a generic error
-
-**11.** A team adds a separate `INSERT` policy on `orders` with `WITH CHECK (true)`, because "inserts don't need filtering". A tool then inserts an order for another company, and it succeeds. What is the fix? *Choose one.*
-
-- **A.** Make the INSERT policy's `WITH CHECK` compare `org_id` with the company set for the transaction
-- **B.** Add a second `USING` clause to the `SELECT` policy, so the inserted row can't be read back afterwards
-- **C.** Rely on the tool to set `org_id` from the token, as policies are only meant to filter what is read
-- **D.** Revoke `INSERT` from the connector role and have the Worker write orders through the owner role
-
-**12.** A background script opens a new connection and forgets to call `set_config` before querying `orders`. The policy compares `org_id` with `current_setting('app.tenant_id', true)`. What happens? *Choose one.*
-
-- **A.** The query sees every company's rows, as a missing setting means the policy doesn't apply to it
-- **B.** The query uses whichever company was last set on that pooled connection, so it may see another company's rows
-- **C.** The query fails with an error each time, as `current_setting` throws when the setting doesn't exist
-- **D.** No company is set, so the comparison is never true: the query sees no rows, and any write is refused
-
-**13.** A teammate adds a view, `sales_by_customer`, created by the owner role, and the connector reads it. A user sees totals for every company. What went wrong? *Choose one.*
-
-- **A.** The view needs its own `WHERE org_id = ...` filter added by each tool, as views can't have policies
-- **B.** The connector role needs `SELECT` on the view only, not on the tables, so the policies can't be skipped
-- **C.** Hyperdrive cached one company's totals and served them to the others, so caching must be turned off
-- **D.** By default a view runs with its owner's rights, skipping the policies, so use `security_invoker` views
-
-**14.** A learner wants to try a migration that drops and rebuilds a column, without risking the data their deployed step uses. What does Neon offer for this? *Choose one.*
-
-- **A.** A read replica of the production branch, where migrations can run without touching the main data
-- **B.** A new branch from the step's branch: an instant copy-on-write copy to try the migration out on
-- **C.** A database dump to their laptop, restored into a local Postgres that matches Neon's version
-- **D.** A transaction around the migration on the production branch, rolled back if anything looks wrong
-
-**15.** To save time, the Worker connects with the owner role that runs migrations, with `FORCE ROW LEVEL SECURITY` on every table. What does a separate connector role add? *Choose one.*
-
-- **A.** Nothing: forced row-level security already applies to the owner, so the two roles are protected the same way
-- **B.** Faster queries, as Postgres skips its policy checks for roles that have no right to change the schema
-- **C.** The connector can't change the schema and has no `BYPASSRLS` or `TRUNCATE`, so it can't undo the guard
-- **D.** Separate billing in Neon, so the team can see how much of its usage comes from the Worker's queries
+- **A.** The policy on `orders` is missing. Add it again.
+- **B.** The company stays on the connection. Set it for each request.
+- **C.** The cache doesn't see the company. Turn the cache off.
+- **D.** The rows have no fixed order. Add an `ORDER BY` to the query.
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all fifteen</summary>
 
-**1. B.** Short-lived Workers need pooling, which Hyperdrive provides. (A) keeps state in memory and shares it unsafely, (C) moves the limit without fixing the pattern, and (D) still opens a connection per request, so the limit is hit again at the next peak. *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [19.17 What if the database is slow or asleep?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/a-database-behind-a-stateless-server/)
+**1. C.** Efua wants what is new in the system (constraint 3). A paper form that is entered today can carry last week's date. (A) is the usual order for a list of sales. Here a late form would stand several pages down, among last week's orders. (B) follows the numbers on the forms, and a late form has an old number. (D) helps to find one customer. New orders would be spread over all the pages. *Domain 8, Tools and MCP (8.1 Tool Design and Response Shaping). Read:* [19.3 How do you read SQL an agent wrote? "Block 1. Filter, sort, take the first few"](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/reading-sql/#block-1-filter-sort-take-the-first-few)
 
-**2. C.** Table owners skip row-level security unless it is forced. (A) governs writes, not reads, (B) affects speed, not visibility, and (D) doesn't change the owner's bypass. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [19.8 What if a query forgets its company filter?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/row-level-security/)
+**2. C.** The customer wants all four and will wait for the last one (constraint 1). One transaction saves the order and its four lines together. (A) loses the fourth line, although the customer still wants the tyre. (B) makes the stock number false, and nothing shows which order is waiting. (D) is right when a customer takes the full order or nothing. Here it loses a sale that the customer wants. *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [19.9 What if the last call's company is still set?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/one-company-per-transaction/)
 
-**3. A.** `set_config(..., true)` inside the tool call's transaction ends with the transaction, so a pooled connection never carries a company over. (B) and (D) misdescribe pooling, and (C) is a second guard, not the fix. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [19.9 What if the last call's company is still set?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/one-company-per-transaction/)
+**3. D.** Volta Buses has its own prices, and a salesperson can't set one (constraint 2). So the server reads the price where it is agreed. (A) lets the salesman set the price. Zod can check that 900 is a number, but not that it was agreed. (B) is out of date as soon as the agreement changes. (C) is this step's own design, and it is right for the garages. Volta Buses would pay the wrong price. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [19.11 How does each company keep its own rules and data?, "Where do a company's own rules live?"](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/each-companys-own-rules-and-data/#where-do-a-companys-own-rules-live)
 
-**4. D.** Pages and summaries keep results inside the model's context. (A) shrinks little and stays huge, (B) still floods the context, and (C) trims columns but still returns thousands of rows. *Domain 6, Prompt and Context Engineering (6.1 Context Management for Long-Running Sessions). Read:* [19.17 What if the database is slow or asleep?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/a-database-behind-a-stateless-server/)
+**4. A.** The bank wants one figure (constraint 4), and each dollar order holds the rate that it needs. The database can add this up exactly. (B) changes March's figure each time somebody asks for it. (C) is the honest answer when nobody has recorded a rate. Here it leaves the last sum to the model or to the owner. (D) fills the model's context with rows, and leaves exact sums to a model. *Domain 8, Tools and MCP (8.1 Tool Design and Response Shaping). Read:* [16.2 Choosing the right piece, "Where do calculations go?"](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/choosing-the-right-piece/#where-do-calculations-go)
 
-**5. B.** A transaction makes the writes atomic. (A) just moves the orphan, (C) leaves bad data visible until it runs, and (D) is a hand-made rollback that leaves the header behind if the delete fails or the Worker stops partway. *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [19.17 What if the database is slow or asleep?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/a-database-behind-a-stateless-server/)
+**5. D.** A branch is a copy of the data, and the contract forbids a copy (constraint 1). The demo branch has the same tables and no real people. (A) is a copy as well, and it also takes the data out of Neon. (B) makes no copy, but it tries an untested change on tables that customers are using. (C) is the usual way to try a migration on real rows. Here it copies the data of Bergen's customers. *Domain 2, Applications and Integration (2.3 Configuration and SDLC Integration). Read:* [19.6 How do you change tables that are in use?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/changing-the-tables-safely/)
 
-**6. A.** A local thread runs on the learner's machine through Remote Control, with that machine's files, tools and settings. (B) and (D) describe cloud work that can't reach the local login, and (C) is wrong because files added to Context are copies, not a live folder. *These app details were checked against Anthropic's docs in December 2026, and the app's names may change.* *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.6 Many sessions at once: a coordinator, threads and side chats](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/many-sessions/)
+**6. C.** The order belongs to the assistant's own company, and its number is on a box in the shop. So nothing leaks, and the answer names the person to ask (constraint 2). (A) shows what is in the order, and shop staff may not see that. (B) promises a way in that shop staff don't have. (D) is the right answer when the order belongs to another company, because even its existence is a secret then. Here it sends the assistant to check a number that is correct. *Domain 8, Tools and MCP (8.1 Tool Design and Response Shaping). Read:* [17.3 What should a tool say when it fails?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/errors-that-say-what-to-do-next/)
 
-**7. D.** Scope tools to the project and the least access the work needs. (A) hands owner rights to every repository, (B) is a prompt, not a limit, and (C) still reaches every repository's sessions and points at the wrong branch for the step. *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [16.9 Installing is a trust decision](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/installing-is-a-trust-decision/)
+**7. D.** The data matrix works through the connector role, so row-level security still hides the other company's rows. The query check skips row-level security, so it sees them. (A) would be true without the query check. The database would then cover the mistake, and nobody would notice. (B) is what many expect of a test that looks for other companies' rows. Here the database hides the mistake from it. (C) would be true if both checks used a role that skips row-level security. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [19.12 How do you prove the data stays apart?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/proving-the-data-stays-apart/)
 
-**8. C.** A cache that doesn't know the company can hand one company's result to another, so the bootcamp turns query caching off. (B), (A) and (D) misdiagnose. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [19.10 What can still leak when the rows are safe?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/where-the-guarantee-stops/)
+**8. C.** The rows hold each company's own prices, and rivals must not see them (constraint 3). So the table needs the company in each row and the forced policy, like every other business table. (A) works around the policies with the owner's rights, so one company could read another's prices. (B) shows the rows to nobody, because an empty value never equals a company. (D) is right for a list that is the same for everyone, and that only Stockroom loads. Here it shows each company's prices to its rivals, and nobody can change their own. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [19.8 What if a query forgets its company filter?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/row-level-security/)
 
-**9. C.** A matrix tries the forbidden path everywhere, and planted bugs prove the test can fail. (A) tests the allowed path, (B) relies on people, and (D) finds leaks after they happen. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [19.12 How do you prove the data stays apart?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/proving-the-data-stays-apart/)
+**9. B.** Many short requests can then share a few open connections. (A) is normal in a program that runs on one server for a long time, but a Worker has many copies and must not share a connection between requests. (C) gives some room, but each connection costs memory, and the next busy hour reaches the new limit. (D) is right for a failure that lasts a moment, but here each new try asks for one more connection. *Domain 2, Applications and Integration (2.4 Integration Resilience). Read:* [19.17 What if the database is slow or asleep?, "What is a connection pool?"](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/a-database-behind-a-stateless-server/#what-is-a-connection-pool)
 
-**10. B.** Different answers tell an attacker which IDs belong to others. (A) ignores that existence is information, (C) misses that the different wording itself confirms the order exists, and (D) loses a recoverable error for the honest case. *Domain 7, Security and Safety (7.1 Prompt Injection and Jailbreak Defense). Read:* [19.10 What can still leak when the rows are safe?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/where-the-guarantee-stops/)
+**10. B.** The owner of a table skips its policies until the table is forced. Forcing doesn't stop a role with `BYPASSRLS`, so on Neon check that right first. (A) decides which rows a role may write, and this test only reads. (C) makes the filter faster on a big table, but it doesn't change who is filtered. (D) is needed when no policy covers a role, but here the policy is for all roles, and the owner skips every policy. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [19.8 What if a query forgets its company filter?, "Who skips row-level security?"](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/row-level-security/#who-skips-row-level-security)
 
-**11. A.** `WITH CHECK` decides which rows may be written, so it must test the company just as `USING` does for reads. (B) hides the bad row instead of refusing it; (C) drops the second guard; row-level security exists for the day the tool code is wrong; and (D) moves writes to a role that can change the schema. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [19.8 What if a query forgets its company filter?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/row-level-security/)
+**11. A.** The setting then ends with the transaction, so the next request finds no company and sees no rows. A mistake shows at once. (B) can put the setting on one connection and the query on another. (C) is a good second guard, but the setting still stays behind, and one query without the clause leaks again. (D) works on a good day, but a request that stops halfway never reaches its last line. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [19.9 What if the last call's company is still set?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/one-company-per-transaction/)
 
-**12. D.** With `missing_ok` set to true, a setting that was never set comes back as null, and a policy that needs a match fails closed. (A) has the policy failing open, the opposite of what forced RLS with this check does; (B) describes the bug a session-level `SET` causes; `set_config(..., true)` lasts only for the transaction; and (C) forgets the `true` argument, which makes a missing setting return nothing instead of raising an error. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [19.9 What if the last call's company is still set?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/one-company-per-transaction/)
+**12. D.** Pages and summaries keep results inside the model's context. (A) shrinks little and stays huge, (B) still floods the context, and (C) trims columns but still returns thousands of rows. *Domain 6, Prompt and Context Engineering (6.1 Context Management for Long-Running Sessions). Read:* [19.17 What if the database is slow or asleep?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/a-database-behind-a-stateless-server/)
 
-**13. D.** Views are one of the gaps row-level security doesn't cover by itself; `security_invoker` makes the caller's policies apply. (A) puts the guard back in tool code, which is what RLS backs up; (B) makes the leak worse: granting only the view is how an owner-rights view skips the policies; and (C) blames caching for a leak the view causes on every call. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [19.10 What can still leak when the rows are safe?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/where-the-guarantee-stops/)
+**13. A.** The learner already knows two mistakes, and a sentence now costs less than a change to finished code. (B) is a habit to keep, but a missing table is hard to see in a diff, because nothing shows there. (C) is right when the tests cover the case, but these tests run as a role that may skip the policies. (D) can find mistakes that Claude can see, but only the learner knows that categories belong to a company. *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.3 Permissions, and plan before you act, "How do I read a plan?"](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/#how-do-i-read-a-plan)
 
-**14. B.** Branches are cheap, instant copies, which is why this bootcamp uses one per step and per environment. (A) can't run migrations: read replicas don't accept writes; (C) takes far longer and drifts from Neon's settings and extensions; and (D) still runs against the data that's in use, and not every mistake shows up before the commit. *Domain 2, Applications and Integration (2.3 Configuration and SDLC Integration). Read:* [Field guide F2, Neon from zero](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/field-guide-business-data-and-retrieval/#f2-neon-from-zero)
+**14. B.** Only the sessions that need the tool get it, and a mistake can reach only one branch. (A) limits which sessions see the tool, but each of them can still change the main branch. (C) is right for questions about real data, but a migration has to write, and on another branch. (D) asks the agent to be careful, but the connection itself still allows everything. *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [16.9 Installing is a trust decision](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/installing-is-a-trust-decision/)
 
-**15. C.** Forced RLS applies the policies to the owner, but the owner can still alter or drop them; least privilege takes that power away. (A) forgets that the owner can disable RLS, drop policies or truncate tables; (B) has it backwards; the policies apply to every role that isn't exempt; and (D) names a side benefit at best, not the security reason. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [19.10 What can still leak when the rows are safe?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/where-the-guarantee-stops/)
+**15. C.** To the cache, both companies send the same query, so B can get A's saved answer without asking the database. As a second guard, every query should also name the company as a parameter. (A) would show rows of all companies in every call, not only sometimes. (B) is the cause when the company is set for a whole connection, but here each transaction sets its own. (D) can change which 20 rows of its own a company gets, but never whose rows they are. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [19.9 What if the last call's company is still set?, "Can a cache mix companies?"](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/one-company-per-transaction/#can-a-cache-mix-companies)
 
 </details>
 

@@ -111,7 +111,7 @@ Check five rows yourself by opening the files. The guide is wider than this boot
 **4. Build the practice scorer.** Plan first, in plan mode:
 
 ```text
-In step-22-know-the-exam/scorer/, build a small TypeScript command-line tool that marks my practice answers. Inputs: ../work/practice-answers.md, with one line per step such as "05: 1 B, 2 D, 3 A, ..." (a missing number means unanswered), and the "### Answers" section of every step README from step-01 to step-21, where each answer starts "**N. K.**" and names "Domain d" and an objective such as "(8.1 ...)". Output: ../work/practice-scores.md with a table by step, a table by domain (answered, right, percent, and the guide's weight), and a table by objective, plus a list of every missed question as "step, number, objective, book link" (never the question text). Use TypeScript strict mode, Zod 4 to parse and validate each answer line (reject a letter outside A to D or a number outside 1 to 10 with a clear message naming the line), no other dependencies beyond Vitest and tsx, and a package.json with "score" and "test" scripts. Write the Vitest tests first, from a small fixture README and answer file: a right answer, a wrong one, an unanswered one, a malformed line. Show me the plan before you write code.
+In step-22-know-the-exam/scorer/, build a small TypeScript command-line tool that marks my practice answers. Inputs: ../work/practice-answers.md, with one line per step such as "05: 1 B, 2 D, 3 A, ..." (a missing number means unanswered), and the "### Answers" section of every step README from step-01 to step-21, where each answer starts "**N. K.**" and names "Domain d" and an objective such as "(8.1 ...)". Output: ../work/practice-scores.md with a table by step, a table by domain (answered, right, percent, and the guide's weight), and a table by objective, plus a list of every missed question as "step, number, objective, book link" (never the question text). Use TypeScript strict mode, Zod 4 to parse and validate each answer line (reject a letter outside A to D or a number outside 1 to 15 with a clear message naming the line), no other dependencies beyond Vitest and tsx, and a package.json with "score" and "test" scripts. Write the Vitest tests first, from a small fixture README and answer file: a right answer, a wrong one, an unanswered one, a malformed line. Show me the plan before you write code.
 ```
 
 Then run `npm test` and `npm run score` yourself. Mark one step by hand and check the tool agrees with you. A tool that miscounts would mislead every later decision.
@@ -145,102 +145,132 @@ Under that heading, in your own words, name your **two weakest domains** and say
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. Add your score to `step-22-know-the-exam/work/practice-scores.md` with the others. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 22` and it asks one question at a time, marks your answer from the key and explains it, offers this step's book quiz questions, and can write new questions on the step's topics. In a class, practice questions are home work.
+> 🖥️ **[Answer these questions on their own page](https://panaversity.github.io/learn-mcp/practice/step-22.html)**: a case stays on the screen beside its questions, and you see the answer and the reasons after each one.
 
-**1.** A team's `AGENTS.md` says "Never edit files in `data/`." Late in a long session, Claude Code edits one anyway. The team wants this rule to hold every time. What should they add? *Choose one.*
+> 📝 **Practice in the CCDV-F 1.1 style.** Ten questions, written like the exam's: each has four options and one right answer. The first five are on one case: read it, and look for the fact or the constraint that decides each question. The other five stand alone. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. These questions were renewed on 27 December 2026, so if you answered them before that day, answer them again. If you miss one, read the book section its answer names. Add your score to `step-22-know-the-exam/work/practice-scores.md` with the others. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 22` and it asks one question at a time, marks your answer from the key and explains it, offers this step's book quiz questions, and can write new questions on the step's topics. In a class, practice questions are home work.
 
-- **A.** A second copy of the rule in `CLAUDE.md`, so the agent reads it twice at the start of each session
-- **B.** The rule again in capital letters at the top of `AGENTS.md`, with an example of a forbidden edit
-- **C.** A `PostToolUse` hook that warns in the chat after any edit to `data/`
-- **D.** A permission setting that denies edits to `data/`, keeping the line in `AGENTS.md` to explain why
+#### Case 1: Yarn orders by mail
 
-**2.** Two hours into a session, Claude Code repeats a mistake you corrected at the start and edits a file as if an old version were current. What is the best move? *Choose one.*
+> Faisalabad Yarn, a small mill in Pakistan, gets about 300 orders a day by mail. You build a job for it with Claude Code. The job sends each mail to the Claude API, checks the reply against a schema, and writes the orders into a list for the clerk.
+>
+> Buyers often send a second mail that changes the first, such as "Make it 40 cones, not 60." One mail in ten names no shade, and only the buyer knows which shade was meant. The clerk can phone the buyers.
+>
+> The project folder also holds `samples/`, with old order forms that the mill scanned for you. The mill has thrown the paper away. The scans are too large for the repository, so git ignores them, and there is no other copy.
+>
+> On every pull request, a script runs `claude -p --bare`, which reviews the change and writes a comment.
+>
+> **Constraints**
+>
+> 1. The mail closes at 06:30, and the list must be ready at 08:00.
+> 2. At least 195 of your 200 test mails must come out right.
+> 3. The mill pays for the API. It wants the lowest cost that keeps the other rules.
 
-- **A.** Correct it again, and add the fix to `CLAUDE.md` so it doesn't slip in this session
-- **B.** Write down the goal, decisions and next step, then start a fresh session from that handover
-- **C.** Switch to the highest effort level, so the agent pays more attention to its early instructions
-- **D.** Paste the whole rules file into the chat again, so the corrected rule is the newest message
+**1.** Today Claude Code will rename a field in twelve files of the project, and tidy up the folders. Which permission setting fits? *Choose one.*
 
-**3.** A developer makes routine edits in a repository under git and reviews every diff before committing. Which permission setting fits this work? *Choose one.*
+- **A.** Bypass all approvals, on a branch that you make for this work
+- **B.** Ask before every edit, move, deletion and other command
+- **C.** Accept edits, moves and deletions, and ask before other commands
+- **D.** Let a safety check pass most steps, and ask only about risky ones
 
-- **A.** Bypass approvals, because git can undo anything the agent does to the files in the folder
-- **B.** Plan mode for every task, switching to edits only after each plan is approved
-- **C.** Accept edits inside the folder, and ask before other commands such as pushing or installing
-- **D.** Ask before every edit and command, so each diff is seen before it lands
+**2.** The review misses code that mixes up kilograms and pounds. You write a rule: "Every weight is in kilograms." Where must it go, so that the review follows it? *Choose one.*
 
-**4.** A coordinator session splits a job into three threads. Two threads edit the same file at the same time and undo each other's work. What went wrong? *Choose one.*
+- **A.** In the `CLAUDE.md` of the repository
+- **B.** In the prompt that the script sends
+- **C.** In a hook in the project's settings
+- **D.** In a skill in the `.claude/skills/` folder
 
-- **A.** The job was split into parts that can't run on their own; split only work that won't collide
-- **B.** Threads can't edit files at all, so the coordinator should have done the editing itself
-- **C.** The threads used different models, so each one formatted the file in its own way
-- **D.** The coordinator gave each thread too short a brief, so each one guessed which file to use
+**3.** One call after another takes too long, so you want to send several at a time. How should the job send the mails? *Choose one.*
 
-**5.** A team wants Claude Code to review every pull request in CI, with nobody watching while it runs. What should they decide before the first run? *Choose one.*
+- **A.** Side by side for the long mails, in turn for the short ones
+- **B.** In groups of twenty, in the order in which the mails came in
+- **C.** Side by side for different buyers, in turn for the same buyer
+- **D.** Side by side for all the mails, with a limit on open calls
 
-- **A.** A longer prompt describing the repo's conventions, so the review matches the team's style
-- **B.** To give it the developer's personal settings, so it behaves exactly as it does on a laptop
-- **C.** To let it push fixes straight to `main`, because a review that can't fix things wastes time
-- **D.** Exactly what it may do, with narrow permissions, because an unwatched run can't ask anyone
+**4.** The schema refuses a reply, because the field `shade` is empty. What should the job do with this mail? *Choose one.*
 
-**6.** A skill schedules supplier payments. Someone asks, "remind me how the payment run works," and the agent starts the skill and runs the payments. What should change? *Choose one.*
+- **A.** Fill in the shade that this buyer ordered the last time
+- **B.** Put it on the clerk's list, marked as an order without a shade
+- **C.** Stop the run, and report the mail before any list is made
+- **D.** Send it to the model again, together with the schema's error
 
-- **A.** Rename the skill, so that its name no longer sounds like the user's question about payments
-- **B.** Set it so only a person can start it, because it acts outside the session
-- **C.** Add a second skill that explains the payment run, so questions match that one
-- **D.** Add "don't run unless asked" to the skill's first line, so the agent reads it before starting
+**5.** You try four setups on your test mails, and measure a full morning's run with each. These are your own results.
 
-**7.** A team has four skills, a connector config and a hook that every developer must use. How should they share them? *Choose one.*
+```text
+setup                         right   time      cost in dollars
+small model, low effort       188     15 min    1
+small model, high effort      196     50 min    3
+middle model, normal effort   198     30 min    7
+strong model, high effort     200     110 min   25
+```
 
-- **A.** As one plugin with a manifest and a version, which people install and update as one thing
-- **B.** As four separate skill folders, which each developer copies and updates by hand
-- **C.** As a long section in `AGENTS.md`, which the agent reads at the start of every session
-- **D.** As a shared chat thread, where developers paste the skills whenever they need them
+Which setup should the job use? *Choose one.*
 
-**8.** A plugin's business rule for overdue invoices changes, so the same invoice can now land in a different pile. Which version change fits? *Choose one.*
+- **A.** The small model with high effort
+- **B.** The small model with low effort
+- **C.** The middle model with normal effort
+- **D.** The strong model with high effort
 
-- **A.** A patch, such as 1.2.0 to 1.2.1, because only one rule changed
-- **B.** No change, because the plugin's files are updated in the catalog folder
-- **C.** A minor version, because something was added to the plugin's rules
-- **D.** A major version, because something people rely on has changed
+#### Single questions
 
-**9.** A developer finds a plugin online that promises "faster AP lookups". It includes a hook that runs when a session starts. What should they do before installing it? *Choose one.*
+**6.** Two hours into a session, Claude Code repeats a mistake you corrected at the start and edits a file as if an old version were current. What is the best move? *Choose one.*
 
-- **A.** Install it in a test project first, and remove it if anything looks wrong after a week
-- **B.** Check its download count and stars, because popular plugins have been reviewed by many people
-- **C.** Have the agent read every file and report what runs, then check the hooks and scripts themselves
-- **D.** Trust the description, because plugins are checked by the catalog before they're listed
+- **A.** Correct it again, and add the rule to `CLAUDE.md`
+- **B.** Write a short handover, and start a new session from it
+- **C.** Raise the effort level, so that it thinks for longer
+- **D.** Paste the rules file into the chat as the newest message
 
-**10.** A learner asks Claude Code to commit and push its own changes at the end of each task, to save time. Why does the bootcamp keep these steps with the learner? *Choose one.*
+**7.** A skill pays suppliers. Someone asks, "Remind me how the payment run works", and the agent starts the skill and pays them. The skill must stay available, but this must never happen again. What should change? *Choose one.*
 
-- **A.** Because commit messages written by an agent don't follow the repo's style
-- **B.** Because pushing is hard to undo, so a person reviews the diff first
-- **C.** Because a pushed commit can't be reverted, unlike a local edit in the thread
-- **D.** Because GitHub doesn't count an agent's commits toward the learner's graph
+- **A.** Give the skill a name that doesn't sound like a question
+- **B.** Change its settings so that only a person can start it
+- **C.** Add a second skill that explains the payment run
+- **D.** Write "only when asked to pay" in its description
+
+**8.** A team works in nine repositories. Every developer needs the same four skills, one connector and one hook in each of them, and the set changes about once a month. How should the team share it? *Choose one.*
+
+- **A.** As one plugin with a version, installed by each developer
+- **B.** As files in the `.claude/` folder of each repository
+- **C.** As a section in the `AGENTS.md` of each repository
+- **D.** As skills that each developer enables for the account
+
+**9.** A plugin's business rule for overdue invoices changes, so the same invoice can now land in a different pile. Which version change fits? *Choose one.*
+
+- **A.** A patch, such as 1.2.0 to 1.2.1, for a change to one rule
+- **B.** No new version, because no file was added or removed
+- **C.** A minor version, such as 1.2.0 to 1.3.0, for a new rule
+- **D.** A major version, such as 1.2.0 to 2.0.0, for a new result
+
+**10.** A plugin from an unknown author promises to look up invoices faster. It has two skills, and a hook that runs when a session starts. What should a developer do before the first use? *Choose one.*
+
+- **A.** Install it in a test project, and watch it there for a week
+- **B.** Check how many people use it, and how old it is
+- **C.** Read the hook and its scripts, with the agent's help
+- **D.** Install it for one project only, not for all of them
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all ten</summary>
 
-**1. D.** Words guide; a setting enforces. A rule that must always hold gets a setting, and the rules file says why. (A) and (B) are more words the agent can still miss, and (C) reports the edit only after it has happened. *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.4 Rules the agent reads](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/rules-the-agent-reads/)
+**1. B.** Tidying up means moving and deleting files, and git can't bring the scans back. So each of these steps should wait for your yes. It is better still to copy the scans to a safe place first. (A) puts the code at little risk, but a branch doesn't hold files that git ignores. (C) is the usual choice for routine work under git. Here part of the folder is not under git. (D) suits a longer task that you watch loosely. The check can't know that these scans have no other copy. *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.3 Permissions, and plan before you act, "How do I read a plan?"](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/#how-do-i-read-a-plan)
 
-**2. B.** These are signs of context rot; a clean start from a written handover is often the quickest fix. (A) and (D) keep the cluttered context, and (C) doesn't remove what is confusing it. *Domain 6, Prompt and Context Engineering (6.1 Context Management for Long-Running Sessions). Read:* [12.5 Context, sessions and choosing the effort](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/context-sessions-effort/)
+**2. B.** With `--bare`, a run skips the project's `CLAUDE.md`, skills and hooks. The prompt is the one place in this list that it reads. (A) is the usual place for a project's rules, and your own sessions read it there. A bare run doesn't. (C) is skipped too. A hook is also for a check that code can make. (D) is skipped by a bare run as well, and a skill is for steps, not for one short rule. *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.8 How today's tools realize it, "The details, tool by tool"](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/both-ai-vendors/#the-details-tool-by-tool)
 
-**3. C.** Choose the rung by how hard a mistake is to undo: edits under git are easy to undo, pushes and installs are not. (A) belongs only in a throwaway sandbox, and (B) and (D) slow routine work for no gain, since every diff is already reviewed before the commit. *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/)
+**3. C.** Calls can overlap only when neither needs the other's answer. A mail that changes an order needs the order from the same buyer's first mail. (A) sorts the mails by length, which says nothing about which mail needs which. (B) still puts two mails from one buyer into the same group, where they run together. (D) is right when every mail stands alone. Here a change could be read before the order that it changes. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [14.8 Async and await, "What does `await` do?"](https://agentfactory.panaversity.org/building-ai-workers/structuring-programs/async-and-await/#what-does-await-do)
 
-**4. A.** Parallel work saves time only when the parts run on their own. (B) is false, (C) isn't the cause, and (D) misses that both threads needed the same file. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [12.6 Many sessions at once: a coordinator, threads and side chats](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/many-sessions/)
+**4. B.** The shade isn't in the mail, so no second call can find it. The clerk can phone the buyer, and the other orders go on. (A) turns a missing fact into a guess, and the mill might spin the wrong yarn. (C) is right when one bad row makes the whole result wrong. Here it would leave the clerk with no list at 08:00. (D) is a good repair when the model has read the mail badly. Here it would push the model to invent a shade. *Domain 6, Prompt and Context Engineering (6.3 Structured Output and Defensive Parsing). Read:* [14.6 Errors as design](https://agentfactory.panaversity.org/building-ai-workers/structuring-programs/errors-as-design/)
 
-**5. D.** A seat with nobody watching needs its limits set before it starts. (A) improves the review's content but sets no limits, (B) brings in personal access, and (C) gives an unwatched run the power to change `main`. *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.7 The same agent outside the app](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/outside-the-app/)
+**5. A.** It passes 195, it ends within the 90 minutes, and it costs less than the others that pass (constraints 1 to 3). (B) costs least, but 188 is below the 195 that the job needs. (C) is faster and a little better, and it would be right if the time were shorter. Here it costs more than twice as much for nothing that the rules ask. (D) makes no mistakes, but it needs 110 minutes, and the job has 90. *Domain 5, Model Selection and Optimization (5.2 Model Tier Selection and Release Planning). Read:* [12.5 Context, sessions and choosing the effort](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/context-sessions-effort/)
 
-**6. B.** A skill that acts waits for a person to start it; starting a skill is not permission to act. (A), (C) and (D) still rely on matching words. *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [16.4 Who starts a skill: you or the agent](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/commands-and-who-may-start-them/)
+**6. B.** The context is full of old versions and corrections. A new session starts clean, with the goal, the decisions and the next step from the handover. (A) is good for a rule that every later session needs. This session still holds the old file and the old mistake. (C) is right for a hard problem with a clean context. More thinking over old facts doesn't remove them. (D) puts the rule in front for a while. It also makes the full context longer. *Domain 6, Prompt and Context Engineering (6.1 Context Management for Long-Running Sessions). Read:* [12.5 Context, sessions and choosing the effort, "What can I do about it?"](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/context-sessions-effort/#what-can-i-do-about-it)
 
-**7. A.** A plugin bundles the pieces with a name and a version so a team installs and updates them together. (B) drifts, (C) loads it all every session, and (D) isn't a distribution method. *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [16.5 What a plugin bundles](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/what-a-plugin-bundles/)
+**7. B.** A setting takes the choice away from the agent, so a question can't start a payment. (A) makes a wrong match less likely, but the agent still reads the description and may start it. (C) gives such questions a better match. The agent can still choose the wrong one of the two. (D) is right for a skill that does no harm when it starts by mistake. Here it leaves the decision with the model. *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [16.4 Who starts a skill: you or the agent](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/commands-and-who-may-start-them/)
 
-**8. D.** A changed rule is never a patch, and a change people rely on is major, with a changelog entry. (A) promises nothing changed, (B) may never reach users, and (C) promises what worked still works. *Domain 2, Applications and Integration (2.3 Configuration and SDLC Integration). Read:* [16.6 Shipping a version](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/shipping-a-version/)
+**8. A.** One install brings all six pieces, and a new version reaches everybody in the same way. (B) is the simplest way for one repository, and it needs no plugin. With nine, each change has to be made nine times. (C) is right for short rules that hold in every session. It can't carry a hook or a connector. (D) can bring the four skills to a person. The connector and the hook would be missing. *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [16.5 What a plugin bundles](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/what-a-plugin-bundles/)
 
-**9. C.** Installing is a trust decision: a plugin runs as you, and a start hook runs before you type. (A) runs it first, (B) and (D) trust signals that don't show what the code does. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [16.9 Installing is a trust decision](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/installing-is-a-trust-decision/)
+**9. D.** People rely on the pile in which an invoice lands, and that has changed. The new number tells them to read the changelog first. (A) is right for a repair that brings back the promised result. Here the promise itself is new. (B) leaves users with no sign that anything has changed, and some may keep the old rule. (C) is right when something is added and all old results stay the same. *Domain 2, Applications and Integration (2.3 Configuration and SDLC Integration). Read:* [16.6 Shipping a version](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/shipping-a-version/)
 
-**10. B.** A push leaves the machine and is hard to take back, so it waits for a person who has read the diff. (A) is a style matter a prompt could fix, (C) overstates it, since a pushed commit can be reverted, and (D) is false, since commits count by their author. *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [15.1 Git through the agent](https://agentfactory.panaversity.org/building-ai-workers/code-review/git-through-the-agent/)
+**10. C.** A hook is a program that runs with the developer's rights, so its code has to be read before it runs. The agent can list what each part does, and the developer checks it. (A) is a good second step. The hook has already run by then, and the test project is on the same computer. (B) says something about its quality. Popular plugins can hold harmful code too. (D) is good for keeping projects tidy. In that project, the hook still has all the developer's rights. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [16.9 Installing is a trust decision, "How do I read a plugin before I install it?"](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/installing-is-a-trust-decision/#how-do-i-read-a-plugin-before-i-install-it)
 
 </details>
 
