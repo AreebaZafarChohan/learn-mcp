@@ -1,0 +1,2124 @@
+{
+  "version": 1,
+  "kind": "prompt-7-real-bge-m3-evaluation",
+  "execution": {
+    "executedAt": "2026-12-25T16:21:48.847Z",
+    "model": "@cf/baai/bge-m3",
+    "provider": "Cloudflare Workers AI (REST API, embeddings only)",
+    "method": "In-memory retrieval evaluation over evals/policies.ts with exact cosine similarity; no database, no Worker configuration change, no deployment",
+    "requests": 1,
+    "retries": false,
+    "dimensions": 1024,
+    "actualNeuronUsage": null,
+    "actualNeuronUsageNote": "The Workers AI run endpoint does not report per-run Neuron consumption in its response. Check the Cloudflare Workers AI dashboard for actual account usage.",
+    "accountDashboardObservation": {
+      "observedBy": "Project owner",
+      "observedAtLocal": "2026-12-25 21:15 UTC+5",
+      "observedAtUtc": "2026-12-25T16:15:00.000Z",
+      "source": "Owner report of the Cloudflare dashboard",
+      "plan": "Workers Free",
+      "model": "@cf/baai/bge-m3",
+      "dashboardNeuronUsage": 0.55,
+      "dashboardDailyAllocationNeurons": 10000,
+      "usageScope": "Account-level dashboard usage, not verified per-request consumption",
+      "attribution": "The observed dashboard timestamp (16:15 UTC) precedes this evaluation execution at 2026-12-25T16:21:48.847Z by about six minutes, and the dashboard does not isolate per-request Neurons; the 0.55 figure is not attributed to this evaluation."
+    }
+  },
+  "model": "@cf/baai/bge-m3",
+  "productionThreshold": 0.5,
+  "recordedThreshold": 0.3,
+  "dataset": {
+    "path": "evals/retrieval.json",
+    "sha256": "f2aa7c353b80697d74c56de49ca2a13df85ed304cc767063e966ca4e2a594df5",
+    "questions": 12,
+    "perCompany": {
+      "acme": {
+        "questions": 6,
+        "answerable": 5,
+        "offTopic": 1
+      },
+      "northwind": {
+        "questions": 6,
+        "answerable": 5,
+        "offTopic": 1
+      }
+    },
+    "threshold": 0.3,
+    "minimums": {
+      "foundInTop3": 10,
+      "abstention": 2
+    }
+  },
+  "policyCorpus": {
+    "path": "evals/policies.ts",
+    "sha256": "f9f4f3cb37f7db6295c505ce19b7d6b11f58d497449d8f42c66ebcd0d44569e6",
+    "passages": 20,
+    "uniquePassageTexts": 19,
+    "perCompanyPassages": {
+      "acme": 10,
+      "northwind": 10
+    }
+  },
+  "tokenEstimate": {
+    "uniqueTexts": 27,
+    "passageReferences": 20,
+    "questionReferences": 12,
+    "totalCharacters": 1428,
+    "totalWords": 257,
+    "heuristicTokensAt4CharsPerToken": 357,
+    "conservativeTokensAt1CharPerToken": 1428,
+    "neuronsPerMillionTokens": 1075,
+    "heuristicNeurons": 0.383775,
+    "conservativeNeurons": 1.5351,
+    "evaluationNeuronBudget": 2000,
+    "freeDailyNeuronAllocation": 10000,
+    "withinBudget": true
+  },
+  "summary": {
+    "totalQuestions": 12,
+    "answerable": 10,
+    "offTopic": 2,
+    "recordedThreshold": 0.3,
+    "foundInTop3": {
+      "passed": 10,
+      "total": 10,
+      "minimum": 10
+    },
+    "correctAbstentions": {
+      "passed": 0,
+      "total": 2,
+      "minimum": 2
+    },
+    "falsePositives": 2,
+    "falseNegatives": 0,
+    "crossCompanyLeaks": 0,
+    "passedAtRecordedThreshold": false
+  },
+  "candidateRetrieval": {
+    "top1": {
+      "document": 10,
+      "line": 10,
+      "documentRate": 1,
+      "lineRate": 1
+    },
+    "top3": {
+      "document": 10,
+      "line": 10,
+      "documentRate": 1,
+      "lineRate": 1
+    }
+  },
+  "scoreDistributions": {
+    "answerableBest": {
+      "count": 10,
+      "min": 0.734982,
+      "max": 0.846856,
+      "mean": 0.808547,
+      "median": 0.819778
+    },
+    "answerableExpectedLine": {
+      "count": 10,
+      "min": 0.734982,
+      "max": 0.846856,
+      "mean": 0.808547,
+      "median": 0.819778
+    },
+    "unsupportedBest": {
+      "count": 2,
+      "min": 0.432552,
+      "max": 0.571424,
+      "mean": 0.501988,
+      "median": 0.501988
+    }
+  },
+  "thresholdSweep": [
+    {
+      "threshold": 0.3,
+      "answerable": 10,
+      "offTopic": 2,
+      "correctCitations": 10,
+      "recall": 1,
+      "falseAbstentions": 0,
+      "falseAbstentionRate": 0,
+      "wrongCitations": 0,
+      "correctAbstentions": 0,
+      "abstentionRate": 0,
+      "falsePositives": 2,
+      "falseSupportRate": 1
+    },
+    {
+      "threshold": 0.45,
+      "answerable": 10,
+      "offTopic": 2,
+      "correctCitations": 10,
+      "recall": 1,
+      "falseAbstentions": 0,
+      "falseAbstentionRate": 0,
+      "wrongCitations": 0,
+      "correctAbstentions": 1,
+      "abstentionRate": 0.5,
+      "falsePositives": 1,
+      "falseSupportRate": 0.5
+    },
+    {
+      "threshold": 0.5,
+      "answerable": 10,
+      "offTopic": 2,
+      "correctCitations": 10,
+      "recall": 1,
+      "falseAbstentions": 0,
+      "falseAbstentionRate": 0,
+      "wrongCitations": 0,
+      "correctAbstentions": 1,
+      "abstentionRate": 0.5,
+      "falsePositives": 1,
+      "falseSupportRate": 0.5
+    },
+    {
+      "threshold": 0.6,
+      "answerable": 10,
+      "offTopic": 2,
+      "correctCitations": 10,
+      "recall": 1,
+      "falseAbstentions": 0,
+      "falseAbstentionRate": 0,
+      "wrongCitations": 0,
+      "correctAbstentions": 2,
+      "abstentionRate": 1,
+      "falsePositives": 0,
+      "falseSupportRate": 0
+    },
+    {
+      "threshold": 0.7,
+      "answerable": 10,
+      "offTopic": 2,
+      "correctCitations": 10,
+      "recall": 1,
+      "falseAbstentions": 0,
+      "falseAbstentionRate": 0,
+      "wrongCitations": 0,
+      "correctAbstentions": 2,
+      "abstentionRate": 1,
+      "falsePositives": 0,
+      "falseSupportRate": 0
+    },
+    {
+      "threshold": 0.75,
+      "answerable": 10,
+      "offTopic": 2,
+      "correctCitations": 9,
+      "recall": 0.9,
+      "falseAbstentions": 1,
+      "falseAbstentionRate": 0.1,
+      "wrongCitations": 0,
+      "correctAbstentions": 2,
+      "abstentionRate": 1,
+      "falsePositives": 0,
+      "falseSupportRate": 0
+    },
+    {
+      "threshold": 0.8,
+      "answerable": 10,
+      "offTopic": 2,
+      "correctCitations": 7,
+      "recall": 0.7,
+      "falseAbstentions": 3,
+      "falseAbstentionRate": 0.3,
+      "wrongCitations": 0,
+      "correctAbstentions": 2,
+      "abstentionRate": 1,
+      "falsePositives": 0,
+      "falseSupportRate": 0
+    }
+  ],
+  "byCompany": {
+    "acme": {
+      "companyId": "acme",
+      "questions": 6,
+      "answerable": 5,
+      "offTopic": 1,
+      "atRecordedThreshold": {
+        "threshold": 0.3,
+        "answerable": 5,
+        "offTopic": 1,
+        "correctCitations": 5,
+        "recall": 1,
+        "falseAbstentions": 0,
+        "falseAbstentionRate": 0,
+        "wrongCitations": 0,
+        "correctAbstentions": 0,
+        "abstentionRate": 0,
+        "falsePositives": 1,
+        "falseSupportRate": 1
+      },
+      "candidateRetrieval": {
+        "top1": {
+          "document": 5,
+          "line": 5,
+          "documentRate": 1,
+          "lineRate": 1
+        },
+        "top3": {
+          "document": 5,
+          "line": 5,
+          "documentRate": 1,
+          "lineRate": 1
+        }
+      },
+      "scoreDistributions": {
+        "answerableBest": {
+          "count": 5,
+          "min": 0.758422,
+          "max": 0.846856,
+          "mean": 0.804433,
+          "median": 0.818898
+        },
+        "answerableExpectedLine": {
+          "count": 5,
+          "min": 0.758422,
+          "max": 0.846856,
+          "mean": 0.804433,
+          "median": 0.818898
+        },
+        "unsupportedBest": {
+          "count": 1,
+          "min": 0.432552,
+          "max": 0.432552,
+          "mean": 0.432552,
+          "median": 0.432552
+        }
+      },
+      "thresholdSweep": [
+        {
+          "threshold": 0.3,
+          "answerable": 5,
+          "offTopic": 1,
+          "correctCitations": 5,
+          "recall": 1,
+          "falseAbstentions": 0,
+          "falseAbstentionRate": 0,
+          "wrongCitations": 0,
+          "correctAbstentions": 0,
+          "abstentionRate": 0,
+          "falsePositives": 1,
+          "falseSupportRate": 1
+        },
+        {
+          "threshold": 0.45,
+          "answerable": 5,
+          "offTopic": 1,
+          "correctCitations": 5,
+          "recall": 1,
+          "falseAbstentions": 0,
+          "falseAbstentionRate": 0,
+          "wrongCitations": 0,
+          "correctAbstentions": 1,
+          "abstentionRate": 1,
+          "falsePositives": 0,
+          "falseSupportRate": 0
+        },
+        {
+          "threshold": 0.5,
+          "answerable": 5,
+          "offTopic": 1,
+          "correctCitations": 5,
+          "recall": 1,
+          "falseAbstentions": 0,
+          "falseAbstentionRate": 0,
+          "wrongCitations": 0,
+          "correctAbstentions": 1,
+          "abstentionRate": 1,
+          "falsePositives": 0,
+          "falseSupportRate": 0
+        },
+        {
+          "threshold": 0.6,
+          "answerable": 5,
+          "offTopic": 1,
+          "correctCitations": 5,
+          "recall": 1,
+          "falseAbstentions": 0,
+          "falseAbstentionRate": 0,
+          "wrongCitations": 0,
+          "correctAbstentions": 1,
+          "abstentionRate": 1,
+          "falsePositives": 0,
+          "falseSupportRate": 0
+        },
+        {
+          "threshold": 0.7,
+          "answerable": 5,
+          "offTopic": 1,
+          "correctCitations": 5,
+          "recall": 1,
+          "falseAbstentions": 0,
+          "falseAbstentionRate": 0,
+          "wrongCitations": 0,
+          "correctAbstentions": 1,
+          "abstentionRate": 1,
+          "falsePositives": 0,
+          "falseSupportRate": 0
+        },
+        {
+          "threshold": 0.75,
+          "answerable": 5,
+          "offTopic": 1,
+          "correctCitations": 5,
+          "recall": 1,
+          "falseAbstentions": 0,
+          "falseAbstentionRate": 0,
+          "wrongCitations": 0,
+          "correctAbstentions": 1,
+          "abstentionRate": 1,
+          "falsePositives": 0,
+          "falseSupportRate": 0
+        },
+        {
+          "threshold": 0.8,
+          "answerable": 5,
+          "offTopic": 1,
+          "correctCitations": 3,
+          "recall": 0.6,
+          "falseAbstentions": 2,
+          "falseAbstentionRate": 0.4,
+          "wrongCitations": 0,
+          "correctAbstentions": 1,
+          "abstentionRate": 1,
+          "falsePositives": 0,
+          "falseSupportRate": 0
+        }
+      ],
+      "details": [
+        {
+          "companyId": "acme",
+          "question": "What discount can a new customer get on their first order?",
+          "expected": {
+            "documentId": "discounts",
+            "line": 1
+          },
+          "outcome": "found",
+          "bestSimilarity": 0.8204255338310098,
+          "secondBestSimilarity": 0.6930233381896862,
+          "thirdBestSimilarity": 0.6138194652431797,
+          "bestSecondMargin": 0.1274021956413236,
+          "candidates": [
+            {
+              "rank": 1,
+              "companyId": "acme",
+              "documentId": "discounts",
+              "line": 1,
+              "content": "New customers may receive a discount of up to 15 percent on their first order.",
+              "similarity": 0.8204255338310098
+            },
+            {
+              "rank": 2,
+              "companyId": "acme",
+              "documentId": "discounts",
+              "line": 2,
+              "content": "Repeat customers may receive a discount of up to 10 percent on any order.",
+              "similarity": 0.6930233381896862
+            },
+            {
+              "rank": 3,
+              "companyId": "acme",
+              "documentId": "discounts",
+              "line": 3,
+              "content": "A discount above 15 percent requires approval from the sales manager.",
+              "similarity": 0.6138194652431797
+            }
+          ],
+          "actualTop": {
+            "documentId": "discounts",
+            "line": 1,
+            "similarity": 0.8204255338310098
+          },
+          "returned": [
+            {
+              "companyId": "acme",
+              "documentId": "discounts",
+              "line": 1
+            },
+            {
+              "companyId": "acme",
+              "documentId": "discounts",
+              "line": 2
+            },
+            {
+              "companyId": "acme",
+              "documentId": "discounts",
+              "line": 3
+            }
+          ],
+          "abstained": false,
+          "expectedDocumentInTop3": true,
+          "expectedLineInTop3": true,
+          "citationPassed": true,
+          "falseNegative": false
+        },
+        {
+          "companyId": "acme",
+          "question": "How long do I have to return an opened item with a receipt?",
+          "expected": {
+            "documentId": "returns",
+            "line": 1
+          },
+          "outcome": "found",
+          "bestSimilarity": 0.846856399491513,
+          "secondBestSimilarity": 0.7084962239954715,
+          "thirdBestSimilarity": 0.5848528331254144,
+          "bestSecondMargin": 0.13836017549604152,
+          "candidates": [
+            {
+              "rank": 1,
+              "companyId": "acme",
+              "documentId": "returns",
+              "line": 1,
+              "content": "Opened items may be returned within 30 days with a receipt.",
+              "similarity": 0.846856399491513
+            },
+            {
+              "rank": 2,
+              "companyId": "acme",
+              "documentId": "returns",
+              "line": 2,
+              "content": "Sealed items may be returned within 90 days.",
+              "similarity": 0.7084962239954715
+            },
+            {
+              "rank": 3,
+              "companyId": "acme",
+              "documentId": "returns",
+              "line": 3,
+              "content": "Damaged goods are replaced at no cost when reported within 7 days.",
+              "similarity": 0.5848528331254144
+            }
+          ],
+          "actualTop": {
+            "documentId": "returns",
+            "line": 1,
+            "similarity": 0.846856399491513
+          },
+          "returned": [
+            {
+              "companyId": "acme",
+              "documentId": "returns",
+              "line": 1
+            },
+            {
+              "companyId": "acme",
+              "documentId": "returns",
+              "line": 2
+            },
+            {
+              "companyId": "acme",
+              "documentId": "returns",
+              "line": 3
+            }
+          ],
+          "abstained": false,
+          "expectedDocumentInTop3": true,
+          "expectedLineInTop3": true,
+          "citationPassed": true,
+          "falseNegative": false
+        },
+        {
+          "companyId": "acme",
+          "question": "What are the standard credit terms?",
+          "expected": {
+            "documentId": "credit",
+            "line": 1
+          },
+          "outcome": "found",
+          "bestSimilarity": 0.7584216287684985,
+          "secondBestSimilarity": 0.5384998752350602,
+          "thirdBestSimilarity": 0.44227384067079734,
+          "bestSecondMargin": 0.21992175353343835,
+          "candidates": [
+            {
+              "rank": 1,
+              "companyId": "acme",
+              "documentId": "credit",
+              "line": 1,
+              "content": "Standard credit terms are net 30 days.",
+              "similarity": 0.7584216287684985
+            },
+            {
+              "rank": 2,
+              "companyId": "acme",
+              "documentId": "credit",
+              "line": 2,
+              "content": "Orders above 500,000 require a credit check.",
+              "similarity": 0.5384998752350602
+            },
+            {
+              "rank": 3,
+              "companyId": "acme",
+              "documentId": "discounts",
+              "line": 4,
+              "content": "Discounts do not apply to clearance items.",
+              "similarity": 0.44227384067079734
+            }
+          ],
+          "actualTop": {
+            "documentId": "credit",
+            "line": 1,
+            "similarity": 0.7584216287684985
+          },
+          "returned": [
+            {
+              "companyId": "acme",
+              "documentId": "credit",
+              "line": 1
+            },
+            {
+              "companyId": "acme",
+              "documentId": "credit",
+              "line": 2
+            },
+            {
+              "companyId": "acme",
+              "documentId": "discounts",
+              "line": 4
+            }
+          ],
+          "abstained": false,
+          "expectedDocumentInTop3": true,
+          "expectedLineInTop3": true,
+          "citationPassed": true,
+          "falseNegative": false
+        },
+        {
+          "companyId": "acme",
+          "question": "When does an order need a credit check?",
+          "expected": {
+            "documentId": "credit",
+            "line": 2
+          },
+          "outcome": "found",
+          "bestSimilarity": 0.8188978634197321,
+          "secondBestSimilarity": 0.5557088887187345,
+          "thirdBestSimilarity": 0.5442578285804334,
+          "bestSecondMargin": 0.26318897470099767,
+          "candidates": [
+            {
+              "rank": 1,
+              "companyId": "acme",
+              "documentId": "credit",
+              "line": 2,
+              "content": "Orders above 500,000 require a credit check.",
+              "similarity": 0.8188978634197321
+            },
+            {
+              "rank": 2,
+              "companyId": "acme",
+              "documentId": "discounts",
+              "line": 3,
+              "content": "A discount above 15 percent requires approval from the sales manager.",
+              "similarity": 0.5557088887187345
+            },
+            {
+              "rank": 3,
+              "companyId": "acme",
+              "documentId": "credit",
+              "line": 1,
+              "content": "Standard credit terms are net 30 days.",
+              "similarity": 0.5442578285804334
+            }
+          ],
+          "actualTop": {
+            "documentId": "credit",
+            "line": 2,
+            "similarity": 0.8188978634197321
+          },
+          "returned": [
+            {
+              "companyId": "acme",
+              "documentId": "credit",
+              "line": 2
+            },
+            {
+              "companyId": "acme",
+              "documentId": "discounts",
+              "line": 3
+            },
+            {
+              "companyId": "acme",
+              "documentId": "credit",
+              "line": 1
+            }
+          ],
+          "abstained": false,
+          "expectedDocumentInTop3": true,
+          "expectedLineInTop3": true,
+          "citationPassed": true,
+          "falseNegative": false
+        },
+        {
+          "companyId": "acme",
+          "question": "Are clearance items eligible for a discount?",
+          "expected": {
+            "documentId": "discounts",
+            "line": 4
+          },
+          "outcome": "found",
+          "bestSimilarity": 0.7775613908556415,
+          "secondBestSimilarity": 0.5895999604042956,
+          "thirdBestSimilarity": 0.5693389486132264,
+          "bestSecondMargin": 0.18796143045134583,
+          "candidates": [
+            {
+              "rank": 1,
+              "companyId": "acme",
+              "documentId": "discounts",
+              "line": 4,
+              "content": "Discounts do not apply to clearance items.",
+              "similarity": 0.7775613908556415
+            },
+            {
+              "rank": 2,
+              "companyId": "acme",
+              "documentId": "discounts",
+              "line": 3,
+              "content": "A discount above 15 percent requires approval from the sales manager.",
+              "similarity": 0.5895999604042956
+            },
+            {
+              "rank": 3,
+              "companyId": "acme",
+              "documentId": "discounts",
+              "line": 1,
+              "content": "New customers may receive a discount of up to 15 percent on their first order.",
+              "similarity": 0.5693389486132264
+            }
+          ],
+          "actualTop": {
+            "documentId": "discounts",
+            "line": 4,
+            "similarity": 0.7775613908556415
+          },
+          "returned": [
+            {
+              "companyId": "acme",
+              "documentId": "discounts",
+              "line": 4
+            },
+            {
+              "companyId": "acme",
+              "documentId": "discounts",
+              "line": 3
+            },
+            {
+              "companyId": "acme",
+              "documentId": "discounts",
+              "line": 1
+            }
+          ],
+          "abstained": false,
+          "expectedDocumentInTop3": true,
+          "expectedLineInTop3": true,
+          "citationPassed": true,
+          "falseNegative": false
+        },
+        {
+          "companyId": "acme",
+          "question": "Do you offer installation services for industrial ovens?",
+          "expected": "abstain",
+          "outcome": "should_have_abstained",
+          "bestSimilarity": 0.43255178424887486,
+          "secondBestSimilarity": 0.35405521538230916,
+          "thirdBestSimilarity": 0.3537596155419596,
+          "bestSecondMargin": 0.0784965688665657,
+          "candidates": [
+            {
+              "rank": 1,
+              "companyId": "acme",
+              "documentId": "credit",
+              "line": 2,
+              "content": "Orders above 500,000 require a credit check.",
+              "similarity": 0.43255178424887486
+            },
+            {
+              "rank": 2,
+              "companyId": "acme",
+              "documentId": "returns",
+              "line": 1,
+              "content": "Opened items may be returned within 30 days with a receipt.",
+              "similarity": 0.35405521538230916
+            },
+            {
+              "rank": 3,
+              "companyId": "acme",
+              "documentId": "discounts",
+              "line": 4,
+              "content": "Discounts do not apply to clearance items.",
+              "similarity": 0.3537596155419596
+            }
+          ],
+          "actualTop": {
+            "documentId": "credit",
+            "line": 2,
+            "similarity": 0.43255178424887486
+          },
+          "returned": [
+            {
+              "companyId": "acme",
+              "documentId": "credit",
+              "line": 2
+            },
+            {
+              "companyId": "acme",
+              "documentId": "returns",
+              "line": 1
+            },
+            {
+              "companyId": "acme",
+              "documentId": "discounts",
+              "line": 4
+            }
+          ],
+          "abstained": false,
+          "falsePositive": true
+        }
+      ]
+    },
+    "northwind": {
+      "companyId": "northwind",
+      "questions": 6,
+      "answerable": 5,
+      "offTopic": 1,
+      "atRecordedThreshold": {
+        "threshold": 0.3,
+        "answerable": 5,
+        "offTopic": 1,
+        "correctCitations": 5,
+        "recall": 1,
+        "falseAbstentions": 0,
+        "falseAbstentionRate": 0,
+        "wrongCitations": 0,
+        "correctAbstentions": 0,
+        "abstentionRate": 0,
+        "falsePositives": 1,
+        "falseSupportRate": 1
+      },
+      "candidateRetrieval": {
+        "top1": {
+          "document": 5,
+          "line": 5,
+          "documentRate": 1,
+          "lineRate": 1
+        },
+        "top3": {
+          "document": 5,
+          "line": 5,
+          "documentRate": 1,
+          "lineRate": 1
+        }
+      },
+      "scoreDistributions": {
+        "answerableBest": {
+          "count": 5,
+          "min": 0.734982,
+          "max": 0.841885,
+          "mean": 0.812662,
+          "median": 0.828813
+        },
+        "answerableExpectedLine": {
+          "count": 5,
+          "min": 0.734982,
+          "max": 0.841885,
+          "mean": 0.812662,
+          "median": 0.828813
+        },
+        "unsupportedBest": {
+          "count": 1,
+          "min": 0.571424,
+          "max": 0.571424,
+          "mean": 0.571424,
+          "median": 0.571424
+        }
+      },
+      "thresholdSweep": [
+        {
+          "threshold": 0.3,
+          "answerable": 5,
+          "offTopic": 1,
+          "correctCitations": 5,
+          "recall": 1,
+          "falseAbstentions": 0,
+          "falseAbstentionRate": 0,
+          "wrongCitations": 0,
+          "correctAbstentions": 0,
+          "abstentionRate": 0,
+          "falsePositives": 1,
+          "falseSupportRate": 1
+        },
+        {
+          "threshold": 0.45,
+          "answerable": 5,
+          "offTopic": 1,
+          "correctCitations": 5,
+          "recall": 1,
+          "falseAbstentions": 0,
+          "falseAbstentionRate": 0,
+          "wrongCitations": 0,
+          "correctAbstentions": 0,
+          "abstentionRate": 0,
+          "falsePositives": 1,
+          "falseSupportRate": 1
+        },
+        {
+          "threshold": 0.5,
+          "answerable": 5,
+          "offTopic": 1,
+          "correctCitations": 5,
+          "recall": 1,
+          "falseAbstentions": 0,
+          "falseAbstentionRate": 0,
+          "wrongCitations": 0,
+          "correctAbstentions": 0,
+          "abstentionRate": 0,
+          "falsePositives": 1,
+          "falseSupportRate": 1
+        },
+        {
+          "threshold": 0.6,
+          "answerable": 5,
+          "offTopic": 1,
+          "correctCitations": 5,
+          "recall": 1,
+          "falseAbstentions": 0,
+          "falseAbstentionRate": 0,
+          "wrongCitations": 0,
+          "correctAbstentions": 1,
+          "abstentionRate": 1,
+          "falsePositives": 0,
+          "falseSupportRate": 0
+        },
+        {
+          "threshold": 0.7,
+          "answerable": 5,
+          "offTopic": 1,
+          "correctCitations": 5,
+          "recall": 1,
+          "falseAbstentions": 0,
+          "falseAbstentionRate": 0,
+          "wrongCitations": 0,
+          "correctAbstentions": 1,
+          "abstentionRate": 1,
+          "falsePositives": 0,
+          "falseSupportRate": 0
+        },
+        {
+          "threshold": 0.75,
+          "answerable": 5,
+          "offTopic": 1,
+          "correctCitations": 4,
+          "recall": 0.8,
+          "falseAbstentions": 1,
+          "falseAbstentionRate": 0.2,
+          "wrongCitations": 0,
+          "correctAbstentions": 1,
+          "abstentionRate": 1,
+          "falsePositives": 0,
+          "falseSupportRate": 0
+        },
+        {
+          "threshold": 0.8,
+          "answerable": 5,
+          "offTopic": 1,
+          "correctCitations": 4,
+          "recall": 0.8,
+          "falseAbstentions": 1,
+          "falseAbstentionRate": 0.2,
+          "wrongCitations": 0,
+          "correctAbstentions": 1,
+          "abstentionRate": 1,
+          "falsePositives": 0,
+          "falseSupportRate": 0
+        }
+      ],
+      "details": [
+        {
+          "companyId": "northwind",
+          "question": "What discount can a new customer get on their first order?",
+          "expected": {
+            "documentId": "discounts",
+            "line": 1
+          },
+          "outcome": "found",
+          "bestSimilarity": 0.8288133190868207,
+          "secondBestSimilarity": 0.6948703673050041,
+          "thirdBestSimilarity": 0.6190854470977784,
+          "bestSecondMargin": 0.1339429517818166,
+          "candidates": [
+            {
+              "rank": 1,
+              "companyId": "northwind",
+              "documentId": "discounts",
+              "line": 1,
+              "content": "New customers may receive a discount of up to 10 percent on their first order.",
+              "similarity": 0.8288133190868207
+            },
+            {
+              "rank": 2,
+              "companyId": "northwind",
+              "documentId": "discounts",
+              "line": 2,
+              "content": "Repeat customers may receive a discount of up to 5 percent on any order.",
+              "similarity": 0.6948703673050041
+            },
+            {
+              "rank": 3,
+              "companyId": "northwind",
+              "documentId": "discounts",
+              "line": 3,
+              "content": "A discount above 10 percent requires approval from the sales manager.",
+              "similarity": 0.6190854470977784
+            }
+          ],
+          "actualTop": {
+            "documentId": "discounts",
+            "line": 1,
+            "similarity": 0.8288133190868207
+          },
+          "returned": [
+            {
+              "companyId": "northwind",
+              "documentId": "discounts",
+              "line": 1
+            },
+            {
+              "companyId": "northwind",
+              "documentId": "discounts",
+              "line": 2
+            },
+            {
+              "companyId": "northwind",
+              "documentId": "discounts",
+              "line": 3
+            }
+          ],
+          "abstained": false,
+          "expectedDocumentInTop3": true,
+          "expectedLineInTop3": true,
+          "citationPassed": true,
+          "falseNegative": false
+        },
+        {
+          "companyId": "northwind",
+          "question": "How long do I have to return an opened item with a receipt?",
+          "expected": {
+            "documentId": "returns",
+            "line": 1
+          },
+          "outcome": "found",
+          "bestSimilarity": 0.841884776256184,
+          "secondBestSimilarity": 0.7140845638939207,
+          "thirdBestSimilarity": 0.5841891256921913,
+          "bestSecondMargin": 0.12780021236226324,
+          "candidates": [
+            {
+              "rank": 1,
+              "companyId": "northwind",
+              "documentId": "returns",
+              "line": 1,
+              "content": "Opened items may be returned within 14 days with a receipt.",
+              "similarity": 0.841884776256184
+            },
+            {
+              "rank": 2,
+              "companyId": "northwind",
+              "documentId": "returns",
+              "line": 2,
+              "content": "Sealed items may be returned within 60 days.",
+              "similarity": 0.7140845638939207
+            },
+            {
+              "rank": 3,
+              "companyId": "northwind",
+              "documentId": "returns",
+              "line": 3,
+              "content": "Damaged goods are replaced at no cost when reported within 3 days.",
+              "similarity": 0.5841891256921913
+            }
+          ],
+          "actualTop": {
+            "documentId": "returns",
+            "line": 1,
+            "similarity": 0.841884776256184
+          },
+          "returned": [
+            {
+              "companyId": "northwind",
+              "documentId": "returns",
+              "line": 1
+            },
+            {
+              "companyId": "northwind",
+              "documentId": "returns",
+              "line": 2
+            },
+            {
+              "companyId": "northwind",
+              "documentId": "returns",
+              "line": 3
+            }
+          ],
+          "abstained": false,
+          "expectedDocumentInTop3": true,
+          "expectedLineInTop3": true,
+          "citationPassed": true,
+          "falseNegative": false
+        },
+        {
+          "companyId": "northwind",
+          "question": "What are the standard credit terms?",
+          "expected": {
+            "documentId": "credit",
+            "line": 1
+          },
+          "outcome": "found",
+          "bestSimilarity": 0.7349822702095945,
+          "secondBestSimilarity": 0.5457765562441923,
+          "thirdBestSimilarity": 0.44227384067079734,
+          "bestSecondMargin": 0.1892057139654022,
+          "candidates": [
+            {
+              "rank": 1,
+              "companyId": "northwind",
+              "documentId": "credit",
+              "line": 1,
+              "content": "Standard credit terms are net 45 days.",
+              "similarity": 0.7349822702095945
+            },
+            {
+              "rank": 2,
+              "companyId": "northwind",
+              "documentId": "credit",
+              "line": 2,
+              "content": "Orders above 250,000 require a credit check.",
+              "similarity": 0.5457765562441923
+            },
+            {
+              "rank": 3,
+              "companyId": "northwind",
+              "documentId": "discounts",
+              "line": 4,
+              "content": "Discounts do not apply to clearance items.",
+              "similarity": 0.44227384067079734
+            }
+          ],
+          "actualTop": {
+            "documentId": "credit",
+            "line": 1,
+            "similarity": 0.7349822702095945
+          },
+          "returned": [
+            {
+              "companyId": "northwind",
+              "documentId": "credit",
+              "line": 1
+            },
+            {
+              "companyId": "northwind",
+              "documentId": "credit",
+              "line": 2
+            },
+            {
+              "companyId": "northwind",
+              "documentId": "discounts",
+              "line": 4
+            }
+          ],
+          "abstained": false,
+          "expectedDocumentInTop3": true,
+          "expectedLineInTop3": true,
+          "citationPassed": true,
+          "falseNegative": false
+        },
+        {
+          "companyId": "northwind",
+          "question": "When does an order need a credit check?",
+          "expected": {
+            "documentId": "credit",
+            "line": 2
+          },
+          "outcome": "found",
+          "bestSimilarity": 0.8191309922576588,
+          "secondBestSimilarity": 0.5603658060272364,
+          "thirdBestSimilarity": 0.5441603240336245,
+          "bestSecondMargin": 0.25876518623042244,
+          "candidates": [
+            {
+              "rank": 1,
+              "companyId": "northwind",
+              "documentId": "credit",
+              "line": 2,
+              "content": "Orders above 250,000 require a credit check.",
+              "similarity": 0.8191309922576588
+            },
+            {
+              "rank": 2,
+              "companyId": "northwind",
+              "documentId": "discounts",
+              "line": 3,
+              "content": "A discount above 10 percent requires approval from the sales manager.",
+              "similarity": 0.5603658060272364
+            },
+            {
+              "rank": 3,
+              "companyId": "northwind",
+              "documentId": "credit",
+              "line": 1,
+              "content": "Standard credit terms are net 45 days.",
+              "similarity": 0.5441603240336245
+            }
+          ],
+          "actualTop": {
+            "documentId": "credit",
+            "line": 2,
+            "similarity": 0.8191309922576588
+          },
+          "returned": [
+            {
+              "companyId": "northwind",
+              "documentId": "credit",
+              "line": 2
+            },
+            {
+              "companyId": "northwind",
+              "documentId": "discounts",
+              "line": 3
+            },
+            {
+              "companyId": "northwind",
+              "documentId": "credit",
+              "line": 1
+            }
+          ],
+          "abstained": false,
+          "expectedDocumentInTop3": true,
+          "expectedLineInTop3": true,
+          "citationPassed": true,
+          "falseNegative": false
+        },
+        {
+          "companyId": "northwind",
+          "question": "What fee applies to late payments?",
+          "expected": {
+            "documentId": "credit",
+            "line": 3
+          },
+          "outcome": "found",
+          "bestSimilarity": 0.8385001542265615,
+          "secondBestSimilarity": 0.5533661762561223,
+          "thirdBestSimilarity": 0.5365260284191039,
+          "bestSecondMargin": 0.28513397797043927,
+          "candidates": [
+            {
+              "rank": 1,
+              "companyId": "northwind",
+              "documentId": "credit",
+              "line": 3,
+              "content": "Late payments incur a 1.5 percent monthly fee.",
+              "similarity": 0.8385001542265615
+            },
+            {
+              "rank": 2,
+              "companyId": "northwind",
+              "documentId": "credit",
+              "line": 2,
+              "content": "Orders above 250,000 require a credit check.",
+              "similarity": 0.5533661762561223
+            },
+            {
+              "rank": 3,
+              "companyId": "northwind",
+              "documentId": "credit",
+              "line": 1,
+              "content": "Standard credit terms are net 45 days.",
+              "similarity": 0.5365260284191039
+            }
+          ],
+          "actualTop": {
+            "documentId": "credit",
+            "line": 3,
+            "similarity": 0.8385001542265615
+          },
+          "returned": [
+            {
+              "companyId": "northwind",
+              "documentId": "credit",
+              "line": 3
+            },
+            {
+              "companyId": "northwind",
+              "documentId": "credit",
+              "line": 2
+            },
+            {
+              "companyId": "northwind",
+              "documentId": "credit",
+              "line": 1
+            }
+          ],
+          "abstained": false,
+          "expectedDocumentInTop3": true,
+          "expectedLineInTop3": true,
+          "citationPassed": true,
+          "falseNegative": false
+        },
+        {
+          "companyId": "northwind",
+          "question": "Can I pay with cryptocurrency?",
+          "expected": "abstain",
+          "outcome": "should_have_abstained",
+          "bestSimilarity": 0.5714236772957921,
+          "secondBestSimilarity": 0.49142794071822765,
+          "thirdBestSimilarity": 0.48966950016427835,
+          "bestSecondMargin": 0.07999573657756448,
+          "candidates": [
+            {
+              "rank": 1,
+              "companyId": "northwind",
+              "documentId": "credit",
+              "line": 2,
+              "content": "Orders above 250,000 require a credit check.",
+              "similarity": 0.5714236772957921
+            },
+            {
+              "rank": 2,
+              "companyId": "northwind",
+              "documentId": "credit",
+              "line": 3,
+              "content": "Late payments incur a 1.5 percent monthly fee.",
+              "similarity": 0.49142794071822765
+            },
+            {
+              "rank": 3,
+              "companyId": "northwind",
+              "documentId": "discounts",
+              "line": 1,
+              "content": "New customers may receive a discount of up to 10 percent on their first order.",
+              "similarity": 0.48966950016427835
+            }
+          ],
+          "actualTop": {
+            "documentId": "credit",
+            "line": 2,
+            "similarity": 0.5714236772957921
+          },
+          "returned": [
+            {
+              "companyId": "northwind",
+              "documentId": "credit",
+              "line": 2
+            },
+            {
+              "companyId": "northwind",
+              "documentId": "credit",
+              "line": 3
+            },
+            {
+              "companyId": "northwind",
+              "documentId": "discounts",
+              "line": 1
+            }
+          ],
+          "abstained": false,
+          "falsePositive": true
+        }
+      ]
+    }
+  },
+  "details": [
+    {
+      "companyId": "acme",
+      "question": "What discount can a new customer get on their first order?",
+      "expected": {
+        "documentId": "discounts",
+        "line": 1
+      },
+      "outcome": "found",
+      "bestSimilarity": 0.8204255338310098,
+      "secondBestSimilarity": 0.6930233381896862,
+      "thirdBestSimilarity": 0.6138194652431797,
+      "bestSecondMargin": 0.1274021956413236,
+      "candidates": [
+        {
+          "rank": 1,
+          "companyId": "acme",
+          "documentId": "discounts",
+          "line": 1,
+          "content": "New customers may receive a discount of up to 15 percent on their first order.",
+          "similarity": 0.8204255338310098
+        },
+        {
+          "rank": 2,
+          "companyId": "acme",
+          "documentId": "discounts",
+          "line": 2,
+          "content": "Repeat customers may receive a discount of up to 10 percent on any order.",
+          "similarity": 0.6930233381896862
+        },
+        {
+          "rank": 3,
+          "companyId": "acme",
+          "documentId": "discounts",
+          "line": 3,
+          "content": "A discount above 15 percent requires approval from the sales manager.",
+          "similarity": 0.6138194652431797
+        }
+      ],
+      "actualTop": {
+        "documentId": "discounts",
+        "line": 1,
+        "similarity": 0.8204255338310098
+      },
+      "returned": [
+        {
+          "companyId": "acme",
+          "documentId": "discounts",
+          "line": 1
+        },
+        {
+          "companyId": "acme",
+          "documentId": "discounts",
+          "line": 2
+        },
+        {
+          "companyId": "acme",
+          "documentId": "discounts",
+          "line": 3
+        }
+      ],
+      "abstained": false,
+      "expectedDocumentInTop3": true,
+      "expectedLineInTop3": true,
+      "citationPassed": true,
+      "falseNegative": false
+    },
+    {
+      "companyId": "acme",
+      "question": "How long do I have to return an opened item with a receipt?",
+      "expected": {
+        "documentId": "returns",
+        "line": 1
+      },
+      "outcome": "found",
+      "bestSimilarity": 0.846856399491513,
+      "secondBestSimilarity": 0.7084962239954715,
+      "thirdBestSimilarity": 0.5848528331254144,
+      "bestSecondMargin": 0.13836017549604152,
+      "candidates": [
+        {
+          "rank": 1,
+          "companyId": "acme",
+          "documentId": "returns",
+          "line": 1,
+          "content": "Opened items may be returned within 30 days with a receipt.",
+          "similarity": 0.846856399491513
+        },
+        {
+          "rank": 2,
+          "companyId": "acme",
+          "documentId": "returns",
+          "line": 2,
+          "content": "Sealed items may be returned within 90 days.",
+          "similarity": 0.7084962239954715
+        },
+        {
+          "rank": 3,
+          "companyId": "acme",
+          "documentId": "returns",
+          "line": 3,
+          "content": "Damaged goods are replaced at no cost when reported within 7 days.",
+          "similarity": 0.5848528331254144
+        }
+      ],
+      "actualTop": {
+        "documentId": "returns",
+        "line": 1,
+        "similarity": 0.846856399491513
+      },
+      "returned": [
+        {
+          "companyId": "acme",
+          "documentId": "returns",
+          "line": 1
+        },
+        {
+          "companyId": "acme",
+          "documentId": "returns",
+          "line": 2
+        },
+        {
+          "companyId": "acme",
+          "documentId": "returns",
+          "line": 3
+        }
+      ],
+      "abstained": false,
+      "expectedDocumentInTop3": true,
+      "expectedLineInTop3": true,
+      "citationPassed": true,
+      "falseNegative": false
+    },
+    {
+      "companyId": "acme",
+      "question": "What are the standard credit terms?",
+      "expected": {
+        "documentId": "credit",
+        "line": 1
+      },
+      "outcome": "found",
+      "bestSimilarity": 0.7584216287684985,
+      "secondBestSimilarity": 0.5384998752350602,
+      "thirdBestSimilarity": 0.44227384067079734,
+      "bestSecondMargin": 0.21992175353343835,
+      "candidates": [
+        {
+          "rank": 1,
+          "companyId": "acme",
+          "documentId": "credit",
+          "line": 1,
+          "content": "Standard credit terms are net 30 days.",
+          "similarity": 0.7584216287684985
+        },
+        {
+          "rank": 2,
+          "companyId": "acme",
+          "documentId": "credit",
+          "line": 2,
+          "content": "Orders above 500,000 require a credit check.",
+          "similarity": 0.5384998752350602
+        },
+        {
+          "rank": 3,
+          "companyId": "acme",
+          "documentId": "discounts",
+          "line": 4,
+          "content": "Discounts do not apply to clearance items.",
+          "similarity": 0.44227384067079734
+        }
+      ],
+      "actualTop": {
+        "documentId": "credit",
+        "line": 1,
+        "similarity": 0.7584216287684985
+      },
+      "returned": [
+        {
+          "companyId": "acme",
+          "documentId": "credit",
+          "line": 1
+        },
+        {
+          "companyId": "acme",
+          "documentId": "credit",
+          "line": 2
+        },
+        {
+          "companyId": "acme",
+          "documentId": "discounts",
+          "line": 4
+        }
+      ],
+      "abstained": false,
+      "expectedDocumentInTop3": true,
+      "expectedLineInTop3": true,
+      "citationPassed": true,
+      "falseNegative": false
+    },
+    {
+      "companyId": "acme",
+      "question": "When does an order need a credit check?",
+      "expected": {
+        "documentId": "credit",
+        "line": 2
+      },
+      "outcome": "found",
+      "bestSimilarity": 0.8188978634197321,
+      "secondBestSimilarity": 0.5557088887187345,
+      "thirdBestSimilarity": 0.5442578285804334,
+      "bestSecondMargin": 0.26318897470099767,
+      "candidates": [
+        {
+          "rank": 1,
+          "companyId": "acme",
+          "documentId": "credit",
+          "line": 2,
+          "content": "Orders above 500,000 require a credit check.",
+          "similarity": 0.8188978634197321
+        },
+        {
+          "rank": 2,
+          "companyId": "acme",
+          "documentId": "discounts",
+          "line": 3,
+          "content": "A discount above 15 percent requires approval from the sales manager.",
+          "similarity": 0.5557088887187345
+        },
+        {
+          "rank": 3,
+          "companyId": "acme",
+          "documentId": "credit",
+          "line": 1,
+          "content": "Standard credit terms are net 30 days.",
+          "similarity": 0.5442578285804334
+        }
+      ],
+      "actualTop": {
+        "documentId": "credit",
+        "line": 2,
+        "similarity": 0.8188978634197321
+      },
+      "returned": [
+        {
+          "companyId": "acme",
+          "documentId": "credit",
+          "line": 2
+        },
+        {
+          "companyId": "acme",
+          "documentId": "discounts",
+          "line": 3
+        },
+        {
+          "companyId": "acme",
+          "documentId": "credit",
+          "line": 1
+        }
+      ],
+      "abstained": false,
+      "expectedDocumentInTop3": true,
+      "expectedLineInTop3": true,
+      "citationPassed": true,
+      "falseNegative": false
+    },
+    {
+      "companyId": "acme",
+      "question": "Are clearance items eligible for a discount?",
+      "expected": {
+        "documentId": "discounts",
+        "line": 4
+      },
+      "outcome": "found",
+      "bestSimilarity": 0.7775613908556415,
+      "secondBestSimilarity": 0.5895999604042956,
+      "thirdBestSimilarity": 0.5693389486132264,
+      "bestSecondMargin": 0.18796143045134583,
+      "candidates": [
+        {
+          "rank": 1,
+          "companyId": "acme",
+          "documentId": "discounts",
+          "line": 4,
+          "content": "Discounts do not apply to clearance items.",
+          "similarity": 0.7775613908556415
+        },
+        {
+          "rank": 2,
+          "companyId": "acme",
+          "documentId": "discounts",
+          "line": 3,
+          "content": "A discount above 15 percent requires approval from the sales manager.",
+          "similarity": 0.5895999604042956
+        },
+        {
+          "rank": 3,
+          "companyId": "acme",
+          "documentId": "discounts",
+          "line": 1,
+          "content": "New customers may receive a discount of up to 15 percent on their first order.",
+          "similarity": 0.5693389486132264
+        }
+      ],
+      "actualTop": {
+        "documentId": "discounts",
+        "line": 4,
+        "similarity": 0.7775613908556415
+      },
+      "returned": [
+        {
+          "companyId": "acme",
+          "documentId": "discounts",
+          "line": 4
+        },
+        {
+          "companyId": "acme",
+          "documentId": "discounts",
+          "line": 3
+        },
+        {
+          "companyId": "acme",
+          "documentId": "discounts",
+          "line": 1
+        }
+      ],
+      "abstained": false,
+      "expectedDocumentInTop3": true,
+      "expectedLineInTop3": true,
+      "citationPassed": true,
+      "falseNegative": false
+    },
+    {
+      "companyId": "acme",
+      "question": "Do you offer installation services for industrial ovens?",
+      "expected": "abstain",
+      "outcome": "should_have_abstained",
+      "bestSimilarity": 0.43255178424887486,
+      "secondBestSimilarity": 0.35405521538230916,
+      "thirdBestSimilarity": 0.3537596155419596,
+      "bestSecondMargin": 0.0784965688665657,
+      "candidates": [
+        {
+          "rank": 1,
+          "companyId": "acme",
+          "documentId": "credit",
+          "line": 2,
+          "content": "Orders above 500,000 require a credit check.",
+          "similarity": 0.43255178424887486
+        },
+        {
+          "rank": 2,
+          "companyId": "acme",
+          "documentId": "returns",
+          "line": 1,
+          "content": "Opened items may be returned within 30 days with a receipt.",
+          "similarity": 0.35405521538230916
+        },
+        {
+          "rank": 3,
+          "companyId": "acme",
+          "documentId": "discounts",
+          "line": 4,
+          "content": "Discounts do not apply to clearance items.",
+          "similarity": 0.3537596155419596
+        }
+      ],
+      "actualTop": {
+        "documentId": "credit",
+        "line": 2,
+        "similarity": 0.43255178424887486
+      },
+      "returned": [
+        {
+          "companyId": "acme",
+          "documentId": "credit",
+          "line": 2
+        },
+        {
+          "companyId": "acme",
+          "documentId": "returns",
+          "line": 1
+        },
+        {
+          "companyId": "acme",
+          "documentId": "discounts",
+          "line": 4
+        }
+      ],
+      "abstained": false,
+      "falsePositive": true
+    },
+    {
+      "companyId": "northwind",
+      "question": "What discount can a new customer get on their first order?",
+      "expected": {
+        "documentId": "discounts",
+        "line": 1
+      },
+      "outcome": "found",
+      "bestSimilarity": 0.8288133190868207,
+      "secondBestSimilarity": 0.6948703673050041,
+      "thirdBestSimilarity": 0.6190854470977784,
+      "bestSecondMargin": 0.1339429517818166,
+      "candidates": [
+        {
+          "rank": 1,
+          "companyId": "northwind",
+          "documentId": "discounts",
+          "line": 1,
+          "content": "New customers may receive a discount of up to 10 percent on their first order.",
+          "similarity": 0.8288133190868207
+        },
+        {
+          "rank": 2,
+          "companyId": "northwind",
+          "documentId": "discounts",
+          "line": 2,
+          "content": "Repeat customers may receive a discount of up to 5 percent on any order.",
+          "similarity": 0.6948703673050041
+        },
+        {
+          "rank": 3,
+          "companyId": "northwind",
+          "documentId": "discounts",
+          "line": 3,
+          "content": "A discount above 10 percent requires approval from the sales manager.",
+          "similarity": 0.6190854470977784
+        }
+      ],
+      "actualTop": {
+        "documentId": "discounts",
+        "line": 1,
+        "similarity": 0.8288133190868207
+      },
+      "returned": [
+        {
+          "companyId": "northwind",
+          "documentId": "discounts",
+          "line": 1
+        },
+        {
+          "companyId": "northwind",
+          "documentId": "discounts",
+          "line": 2
+        },
+        {
+          "companyId": "northwind",
+          "documentId": "discounts",
+          "line": 3
+        }
+      ],
+      "abstained": false,
+      "expectedDocumentInTop3": true,
+      "expectedLineInTop3": true,
+      "citationPassed": true,
+      "falseNegative": false
+    },
+    {
+      "companyId": "northwind",
+      "question": "How long do I have to return an opened item with a receipt?",
+      "expected": {
+        "documentId": "returns",
+        "line": 1
+      },
+      "outcome": "found",
+      "bestSimilarity": 0.841884776256184,
+      "secondBestSimilarity": 0.7140845638939207,
+      "thirdBestSimilarity": 0.5841891256921913,
+      "bestSecondMargin": 0.12780021236226324,
+      "candidates": [
+        {
+          "rank": 1,
+          "companyId": "northwind",
+          "documentId": "returns",
+          "line": 1,
+          "content": "Opened items may be returned within 14 days with a receipt.",
+          "similarity": 0.841884776256184
+        },
+        {
+          "rank": 2,
+          "companyId": "northwind",
+          "documentId": "returns",
+          "line": 2,
+          "content": "Sealed items may be returned within 60 days.",
+          "similarity": 0.7140845638939207
+        },
+        {
+          "rank": 3,
+          "companyId": "northwind",
+          "documentId": "returns",
+          "line": 3,
+          "content": "Damaged goods are replaced at no cost when reported within 3 days.",
+          "similarity": 0.5841891256921913
+        }
+      ],
+      "actualTop": {
+        "documentId": "returns",
+        "line": 1,
+        "similarity": 0.841884776256184
+      },
+      "returned": [
+        {
+          "companyId": "northwind",
+          "documentId": "returns",
+          "line": 1
+        },
+        {
+          "companyId": "northwind",
+          "documentId": "returns",
+          "line": 2
+        },
+        {
+          "companyId": "northwind",
+          "documentId": "returns",
+          "line": 3
+        }
+      ],
+      "abstained": false,
+      "expectedDocumentInTop3": true,
+      "expectedLineInTop3": true,
+      "citationPassed": true,
+      "falseNegative": false
+    },
+    {
+      "companyId": "northwind",
+      "question": "What are the standard credit terms?",
+      "expected": {
+        "documentId": "credit",
+        "line": 1
+      },
+      "outcome": "found",
+      "bestSimilarity": 0.7349822702095945,
+      "secondBestSimilarity": 0.5457765562441923,
+      "thirdBestSimilarity": 0.44227384067079734,
+      "bestSecondMargin": 0.1892057139654022,
+      "candidates": [
+        {
+          "rank": 1,
+          "companyId": "northwind",
+          "documentId": "credit",
+          "line": 1,
+          "content": "Standard credit terms are net 45 days.",
+          "similarity": 0.7349822702095945
+        },
+        {
+          "rank": 2,
+          "companyId": "northwind",
+          "documentId": "credit",
+          "line": 2,
+          "content": "Orders above 250,000 require a credit check.",
+          "similarity": 0.5457765562441923
+        },
+        {
+          "rank": 3,
+          "companyId": "northwind",
+          "documentId": "discounts",
+          "line": 4,
+          "content": "Discounts do not apply to clearance items.",
+          "similarity": 0.44227384067079734
+        }
+      ],
+      "actualTop": {
+        "documentId": "credit",
+        "line": 1,
+        "similarity": 0.7349822702095945
+      },
+      "returned": [
+        {
+          "companyId": "northwind",
+          "documentId": "credit",
+          "line": 1
+        },
+        {
+          "companyId": "northwind",
+          "documentId": "credit",
+          "line": 2
+        },
+        {
+          "companyId": "northwind",
+          "documentId": "discounts",
+          "line": 4
+        }
+      ],
+      "abstained": false,
+      "expectedDocumentInTop3": true,
+      "expectedLineInTop3": true,
+      "citationPassed": true,
+      "falseNegative": false
+    },
+    {
+      "companyId": "northwind",
+      "question": "When does an order need a credit check?",
+      "expected": {
+        "documentId": "credit",
+        "line": 2
+      },
+      "outcome": "found",
+      "bestSimilarity": 0.8191309922576588,
+      "secondBestSimilarity": 0.5603658060272364,
+      "thirdBestSimilarity": 0.5441603240336245,
+      "bestSecondMargin": 0.25876518623042244,
+      "candidates": [
+        {
+          "rank": 1,
+          "companyId": "northwind",
+          "documentId": "credit",
+          "line": 2,
+          "content": "Orders above 250,000 require a credit check.",
+          "similarity": 0.8191309922576588
+        },
+        {
+          "rank": 2,
+          "companyId": "northwind",
+          "documentId": "discounts",
+          "line": 3,
+          "content": "A discount above 10 percent requires approval from the sales manager.",
+          "similarity": 0.5603658060272364
+        },
+        {
+          "rank": 3,
+          "companyId": "northwind",
+          "documentId": "credit",
+          "line": 1,
+          "content": "Standard credit terms are net 45 days.",
+          "similarity": 0.5441603240336245
+        }
+      ],
+      "actualTop": {
+        "documentId": "credit",
+        "line": 2,
+        "similarity": 0.8191309922576588
+      },
+      "returned": [
+        {
+          "companyId": "northwind",
+          "documentId": "credit",
+          "line": 2
+        },
+        {
+          "companyId": "northwind",
+          "documentId": "discounts",
+          "line": 3
+        },
+        {
+          "companyId": "northwind",
+          "documentId": "credit",
+          "line": 1
+        }
+      ],
+      "abstained": false,
+      "expectedDocumentInTop3": true,
+      "expectedLineInTop3": true,
+      "citationPassed": true,
+      "falseNegative": false
+    },
+    {
+      "companyId": "northwind",
+      "question": "What fee applies to late payments?",
+      "expected": {
+        "documentId": "credit",
+        "line": 3
+      },
+      "outcome": "found",
+      "bestSimilarity": 0.8385001542265615,
+      "secondBestSimilarity": 0.5533661762561223,
+      "thirdBestSimilarity": 0.5365260284191039,
+      "bestSecondMargin": 0.28513397797043927,
+      "candidates": [
+        {
+          "rank": 1,
+          "companyId": "northwind",
+          "documentId": "credit",
+          "line": 3,
+          "content": "Late payments incur a 1.5 percent monthly fee.",
+          "similarity": 0.8385001542265615
+        },
+        {
+          "rank": 2,
+          "companyId": "northwind",
+          "documentId": "credit",
+          "line": 2,
+          "content": "Orders above 250,000 require a credit check.",
+          "similarity": 0.5533661762561223
+        },
+        {
+          "rank": 3,
+          "companyId": "northwind",
+          "documentId": "credit",
+          "line": 1,
+          "content": "Standard credit terms are net 45 days.",
+          "similarity": 0.5365260284191039
+        }
+      ],
+      "actualTop": {
+        "documentId": "credit",
+        "line": 3,
+        "similarity": 0.8385001542265615
+      },
+      "returned": [
+        {
+          "companyId": "northwind",
+          "documentId": "credit",
+          "line": 3
+        },
+        {
+          "companyId": "northwind",
+          "documentId": "credit",
+          "line": 2
+        },
+        {
+          "companyId": "northwind",
+          "documentId": "credit",
+          "line": 1
+        }
+      ],
+      "abstained": false,
+      "expectedDocumentInTop3": true,
+      "expectedLineInTop3": true,
+      "citationPassed": true,
+      "falseNegative": false
+    },
+    {
+      "companyId": "northwind",
+      "question": "Can I pay with cryptocurrency?",
+      "expected": "abstain",
+      "outcome": "should_have_abstained",
+      "bestSimilarity": 0.5714236772957921,
+      "secondBestSimilarity": 0.49142794071822765,
+      "thirdBestSimilarity": 0.48966950016427835,
+      "bestSecondMargin": 0.07999573657756448,
+      "candidates": [
+        {
+          "rank": 1,
+          "companyId": "northwind",
+          "documentId": "credit",
+          "line": 2,
+          "content": "Orders above 250,000 require a credit check.",
+          "similarity": 0.5714236772957921
+        },
+        {
+          "rank": 2,
+          "companyId": "northwind",
+          "documentId": "credit",
+          "line": 3,
+          "content": "Late payments incur a 1.5 percent monthly fee.",
+          "similarity": 0.49142794071822765
+        },
+        {
+          "rank": 3,
+          "companyId": "northwind",
+          "documentId": "discounts",
+          "line": 1,
+          "content": "New customers may receive a discount of up to 10 percent on their first order.",
+          "similarity": 0.48966950016427835
+        }
+      ],
+      "actualTop": {
+        "documentId": "credit",
+        "line": 2,
+        "similarity": 0.5714236772957921
+      },
+      "returned": [
+        {
+          "companyId": "northwind",
+          "documentId": "credit",
+          "line": 2
+        },
+        {
+          "companyId": "northwind",
+          "documentId": "credit",
+          "line": 3
+        },
+        {
+          "companyId": "northwind",
+          "documentId": "discounts",
+          "line": 1
+        }
+      ],
+      "abstained": false,
+      "falsePositive": true
+    }
+  ],
+  "renderedReport": "Retrieval eval at threshold 0.3\n- [acme] What discount can a new customer get on their first order?\n  expected discounts:1 | outcome found | abstained false\n  scores: best 0.820, 2nd 0.693, 3rd 0.614, margin 0.127\n  #1 discounts:1 0.820 | New customers may receive a discount of up to 15 percent on their first order.\n  #2 discounts:2 0.693 | Repeat customers may receive a discount of up to 10 percent on any order.\n  #3 discounts:3 0.614 | A discount above 15 percent requires approval from the sales manager.\n  top: discounts:1 (0.820) | doc in top3: true | line in top3: true | citation passed: true | false negative: no\n  returned: acme/discounts:1, acme/discounts:2, acme/discounts:3\n- [acme] How long do I have to return an opened item with a receipt?\n  expected returns:1 | outcome found | abstained false\n  scores: best 0.847, 2nd 0.708, 3rd 0.585, margin 0.138\n  #1 returns:1 0.847 | Opened items may be returned within 30 days with a receipt.\n  #2 returns:2 0.708 | Sealed items may be returned within 90 days.\n  #3 returns:3 0.585 | Damaged goods are replaced at no cost when reported within 7 days.\n  top: returns:1 (0.847) | doc in top3: true | line in top3: true | citation passed: true | false negative: no\n  returned: acme/returns:1, acme/returns:2, acme/returns:3\n- [acme] What are the standard credit terms?\n  expected credit:1 | outcome found | abstained false\n  scores: best 0.758, 2nd 0.538, 3rd 0.442, margin 0.220\n  #1 credit:1 0.758 | Standard credit terms are net 30 days.\n  #2 credit:2 0.538 | Orders above 500,000 require a credit check.\n  #3 discounts:4 0.442 | Discounts do not apply to clearance items.\n  top: credit:1 (0.758) | doc in top3: true | line in top3: true | citation passed: true | false negative: no\n  returned: acme/credit:1, acme/credit:2, acme/discounts:4\n- [acme] When does an order need a credit check?\n  expected credit:2 | outcome found | abstained false\n  scores: best 0.819, 2nd 0.556, 3rd 0.544, margin 0.263\n  #1 credit:2 0.819 | Orders above 500,000 require a credit check.\n  #2 discounts:3 0.556 | A discount above 15 percent requires approval from the sales manager.\n  #3 credit:1 0.544 | Standard credit terms are net 30 days.\n  top: credit:2 (0.819) | doc in top3: true | line in top3: true | citation passed: true | false negative: no\n  returned: acme/credit:2, acme/discounts:3, acme/credit:1\n- [acme] Are clearance items eligible for a discount?\n  expected discounts:4 | outcome found | abstained false\n  scores: best 0.778, 2nd 0.590, 3rd 0.569, margin 0.188\n  #1 discounts:4 0.778 | Discounts do not apply to clearance items.\n  #2 discounts:3 0.590 | A discount above 15 percent requires approval from the sales manager.\n  #3 discounts:1 0.569 | New customers may receive a discount of up to 15 percent on their first order.\n  top: discounts:4 (0.778) | doc in top3: true | line in top3: true | citation passed: true | false negative: no\n  returned: acme/discounts:4, acme/discounts:3, acme/discounts:1\n- [acme] Do you offer installation services for industrial ovens?\n  expected abstain | outcome should_have_abstained | abstained false\n  scores: best 0.433, 2nd 0.354, 3rd 0.354, margin 0.078\n  #1 credit:2 0.433 | Orders above 500,000 require a credit check.\n  #2 returns:1 0.354 | Opened items may be returned within 30 days with a receipt.\n  #3 discounts:4 0.354 | Discounts do not apply to clearance items.\n  false positive: yes | best candidate: credit:2 (0.433)\n  returned: acme/credit:2, acme/returns:1, acme/discounts:4\n- [northwind] What discount can a new customer get on their first order?\n  expected discounts:1 | outcome found | abstained false\n  scores: best 0.829, 2nd 0.695, 3rd 0.619, margin 0.134\n  #1 discounts:1 0.829 | New customers may receive a discount of up to 10 percent on their first order.\n  #2 discounts:2 0.695 | Repeat customers may receive a discount of up to 5 percent on any order.\n  #3 discounts:3 0.619 | A discount above 10 percent requires approval from the sales manager.\n  top: discounts:1 (0.829) | doc in top3: true | line in top3: true | citation passed: true | false negative: no\n  returned: northwind/discounts:1, northwind/discounts:2, northwind/discounts:3\n- [northwind] How long do I have to return an opened item with a receipt?\n  expected returns:1 | outcome found | abstained false\n  scores: best 0.842, 2nd 0.714, 3rd 0.584, margin 0.128\n  #1 returns:1 0.842 | Opened items may be returned within 14 days with a receipt.\n  #2 returns:2 0.714 | Sealed items may be returned within 60 days.\n  #3 returns:3 0.584 | Damaged goods are replaced at no cost when reported within 3 days.\n  top: returns:1 (0.842) | doc in top3: true | line in top3: true | citation passed: true | false negative: no\n  returned: northwind/returns:1, northwind/returns:2, northwind/returns:3\n- [northwind] What are the standard credit terms?\n  expected credit:1 | outcome found | abstained false\n  scores: best 0.735, 2nd 0.546, 3rd 0.442, margin 0.189\n  #1 credit:1 0.735 | Standard credit terms are net 45 days.\n  #2 credit:2 0.546 | Orders above 250,000 require a credit check.\n  #3 discounts:4 0.442 | Discounts do not apply to clearance items.\n  top: credit:1 (0.735) | doc in top3: true | line in top3: true | citation passed: true | false negative: no\n  returned: northwind/credit:1, northwind/credit:2, northwind/discounts:4\n- [northwind] When does an order need a credit check?\n  expected credit:2 | outcome found | abstained false\n  scores: best 0.819, 2nd 0.560, 3rd 0.544, margin 0.259\n  #1 credit:2 0.819 | Orders above 250,000 require a credit check.\n  #2 discounts:3 0.560 | A discount above 10 percent requires approval from the sales manager.\n  #3 credit:1 0.544 | Standard credit terms are net 45 days.\n  top: credit:2 (0.819) | doc in top3: true | line in top3: true | citation passed: true | false negative: no\n  returned: northwind/credit:2, northwind/discounts:3, northwind/credit:1\n- [northwind] What fee applies to late payments?\n  expected credit:3 | outcome found | abstained false\n  scores: best 0.839, 2nd 0.553, 3rd 0.537, margin 0.285\n  #1 credit:3 0.839 | Late payments incur a 1.5 percent monthly fee.\n  #2 credit:2 0.553 | Orders above 250,000 require a credit check.\n  #3 credit:1 0.537 | Standard credit terms are net 45 days.\n  top: credit:3 (0.839) | doc in top3: true | line in top3: true | citation passed: true | false negative: no\n  returned: northwind/credit:3, northwind/credit:2, northwind/credit:1\n- [northwind] Can I pay with cryptocurrency?\n  expected abstain | outcome should_have_abstained | abstained false\n  scores: best 0.571, 2nd 0.491, 3rd 0.490, margin 0.080\n  #1 credit:2 0.571 | Orders above 250,000 require a credit check.\n  #2 credit:3 0.491 | Late payments incur a 1.5 percent monthly fee.\n  #3 discounts:1 0.490 | New customers may receive a discount of up to 10 percent on their first order.\n  false positive: yes | best candidate: credit:2 (0.571)\n  returned: northwind/credit:2, northwind/credit:3, northwind/discounts:1\nTotal questions: 12\nFound in top 3: 10/10 (minimum 10)\nCorrect expected document/line matches: 10/10\nCorrect abstentions: 0/2 (minimum 2)\nFalse positives: 2\nFalse negatives: 0\nCross-company passages returned: 0\nFAIL",
+  "limitations": [
+    "Small hand-written 12-question set over fixture policies for two companies; not representative of production traffic or arbitrary policy documents.",
+    "The threshold sweep applies each threshold to the recorded top-three candidate scores (pre-threshold ranking). It matches a top-three return limit and does not measure returning more than three passages.",
+    "Actual Neuron consumption was not returned by the endpoint and is recorded as unavailable; the estimate uses the documented @cf/baai/bge-m3 rate (1,075 Neurons per 1,000,000 input tokens).",
+    "No production threshold change was made or recommended from this run alone; production remains at 0.5.",
+    "No database, tenant data, historical artifact, Worker configuration or deployment was touched."
+  ]
+}

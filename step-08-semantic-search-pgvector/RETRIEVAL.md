@@ -17,7 +17,7 @@ plan-mode step was used: no preserved evidence confirms that.
 - **Product search:** the same tenant path searches product description embeddings.
 - **Administrative ingestion:** owner/admin only, bounded document size, one rule per line, dimension validation, advisory lock and atomic replacement.
 - **Retrieval evaluation:** in-memory, database-backed, fixed question sets, and a separate independent human-evaluation protocol.
-- **Performance and cost:** measured storage and EXPLAIN on both databases; no vector index; AI cost is not measured.
+- **Performance and cost:** measured storage and EXPLAIN on both databases; a scratch HNSW benchmark found no benefit at current scale (`evals/independent/prompt-8-hnsw-benchmark.md`); no vector index is used in production; AI cost is not measured.
 
 ## Where the data lives
 
@@ -77,9 +77,7 @@ a Vitest test, so the ordinary unit suite fails when either number drops.
 production threshold. It needs `WORKERS_AI_API_TOKEN` and
 `CLOUDFLARE_ACCOUNT_ID` in the git-ignored `.dev.vars`.
 
-The first real run found all 10 answerable questions but returned passages for
-both off-topic questions at the 0.3 threshold. The threshold still needs
-calibration; the diagnostics below show the scores but do not fix them.
+The saved canonical real run (2026-12-25, `evals/independent/prompt-7-real-bge-m3-12-question-report.md`) found all 10 answerable questions in top one and top three, but returned passages for both off-topic questions at the recorded **0.3** threshold (0/2 correct abstentions). At production **0.5**, the recorded scores give 10/10 citations, 1/2 correct abstentions and 1 false positive; the offline sweep first reaches 10/10 and 2/2 together at **0.60**. The threshold decision is now closed by the new AI-assisted 80-question real BGE-M3 evaluation below: held-out results at the calibration-selected 0.60 did not generalize, so production stays at 0.5 and runtime behavior is unchanged. The diagnostics show the scores but do not fix them.
 
 The eval proves ranking, the threshold, abstention and the per-company filter
 in memory. It does not prove the SQL or RLS; those need a disposable database.
@@ -512,8 +510,9 @@ collect them again.
 | Expanded in-memory | 52 | Hand-written | Deterministic and real BGE-M3 (Phase 6M-G) | Fixture corpus | Used for diagnostics |
 | Phase 6N-J database report | 104 tenant cases | Expanded set repeated across four targets | Real BGE-M3 | Actual Neon retrieval through `stockroom_app` | Score and threshold analysis |
 | Phase 6R blind set | 44 patterns | Hand-written for Phase 6R | Deterministic test embedder | Top-three fixture cosine | Generalization diagnostic |
+| Prompt 7 AI-assisted 80 | 80 distinct questions | AI-assisted from the frozen 20-passage corpus; source-mapped | Real BGE-M3 (`@cf/baai/bge-m3`) | In-memory top-three fixture cosine | Calibration-only threshold selection and single held-out test |
 
-Phase 6R is **not fully independent**: the same agent developed the validator and wrote the questions. The Phase 6N-J report has not been rewritten.
+The Prompt 7 AI-assisted 80-question set is **not human-authored and not independently validated**. Normalized exact-text overlap with the baseline 12, expanded 52, blind 44 and Prompt 5 ten questions is **0**. Phase 6R is **not fully independent**: the same agent developed the validator and wrote the questions. The Phase 6N-J report has not been rewritten.
 
 ### Phase 6N-J real database results
 
@@ -557,6 +556,82 @@ The 104-case report has a frozen calibration/held-out split: 52 each. Thresholds
 
 The answerable minimum is 0.494 and the unsupported maximum is 0.793, so the ranges overlap. No threshold achieves both high answerable recall and high unsupported rejection. Raising the threshold first removes answerable questions.
 
+### AI-assisted 80-question real BGE-M3 evaluation (2026-12-25)
+
+A new **AI-assisted** set (`evals/prompt-7-ai-assisted-80.json`, SHA-256
+`46955ee644b87251d6c63a0badac8ef9bad7bf673adfe3c1354a64865cd32c2c`) has 80
+distinct questions: 40 acme and 40 northwind; 48 answerable and 32 abstain
+(24 answerable + 16 abstain per company); 36 concept groups; categories direct
+8, paraphrase 12, material-condition 12, numerical-threshold 10, multi-condition
+6, unsupported 8, off-topic 8, plausible-but-insufficient 8 and
+adjacent-but-wrong-rule 8. Every question has a source mapping to the frozen
+corpus. The dataset is AI-assisted, not human-authored or independently
+human-validated; exact normalized-question overlap with the baseline 12, expanded
+52, blind 44 and Prompt 5 ten is **0**.
+
+The pre-registered split lock (`evals/prompt-7-ai-assisted-80.split-lock.json`,
+SHA-256 `16e78fa42b8d4d8f0010612377ce22e663171319d8e15f922236e195221bf7f8`)
+froze **40 calibration and 40 held-out questions** (18 concept groups each; no
+concept group crosses splits) before any model call. Calibration label hash:
+`ca7996b27166e78a916dfb8985e559446c2a67795402c85561ba3327325039d2`;
+held-out label hash:
+`4856f38430c43cc202888d154ada4595a6b71473e453f1311afdf5aeee5fd084`.
+
+Preflight (`evals/independent/prompt-7-ai-assisted-80-preflight.json`) measured
+99 unique texts (19 unique passage texts + 80 question texts), 7,203
+characters and 1,207 words. Heuristic `ceil(7203/4) = 1,801 tokens → 1.936
+Neurons`; conservative `7,203 tokens → 7.743 Neurons`; both under the
+2,000-Neuron cap. No local embedding cache was reused.
+
+The single real-model execution (`scripts/eval-prompt7-ai-assisted-80.ts
+--execute`, completed `2026-12-25T18:24:13.849Z`) used only
+`@cf/baai/bge-m3`: 2 HTTP requests (batches 64 + 35 texts), `maxAttempts: 1`,
+no retries, 1,024 dimensions, 99/99 vectors returned, embedding-set SHA-256
+`259b71afc2c63a6a107557dbc0a14797871debcf5bdaf1099f82435cd0599508`. It changed
+no database, tenant data, Worker configuration, deployment, historical artifact
+or production threshold.
+
+Calibration-only sweep over exactly 0.30, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65,
+0.70, 0.75 and 0.80 selected **0.60** (23/24 correct citations, 12/16 correct
+abstentions, 4/16 false positives, 85.4% balanced accuracy). The held-out split
+was scored once at 0.60:
+
+| Metric | Calibration at 0.60 | Held-out at 0.60 |
+| --- | --- | --- |
+| Questions (answerable / abstain) | 40 (24 / 16) | 40 (24 / 16) |
+| Correct citations / answerable recall | 23/24 (95.8%) | 22/24 (91.7%) |
+| False abstentions | 1/24 (4.2%) | 2/24 (8.3%) |
+| Wrong citations | 0 | 0 |
+| Correct abstentions | 12/16 (75.0%) | 10/16 (62.5%) |
+| False positives / unsupported FPR | 4/16 (25.0%) | 6/16 (37.5%) |
+| Precision (correct / questions returning any passage) | 85.2% (23/27) | 78.6% (22/28) |
+| Balanced accuracy | 85.4% | 77.1% |
+| Top-1 and top-3 expected document / line | 24/24, 24/24 | 24/24, 24/24 |
+| Retained passages (0/1/2/3) | 13/22/5/0 | 12/23/5/0 |
+
+All-80 score distributions overlap: answerable best **0.562–0.804** (mean
+0.684, median 0.684) vs unsupported/abstain best **0.378–0.789** (mean 0.557,
+median 0.572); expected answerable passage 0.553–0.804, and expected passage in
+top three for 48/48 answerable questions. On held-out, 6/16 false supports were
+all plausible-but-insufficient (3/4) or adjacent-but-wrong-rule (3/4); off-topic
+(4/4) and unsupported (4/4) abstained correctly. At production 0.50,
+calibration gives 24/24 citations but only 4/16 correct abstentions (75.0%
+false-positive rate).
+
+**Decision:** threshold-only abstention did not generalize defensibly from this
+held-out evidence. Production stays at **0.50** and no threshold or gate change
+was wired. This is consistent with the historical 104-case overlap and means
+Prompt 7's threshold tuning is closed with a negative result. Evidence:
+`evals/independent/prompt-7-ai-assisted-80-real-bge-m3-report.md` and
+`evals/independent/prompt-7-ai-assisted-80-real-bge-m3-results.json`.
+
+Owner-reported account dashboard observation for the real-model runs:
+**Workers Free**, `@cf/baai/bge-m3`, **0.55 / 10,000 Neurons**, observed
+**2026-12-25 21:15 UTC+5** (`2026-12-25T16:15:00Z`). This is account-level
+dashboard usage, **not verified per-request consumption**, and predates both
+runs (canonical at `16:21:48.847Z`, 80-question at `18:24:13.849Z`); it is not
+attributed to either evaluation.
+
 ### Decision modes compared
 
 Similarity-only has high recall but almost no rejection. The validator trades many false abstentions for far fewer false supports. Combined mode is the conservative extreme: no false supports in the blind sample, but 17/44 false abstentions. No mode is production-ready.
@@ -573,7 +648,11 @@ The dominant limitation is **similarity threshold and evidence interpretation**:
 
 ### Production decision
 
-The production threshold stays **0.5** and `search_sales_policy` behavior is unchanged. No measured threshold is defensible enough to deploy.
+The production threshold stays **0.5** and `search_sales_policy` behavior is
+unchanged. The new held-out real BGE-M3 result at the calibration-selected 0.60
+did not generalize (37.5% false positives, 8.3% false abstentions), matching the
+score overlap in the 104-case artifact and the canonical 12-question run's
+unsupported score range. No measured threshold is defensible enough to deploy.
 
 **Similarity-only abstention is not adequately supported by the current evaluation evidence.**
 
@@ -609,11 +688,32 @@ Production `find_products` remains unchanged. No hybrid search was added.
 
 ### Remaining Prompt 7 work
 
-A working abstention strategy still needs independent evidence: real-model candidate scores for the blind set, a pre-registered rule evaluated without held-out tuning, and a decision on whether evidence validation is worth its false-abstention cost.
+README Prompt 7 is **COMPLETE with a documented negative threshold decision**:
+the 12-question set, `npm run eval:retrieval`, the deterministic CI fail-on-drop
+test, the product-code experiment, the canonical real BGE-M3 run and the
+AI-assisted 80-question calibration/held-out real BGE-M3 evaluation all exist
+and have evidence. The calibration-selected 0.60 failed to generalize on the
+single held-out evaluation (22/24 citations, 10/16 correct abstentions, 6/16
+false positives, 2/24 false abstentions), so threshold tuning is closed and
+production stays at **0.50**. The Strategy A-E comparison and
+`src/abstention-strategy.ts` are experimental offline work, not wired into
+production. The exact requirement matrix is in `PROMPT-7-TRACEABILITY.md`.
+
+Any future abstention strategy is separate future work beyond Prompt 7 and still
+needs independent human-validated evidence: real-model candidate scores for an
+independently authored set, a pre-registered rule evaluated without held-out
+tuning, and a decision on whether evidence validation is worth its
+false-abstention cost.
 
 ## Prompt 8 preflight: indexes, cost, deploy and test
 
-This section is a plan, not a measurement. Nothing below was executed.
+This section began as a plan; the measured storage, EXPLAIN and cost results
+recorded in its subsections were added afterwards. Items marked measured were
+executed on the dates shown (storage and EXPLAIN on 2026-12-20).
+
+Planning text in this section is retained as a historical design record.
+Current deployment, client-testing and submission status is in
+`STEP08-STATUS.md` and `CLIENT-TESTING.md`.
 
 ### SQL and indexes
 
@@ -757,13 +857,36 @@ contains no vector values.
 
 ### HNSW conclusion
 
-The measured plan is already index-backed on the tenant key, with a top-N sort
-over 10 rows. At this size an HNSW index has no demonstrated benefit, and the
-planner might not choose it. A global HNSW index would span companies while the
-query filters one tenant, so tenant-filtered recall could suffer. Before any
-HNSW decision: a trial on a separate branch or copy, before/after latency,
-index size, and tenant-filtered top-three recall on the question set.
-**No HNSW index is recommended or authorized now.**
+The measured production plan is already index-backed on the tenant key, with a
+top-N sort over 10 rows. A scratch benchmark on `stockroom_scratch_shared`
+(2026-12-26, 10 to 10,000 synthetic rows; full evidence in
+`evals/independent/prompt-8-hnsw-benchmark.md`) tested HNSW with the production
+query shape under forced RLS: PostgreSQL 18.7, pgvector 0.8.7, `m=8`,
+`ef_construction=32`, default `hnsw.ef_search=40`.
+
+- **10–100 total rows:** the planner did not use HNSW at all (same Seq Scan +
+  sort plans); server execution was already 0.09–0.49 ms.
+- **1,000 total rows:** HNSW was used only for the larger tenant (600 rows):
+  execution 4.493 ms → 0.722 ms, buffers 4,017 → 596, planning 0.091 ms →
+  1.413 ms; the 400-row tenant still used a sequential scan. The index cost
+  8,200,192 bytes and 367 ms to build.
+- **10,000 total rows:** HNSW was used for both tenants and buffers fell
+  sharply (40,169 → 834 and 26,737 → 828 including reads), but execution time
+  was not better (48.801 ms → 53.914 ms for 6,000 rows; 28.776 ms → 61.169 ms
+  for 4,000 rows). The index cost 81,928,192 bytes and 4,647 ms to build, and
+  tenant-filtered top-3 recall for the 4,000-row tenant fell to 1/3 (1 of 3)
+  because the HNSW scan returns an approximate global candidate set and
+  `org_id` is applied as a filter afterwards. Client p50/p95 were dominated by
+  network jitter and showed no consistent win.
+
+RLS kept cross-tenant leakage at zero in every run (no-tenant count 0,
+wrong-org query 0 rows, other-org count 0), but it does not prevent the
+tenant-filtered recall loss. **Decision: no HNSW index is added; HNSW is not
+justified at current scale** (tens of passages per database, far below the
+measured 1,000–10,000-row regime). Production migration 0009, runtime
+retrieval and the 0.50 threshold are unchanged. Revisit only with real
+tenant-dense embeddings, a tenant-aware recall mitigation and separate
+approval.
 
 ### Workers AI cost methodology
 
@@ -775,9 +898,11 @@ index size, and tenant-filtered top-three recall on the question set.
   per-product calls produced 20 requests across the four tenants.
 - Incremental work: one replaced document of up to 100 rules needs up to 13
   batches; 12 product descriptions need 2.
-- Actual usage is **unmeasured**. No token or Neuron counts were logged, and
-  no Workers AI price is invented here. Initial ingestion and future
-  incremental updates are separate costs.
+- Actual usage is **unmeasured**: the endpoint did not return a per-request
+  Neuron count, and no token or Neuron counts were logged. An
+  order-of-magnitude estimate from the published BGE-M3 input-token rate is in
+  "Storage and AI cost estimation" below; it is not measured consumption.
+  Initial ingestion and future incremental updates are separate costs.
 
 ### Deployment prerequisites
 
@@ -815,15 +940,28 @@ Deployment also needs the live-client tests and genuine screenshots below.
 
 ### Client testing and submission
 
+Historical planning snapshot (2026-12-25). Current status is recorded in
+`STEP08-STATUS.md` and `CLIENT-TESTING.md`: limited operator-reported Claude
+Desktop and ChatGPT evidence and canonical screenshots are recorded, the
+reflection is complete, and the defence video, `step-08-done` tag and submission
+form remain pending. Latest fresh ChatGPT CT-8 functional round (2026-12-27):
+4/4 PASS on synthetic Org C fixtures; report-style captures only; native ChatGPT
+screenshots NOT CAPTURED; direct identity NOT ESTABLISHED; overall CT-8 and
+Prompt 8 remain PARTIAL.
+
 Expected endpoint: `https://learn-mcp-step-08.<subdomain>.workers.dev/mcp`,
 with OAuth sign-in. The server must be connected in both Claude (claude.ai or
 Claude Desktop) and ChatGPT (custom MCP server / Plugins).
 
-Required: `claude.png` and `chatgpt.png` showing a cited policy answer and an
-abstention; two users in different companies seeing only their own data and a
-cross-company request refused; `NOTES.md` starting with the live `/mcp` URL and
-including evaluation numbers, threshold, defence video link and the reflection;
-the `step-08-done` tag; and the submission form. None of these exists yet.
+As of 2026-12-25: `NOTES.md` exists and starts with the live `/mcp` URL.
+Required remaining: actual Claude and ChatGPT client testing (CT-1 to CT-10 in
+`CLIENT-TESTING.md`); `claude.png` and `chatgpt.png` showing a cited policy
+answer and an abstention; two users in different companies seeing only their
+own data (a cross-company attempt refused); a member refused `add_policy_document`;
+the defence video link in `NOTES.md`; the three-line personal reflection in
+`NOTES.md`; the `step-08-done` tag; and the submission form. The deployment
+was re-verified read-only on 2026-12-25 (metadata 200, `/get-session` 200,
+unauthenticated `/mcp` 401); full traceability is in `PROMPT-8-TRACEABILITY.md`.
 
 ### Outstanding approvals
 
@@ -835,8 +973,13 @@ need separate approval or external execution.
 ### Original README prompt status
 
 The authoritative eight-prompt dashboard is
-[`STEP08-STATUS.md`](STEP08-STATUS.md): **4 COMPLETE** (1, 3, 4, 6) and
-**4 PARTIAL** (2, 5, 7, 8). The summary is repeated in the
+[`STEP08-STATUS.md`](STEP08-STATUS.md): **7 COMPLETE** (1, 2, 3, 4, 5, 6, 7) and
+**1 PARTIAL** (8). Prompt 5 is complete with its abstention limitation
+documented rather than solved (the experimental gate evaluation recorded
+Option 2: keep the gate experimental, do not wire it into production). Prompt 7
+is complete with a documented negative threshold result: the AI-assisted
+80-question real BGE-M3 held-out evaluation did not support changing production
+from 0.50. The summary is repeated in the
 [Project completion dashboard](#project-completion-dashboard); this document
 does not keep a second full matrix.
 
@@ -847,7 +990,7 @@ does not keep a second full matrix.
 - The MCP OAuth plugin requires PKCE, restricts scopes and grants, issues no refresh token, and uses one-hour access tokens.
 - Dynamic client registration is enabled for MCP clients and unauthenticated registration is allowed; scopes, resource, PKCE and grant types are constrained. CIMD is deliberately disabled and advertised as such because it needs an outbound fetch.
 - Bearer tokens are verified for issuer, audience and expiry before tenant resolution.
-- `BETTER_AUTH_SECRET` is required and length-checked. Its deployed value is **not verified** because the Worker is not deployed.
+- `BETTER_AUTH_SECRET` is required and length-checked. Its deployed value is **not verified** because the deployed hidden secret binding was not read.
 - No hardcoded credential was found.
 
 Residual risk: unauthenticated dynamic registration is an intentional public surface; abuse controls at the edge were not tested.
@@ -914,23 +1057,22 @@ No Cloudflare API was queried. A binding name in configuration does not prove a 
 ### Local validation
 
 - `npm run typecheck`: passed.
-- Full suite, historical (earlier phase): 751 passed, 10 todo; the cross-tier suite was blocked.
-- Full suite, latest observed (Phase 8R): 829 tests passed, 10 todo, and the cross-tier suite still failed to load because scratch-database credentials and a confirmed host are missing. The suite as a whole therefore did not pass.
+- `npm run test:ci` (2026-12-25, after the Prompt 7 evidence): **53 test files passed, 916 tests passed, 10 todo** at 4 workers (`test/tenancy/cross-tier-isolation.test.ts` is environment-gated and excluded by this script).
 - `npm run build`: passed.
 - The built bundle contains no strings from the evidence, combined-decision, blind or offline-threshold modules. `EMBEDDING_PROVIDER` selection code is present, but no production binding declares it.
 
 ### Deployment blockers and next actions
 
-1. Decide and validate an abstention strategy; the current threshold cannot support the required "must abstain" behavior.
-2. Freeze any chosen threshold on calibration and report held-out unchanged.
-3. Obtain approval to deploy, then set `BETTER_AUTH_SECRET` and deploy `learn-mcp-step-08`.
-4. Connect Claude and ChatGPT, run the four required prompts, capture screenshots, write `NOTES.md`, tag `step-08-done` and submit.
+1. Threshold tuning decision is closed: production stays **0.50**; threshold-only abstention did not generalize on the AI-assisted 80-question held-out real BGE-M3 set. Any future abstention strategy beyond Prompt 7 needs independent human validation.
+2. Freeze any future threshold on calibration and report held-out once unchanged.
+3. Deployment is complete; do not redeploy without new approval.
+4. Complete remaining Prompt 8 client-evidence limitations (CT-8 PARTIAL; latest fresh ChatGPT functional round 4/4 PASS on synthetic fixtures, but native ChatGPT screenshots NOT CAPTURED and direct identity NOT ESTABLISHED; client evidence limited/operator-reported); record the defence video in `NOTES.md`, tag `step-08-done` and submit. Canonical screenshots and the reflection are complete.
 5. Optionally unblock the cross-tier suite with disposable scratch databases.
 6. Do not add HNSW without before/after evidence.
 
 ### Recommendation
 
-**NOT READY — BLOCKERS REMAIN.** The authentication, tenancy and citation paths are strong, but the required abstention behavior is not demonstrated and no defensible production threshold exists. Deployment would be premature.
+**NOT READY — PROMPT 8 REMAINS PARTIAL; FINAL SUBMISSION ACTIONS PENDING.** The authentication, tenancy and citation paths are strong, Prompt 7 threshold tuning is closed with production kept at 0.50, limited operator-reported Claude/ChatGPT client evidence and canonical screenshots are recorded, and the remaining open work is the remaining client-evidence limitations (latest fresh ChatGPT functional round 4/4 PASS on synthetic fixtures; native ChatGPT screenshots NOT CAPTURED; direct identity NOT ESTABLISHED; CT-8 PARTIAL) plus the defence video, `step-08-done` tag and submission form.
 
 ## Abstention strategy investigation and independent evaluation design
 
@@ -944,11 +1086,13 @@ new production decision strategy was implemented.
 | Baseline 12 | Real BGE-M3 (Phase 6M-B); deterministic in CI | In-memory fixtures | Sample policies | Similarity threshold |
 | Expanded 52 | Real BGE-M3 (Phase 6M-G); deterministic in CI | In-memory fixtures | Sample policies | Similarity threshold; later evidence rules |
 | Phase 6N-J report | Real BGE-M3 | Real Neon, production SQL, runtime role | Four tenant targets | Similarity threshold |
+| Prompt 7 AI-assisted 80 | Real BGE-M3 | In-memory top-three fixture cosine | Frozen 20-passage corpus | Calibration-only threshold choice; single held-out test |
 | Phase 6R blind set | Deterministic test embedder | In-memory top-three fixture cosine | 44 patterns | Evidence-only, similarity-only, combined |
 | Product-code experiment | Deterministic test embedder | In-memory product fixtures | 12 products | Semantic, lexical, hybrid |
 
 These rows are not combined into one accuracy score. Only Phase 6N-J used real
-database retrieval with real model query embeddings.
+database retrieval; the Prompt 7 AI-assisted 80 and canonical 12-question runs
+are in-memory with real BGE-M3 embeddings.
 
 ### Failure taxonomy
 
@@ -1091,9 +1235,9 @@ The authoritative project dashboard is [`STEP08-STATUS.md`](STEP08-STATUS.md).
 
 | Dimension | Status | Evidence | Blockers |
 | --- | --- | --- | --- |
-| Implementation (README prompts 1–8) | **PARTIAL** | 5 prompts complete, 3 partial; server, migrations, tools, evaluations and measurements exist | Abstention quality; deployment and client testing |
+| Implementation (README prompts 1-8) | **PARTIAL** | 7 prompts complete, 1 partial; server, migrations, tools, evaluations and measurements exist | Prompt 8 remains PARTIAL: remaining limited client-evidence gaps (latest fresh ChatGPT functional round 4/4 PASS on synthetic fixtures; native ChatGPT screenshots NOT CAPTURED; direct identity NOT ESTABLISHED; CT-8 PARTIAL; identity not independently verified) and final submission artifacts; abstention limitation documented and Prompt 7 threshold decision closed (production stays 0.50) |
 | Human evaluation | **NOT STARTED** | Independent package, schemas and protocol prepared; canonical tracker is `evals/independent/PROGRESS-TRACKER.md` | No participants, questions, reviews, adjudication, sealed key or blind evaluation |
-| Final submission | **NOT READY** | Step 08 is not deployed or client-tested; no screenshots, `NOTES.md`, `step-08-done` tag or form entry | All submission artifacts |
+| Final submission | **NOT READY** | Step 08 is deployed and smoke-checked; limited operator-reported client testing and canonical screenshots are recorded, and the reflection is complete; latest fresh ChatGPT functional round 4/4 PASS on synthetic fixtures (report-style captures only; native ChatGPT screenshots NOT CAPTURED; direct identity NOT ESTABLISHED); defence video, `step-08-done` tag and submission form pending | Remaining client-evidence limitations (CT-8 PARTIAL; native screenshots not captured; direct identity not established) and submission artifacts |
 
 ### The eight original README prompts
 
@@ -1103,12 +1247,12 @@ The authoritative project dashboard is [`STEP08-STATUS.md`](STEP08-STATUS.md).
 | 2 | Switch to plan mode and plan retrieval. | **COMPLETE (owner-attested)** | Owner confirms plan mode was used; `RETRIEVAL.md` records the retrieval, tenancy, threshold and evaluation design | No preserved transcript; attested, not independently verified |
 | 3 | Add pgvector and the passages. | **COMPLETE** | Migration 0009 applied and verified on both databases; forced RLS; `vector(1024)` columns | None |
 | 4 | Embed the documents. | **COMPLETE** | `AI` binding, BGE-M3, dimension validation, deterministic test selection, real embeddings for the four tenant fixtures | None |
-| 5 | Search that cites or abstains. | **PARTIAL** | Tools implemented; real database run returned 44/44 answerable citations but 0/60 correct abstentions | Abstention is not effective |
+| 5 | Search that cites or abstains. | **COMPLETE (documented limitation)** | Tools implemented and tested: threshold abstention, citation provenance guard, `find_products`, cross-company isolation; real database run returned 44/44 answerable citations | Threshold-only retrieval cannot abstain reliably on unsupported questions (score overlap 0.494–0.812 vs 0.436–0.793); recorded as a known limitation, gate stays experimental per Option 2 |
 | 6 | Let admins add documents. | **COMPLETE** | Admin gate, bounds, splitting, embedding validation, atomic replacement and member-refusal tests | No live MCP call |
-| 7 | Measure retrieval. | **PARTIAL** | Baseline, expanded and database-backed evaluations measured; product-code experiment documented | No defensible threshold or abstention rule |
-| 8 | Indexes, cost, deploy and test. | **PARTIAL** | EXPLAIN and storage measured; no HNSW; cost methodology documented | AI cost unmeasured; no deployment or client tests |
+| 7 | Measure retrieval. | **COMPLETE (threshold decision: keep 0.50)** | Baseline, expanded and database-backed evaluations measured; canonical 12-question real BGE-M3 evaluation saved on 2026-12-25 (`evals/independent/prompt-7-real-bge-m3-12-question-report.md`); AI-assisted 80-question real BGE-M3 calibration/held-out evaluation saved (`evals/independent/prompt-7-ai-assisted-80-real-bge-m3-report.md`); product-code experiment documented | Threshold tuning closed: held-out at selected 0.60 gave 22/24 citations, 10/16 correct abstentions, 6/16 false positives and 2/24 false abstentions; production stays at 0.50. Future independent validation/evidence-sufficiency work is beyond Prompt 7 |
+| 8 | Indexes, cost, deploy and test. | **PARTIAL** | EXPLAIN and storage measured (2026-12-20); scratch HNSW benchmark at 10–10,000 synthetic rows measured 2026-12-26 (`evals/independent/prompt-8-hnsw-benchmark.md`) and HNSW was not adopted (not justified at current scale; no production index or threshold change); storage and Workers AI cost per 1,000 passages estimated; Worker deployed and read-only smoke checks re-passed 2026-12-25; local deterministic suite 53 files / 916 passed | Limited operator-reported Claude/ChatGPT client evidence recorded (CT-1 to CT-7 and CT-9 to CT-10 PASS limited; CT-8 PARTIAL; latest fresh ChatGPT functional round 4/4 PASS on synthetic fixtures, report-style captures only; native ChatGPT screenshots NOT CAPTURED; direct identity NOT ESTABLISHED; historical CT-1/CT-3 BLOCKED preserved); canonical screenshots and reflection complete; remaining gaps include client-evidence/identity verification limitations, native CT-8 screenshots, defence video, `step-08-done` tag and submission form |
 
-Prompt 2 is **COMPLETE on the owner's attestation** that plan mode was used; no transcript independently verifies it. Prompt 8 remains **PARTIAL**. No production threshold was changed.
+Prompt 2 is **COMPLETE on the owner's attestation** that plan mode was used; no transcript independently verifies it. Prompt 5 is **COMPLETE with a documented limitation**; the production threshold stays 0.5 and the experimental gate is not wired in. Prompt 7 is **COMPLETE with a documented negative threshold decision**; production stays at 0.50. Prompt 8 remains **PARTIAL**. No production threshold was changed.
 
 ## Historical real-model evidence and deterministic CI
 
@@ -1125,7 +1269,7 @@ The original 104-case report was recovered from the local temp artifact.
 
 ### F-03: deterministic CI
 
-`.github/workflows/step-08-ci.yml` runs on Node 22:
+The untracked repo-root workflow `.github/workflows/step-08-ci.yml` (outside `step-08-semantic-search-pgvector/` and excluded from the Step-08-only inclusion scope pending a separate repository-level decision) is configured to run on Node 22:
 
 ```text
 npm ci
@@ -1142,18 +1286,19 @@ no Neon, Workers AI, Cloudflare or deployment credentials.
 `test:ci` uses `--maxWorkers=4`. At the default 50 concurrent Workers, worker-pool
 startup exhausted resources. Eight workers passed twice but later failed with
 pool-start timeouts in four suites, so it is not a stable baseline. Four workers
-completed all 51 files.
+completed all 53 files on 2026-12-25 (916 passed, 10 todo).
 
-Local baselines, all with 10 todo: Phase 8AK **855 passed**, Phase 8AM
+Earlier local baselines, all with 10 todo: Phase 8AK **855 passed**, Phase 8AM
 **857 passed**, Phase 8AN **859 passed** (50 files each); Phase 8AO **863
-passed** (51 files); Phase 8AR **868 passed** at 4 workers (51 files). An earlier
-record of 47 files / 829 tests is superseded. The workflow has not run in GitHub
-Actions; `gh run list` returned no runs.
+passed** (51 files); Phase 8AR **868 passed** at 4 workers (51 files). The
+workflow has not run in GitHub Actions; `gh run list` returned no runs.
 
-The deterministic suite uses test embeddings. The Phase 6N-J report is real
-BGE-M3 evidence. A future real-model evaluation still needs separate approval.
-Real-model abstention remains unresolved, and cross-tier isolation remains
-unverified until its environment-gated suite runs successfully.
+The deterministic suite uses test embeddings. The Phase 6N-J report is
+historical real BGE-M3 evidence; the canonical 12-question real BGE-M3
+evaluation and the AI-assisted 80-question real BGE-M3 evaluation were saved on
+2026-12-25. No further real-model evaluation is planned under Prompt 7; real-model
+abstention remains unresolved and production stays at 0.50. The cross-tier suite
+is excluded from `npm run test:ci` and was not run as part of this verification.
 
 ## Cross-tier isolation harness (F-05 readiness)
 
@@ -1224,6 +1369,13 @@ Limitation: this is a narrow post-check, not general evidence understanding, and
 
 A separate experimental arm, `src/combined-support-decision.ts`, applies the guard after similarity. It has four tests and an offline analysis command, `npm run eval:evidence:analyze`. It is not production. On the saved real report it matches the base evidence modes, but that report informed rule development; the blind set is the honest generalization evidence and did not reach acceptance.
 
+Decision (2026-12-25, see `evals/independent/experimental-gate-evaluation.md`):
+**Option 2.** Do NOT wire the evidence gate or the combined decision into
+production. The gate passes 12/12 at the unit level but fully passes only 3 of
+12 production-readiness criteria, so it is kept as a documented experimental
+research artifact. The production abstention gap (no threshold separates
+answerable from unsupported questions) remains a known limitation.
+
 ### Prompt 7: reproducible retrieval metrics
 
 `src/retrieval-metrics.ts` adds separate measures for:
@@ -1242,16 +1394,29 @@ Deployment remains blocked on D1 migration verification, the deployed `BETTER_AU
 
 ## Vector index decision
 
-No HNSW index is added yet. At the expected bootcamp size, an exact sequential
-scan is fast and gives exact neighbours. The decision rule is:
+No HNSW index is added. A scratch benchmark on `stockroom_scratch_shared`
+(2026-12-26; `evals/independent/prompt-8-hnsw-benchmark.md`) measured HNSW at
+10, 100, 1,000 and 10,000 synthetic rows and found it **not justified at
+current scale**: the planner ignored it at 10–100 rows; at 1,000 rows it helped
+server execution only for the larger tenant (4.493 ms → 0.722 ms) while costing
+8,200,192 bytes and extra planning time; at 10,000 rows it was not faster in
+execution time (48.801 → 53.914 ms and 28.776 → 61.169 ms), cost 81,928,192
+bytes (4,647 ms to build), and reduced tenant-filtered recall@3 for the
+smaller tenant to 1/3 because `org_id` is a post-filter on the global HNSW
+candidate set. RLS kept cross-tenant leakage at zero.
 
-1. Measure the table size and query time on the Step 08 branch.
+The production tables hold tens of passages (30 shared and 10 enterprise in the
+2026-12-20 measurement), so an exact scan is fast and exact. The decision rule
+remains:
+
+1. Measure the table size and query time on real, tenant-dense data.
 2. Run `EXPLAIN (ANALYZE, BUFFERS)` on the real search SQL.
-3. Add HNSW only when the plan shows a sequential scan dominating and the
-   measured latency matters. Compare recall on the question set before and
-   after, because HNSW trades exactness for speed.
+3. Add HNSW only when the plan shows a sequential scan dominating, measured
+   latency and tenant-filtered recall improve, and the change is separately
+   approved. Compare recall on the question set before and after, because HNSW
+   trades exactness for speed.
 
-The exact plan to run, once a database is available:
+The production query shape used for `EXPLAIN`:
 
 ```sql
 EXPLAIN (ANALYZE, BUFFERS)
@@ -1262,33 +1427,62 @@ ORDER BY embedding <=> $1::vector
 LIMIT 3;
 ```
 
-If an HNSW index is added, it must be inside the same tenant-scoped table, and
-the question set must be re-run to show the change helped.
+If an HNSW index is ever added, it must be inside the same tenant-scoped table
+under forced RLS, and the question set must be re-run with a tenant-filtered
+recall mitigation (for example pgvector iterative scans or tenant-aware
+indexing) to show the change helped. Production migration 0009, runtime
+retrieval and the 0.50 threshold are unchanged.
 
 ## Storage and AI cost estimation
 
-Storage per passage is roughly:
+Storage per passage:
 
 ```text
 vector bytes = 1024 dimensions x 4 bytes = 4096 bytes
-row overhead = content + document_id + line + tuple header + index entry
-estimated per passage = about 4.2 KB plus the text and indexes
+row overhead = content + document_id + line + tuple header + index entry + TOAST overhead
+raw vector payload for 1000 passages = 1000 x 4096 = 4,096,000 bytes (about 4.1 MB decimal / 3.9 MiB)
 ```
 
-So 1,000 passages are roughly 4.2 MB of vectors, plus text and indexes. The
-exact number comes from `pg_total_relation_size` after loading real data, not
-from this estimate.
+Earlier text rounded this to "about 4.2 KB per passage" / "roughly 4.2 MB of
+vectors" including overhead. That is an arithmetic estimate, not a measured
+1,000-row table. Measured storage on 2026-12-20 (see "Measured storage" above)
+was 240 kB total for 30 shared `policy_passages` rows and 136 kB total for 10
+enterprise rows (heap + TOAST + two btree indexes, page-rounded at small size).
+Exact storage for a larger table must come from `pg_total_relation_size` on
+real data.
 
-Workers AI cost is measured in Neurons. The method is:
+### Workers AI cost per 1,000 passages (estimate, not measured usage)
 
-1. Record the account's free daily allowance from the Workers AI pricing page.
-2. Embed a fixed sample (for example 100 passages) and record the usage the
-   dashboard reports.
-3. Multiply to estimate the cost per thousand passages and per thousand
-   questions.
-4. Keep the query set small: one vector per question, not one per passage.
+The published `@cf/baai/bge-m3` input-token rate used by the Prompt 7 harnesses
+(checked 2026-12-25) is **1,075 Neurons per 1,000,000 input tokens**; Workers
+Free includes **10,000 Neurons/day**. Heuristic tokens = `ceil(characters / 4)`;
+conservative upper bound = 1 token per character.
 
-No cost number is claimed here because the real run was not performed.
+The frozen corpus has 20 passage rows, 19 unique passage texts, 1,073 unique
+characters (average 56.47 characters per unique text; 20 rows total 1,115
+characters, average 55.75). Scaling the average unique text to 1,000 passages
+gives about **56,474 characters**:
+
+| Basis | Calculation | Per 1,000 passages |
+| --- | --- | --- |
+| Storage raw vectors | 1,000 × 1,024 × 4 bytes | **4,096,000 bytes** (plus text, tuple and index overhead) |
+| Workers AI heuristic | `ceil(56,474 / 4) = 14,119 tokens` × 1,075 / 1,000,000 | **15.18 Neurons** |
+| Workers AI conservative | `56,474 tokens` × 1,075 / 1,000,000 | **60.71 Neurons** |
+
+Using the 20-row average (55.75 characters) gives 55,750 characters:
+13,938 heuristic tokens = **14.98 Neurons**; conservative 59.93 Neurons. For
+comparison, the 80 AI-assisted questions total 6,130 characters; 1,000 such
+questions would be about 76,625 characters = 19,157 heuristic tokens =
+**20.59 Neurons** (conservative 82.37 Neurons).
+
+These are estimates from the published rate and the frozen text lengths. Actual
+per-request Neuron usage is not returned by the endpoint and is unmeasured.
+The owner-reported account dashboard observation (**0.55 / 10,000 Neurons**,
+Workers Free, `@cf/baai/bge-m3`, observed 2026-12-25 21:15 UTC+5 =
+`2026-12-25T16:15:00Z`) is account-level dashboard usage and predates both
+recorded real-model runs, so it is not attributed to any single evaluation.
+Check the dashboard for actual account usage; stop on HTTP 429 or exhausted free
+quota and never retry a quota failure.
 
 ## Loading data
 
@@ -1345,6 +1539,8 @@ in this document supersede it in part.
 - At that time, the real `bge-m3` threshold had not been measured. It has since
   been measured, but no defensible threshold exists.
 - At that time, no HNSW decision had been made because no `EXPLAIN` had run.
-  EXPLAIN has since run; no HNSW index was added.
+  EXPLAIN has since run, and a scratch benchmark at 10–10,000 synthetic rows
+  (2026-12-26, `evals/independent/prompt-8-hnsw-benchmark.md`) measured HNSW
+  and found it not justified at current scale; no HNSW index was added.
 - At that time, no storage or Neuron cost had been measured. Storage is now
   measured; Workers AI cost remains unmeasured.

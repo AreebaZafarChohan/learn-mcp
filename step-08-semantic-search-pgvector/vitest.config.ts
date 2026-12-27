@@ -46,6 +46,13 @@ export default defineConfig({
         ...localHyperdriveTargets,
         bindings: {
           EMBEDDING_PROVIDER: "test",
+          // True only when both explicit shell Hyperdrive URLs were supplied.
+          // The cross-tier test uses this to tell a real scratch target from
+          // the local placeholder the test runtime needs to start.
+          SCRATCH_HYPERDRIVE_CONFIGURED:
+            sharedHyperdriveUrl !== "" && enterpriseHyperdriveUrl !== ""
+              ? "true"
+              : "false",
           SCRATCH_EXPECTED_HOST: process.env.SCRATCH_EXPECTED_HOST ?? "",
           TEST_FIXTURE_OWNER_URL_SHARED:
             process.env.TEST_FIXTURE_OWNER_URL_SHARED ?? "",

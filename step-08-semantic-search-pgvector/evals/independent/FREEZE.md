@@ -43,8 +43,42 @@ Recorded by:   owner (hash supplied; verified against HEAD)
 Recorded on:   2026-12-21
 ```
 
-The commit is verified as HEAD and as an ancestor of HEAD. The freeze is
-anchored locally; the push is still pending.
+The commit was verified as HEAD when recorded. It is now an ancestor of HEAD
+(`379b36450acb4438edd249ad236627556df947bc`) on `main`. The freeze is anchored
+locally; the push is still pending.
+
+## Verification record, 2026-12-21
+
+Read-only verification of the corpus and the local anchor. No value was
+regenerated or replaced.
+
+| Item | SHA-256 | Status |
+| --- | --- | --- |
+| `corpus-manifest.json` v2 | `943f641d2591dbf37a13851f0fb1cedfa083e9638c8c096aa6ebd256f21cdcaa` | Matches the file |
+| Source corpus hash | `e4e55f2a852b62175052a5c56b1660e69ee8d72b08a1759b45560007f1ce61a0` | Matches `EVAL_POLICIES` |
+| acme/discounts | `0f8f9cfab5042810e801e5f75e5438d8e5a58e206630e6f606be04d4bf3c04ca` | Matches manifest |
+| acme/returns | `7bccf5dd60398e94ff8fa1be77fcb8a011c451b4de6bbdc988fc5aa6af3f76b1` | Matches manifest |
+| acme/credit | `d2e887fdac1a2555e35219167feb8eeb291278ae8b62286789a6b896ac7ab7a4` | Matches manifest |
+| northwind/discounts | `3eaa75442780262af8648bf6c0607b7799e25825f14eaf7a85060a8800fef5e5` | Matches manifest |
+| northwind/returns | `dfc26a9c279cce8c6ef83b697e45fcf136b84cd3e9165aee053e98ff57bf02a5` | Matches manifest |
+| northwind/credit | `52836cd738914849b00fd1e43638b8fc582736b00278f3948c28a24ae8136a20` | Matches manifest |
+| `evals/policies.ts` (file) | `f9f4f3cb37f7db6295c505ce19b7d6b11f58d497449d8f42c66ebcd0d44569e6` | Recorded |
+| `question-schema.json` | `12fae88cee71674fa09f7fd69b37e0c1b1f575038a398e07c36a260129c45926` | Recorded |
+| `review-schema.json` | `98be4ea66fe0a8acdfe946d147388e9638fbc03faed6ed3e7d0a6a2f85738ac1` | Recorded |
+| `prediction-schema.json` | `ff4b44a9d2d82a2e90dca8974d399fc762e98a0184df50c294a938f4b0d71b68` | Recorded |
+| `answer-key-schema.json` | `1e44579af5e0d10eaa5a4b4d46cfc45603c1e587f2060bb041e4e354431c2df3` | Recorded |
+| `participant-roster-schema.json` | `e0948aad6e7faec6cbde90171af94db599c8678a0b57b9a9cf29720b1062ab5b` | Recorded |
+| `src/independent-eval.ts` | `61d11479e94252d64eaa98bd430db534718c3f61905b1ca2c1c47b2ef933d368` | Recorded |
+| `src/evidence-validation.ts` | `1e8c8639c3476b8863315bd89206b32057386865de433f3caac5a4f8d40df925` | Recorded |
+| `src/combined-decision.ts` | `579ef7786e9175d6f678763bd5c1ad96f137723a884f12a7dea91b0a041ecabc` | Recorded |
+
+Method: corpus values were recomputed with the manifest's documented method
+using Node SHA-256; file hashes are SHA-256 over file bytes. Git anchor
+`ab2d98af0f3724c8e141b2632a0e16718eb6b83a` was verified as an ancestor of HEAD
+`379b36450acb4438edd249ad236627556df947bc` on local `main`.
+
+The owner-provided hash placeholders in the latest request were not filled.
+No new anchor was created, and the existing record was not rewritten.
 
 ## What invalidates the freeze
 
