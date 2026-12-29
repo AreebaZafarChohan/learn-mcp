@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learn-mcp.example/independent/review-schema.json",
+  "title": "Independent reviews and adjudication",
+  "description": "Two independent reviews per question, plus an adjudication only when they disagree. No model prediction may appear here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["questionId", "reviews"],
+  "properties": {
+    "questionId": { "type": "string", "minLength": 3 },
+    "reviews": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "$ref": "#/$defs/review" }
+    },
+    "adjudication": { "$ref": "#/$defs/adjudication" }
+  },
+  "$defs": {
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reviewerId",
+        "companyId",
+        "expectedOutcome",
+        "requiredConditions",
+        "evidenceText",
+        "rationale",
+        "confidence",
+        "escalate"
+      ],
+      "properties": {
+        "reviewerId": { "type": "string", "minLength": 3 },
+        "companyId": { "enum": ["acme", "northwind"] },
+        "expectedOutcome": {
+          "enum": ["answerable", "unsupported", "contradictory", "ambiguous"]
+        },
+        "expectedDocumentId": { "type": ["string", "null"] },
+        "expectedLine": { "type": ["integer", "null"], "minimum": 1 },
+        "requiredConditions": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "maxItems": 10
+        },
+        "evidenceText": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "rationale": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "confidence": { "enum": ["high", "medium", "low"] },
+        "escalate": { "type": "boolean" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "expectedOutcome": { "enum": ["answerable", "contradictory"] }
+            }
+          },
+          "then": {
+            "required": ["expectedDocumentId", "expectedLine"],
+            "properties": {
+              "expectedDocumentId": { "type": "string", "minLength": 1 },
+              "expectedLine": { "type": "integer", "minimum": 1 }
+            }
+          }
+        }
+      ]
+    },
+    "adjudication": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "adjudicatorId",
+        "resolvedReviewerIds",
+        "finalOutcome",
+        "rationale"
+      ],
+      "properties": {
+        "adjudicatorId": { "type": "string", "minLength": 3 },
+        "resolvedReviewerIds": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "string" }
+        },
+        "finalOutcome": {
+          "enum": [
+            "answerable",
+            "unsupported",
+            "contradictory",
+            "ambiguous",
+            "unresolved"
+          ]
+        },
+        "finalDocumentId": { "type": ["string", "null"] },
+        "finalLine": { "type": ["integer", "null"], "minimum": 1 },
+        "rationale": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "unresolvedReason": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 2000,
+          "description": "Required when finalOutcome is unresolved. Records why the corpus cannot settle the question."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "finalOutcome": { "enum": ["answerable", "contradictory"] }
+            }
+          },
+          "then": {
+            "required": ["finalDocumentId", "finalLine"],
+            "properties": {
+              "finalDocumentId": { "type": "string", "minLength": 1 },
+              "finalLine": { "type": "integer", "minimum": 1 }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "finalOutcome": { "const": "unresolved" } }
+          },
+          "then": { "required": ["unresolvedReason"] }
+        }
+      ]
+    }
+  }
+}
