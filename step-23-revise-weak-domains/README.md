@@ -1,5 +1,7 @@
 # Step 23: Revise Your Weak Domains
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 23` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 The second exam-preparation step. Step 22 measured where you stand; this step raises your weakest domains on purpose, by building and breaking things rather than by re-reading. You turn the lessons behind your missed questions into a revision plan by objective. Then you run **fault drills** on a throwaway copy of your own server: Claude plants one fault on a drill branch, you find it without AI from its symptoms, fix it, prove the fix with a test, and throw the branch away. You close one gap from the guide's "How to Prepare" list by building it, write exam-style questions of your own and argue with their keys, drill the exam's pace, and measure again.
 
 > 🏬 **Stockroom's ask:** Stockroom has seen your baseline. Before it pays for an exam, it wants to see that the weak spots were worked on, objective by objective, on its own server, and that the scores moved.
@@ -80,7 +82,7 @@ All in `step-23-revise-weak-domains/`:
 
 ## Build it with Claude Code
 
-> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then check and commit as each instruction says.
+> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, go through the prompts below with your agent, one at a time (they are your brief: it explains each one and runs it with you, or you paste it yourself), then check and commit as each instruction says.
 
 Never copy a sample exam or mock question into an AI chat. You work from lessons, objectives and your own server. Where an instruction says **without AI**, close the chat for that part.
 
@@ -146,6 +148,14 @@ Answer all ten on paper first, with a timer. Then open the keys. Under each ques
 
 - Every drill test fails on the drill branch before your fix and passes after it
 - The Domain 3 drill blocks `git push` and `cf deploy` when Claude is asked to run them
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me to describe the fault I found hardest: its first sign, the wrong idea I had and the fact that proved the real cause. Then ask me for the rule I will remember in the exam. Don't open the sample exam or the mocks. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

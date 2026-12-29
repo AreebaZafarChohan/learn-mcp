@@ -2,7 +2,7 @@
 
 <img src="assets/ranking-hero-2026-12-08-dark.png" alt="AI Examination Board. Official All Pakistan AI Talent Ranking: All Pakistan FDE and AI-Native Startup Founders Ranking. Pakistan’s proven AI builders for a global economy. Get deployed as an FDE, launch your AI-native startup, get hired. MCP Apps, Self Improving AI Workers, AI-Native Founders Academy, Universal AI Apps and AI-Native Unicorns, Certification Exams." width="100%">
 
-**Ranking snapshot: December 27, 2026, 10:04 PM (PKT).** Results from **The AI Examination Board**.
+**Ranking snapshot: December 28, 2026, 4:52 PM (PKT).** Results from **The AI Examination Board**.
 
 ## Current Ranking
 
@@ -10,9 +10,9 @@ The AI Examination Board reviewed each submitted fork step by step. Each bootcam
 
 | Rank | Name | Total | [CCDV-F exam](https://anthropic-partners.skilljar.com/claude-certified-developer-foundations-certification)† | [AI at Work (first bootcamp)](https://github.com/panaversity/learn-ai-at-work), **out of 500** | [MCP Apps (Part I)](https://github.com/panaversity/learn-mcp) | [AI Workers (Part II)](https://github.com/panaversity/learn-self-improving-workers) | [Founders Academy](https://github.com/panaversity/learn-ai-native-startup) | [Ambient AI Workers](https://github.com/panaversity/learn-ambient-ai-workers) | [Composable AI Workers](https://github.com/panaversity/learn-composable-ai-workers) | [Physical AI Workers](https://github.com/panaversity/learn-physical-ai) | [AI vs. AI Cyber Defense](https://github.com/panaversity/learn-ai-vs-ai-cybersecurity) | Last graded |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| 🥇 1 | [Maryam Faizan](https://github.com/maryamfaizan53) | **2585** | – | – | 885 | – | 885 | 815 | – | – | – | December 27, 2026 |
-| 🥈 2 | [Quratulain Bilal](https://github.com/Quratulain-bilal) | **2405** | – | – | 800\* | – | 850 | 755 | – | – | – | December 20, 2026 |
-| 🥉 3 | [Muhammad Junaid](https://github.com/mjunaidca) | **1706** | 776 | – | 930 | – | – | – | – | – | – | December 17, 2026 |
+| 🥇 1 | [Quratulain Bilal](https://github.com/Quratulain-bilal) | **2790** | – | 385 | 800\* | – | 850 | 755 | – | – | – | December 28, 2026 |
+| 🥈 2 | [Muhammad Junaid](https://github.com/mjunaidca) | **2596** | 776 | – | 930 | – | 890 | – | – | – | – | December 28, 2026 |
+| 🥉 3 | [Maryam Faizan](https://github.com/maryamfaizan53) | **2585** | – | – | 885 | – | 885 | 815 | – | – | – | December 27, 2026 |
 | 4 | [Shabana Haider Ali](https://github.com/ShabanaHaider) | **980** | – | – | 980 | – | – | – | – | – | – | December 19, 2026 |
 | 4 | [Syeda Hafsa Fatima Ali Naqvi](https://github.com/hafsasyeda019-lgtm) | **980** | – | – | 980 | – | – | – | – | – | – | December 19, 2026 |
 | 6 | [Osama Minhas](https://github.com/osamaminhas0) | **970** | – | – | 970 | – | – | – | – | – | – | December 18, 2026 |
@@ -94,6 +94,7 @@ The AI Examination Board reviewed each submitted fork step by step. Each bootcam
 | 80 | [Mohummad Anees](https://github.com/maneeshanif) | **820** | – | – | 820 | – | – | – | – | – | – | December 16, 2026 |
 | 83 | [Faqeha Noor](https://github.com/faqehanoor) | **800** | – | – | 800 | – | – | – | – | – | – | December 16, 2026 |
 | 84 | [Umar Abdullah](https://github.com/UmarAbd-12) | **770** | – | – | 770 | – | – | – | – | – | – | December 25, 2026 |
+| 85 | [Syed Muhammad Abdullah Maududi](https://github.com/SaiyedAbdullah-127) | **410** | – | 410 | – | – | – | – | – | – | – | December 28, 2026 |
 
 † **CCDV-F** is Anthropic’s Claude Certified Developer – Foundations exam, scored out of 1000 with 720 to pass. Exam scores count toward the Total like a bootcamp grade. Muhammad Junaid passed on December 17, 2026 with 776.
 
@@ -101,9 +102,9 @@ The AI Examination Board reviewed each submitted fork step by step. Each bootcam
 
 **Special mention:** **Quratulain Bilal** was the first learner to submit the bootcamp. Read how she did it for $0 of new spending in [The Quratulain Zero-Cost AI Workflow](docs/quratulain-zero-cost-ai-workflow.md).
 
-Congratulations to all eighty-four. Every learner on this list built and deployed real remote MCP servers with sign-in and a multi-tenant database, and most took their work all the way to a capstone. You cannot learn to drive by reading about it, and these learners learned by building.
+Congratulations to all eighty-five. Every learner with an MCP Apps grade built and deployed real remote MCP servers with sign-in and a multi-tenant database, and most took their work all the way to a capstone. You cannot learn to drive by reading about it, and these learners learned by building.
 
-> **Note (December 27, 2026):** the ranking now counts the first bootcamp, [Put AI Workers to Work: The CCAO-F Bootcamp](https://github.com/panaversity/learn-ai-at-work). It is graded **out of 500**, not 1000, because it is the starting point of the path and needs no coding. Its grade is added to the Total as it is. Nobody’s grade in it is listed yet, and no other grade or rank changed.
+> **Note (December 27, 2026):** the ranking now counts the first bootcamp, [Put AI Workers to Work: The CCAO-F Bootcamp](https://github.com/panaversity/learn-ai-at-work). It is graded **out of 500**, not 1000, because it is the starting point of the path and needs no coding. Its grade is added to the Total as it is. No other grade or rank changed.
 
 > **Note (December 22, 2026):** the ranking now has a column for a new bootcamp, [AI vs. AI in the Hackpocalypse: Hands-On Ethical Hacking and Cyber Defense](https://github.com/panaversity/learn-ai-vs-ai-cybersecurity). Its grade counts toward the Total like the others, and nobody has been graded in it yet. No grade or rank changed.
 
@@ -129,7 +130,7 @@ Panaversity will use this ranking to select Forward Deployed Engineers (FDEs) fo
 - **Launch your AI-native startup.** Turn domain expertise and AI engineering capability into products for global markets. Aim to build a company that can scale through AI Workers, potentially becoming a single-person AI-native unicorn.
 - **Get hired.** Demonstrate your practical capabilities to employers through assessed projects and public GitHub portfolios.
 
-**For employers, clients and startup partners:** use this directory to discover Pakistani AI talent. Every learner currently listed has built and deployed real AI products in a public GitHub repository. Each name links to the learner’s GitHub profile so you can inspect their work. Ranking is a starting point for selection, not a guarantee of employment, deployment, investment or commercial success.
+**For employers, clients and startup partners:** use this directory to discover Pakistani AI talent. Every learner currently listed has assessed work in a public GitHub repository: deployed AI products for those graded in the building bootcamps, and AI Workers put to work on a business’s records for those graded in the first bootcamp. Each name links to the learner’s GitHub profile so you can inspect their work. Ranking is a starting point for selection, not a guarantee of employment, deployment, investment or commercial success.
 
 ## What the ranking will be based on
 

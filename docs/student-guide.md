@@ -49,6 +49,9 @@ The 15 classes take you through the README's four completion levels, so you can 
       Level 4 reached: Exam ready (readiness gate met)
 ```
 
+> [!IMPORTANT]
+> **🧑‍🏫 The AI teaches this bootcamp. You don't read it like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`: your agent starts teaching by itself, from Step 00. It reads the step pages, gives you directions, asks you questions and checks your work ([how to use this bootcamp](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)). In class your instructor teaches beside it. At home, your agent is your teacher.
+
 ## Start here: at the start of the semester
 
 Read this section once, before class 1. After that, your weekly page is [Your class, week by week](classes/README.md).
@@ -179,8 +182,8 @@ The top row is set up once, in class 1. The bottom row repeats for every step, a
 **Then, for every step:**
 
 1. **Sync.** On your fork's GitHub page click **Sync fork → Update branch**, then **Fetch origin** and **Pull origin** in GitHub Desktop.
-2. **Start a new thread** for the step in your Claude project. From step 2, the first prompt copies the previous step's code into the new folder, with its own Worker name, KV namespace, D1 database, Neon branch and Hyperdrive config, as [Copying a step](../AGENTS.md#copying-a-step) says. Read Claude's plan before you let it start.
-3. **Build it, prompt by prompt.** Paste the step's prompts in order, and read what Claude proposes before you approve it.
+2. **Start a new thread** for the step in your Claude project, and type `Teach me step 05` (with your step's number). Claude reads the page for you and starts the lesson. From step 2, the first prompt copies the previous step's code into the new folder, with its own Worker name, KV namespace, D1 database, Neon branch and Hyperdrive config, as [Copying a step](../AGENTS.md#copying-a-step) says. Read Claude's plan before you let it start.
+3. **Build it, prompt by prompt, with Claude as your teacher.** Claude explains each prompt before it runs it, and asks you questions. You can also paste a prompt yourself. Read what Claude proposes before you approve it.
 4. **Check it yourself.** Run the typecheck and the tests, call the server in the MCP Inspector, and from step 7 run the cross-tenant suite. Claude saying "it works" is not a check.
 5. **Deploy and test in both clients.** Deploy as `learn-mcp-step-NN`, connect it in Claude and ChatGPT, and save `claude.png` and `chatgpt.png` in the step folder. Put the live `/mcp` URL at the top of `NOTES.md`.
 6. **Read the diff, commit, tag and push.** In GitHub Desktop read every changed file, commit, then in **History** right-click the commit, choose **Create Tag…**, name it `step-NN-done`, and click **Push origin**.

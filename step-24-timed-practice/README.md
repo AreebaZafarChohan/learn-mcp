@@ -1,5 +1,7 @@
 # Step 24: Timed Practice and Booking
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 24` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 The last exam-preparation step, and the last step of the bootcamp. You plan exam day, sit the book's [PCDV-F Connector sample exam](https://agentfactory.panaversity.org/appendices/exams/developer-foundations/connector-sample-exam/) again against the clock, and keep going until you meet its readiness gate: two sittings in a row at 85 percent or better overall, with no domain below 75 percent. Because those sittings reuse the same questions, you then sit two final rehearsals: two fixed 70-question mocks in this step's folder, in the CCDV-F 1.1 style, on questions you have never seen. You mark them with the scorer you built in step 22. Then you decide, from the evidence, which exam to book and when.
 
 > 🏬 **Stockroom's ask:** Stockroom will book your exam when your scores say you are ready, not before. It wants a short note it can act on: your last two sittings, whether you met the gate, your two mock scores, and the exam and date you want.
@@ -72,7 +74,7 @@ All in `step-24-timed-practice/`:
 
 ## Build it with Claude Code
 
-> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then check and commit as each instruction says.
+> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, go through the prompts below with your agent, one at a time (they are your brief: it explains each one and runs it with you, or you paste it yourself), then check and commit as each instruction says.
 
 Claude helps you plan, extend your scorer and read your results, but it never sees a sample exam question, and sees a mock question only inside a timed sitting in the practice-questions skill (instruction 6). During every sample exam sitting, close every AI app and your code.
 
@@ -118,6 +120,14 @@ Check every figure it quotes against your screenshots and `review.md` files. In 
 
 - The scorer's `mock` command passes its tests, built without opening the real mock files
 - Every sitting's results page, saved in `work/`
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me what my last two scores say about whether I am ready, and what they can't say. Then ask me why I missed the questions I missed: knowledge, reading or time. Don't open the mocks or the sample exam. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

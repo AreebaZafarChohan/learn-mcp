@@ -1,5 +1,7 @@
 # Step 22: Know the Exam
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 22` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 The first of three exam-preparation steps, which come after the capstone. Building the server was the foundation, but an exam also needs a second skill: reading a short scenario about someone else's server, pipeline or coding session and choosing the *best* next step, fast, with no AI and no code open. In this step you learn the exams this bootcamp prepares you for (Panaversity's PCDV-F Exam 3, the Connector Exam, and Anthropic's CCDV-F), map the official exam guide's 24 objectives to evidence in your own fork, build a small TypeScript scorer that turns the practice questions in every step into a score for each exam domain, learn the five patterns behind the right answers, and sit the book's [PCDV-F Connector sample exam](https://agentfactory.panaversity.org/appendices/exams/developer-foundations/connector-sample-exam/) once to find out where you stand. Step 23 revises what this step finds, and step 24 takes you to the readiness gate and a booking decision.
 
 > 🏬 **Stockroom's ask:** Stockroom will pay for one exam attempt for its FDE, so it wants you to book only when you are ready. Before you revise anything, it wants the facts: what the exam tests, what your fork already proves, and a measured starting score in every domain.
@@ -82,7 +84,7 @@ All in `step-22-know-the-exam/`:
 
 ## Build it with Claude Code
 
-> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then check and commit as each instruction says.
+> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, go through the prompts below with your agent, one at a time (they are your brief: it explains each one and runs it with you, or you paste it yourself), then check and commit as each instruction says.
 
 Claude helps you prepare and builds the scorer with you, but it never sees a sample exam or a mock question. During the sitting, close every AI app, and never copy a sample exam question into an AI chat, now or later: record only the book lesson and the domain. Where an instruction says **without AI**, do it on your own.
 
@@ -142,6 +144,14 @@ Under that heading, in your own words, name your **two weakest domains** and say
 
 - The scorer's tests pass, and its result for one step matches your hand marking
 - The sample exam results page, saved as `work/sitting-1.png`
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me to explain what makes one option the best when two look right. Then ask me which domain was my weakest and what in my own fork proves that I have done that work. Don't open the sample exam or the mocks. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

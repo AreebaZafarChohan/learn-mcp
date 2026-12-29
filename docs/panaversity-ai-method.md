@@ -69,7 +69,7 @@ You don't need every part of the method on day one. In [Step 00](../step-00-read
 
 1. Read Stockroom's ask and write one "Done when" sentence for the step in `NOTES.md`.
 2. Fork and clone the repo, and add the folder and your fork to a Claude project that is told never to commit or push.
-3. In one thread, paste the step's prompts: they are your brief.
+3. In one thread, go through the step's prompts with Claude, one at a time: they are your brief. Claude explains each one and runs it with you, or you paste it yourself.
 4. Ask Claude to run the step's tests, grade the work out of 10 and improve it twice.
 5. Read the diff in GitHub Desktop, then commit, tag and push it yourself.
 
