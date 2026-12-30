@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learn-mcp.example/independent/participant-roster-schema.json",
+  "title": "Participant roster",
+  "description": "The project owner's record of who holds which role. Participant IDs are role-prefixed (role-NN); no names, phone numbers or email addresses are required. One person may hold two roles only where the owner records the overlap as approved.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "participants"],
+  "properties": {
+    "version": { "const": 1 },
+    "participants": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "participantId",
+          "role",
+          "independent",
+          "declaredPriorExposure",
+          "declaredConflicts",
+          "consentMaterial",
+          "consentConfidentiality"
+        ],
+        "properties": {
+          "participantId": {
+            "type": "string",
+            "pattern": "^(author|reviewer|adjudicator|custodian|operator)-[0-9]{2,3}$"
+          },
+          "role": {
+            "enum": [
+              "author",
+              "reviewer",
+              "adjudicator",
+              "custodian",
+              "operator"
+            ]
+          },
+          "personRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Optional private label used only to detect one person holding two role IDs."
+          },
+          "independent": { "type": "boolean" },
+          "declaredPriorExposure": { "type": "boolean" },
+          "declaredConflicts": { "type": "boolean" },
+          "consentMaterial": { "type": "boolean" },
+          "consentConfidentiality": { "type": "boolean" },
+          "overlapApproved": {
+            "type": "boolean",
+            "default": false,
+            "description": "Set only when the owner has approved a documented role overlap."
+          }
+        }
+      }
+    }
+  }
+}

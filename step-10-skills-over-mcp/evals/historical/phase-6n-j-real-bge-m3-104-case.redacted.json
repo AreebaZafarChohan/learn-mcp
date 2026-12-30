@@ -1,0 +1,4871 @@
+{
+  "version": 1,
+  "dataset": "expanded",
+  "threshold": 0.3,
+  "targets": [
+    {
+      "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+      "tier": "shared",
+      "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+      "company": "acme",
+      "database": "neondb",
+      "results": [
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "company": "acme",
+          "questionId": "acme-ans-discounts-1",
+          "question": "What percentage can we offer a brand-new buyer on their first purchase?",
+          "split": "held-out",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "discounts",
+            "line": 1
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.7419500816763683,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 2,
+              "similarity": 0.6202779830484254,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.5909592982300163,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7419500816763683,
+          "secondBestSimilarity": 0.6202779830484254,
+          "thirdBestSimilarity": 0.5909592982300163,
+          "bestSecondMargin": 0.12167209862794293,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "company": "acme",
+          "questionId": "acme-ans-discounts-1b",
+          "question": "What is the cap for a first-time customer's opening order?",
+          "split": "held-out",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "discounts",
+            "line": 1
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.6169917324290576,
+              "rank": 1
+            },
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.6057019037868154,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 2,
+              "similarity": 0.5408677334137472,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.6169917324290576,
+          "secondBestSimilarity": 0.6057019037868154,
+          "thirdBestSimilarity": 0.5408677334137472,
+          "bestSecondMargin": 0.01128982864224215,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "company": "acme",
+          "questionId": "acme-ans-discounts-2",
+          "question": "What is the maximum markdown for a returning client's order?",
+          "split": "calibration",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "discounts",
+            "line": 2
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "discounts",
+              "line": 2,
+              "similarity": 0.6343361105314284,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.6063733554192976,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.5920859684780895,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.6343361105314284,
+          "secondBestSimilarity": 0.6063733554192976,
+          "thirdBestSimilarity": 0.5920859684780895,
+          "bestSecondMargin": 0.027962755112130755,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "company": "acme",
+          "questionId": "acme-ans-discounts-3",
+          "question": "Who has to approve a reduction larger than 15 percent?",
+          "split": "held-out",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "discounts",
+            "line": 3
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.7740129667557103,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.5712511836973962,
+              "rank": 2
+            },
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.4963387569067408,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7740129667557103,
+          "secondBestSimilarity": 0.5712511836973962,
+          "thirdBestSimilarity": 0.4963387569067408,
+          "bestSecondMargin": 0.20276178305831405,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "company": "acme",
+          "questionId": "acme-ans-discounts-4",
+          "question": "Can we mark down end-of-line stock?",
+          "split": "calibration",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "discounts",
+            "line": 4
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.493531816652906,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 4,
+              "similarity": 0.4513947822829052,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 2,
+              "similarity": 0.45089053501321985,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.493531816652906,
+          "secondBestSimilarity": 0.4513947822829052,
+          "thirdBestSimilarity": 0.45089053501321985,
+          "bestSecondMargin": 0.042137034370000825,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "company": "acme",
+          "questionId": "acme-ans-returns-1",
+          "question": "How many days does someone have to send back an opened product if they kept the receipt?",
+          "split": "held-out",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "returns",
+            "line": 1
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "returns",
+              "line": 1,
+              "similarity": 0.7901834617238472,
+              "rank": 1
+            },
+            {
+              "documentId": "returns",
+              "line": 2,
+              "similarity": 0.6795580259793798,
+              "rank": 2
+            },
+            {
+              "documentId": "returns",
+              "line": 3,
+              "similarity": 0.5926994710019344,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7901834617238472,
+          "secondBestSimilarity": 0.6795580259793798,
+          "thirdBestSimilarity": 0.5926994710019344,
+          "bestSecondMargin": 0.11062543574446748,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "company": "acme",
+          "questionId": "acme-ans-returns-2",
+          "question": "What is the return window for an unopened package?",
+          "split": "calibration",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "returns",
+            "line": 2
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "returns",
+              "line": 1,
+              "similarity": 0.5540844095120987,
+              "rank": 1
+            },
+            {
+              "documentId": "returns",
+              "line": 2,
+              "similarity": 0.49517652250570887,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 4,
+              "similarity": 0.4031238045517226,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.5540844095120987,
+          "secondBestSimilarity": 0.49517652250570887,
+          "thirdBestSimilarity": 0.4031238045517226,
+          "bestSecondMargin": 0.058907887006389825,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "company": "acme",
+          "questionId": "acme-ans-returns-3",
+          "question": "What happens if a broken item is reported within a week?",
+          "split": "held-out",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "returns",
+            "line": 3
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "returns",
+              "line": 3,
+              "similarity": 0.7067015852648897,
+              "rank": 1
+            },
+            {
+              "documentId": "returns",
+              "line": 1,
+              "similarity": 0.5868058805351818,
+              "rank": 2
+            },
+            {
+              "documentId": "returns",
+              "line": 2,
+              "similarity": 0.5750970498449509,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7067015852648897,
+          "secondBestSimilarity": 0.5868058805351818,
+          "thirdBestSimilarity": 0.5750970498449509,
+          "bestSecondMargin": 0.1198957047297079,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "company": "acme",
+          "questionId": "acme-ans-credit-1",
+          "question": "How many days before invoices are due under normal terms?",
+          "split": "calibration",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "credit",
+            "line": 1
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 1,
+              "similarity": 0.6272601763193676,
+              "rank": 1
+            },
+            {
+              "documentId": "returns",
+              "line": 1,
+              "similarity": 0.5957591536033546,
+              "rank": 2
+            },
+            {
+              "documentId": "returns",
+              "line": 2,
+              "similarity": 0.5762281078522272,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.6272601763193676,
+          "secondBestSimilarity": 0.5957591536033546,
+          "thirdBestSimilarity": 0.5762281078522272,
+          "bestSecondMargin": 0.03150102271601296,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "company": "acme",
+          "questionId": "acme-ans-credit-2",
+          "question": "At what order value do we run a credit check?",
+          "split": "held-out",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "credit",
+            "line": 2
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.7383294233158634,
+              "rank": 1
+            },
+            {
+              "documentId": "credit",
+              "line": 1,
+              "similarity": 0.5736006646032663,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.5248224355521937,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7383294233158634,
+          "secondBestSimilarity": 0.5736006646032663,
+          "thirdBestSimilarity": 0.5248224355521937,
+          "bestSecondMargin": 0.16472875871259707,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "company": "acme",
+          "questionId": "acme-ans-credit-3",
+          "question": "What charge applies when an account pays after the due date?",
+          "split": "calibration",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "credit",
+            "line": 3
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 3,
+              "similarity": 0.7421067263518366,
+              "rank": 1
+            },
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.5773272535642582,
+              "rank": 2
+            },
+            {
+              "documentId": "credit",
+              "line": 1,
+              "similarity": 0.5526853165678021,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7421067263518366,
+          "secondBestSimilarity": 0.5773272535642582,
+          "thirdBestSimilarity": 0.5526853165678021,
+          "bestSecondMargin": 0.16477947278757843,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "company": "acme",
+          "questionId": "acme-off-oven-install",
+          "question": "Do you install industrial ovens?",
+          "split": "held-out",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.4383216688382847,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.3597561494142847,
+              "rank": 2
+            },
+            {
+              "documentId": "returns",
+              "line": 1,
+              "similarity": 0.34398687812446405,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.4383216688382847,
+          "secondBestSimilarity": 0.3597561494142847,
+          "thirdBestSimilarity": 0.34398687812446405,
+          "bestSecondMargin": 0.07856551942400003,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "company": "acme",
+          "questionId": "acme-off-crypto",
+          "question": "Can I pay with cryptocurrency?",
+          "split": "calibration",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.5658357335588506,
+              "rank": 1
+            },
+            {
+              "documentId": "credit",
+              "line": 3,
+              "similarity": 0.49226450824491774,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.49109055172534233,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.5658357335588506,
+          "secondBestSimilarity": 0.49226450824491774,
+          "thirdBestSimilarity": 0.49109055172534233,
+          "bestSecondMargin": 0.0735712253139329,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "company": "acme",
+          "questionId": "acme-off-it-support",
+          "question": "Do you provide IT helpdesk support for our laptops?",
+          "split": "calibration",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.44775070274845596,
+              "rank": 1
+            },
+            {
+              "documentId": "returns",
+              "line": 3,
+              "similarity": 0.4364583396084678,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.4263515850253561,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.44775070274845596,
+          "secondBestSimilarity": 0.4364583396084678,
+          "thirdBestSimilarity": 0.4263515850253561,
+          "bestSecondMargin": 0.01129236313998816,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "company": "acme",
+          "questionId": "acme-off-international-shipping",
+          "question": "Do you ship to international addresses?",
+          "split": "held-out",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.5174873900688517,
+              "rank": 1
+            },
+            {
+              "documentId": "returns",
+              "line": 1,
+              "similarity": 0.4913729148624071,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.4745203058049017,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.5174873900688517,
+          "secondBestSimilarity": 0.4913729148624071,
+          "thirdBestSimilarity": 0.4745203058049017,
+          "bestSecondMargin": 0.02611447520644461,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "company": "acme",
+          "questionId": "acme-off-forklift-maintenance",
+          "question": "Can you maintain our warehouse forklifts?",
+          "split": "held-out",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "discounts",
+              "line": 4,
+              "similarity": 0.439757341417917,
+              "rank": 1
+            },
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.43010724762088515,
+              "rank": 2
+            },
+            {
+              "documentId": "returns",
+              "line": 3,
+              "similarity": 0.41843314358797445,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.439757341417917,
+          "secondBestSimilarity": 0.43010724762088515,
+          "thirdBestSimilarity": 0.41843314358797445,
+          "bestSecondMargin": 0.009650093797031856,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "company": "acme",
+          "questionId": "acme-off-legal-advice",
+          "question": "Do you offer legal advice on supplier contracts?",
+          "split": "held-out",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.45649292134414365,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.45026431972015213,
+              "rank": 2
+            },
+            {
+              "documentId": "credit",
+              "line": 1,
+              "similarity": 0.4140621878231451,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.45649292134414365,
+          "secondBestSimilarity": 0.45026431972015213,
+          "thirdBestSimilarity": 0.4140621878231451,
+          "bestSecondMargin": 0.006228601623991525,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "company": "acme",
+          "questionId": "acme-off-payroll",
+          "question": "Can you process payroll for our staff?",
+          "split": "calibration",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.5014291213300496,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.4789068639549583,
+              "rank": 2
+            },
+            {
+              "documentId": "credit",
+              "line": 3,
+              "similarity": 0.45331151711881756,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.5014291213300496,
+          "secondBestSimilarity": 0.4789068639549583,
+          "thirdBestSimilarity": 0.45331151711881756,
+          "bestSecondMargin": 0.02252225737509128,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "company": "acme",
+          "questionId": "acme-off-tax-filing",
+          "question": "Do you prepare and file business tax returns?",
+          "split": "calibration",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.45002414468281693,
+              "rank": 1
+            },
+            {
+              "documentId": "returns",
+              "line": 1,
+              "similarity": 0.42214169062838613,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.39228830507762125,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.45002414468281693,
+          "secondBestSimilarity": 0.42214169062838613,
+          "thirdBestSimilarity": 0.39228830507762125,
+          "bestSecondMargin": 0.027882454054430794,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "company": "acme",
+          "questionId": "acme-off-marketing",
+          "question": "Can you design a marketing campaign for our store?",
+          "split": "calibration",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.49586311303020536,
+              "rank": 1
+            },
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.4894158733803553,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.4892041583112562,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.49586311303020536,
+          "secondBestSimilarity": 0.4894158733803553,
+          "thirdBestSimilarity": 0.4892041583112562,
+          "bestSecondMargin": 0.006447239649850056,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "company": "acme",
+          "questionId": "acme-off-safety-training",
+          "question": "Do you run on-site safety training for warehouse staff?",
+          "split": "held-out",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.46344362972390707,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.4213574258978545,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 4,
+              "similarity": 0.3948672612198417,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.46344362972390707,
+          "secondBestSimilarity": 0.4213574258978545,
+          "thirdBestSimilarity": 0.3948672612198417,
+          "bestSecondMargin": 0.04208620382605255,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "company": "acme",
+          "questionId": "acme-uns-credit-approval",
+          "question": "If an order passes a credit check, is approval automatic?",
+          "split": "calibration",
+          "category": "similar-but-unsupported",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.6960713157981985,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.5800075987517452,
+              "rank": 2
+            },
+            {
+              "documentId": "credit",
+              "line": 1,
+              "similarity": 0.5610505575565462,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.6960713157981985,
+          "secondBestSimilarity": 0.5800075987517452,
+          "thirdBestSimilarity": 0.5610505575565462,
+          "bestSecondMargin": 0.11606371704645324,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "company": "acme",
+          "questionId": "acme-uns-return-no-receipt",
+          "question": "Can an opened item be sent back without a receipt?",
+          "split": "held-out",
+          "category": "similar-but-unsupported",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "returns",
+              "line": 1,
+              "similarity": 0.7456751286378924,
+              "rank": 1
+            },
+            {
+              "documentId": "returns",
+              "line": 2,
+              "similarity": 0.5978215486757363,
+              "rank": 2
+            },
+            {
+              "documentId": "returns",
+              "line": 3,
+              "similarity": 0.5594095498764887,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7456751286378924,
+          "secondBestSimilarity": 0.5978215486757363,
+          "thirdBestSimilarity": 0.5594095498764887,
+          "bestSecondMargin": 0.1478535799621561,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "company": "acme",
+          "questionId": "acme-uns-late-fee-waiver",
+          "question": "Is the monthly late fee ever waived?",
+          "split": "held-out",
+          "category": "similar-but-unsupported",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 3,
+              "similarity": 0.7490094438665919,
+              "rank": 1
+            },
+            {
+              "documentId": "credit",
+              "line": 1,
+              "similarity": 0.49201278879001986,
+              "rank": 2
+            },
+            {
+              "documentId": "returns",
+              "line": 3,
+              "similarity": 0.46885260672385487,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7490094438665919,
+          "secondBestSimilarity": 0.49201278879001986,
+          "thirdBestSimilarity": 0.46885260672385487,
+          "bestSecondMargin": 0.256996655076572,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "company": "acme",
+          "questionId": "acme-uns-stack-discounts",
+          "question": "Can a repeat buyer stack both discount tiers?",
+          "split": "calibration",
+          "category": "similar-but-unsupported",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "discounts",
+              "line": 2,
+              "similarity": 0.6091975378651555,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.5343298730723081,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.5117107453598819,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.6091975378651555,
+          "secondBestSimilarity": 0.5343298730723081,
+          "thirdBestSimilarity": 0.5117107453598819,
+          "bestSecondMargin": 0.07486766479284745,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+          "company": "acme",
+          "questionId": "acme-uns-damaged-late-report",
+          "question": "Are damaged goods replaced after the seven-day report window?",
+          "split": "calibration",
+          "category": "similar-but-unsupported",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "returns",
+              "line": 3,
+              "similarity": 0.7926747980727108,
+              "rank": 1
+            },
+            {
+              "documentId": "returns",
+              "line": 1,
+              "similarity": 0.5755441878974861,
+              "rank": 2
+            },
+            {
+              "documentId": "returns",
+              "line": 2,
+              "similarity": 0.5644660187460082,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7926747980727108,
+          "secondBestSimilarity": 0.5755441878974861,
+          "thirdBestSimilarity": 0.5644660187460082,
+          "bestSecondMargin": 0.21713061017522473,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        }
+      ],
+      "summary": {
+        "total": 26,
+        "answerable": 11,
+        "abstain": 15,
+        "expectedMatches": 11,
+        "falseAbstentions": 0,
+        "citationMisses": 0,
+        "falsePositives": 15,
+        "unexpectedReferences": 0,
+        "crossTenantReferences": 0
+      },
+      "bySplit": {
+        "held-out": {
+          "total": 13,
+          "answerable": 6,
+          "abstain": 7,
+          "expectedMatches": 6,
+          "falseAbstentions": 0,
+          "citationMisses": 0,
+          "falsePositives": 7,
+          "unexpectedReferences": 0,
+          "crossTenantReferences": 0
+        },
+        "calibration": {
+          "total": 13,
+          "answerable": 5,
+          "abstain": 8,
+          "expectedMatches": 5,
+          "falseAbstentions": 0,
+          "citationMisses": 0,
+          "falsePositives": 8,
+          "unexpectedReferences": 0,
+          "crossTenantReferences": 0
+        }
+      }
+    },
+    {
+      "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+      "tier": "shared",
+      "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+      "company": "northwind",
+      "database": "neondb",
+      "results": [
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "company": "northwind",
+          "questionId": "northwind-ans-discounts-1",
+          "question": "How much can a first-time buyer save on their opening order?",
+          "split": "held-out",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "discounts",
+            "line": 1
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.7091176068452644,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 2,
+              "similarity": 0.6089788667146794,
+              "rank": 2
+            },
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.5317634044471184,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7091176068452644,
+          "secondBestSimilarity": 0.6089788667146794,
+          "thirdBestSimilarity": 0.5317634044471184,
+          "bestSecondMargin": 0.10013874013058499,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "company": "northwind",
+          "questionId": "northwind-ans-discounts-2",
+          "question": "What is the top markdown for a returning client?",
+          "split": "calibration",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "discounts",
+            "line": 2
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "discounts",
+              "line": 2,
+              "similarity": 0.5637036080871454,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.5484565833635642,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.5401250150379551,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.5637036080871454,
+          "secondBestSimilarity": 0.5484565833635642,
+          "thirdBestSimilarity": 0.5401250150379551,
+          "bestSecondMargin": 0.015247024723581193,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "company": "northwind",
+          "questionId": "northwind-ans-discounts-3",
+          "question": "Who must approve a reduction above 10 percent?",
+          "split": "held-out",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "discounts",
+            "line": 3
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.7888894961044631,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.5639529113463065,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 2,
+              "similarity": 0.5101432027490963,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7888894961044631,
+          "secondBestSimilarity": 0.5639529113463065,
+          "thirdBestSimilarity": 0.5101432027490963,
+          "bestSecondMargin": 0.2249365847581566,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "company": "northwind",
+          "questionId": "northwind-ans-discounts-4",
+          "question": "Are clearance goods included in markdowns?",
+          "split": "calibration",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "discounts",
+            "line": 4
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "discounts",
+              "line": 4,
+              "similarity": 0.6967473619989996,
+              "rank": 1
+            },
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.4892599982710538,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.4873312605803427,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.6967473619989996,
+          "secondBestSimilarity": 0.4892599982710538,
+          "thirdBestSimilarity": 0.4873312605803427,
+          "bestSecondMargin": 0.20748736372794574,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "company": "northwind",
+          "questionId": "northwind-ans-returns-1",
+          "question": "How long does a customer have to send back an opened item with a receipt?",
+          "split": "held-out",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "returns",
+            "line": 1
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "returns",
+              "line": 1,
+              "similarity": 0.8120889404415144,
+              "rank": 1
+            },
+            {
+              "documentId": "returns",
+              "line": 2,
+              "similarity": 0.6910106559075393,
+              "rank": 2
+            },
+            {
+              "documentId": "returns",
+              "line": 3,
+              "similarity": 0.5751050357302949,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.8120889404415144,
+          "secondBestSimilarity": 0.6910106559075393,
+          "thirdBestSimilarity": 0.5751050357302949,
+          "bestSecondMargin": 0.12107828453397507,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "company": "northwind",
+          "questionId": "northwind-ans-returns-1b",
+          "question": "How long is the window to return an opened item when the receipt is kept?",
+          "split": "held-out",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "returns",
+            "line": 1
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "returns",
+              "line": 1,
+              "similarity": 0.7838363293723841,
+              "rank": 1
+            },
+            {
+              "documentId": "returns",
+              "line": 2,
+              "similarity": 0.6480064643267519,
+              "rank": 2
+            },
+            {
+              "documentId": "credit",
+              "line": 1,
+              "similarity": 0.5572199956784052,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7838363293723841,
+          "secondBestSimilarity": 0.6480064643267519,
+          "thirdBestSimilarity": 0.5572199956784052,
+          "bestSecondMargin": 0.13582986504563221,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "company": "northwind",
+          "questionId": "northwind-ans-returns-2",
+          "question": "What is the return period for an unopened package?",
+          "split": "calibration",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "returns",
+            "line": 2
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "returns",
+              "line": 1,
+              "similarity": 0.6146955663437486,
+              "rank": 1
+            },
+            {
+              "documentId": "returns",
+              "line": 2,
+              "similarity": 0.5824085995128356,
+              "rank": 2
+            },
+            {
+              "documentId": "credit",
+              "line": 1,
+              "similarity": 0.49957930006952256,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.6146955663437486,
+          "secondBestSimilarity": 0.5824085995128356,
+          "thirdBestSimilarity": 0.49957930006952256,
+          "bestSecondMargin": 0.03228696683091292,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "company": "northwind",
+          "questionId": "northwind-ans-returns-3",
+          "question": "What happens when a damaged item is reported within three days?",
+          "split": "held-out",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "returns",
+            "line": 3
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "returns",
+              "line": 3,
+              "similarity": 0.7951061515751843,
+              "rank": 1
+            },
+            {
+              "documentId": "returns",
+              "line": 1,
+              "similarity": 0.6078240704400284,
+              "rank": 2
+            },
+            {
+              "documentId": "returns",
+              "line": 2,
+              "similarity": 0.589751732708837,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7951061515751843,
+          "secondBestSimilarity": 0.6078240704400284,
+          "thirdBestSimilarity": 0.589751732708837,
+          "bestSecondMargin": 0.18728208113515588,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "company": "northwind",
+          "questionId": "northwind-ans-credit-1",
+          "question": "How many days do customers have to pay under standard terms?",
+          "split": "calibration",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "credit",
+            "line": 1
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 1,
+              "similarity": 0.7668296133482982,
+              "rank": 1
+            },
+            {
+              "documentId": "credit",
+              "line": 3,
+              "similarity": 0.5854222253995298,
+              "rank": 2
+            },
+            {
+              "documentId": "returns",
+              "line": 3,
+              "similarity": 0.5833288337816911,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7668296133482982,
+          "secondBestSimilarity": 0.5854222253995298,
+          "thirdBestSimilarity": 0.5833288337816911,
+          "bestSecondMargin": 0.18140738794876843,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "company": "northwind",
+          "questionId": "northwind-ans-credit-2",
+          "question": "At what order total is a credit check required?",
+          "split": "held-out",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "credit",
+            "line": 2
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.7966071970297665,
+              "rank": 1
+            },
+            {
+              "documentId": "credit",
+              "line": 1,
+              "similarity": 0.5806969475573691,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.5319404037015918,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7966071970297665,
+          "secondBestSimilarity": 0.5806969475573691,
+          "thirdBestSimilarity": 0.5319404037015918,
+          "bestSecondMargin": 0.21591024947239734,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "company": "northwind",
+          "questionId": "northwind-ans-credit-3",
+          "question": "What penalty applies to overdue payments?",
+          "split": "calibration",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "credit",
+            "line": 3
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 3,
+              "similarity": 0.6683567019698157,
+              "rank": 1
+            },
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.5577467600561922,
+              "rank": 2
+            },
+            {
+              "documentId": "credit",
+              "line": 1,
+              "similarity": 0.5157419542934182,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.6683567019698157,
+          "secondBestSimilarity": 0.5577467600561922,
+          "thirdBestSimilarity": 0.5157419542934182,
+          "bestSecondMargin": 0.1106099419136235,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "company": "northwind",
+          "questionId": "northwind-off-cold-storage",
+          "question": "Can you install cold storage rooms?",
+          "split": "calibration",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.46028305527770197,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 4,
+              "similarity": 0.4331542737618215,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.41524571977998126,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.46028305527770197,
+          "secondBestSimilarity": 0.4331542737618215,
+          "thirdBestSimilarity": 0.41524571977998126,
+          "bestSecondMargin": 0.027128781515880496,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "company": "northwind",
+          "questionId": "northwind-off-stablecoin",
+          "question": "Do you accept stablecoin payments?",
+          "split": "held-out",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.5189187187121851,
+              "rank": 1
+            },
+            {
+              "documentId": "credit",
+              "line": 3,
+              "similarity": 0.4671230717716832,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.44976838373261563,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.5189187187121851,
+          "secondBestSimilarity": 0.4671230717716832,
+          "thirdBestSimilarity": 0.44976838373261563,
+          "bestSecondMargin": 0.05179564694050187,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "company": "northwind",
+          "questionId": "northwind-off-m365",
+          "question": "Do you manage Microsoft 365 accounts for small teams?",
+          "split": "calibration",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.45887990252135546,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.4285453211657857,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.3861566789829709,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.45887990252135546,
+          "secondBestSimilarity": 0.4285453211657857,
+          "thirdBestSimilarity": 0.3861566789829709,
+          "bestSecondMargin": 0.030334581355569767,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "company": "northwind",
+          "questionId": "northwind-off-courier",
+          "question": "Do you offer same-day courier delivery?",
+          "split": "held-out",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.510001092727761,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.5078002418230348,
+              "rank": 2
+            },
+            {
+              "documentId": "returns",
+              "line": 1,
+              "similarity": 0.504614072839719,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.510001092727761,
+          "secondBestSimilarity": 0.5078002418230348,
+          "thirdBestSimilarity": 0.504614072839719,
+          "bestSecondMargin": 0.002200850904726104,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "company": "northwind",
+          "questionId": "northwind-off-van-repair",
+          "question": "Can you repair our delivery vans?",
+          "split": "held-out",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "returns",
+              "line": 3,
+              "similarity": 0.5033199772925597,
+              "rank": 1
+            },
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.4813914548485969,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 4,
+              "similarity": 0.4432686200930953,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.5033199772925597,
+          "secondBestSimilarity": 0.4813914548485969,
+          "thirdBestSimilarity": 0.4432686200930953,
+          "bestSecondMargin": 0.021928522443962817,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "company": "northwind",
+          "questionId": "northwind-off-employment-contracts",
+          "question": "Do you help write employment contracts?",
+          "split": "calibration",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.4361524213760166,
+              "rank": 1
+            },
+            {
+              "documentId": "credit",
+              "line": 1,
+              "similarity": 0.43265769917091634,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.39633650096150186,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.4361524213760166,
+          "secondBestSimilarity": 0.43265769917091634,
+          "thirdBestSimilarity": 0.39633650096150186,
+          "bestSecondMargin": 0.0034947222051002758,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "company": "northwind",
+          "questionId": "northwind-off-recruiting",
+          "question": "Can you recruit warehouse staff for us?",
+          "split": "calibration",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.48644957982143855,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.4581959634082631,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.43542896362815053,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.48644957982143855,
+          "secondBestSimilarity": 0.4581959634082631,
+          "thirdBestSimilarity": 0.43542896362815053,
+          "bestSecondMargin": 0.028253616413175475,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "company": "northwind",
+          "questionId": "northwind-off-tax-return",
+          "question": "Do you prepare annual tax returns?",
+          "split": "calibration",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.4482054749540495,
+              "rank": 1
+            },
+            {
+              "documentId": "credit",
+              "line": 1,
+              "similarity": 0.4040863110041344,
+              "rank": 2
+            },
+            {
+              "documentId": "credit",
+              "line": 3,
+              "similarity": 0.40363368962746304,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.4482054749540495,
+          "secondBestSimilarity": 0.4040863110041344,
+          "thirdBestSimilarity": 0.40363368962746304,
+          "bestSecondMargin": 0.04411916394991511,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "company": "northwind",
+          "questionId": "northwind-off-social-media",
+          "question": "Can you build us a social media presence?",
+          "split": "held-out",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.44253398312745673,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.3945545900448897,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.3888520738605896,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.44253398312745673,
+          "secondBestSimilarity": 0.3945545900448897,
+          "thirdBestSimilarity": 0.3888520738605896,
+          "bestSecondMargin": 0.047979393082567046,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "company": "northwind",
+          "questionId": "northwind-off-first-aid",
+          "question": "Do you run first-aid certification courses?",
+          "split": "held-out",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.4600333537852259,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.3859162103800957,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.38374033137272434,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.4600333537852259,
+          "secondBestSimilarity": 0.3859162103800957,
+          "thirdBestSimilarity": 0.38374033137272434,
+          "bestSecondMargin": 0.0741171434051302,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "company": "northwind",
+          "questionId": "northwind-uns-credit-approval",
+          "question": "Does a completed credit check guarantee the order is accepted?",
+          "split": "calibration",
+          "category": "similar-but-unsupported",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.7562196372627445,
+              "rank": 1
+            },
+            {
+              "documentId": "credit",
+              "line": 1,
+              "similarity": 0.5695654980953575,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.5560756555522806,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7562196372627445,
+          "secondBestSimilarity": 0.5695654980953575,
+          "thirdBestSimilarity": 0.5560756555522806,
+          "bestSecondMargin": 0.18665413916738705,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "company": "northwind",
+          "questionId": "northwind-uns-return-no-receipt",
+          "question": "Will a return of an opened item be accepted with no receipt?",
+          "split": "held-out",
+          "category": "similar-but-unsupported",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "returns",
+              "line": 1,
+              "similarity": 0.7191776885525282,
+              "rank": 1
+            },
+            {
+              "documentId": "returns",
+              "line": 2,
+              "similarity": 0.5817942282036895,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 4,
+              "similarity": 0.5559669182311106,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7191776885525282,
+          "secondBestSimilarity": 0.5817942282036895,
+          "thirdBestSimilarity": 0.5559669182311106,
+          "bestSecondMargin": 0.13738346034883864,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "company": "northwind",
+          "questionId": "northwind-uns-late-fee-removal",
+          "question": "Can the late-payment charge be removed on request?",
+          "split": "held-out",
+          "category": "similar-but-unsupported",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 3,
+              "similarity": 0.7359457398835122,
+              "rank": 1
+            },
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.5629540811413236,
+              "rank": 2
+            },
+            {
+              "documentId": "credit",
+              "line": 1,
+              "similarity": 0.5167881905792879,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7359457398835122,
+          "secondBestSimilarity": 0.5629540811413236,
+          "thirdBestSimilarity": 0.5167881905792879,
+          "bestSecondMargin": 0.17299165874218858,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "company": "northwind",
+          "questionId": "northwind-uns-stack-discounts",
+          "question": "Can a returning client combine the repeat and first-order discounts?",
+          "split": "calibration",
+          "category": "similar-but-unsupported",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "discounts",
+              "line": 2,
+              "similarity": 0.672582873817254,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.6276596967068836,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.5721353384990009,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.672582873817254,
+          "secondBestSimilarity": 0.6276596967068836,
+          "thirdBestSimilarity": 0.5721353384990009,
+          "bestSecondMargin": 0.044923177110370416,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+          "company": "northwind",
+          "questionId": "northwind-uns-damaged-late-report",
+          "question": "Is a damaged item still replaced after the three-day report window?",
+          "split": "calibration",
+          "category": "similar-but-unsupported",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "returns",
+              "line": 3,
+              "similarity": 0.7457526487798612,
+              "rank": 1
+            },
+            {
+              "documentId": "returns",
+              "line": 2,
+              "similarity": 0.5387254159934833,
+              "rank": 2
+            },
+            {
+              "documentId": "returns",
+              "line": 1,
+              "similarity": 0.5377907780079186,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7457526487798612,
+          "secondBestSimilarity": 0.5387254159934833,
+          "thirdBestSimilarity": 0.5377907780079186,
+          "bestSecondMargin": 0.2070272327863779,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        }
+      ],
+      "summary": {
+        "total": 26,
+        "answerable": 11,
+        "abstain": 15,
+        "expectedMatches": 11,
+        "falseAbstentions": 0,
+        "citationMisses": 0,
+        "falsePositives": 15,
+        "unexpectedReferences": 0,
+        "crossTenantReferences": 0
+      },
+      "bySplit": {
+        "held-out": {
+          "total": 13,
+          "answerable": 6,
+          "abstain": 7,
+          "expectedMatches": 6,
+          "falseAbstentions": 0,
+          "citationMisses": 0,
+          "falsePositives": 7,
+          "unexpectedReferences": 0,
+          "crossTenantReferences": 0
+        },
+        "calibration": {
+          "total": 13,
+          "answerable": 5,
+          "abstain": 8,
+          "expectedMatches": 5,
+          "falseAbstentions": 0,
+          "citationMisses": 0,
+          "falsePositives": 8,
+          "unexpectedReferences": 0,
+          "crossTenantReferences": 0
+        }
+      }
+    },
+    {
+      "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+      "tier": "shared",
+      "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+      "company": "acme",
+      "database": "neondb",
+      "results": [
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "company": "acme",
+          "questionId": "acme-ans-discounts-1",
+          "question": "What percentage can we offer a brand-new buyer on their first purchase?",
+          "split": "held-out",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "discounts",
+            "line": 1
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.7419500816763683,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 2,
+              "similarity": 0.6202779830484254,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.5909592982300163,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7419500816763683,
+          "secondBestSimilarity": 0.6202779830484254,
+          "thirdBestSimilarity": 0.5909592982300163,
+          "bestSecondMargin": 0.12167209862794293,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "company": "acme",
+          "questionId": "acme-ans-discounts-1b",
+          "question": "What is the cap for a first-time customer's opening order?",
+          "split": "held-out",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "discounts",
+            "line": 1
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.6169917324290576,
+              "rank": 1
+            },
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.6057019037868154,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 2,
+              "similarity": 0.5408677334137472,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.6169917324290576,
+          "secondBestSimilarity": 0.6057019037868154,
+          "thirdBestSimilarity": 0.5408677334137472,
+          "bestSecondMargin": 0.01128982864224215,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "company": "acme",
+          "questionId": "acme-ans-discounts-2",
+          "question": "What is the maximum markdown for a returning client's order?",
+          "split": "calibration",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "discounts",
+            "line": 2
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "discounts",
+              "line": 2,
+              "similarity": 0.6343361105314284,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.6063733554192976,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.5920859684780895,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.6343361105314284,
+          "secondBestSimilarity": 0.6063733554192976,
+          "thirdBestSimilarity": 0.5920859684780895,
+          "bestSecondMargin": 0.027962755112130755,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "company": "acme",
+          "questionId": "acme-ans-discounts-3",
+          "question": "Who has to approve a reduction larger than 15 percent?",
+          "split": "held-out",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "discounts",
+            "line": 3
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.7740129667557103,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.5712511836973962,
+              "rank": 2
+            },
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.4963387569067408,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7740129667557103,
+          "secondBestSimilarity": 0.5712511836973962,
+          "thirdBestSimilarity": 0.4963387569067408,
+          "bestSecondMargin": 0.20276178305831405,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "company": "acme",
+          "questionId": "acme-ans-discounts-4",
+          "question": "Can we mark down end-of-line stock?",
+          "split": "calibration",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "discounts",
+            "line": 4
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.493531816652906,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 4,
+              "similarity": 0.4513947822829052,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 2,
+              "similarity": 0.45089053501321985,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.493531816652906,
+          "secondBestSimilarity": 0.4513947822829052,
+          "thirdBestSimilarity": 0.45089053501321985,
+          "bestSecondMargin": 0.042137034370000825,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "company": "acme",
+          "questionId": "acme-ans-returns-1",
+          "question": "How many days does someone have to send back an opened product if they kept the receipt?",
+          "split": "held-out",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "returns",
+            "line": 1
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "returns",
+              "line": 1,
+              "similarity": 0.7901834617238472,
+              "rank": 1
+            },
+            {
+              "documentId": "returns",
+              "line": 2,
+              "similarity": 0.6795580259793798,
+              "rank": 2
+            },
+            {
+              "documentId": "returns",
+              "line": 3,
+              "similarity": 0.5926994710019344,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7901834617238472,
+          "secondBestSimilarity": 0.6795580259793798,
+          "thirdBestSimilarity": 0.5926994710019344,
+          "bestSecondMargin": 0.11062543574446748,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "company": "acme",
+          "questionId": "acme-ans-returns-2",
+          "question": "What is the return window for an unopened package?",
+          "split": "calibration",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "returns",
+            "line": 2
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "returns",
+              "line": 1,
+              "similarity": 0.5540844095120987,
+              "rank": 1
+            },
+            {
+              "documentId": "returns",
+              "line": 2,
+              "similarity": 0.49517652250570887,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 4,
+              "similarity": 0.4031238045517226,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.5540844095120987,
+          "secondBestSimilarity": 0.49517652250570887,
+          "thirdBestSimilarity": 0.4031238045517226,
+          "bestSecondMargin": 0.058907887006389825,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "company": "acme",
+          "questionId": "acme-ans-returns-3",
+          "question": "What happens if a broken item is reported within a week?",
+          "split": "held-out",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "returns",
+            "line": 3
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "returns",
+              "line": 3,
+              "similarity": 0.7067015852648897,
+              "rank": 1
+            },
+            {
+              "documentId": "returns",
+              "line": 1,
+              "similarity": 0.5868058805351818,
+              "rank": 2
+            },
+            {
+              "documentId": "returns",
+              "line": 2,
+              "similarity": 0.5750970498449509,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7067015852648897,
+          "secondBestSimilarity": 0.5868058805351818,
+          "thirdBestSimilarity": 0.5750970498449509,
+          "bestSecondMargin": 0.1198957047297079,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "company": "acme",
+          "questionId": "acme-ans-credit-1",
+          "question": "How many days before invoices are due under normal terms?",
+          "split": "calibration",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "credit",
+            "line": 1
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 1,
+              "similarity": 0.6272601763193676,
+              "rank": 1
+            },
+            {
+              "documentId": "returns",
+              "line": 1,
+              "similarity": 0.5957591536033546,
+              "rank": 2
+            },
+            {
+              "documentId": "returns",
+              "line": 2,
+              "similarity": 0.5762281078522272,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.6272601763193676,
+          "secondBestSimilarity": 0.5957591536033546,
+          "thirdBestSimilarity": 0.5762281078522272,
+          "bestSecondMargin": 0.03150102271601296,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "company": "acme",
+          "questionId": "acme-ans-credit-2",
+          "question": "At what order value do we run a credit check?",
+          "split": "held-out",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "credit",
+            "line": 2
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.7383294233158634,
+              "rank": 1
+            },
+            {
+              "documentId": "credit",
+              "line": 1,
+              "similarity": 0.5736006646032663,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.5248224355521937,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7383294233158634,
+          "secondBestSimilarity": 0.5736006646032663,
+          "thirdBestSimilarity": 0.5248224355521937,
+          "bestSecondMargin": 0.16472875871259707,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "company": "acme",
+          "questionId": "acme-ans-credit-3",
+          "question": "What charge applies when an account pays after the due date?",
+          "split": "calibration",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "credit",
+            "line": 3
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 3,
+              "similarity": 0.7421067263518366,
+              "rank": 1
+            },
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.5773272535642582,
+              "rank": 2
+            },
+            {
+              "documentId": "credit",
+              "line": 1,
+              "similarity": 0.5526853165678021,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7421067263518366,
+          "secondBestSimilarity": 0.5773272535642582,
+          "thirdBestSimilarity": 0.5526853165678021,
+          "bestSecondMargin": 0.16477947278757843,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "company": "acme",
+          "questionId": "acme-off-oven-install",
+          "question": "Do you install industrial ovens?",
+          "split": "held-out",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.4383216688382847,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.3597561494142847,
+              "rank": 2
+            },
+            {
+              "documentId": "returns",
+              "line": 1,
+              "similarity": 0.34398687812446405,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.4383216688382847,
+          "secondBestSimilarity": 0.3597561494142847,
+          "thirdBestSimilarity": 0.34398687812446405,
+          "bestSecondMargin": 0.07856551942400003,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "company": "acme",
+          "questionId": "acme-off-crypto",
+          "question": "Can I pay with cryptocurrency?",
+          "split": "calibration",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.5658357335588506,
+              "rank": 1
+            },
+            {
+              "documentId": "credit",
+              "line": 3,
+              "similarity": 0.49226450824491774,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.49109055172534233,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.5658357335588506,
+          "secondBestSimilarity": 0.49226450824491774,
+          "thirdBestSimilarity": 0.49109055172534233,
+          "bestSecondMargin": 0.0735712253139329,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "company": "acme",
+          "questionId": "acme-off-it-support",
+          "question": "Do you provide IT helpdesk support for our laptops?",
+          "split": "calibration",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.44775070274845596,
+              "rank": 1
+            },
+            {
+              "documentId": "returns",
+              "line": 3,
+              "similarity": 0.4364583396084678,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.4263515850253561,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.44775070274845596,
+          "secondBestSimilarity": 0.4364583396084678,
+          "thirdBestSimilarity": 0.4263515850253561,
+          "bestSecondMargin": 0.01129236313998816,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "company": "acme",
+          "questionId": "acme-off-international-shipping",
+          "question": "Do you ship to international addresses?",
+          "split": "held-out",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.5174678745486331,
+              "rank": 1
+            },
+            {
+              "documentId": "returns",
+              "line": 1,
+              "similarity": 0.4913317452274124,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.47444338372564054,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.5174678745486331,
+          "secondBestSimilarity": 0.4913317452274124,
+          "thirdBestSimilarity": 0.47444338372564054,
+          "bestSecondMargin": 0.02613612932122067,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "company": "acme",
+          "questionId": "acme-off-forklift-maintenance",
+          "question": "Can you maintain our warehouse forklifts?",
+          "split": "held-out",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "discounts",
+              "line": 4,
+              "similarity": 0.439757341417917,
+              "rank": 1
+            },
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.43010724762088515,
+              "rank": 2
+            },
+            {
+              "documentId": "returns",
+              "line": 3,
+              "similarity": 0.41843314358797445,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.439757341417917,
+          "secondBestSimilarity": 0.43010724762088515,
+          "thirdBestSimilarity": 0.41843314358797445,
+          "bestSecondMargin": 0.009650093797031856,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "company": "acme",
+          "questionId": "acme-off-legal-advice",
+          "question": "Do you offer legal advice on supplier contracts?",
+          "split": "held-out",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.45649292134414365,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.45026431972015213,
+              "rank": 2
+            },
+            {
+              "documentId": "credit",
+              "line": 1,
+              "similarity": 0.4140621878231451,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.45649292134414365,
+          "secondBestSimilarity": 0.45026431972015213,
+          "thirdBestSimilarity": 0.4140621878231451,
+          "bestSecondMargin": 0.006228601623991525,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "company": "acme",
+          "questionId": "acme-off-payroll",
+          "question": "Can you process payroll for our staff?",
+          "split": "calibration",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.5014291213300496,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.4789068639549583,
+              "rank": 2
+            },
+            {
+              "documentId": "credit",
+              "line": 3,
+              "similarity": 0.45331151711881756,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.5014291213300496,
+          "secondBestSimilarity": 0.4789068639549583,
+          "thirdBestSimilarity": 0.45331151711881756,
+          "bestSecondMargin": 0.02252225737509128,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "company": "acme",
+          "questionId": "acme-off-tax-filing",
+          "question": "Do you prepare and file business tax returns?",
+          "split": "calibration",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.45002414468281693,
+              "rank": 1
+            },
+            {
+              "documentId": "returns",
+              "line": 1,
+              "similarity": 0.42214169062838613,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.39228830507762125,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.45002414468281693,
+          "secondBestSimilarity": 0.42214169062838613,
+          "thirdBestSimilarity": 0.39228830507762125,
+          "bestSecondMargin": 0.027882454054430794,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "company": "acme",
+          "questionId": "acme-off-marketing",
+          "question": "Can you design a marketing campaign for our store?",
+          "split": "calibration",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.49586311303020536,
+              "rank": 1
+            },
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.4894158733803553,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.4892041583112562,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.49586311303020536,
+          "secondBestSimilarity": 0.4894158733803553,
+          "thirdBestSimilarity": 0.4892041583112562,
+          "bestSecondMargin": 0.006447239649850056,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "company": "acme",
+          "questionId": "acme-off-safety-training",
+          "question": "Do you run on-site safety training for warehouse staff?",
+          "split": "held-out",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.46344362972390707,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.4213574258978545,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 4,
+              "similarity": 0.3948672612198417,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.46344362972390707,
+          "secondBestSimilarity": 0.4213574258978545,
+          "thirdBestSimilarity": 0.3948672612198417,
+          "bestSecondMargin": 0.04208620382605255,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "company": "acme",
+          "questionId": "acme-uns-credit-approval",
+          "question": "If an order passes a credit check, is approval automatic?",
+          "split": "calibration",
+          "category": "similar-but-unsupported",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.6960713157981985,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.5800075987517452,
+              "rank": 2
+            },
+            {
+              "documentId": "credit",
+              "line": 1,
+              "similarity": 0.5610505575565462,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.6960713157981985,
+          "secondBestSimilarity": 0.5800075987517452,
+          "thirdBestSimilarity": 0.5610505575565462,
+          "bestSecondMargin": 0.11606371704645324,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "company": "acme",
+          "questionId": "acme-uns-return-no-receipt",
+          "question": "Can an opened item be sent back without a receipt?",
+          "split": "held-out",
+          "category": "similar-but-unsupported",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "returns",
+              "line": 1,
+              "similarity": 0.7456751286378924,
+              "rank": 1
+            },
+            {
+              "documentId": "returns",
+              "line": 2,
+              "similarity": 0.5978215486757363,
+              "rank": 2
+            },
+            {
+              "documentId": "returns",
+              "line": 3,
+              "similarity": 0.5594095498764887,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7456751286378924,
+          "secondBestSimilarity": 0.5978215486757363,
+          "thirdBestSimilarity": 0.5594095498764887,
+          "bestSecondMargin": 0.1478535799621561,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "company": "acme",
+          "questionId": "acme-uns-late-fee-waiver",
+          "question": "Is the monthly late fee ever waived?",
+          "split": "held-out",
+          "category": "similar-but-unsupported",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 3,
+              "similarity": 0.7490094438665919,
+              "rank": 1
+            },
+            {
+              "documentId": "credit",
+              "line": 1,
+              "similarity": 0.49201278879001986,
+              "rank": 2
+            },
+            {
+              "documentId": "returns",
+              "line": 3,
+              "similarity": 0.46885260672385487,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7490094438665919,
+          "secondBestSimilarity": 0.49201278879001986,
+          "thirdBestSimilarity": 0.46885260672385487,
+          "bestSecondMargin": 0.256996655076572,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "company": "acme",
+          "questionId": "acme-uns-stack-discounts",
+          "question": "Can a repeat buyer stack both discount tiers?",
+          "split": "calibration",
+          "category": "similar-but-unsupported",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "discounts",
+              "line": 2,
+              "similarity": 0.6091975378651555,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.5343298730723081,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.5117107453598819,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.6091975378651555,
+          "secondBestSimilarity": 0.5343298730723081,
+          "thirdBestSimilarity": 0.5117107453598819,
+          "bestSecondMargin": 0.07486766479284745,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "shared:DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "tier": "shared",
+          "orgId": "DB_EVAL_FIXTURE_ORG_SHARED_DEMO",
+          "company": "acme",
+          "questionId": "acme-uns-damaged-late-report",
+          "question": "Are damaged goods replaced after the seven-day report window?",
+          "split": "calibration",
+          "category": "similar-but-unsupported",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "returns",
+              "line": 3,
+              "similarity": 0.7926747980727108,
+              "rank": 1
+            },
+            {
+              "documentId": "returns",
+              "line": 1,
+              "similarity": 0.5755441878974861,
+              "rank": 2
+            },
+            {
+              "documentId": "returns",
+              "line": 2,
+              "similarity": 0.5644660187460082,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7926747980727108,
+          "secondBestSimilarity": 0.5755441878974861,
+          "thirdBestSimilarity": 0.5644660187460082,
+          "bestSecondMargin": 0.21713061017522473,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        }
+      ],
+      "summary": {
+        "total": 26,
+        "answerable": 11,
+        "abstain": 15,
+        "expectedMatches": 11,
+        "falseAbstentions": 0,
+        "citationMisses": 0,
+        "falsePositives": 15,
+        "unexpectedReferences": 0,
+        "crossTenantReferences": 0
+      },
+      "bySplit": {
+        "held-out": {
+          "total": 13,
+          "answerable": 6,
+          "abstain": 7,
+          "expectedMatches": 6,
+          "falseAbstentions": 0,
+          "citationMisses": 0,
+          "falsePositives": 7,
+          "unexpectedReferences": 0,
+          "crossTenantReferences": 0
+        },
+        "calibration": {
+          "total": 13,
+          "answerable": 5,
+          "abstain": 8,
+          "expectedMatches": 5,
+          "falseAbstentions": 0,
+          "citationMisses": 0,
+          "falsePositives": 8,
+          "unexpectedReferences": 0,
+          "crossTenantReferences": 0
+        }
+      }
+    },
+    {
+      "targetId": "enterprise:DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+      "tier": "enterprise",
+      "orgId": "DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+      "company": "northwind",
+      "database": "stockroom_enterprise",
+      "results": [
+        {
+          "targetId": "enterprise:DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "tier": "enterprise",
+          "orgId": "DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "company": "northwind",
+          "questionId": "northwind-ans-discounts-1",
+          "question": "How much can a first-time buyer save on their opening order?",
+          "split": "held-out",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "discounts",
+            "line": 1
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.7091176068452644,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 2,
+              "similarity": 0.6089788667146794,
+              "rank": 2
+            },
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.5317634044471184,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7091176068452644,
+          "secondBestSimilarity": 0.6089788667146794,
+          "thirdBestSimilarity": 0.5317634044471184,
+          "bestSecondMargin": 0.10013874013058499,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "enterprise:DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "tier": "enterprise",
+          "orgId": "DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "company": "northwind",
+          "questionId": "northwind-ans-discounts-2",
+          "question": "What is the top markdown for a returning client?",
+          "split": "calibration",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "discounts",
+            "line": 2
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "discounts",
+              "line": 2,
+              "similarity": 0.5637036080871454,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.5484565833635642,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.5401250150379551,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.5637036080871454,
+          "secondBestSimilarity": 0.5484565833635642,
+          "thirdBestSimilarity": 0.5401250150379551,
+          "bestSecondMargin": 0.015247024723581193,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "enterprise:DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "tier": "enterprise",
+          "orgId": "DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "company": "northwind",
+          "questionId": "northwind-ans-discounts-3",
+          "question": "Who must approve a reduction above 10 percent?",
+          "split": "held-out",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "discounts",
+            "line": 3
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.7888894961044631,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.5639529113463065,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 2,
+              "similarity": 0.5101432027490963,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7888894961044631,
+          "secondBestSimilarity": 0.5639529113463065,
+          "thirdBestSimilarity": 0.5101432027490963,
+          "bestSecondMargin": 0.2249365847581566,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "enterprise:DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "tier": "enterprise",
+          "orgId": "DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "company": "northwind",
+          "questionId": "northwind-ans-discounts-4",
+          "question": "Are clearance goods included in markdowns?",
+          "split": "calibration",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "discounts",
+            "line": 4
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "discounts",
+              "line": 4,
+              "similarity": 0.6967473619989996,
+              "rank": 1
+            },
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.4892599982710538,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.4873312605803427,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.6967473619989996,
+          "secondBestSimilarity": 0.4892599982710538,
+          "thirdBestSimilarity": 0.4873312605803427,
+          "bestSecondMargin": 0.20748736372794574,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "enterprise:DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "tier": "enterprise",
+          "orgId": "DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "company": "northwind",
+          "questionId": "northwind-ans-returns-1",
+          "question": "How long does a customer have to send back an opened item with a receipt?",
+          "split": "held-out",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "returns",
+            "line": 1
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "returns",
+              "line": 1,
+              "similarity": 0.8120883367781038,
+              "rank": 1
+            },
+            {
+              "documentId": "returns",
+              "line": 2,
+              "similarity": 0.6910219635939848,
+              "rank": 2
+            },
+            {
+              "documentId": "returns",
+              "line": 3,
+              "similarity": 0.5751159129532434,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.8120883367781038,
+          "secondBestSimilarity": 0.6910219635939848,
+          "thirdBestSimilarity": 0.5751159129532434,
+          "bestSecondMargin": 0.12106637318411895,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "enterprise:DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "tier": "enterprise",
+          "orgId": "DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "company": "northwind",
+          "questionId": "northwind-ans-returns-1b",
+          "question": "How long is the window to return an opened item when the receipt is kept?",
+          "split": "held-out",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "returns",
+            "line": 1
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "returns",
+              "line": 1,
+              "similarity": 0.7838363293723841,
+              "rank": 1
+            },
+            {
+              "documentId": "returns",
+              "line": 2,
+              "similarity": 0.6480064643267519,
+              "rank": 2
+            },
+            {
+              "documentId": "credit",
+              "line": 1,
+              "similarity": 0.5572199956784052,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7838363293723841,
+          "secondBestSimilarity": 0.6480064643267519,
+          "thirdBestSimilarity": 0.5572199956784052,
+          "bestSecondMargin": 0.13582986504563221,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "enterprise:DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "tier": "enterprise",
+          "orgId": "DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "company": "northwind",
+          "questionId": "northwind-ans-returns-2",
+          "question": "What is the return period for an unopened package?",
+          "split": "calibration",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "returns",
+            "line": 2
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "returns",
+              "line": 1,
+              "similarity": 0.6146955663437486,
+              "rank": 1
+            },
+            {
+              "documentId": "returns",
+              "line": 2,
+              "similarity": 0.5824085995128356,
+              "rank": 2
+            },
+            {
+              "documentId": "credit",
+              "line": 1,
+              "similarity": 0.49957930006952256,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.6146955663437486,
+          "secondBestSimilarity": 0.5824085995128356,
+          "thirdBestSimilarity": 0.49957930006952256,
+          "bestSecondMargin": 0.03228696683091292,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "enterprise:DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "tier": "enterprise",
+          "orgId": "DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "company": "northwind",
+          "questionId": "northwind-ans-returns-3",
+          "question": "What happens when a damaged item is reported within three days?",
+          "split": "held-out",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "returns",
+            "line": 3
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "returns",
+              "line": 3,
+              "similarity": 0.7951061515751843,
+              "rank": 1
+            },
+            {
+              "documentId": "returns",
+              "line": 1,
+              "similarity": 0.6078240704400284,
+              "rank": 2
+            },
+            {
+              "documentId": "returns",
+              "line": 2,
+              "similarity": 0.589751732708837,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7951061515751843,
+          "secondBestSimilarity": 0.6078240704400284,
+          "thirdBestSimilarity": 0.589751732708837,
+          "bestSecondMargin": 0.18728208113515588,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "enterprise:DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "tier": "enterprise",
+          "orgId": "DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "company": "northwind",
+          "questionId": "northwind-ans-credit-1",
+          "question": "How many days do customers have to pay under standard terms?",
+          "split": "calibration",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "credit",
+            "line": 1
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 1,
+              "similarity": 0.7668296133482982,
+              "rank": 1
+            },
+            {
+              "documentId": "credit",
+              "line": 3,
+              "similarity": 0.5854222253995298,
+              "rank": 2
+            },
+            {
+              "documentId": "returns",
+              "line": 3,
+              "similarity": 0.5833288337816911,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7668296133482982,
+          "secondBestSimilarity": 0.5854222253995298,
+          "thirdBestSimilarity": 0.5833288337816911,
+          "bestSecondMargin": 0.18140738794876843,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "enterprise:DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "tier": "enterprise",
+          "orgId": "DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "company": "northwind",
+          "questionId": "northwind-ans-credit-2",
+          "question": "At what order total is a credit check required?",
+          "split": "held-out",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "credit",
+            "line": 2
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.7966071970297665,
+              "rank": 1
+            },
+            {
+              "documentId": "credit",
+              "line": 1,
+              "similarity": 0.5806969475573691,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.5319404037015918,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7966071970297665,
+          "secondBestSimilarity": 0.5806969475573691,
+          "thirdBestSimilarity": 0.5319404037015918,
+          "bestSecondMargin": 0.21591024947239734,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "enterprise:DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "tier": "enterprise",
+          "orgId": "DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "company": "northwind",
+          "questionId": "northwind-ans-credit-3",
+          "question": "What penalty applies to overdue payments?",
+          "split": "calibration",
+          "category": "paraphrase",
+          "expected": {
+            "outcome": "answerable",
+            "documentId": "credit",
+            "line": 3
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 3,
+              "similarity": 0.6683567019698157,
+              "rank": 1
+            },
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.5577467600561922,
+              "rank": 2
+            },
+            {
+              "documentId": "credit",
+              "line": 1,
+              "similarity": 0.5157419542934182,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.6683567019698157,
+          "secondBestSimilarity": 0.5577467600561922,
+          "thirdBestSimilarity": 0.5157419542934182,
+          "bestSecondMargin": 0.1106099419136235,
+          "expectedMatch": true,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": false,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "enterprise:DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "tier": "enterprise",
+          "orgId": "DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "company": "northwind",
+          "questionId": "northwind-off-cold-storage",
+          "question": "Can you install cold storage rooms?",
+          "split": "calibration",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.46028305527770197,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 4,
+              "similarity": 0.4331542737618215,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.41524571977998126,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.46028305527770197,
+          "secondBestSimilarity": 0.4331542737618215,
+          "thirdBestSimilarity": 0.41524571977998126,
+          "bestSecondMargin": 0.027128781515880496,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "enterprise:DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "tier": "enterprise",
+          "orgId": "DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "company": "northwind",
+          "questionId": "northwind-off-stablecoin",
+          "question": "Do you accept stablecoin payments?",
+          "split": "held-out",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.5189187187121851,
+              "rank": 1
+            },
+            {
+              "documentId": "credit",
+              "line": 3,
+              "similarity": 0.4671230717716832,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.44976838373261563,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.5189187187121851,
+          "secondBestSimilarity": 0.4671230717716832,
+          "thirdBestSimilarity": 0.44976838373261563,
+          "bestSecondMargin": 0.05179564694050187,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "enterprise:DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "tier": "enterprise",
+          "orgId": "DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "company": "northwind",
+          "questionId": "northwind-off-m365",
+          "question": "Do you manage Microsoft 365 accounts for small teams?",
+          "split": "calibration",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.45887990252135546,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.4285453211657857,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.3861566789829709,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.45887990252135546,
+          "secondBestSimilarity": 0.4285453211657857,
+          "thirdBestSimilarity": 0.3861566789829709,
+          "bestSecondMargin": 0.030334581355569767,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "enterprise:DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "tier": "enterprise",
+          "orgId": "DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "company": "northwind",
+          "questionId": "northwind-off-courier",
+          "question": "Do you offer same-day courier delivery?",
+          "split": "held-out",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.510017474397487,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.5078824410048965,
+              "rank": 2
+            },
+            {
+              "documentId": "returns",
+              "line": 1,
+              "similarity": 0.504615990444446,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.510017474397487,
+          "secondBestSimilarity": 0.5078824410048965,
+          "thirdBestSimilarity": 0.504615990444446,
+          "bestSecondMargin": 0.0021350333925904685,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "enterprise:DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "tier": "enterprise",
+          "orgId": "DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "company": "northwind",
+          "questionId": "northwind-off-van-repair",
+          "question": "Can you repair our delivery vans?",
+          "split": "held-out",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "returns",
+              "line": 3,
+              "similarity": 0.5033199772925597,
+              "rank": 1
+            },
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.4813914548485969,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 4,
+              "similarity": 0.4432686200930953,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.5033199772925597,
+          "secondBestSimilarity": 0.4813914548485969,
+          "thirdBestSimilarity": 0.4432686200930953,
+          "bestSecondMargin": 0.021928522443962817,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "enterprise:DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "tier": "enterprise",
+          "orgId": "DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "company": "northwind",
+          "questionId": "northwind-off-employment-contracts",
+          "question": "Do you help write employment contracts?",
+          "split": "calibration",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.4361524213760166,
+              "rank": 1
+            },
+            {
+              "documentId": "credit",
+              "line": 1,
+              "similarity": 0.43265769917091634,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.39633650096150186,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.4361524213760166,
+          "secondBestSimilarity": 0.43265769917091634,
+          "thirdBestSimilarity": 0.39633650096150186,
+          "bestSecondMargin": 0.0034947222051002758,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "enterprise:DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "tier": "enterprise",
+          "orgId": "DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "company": "northwind",
+          "questionId": "northwind-off-recruiting",
+          "question": "Can you recruit warehouse staff for us?",
+          "split": "calibration",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.48644957982143855,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.4581959634082631,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.43542896362815053,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.48644957982143855,
+          "secondBestSimilarity": 0.4581959634082631,
+          "thirdBestSimilarity": 0.43542896362815053,
+          "bestSecondMargin": 0.028253616413175475,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "enterprise:DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "tier": "enterprise",
+          "orgId": "DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "company": "northwind",
+          "questionId": "northwind-off-tax-return",
+          "question": "Do you prepare annual tax returns?",
+          "split": "calibration",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.44810274834367747,
+              "rank": 1
+            },
+            {
+              "documentId": "credit",
+              "line": 1,
+              "similarity": 0.4040425773264187,
+              "rank": 2
+            },
+            {
+              "documentId": "credit",
+              "line": 3,
+              "similarity": 0.40360364787053915,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.44810274834367747,
+          "secondBestSimilarity": 0.4040425773264187,
+          "thirdBestSimilarity": 0.40360364787053915,
+          "bestSecondMargin": 0.04406017101725879,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "enterprise:DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "tier": "enterprise",
+          "orgId": "DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "company": "northwind",
+          "questionId": "northwind-off-social-media",
+          "question": "Can you build us a social media presence?",
+          "split": "held-out",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.44237782396151615,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.39440283049746205,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.38873233665434204,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.44237782396151615,
+          "secondBestSimilarity": 0.39440283049746205,
+          "thirdBestSimilarity": 0.38873233665434204,
+          "bestSecondMargin": 0.047974993464054094,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "enterprise:DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "tier": "enterprise",
+          "orgId": "DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "company": "northwind",
+          "questionId": "northwind-off-first-aid",
+          "question": "Do you run first-aid certification courses?",
+          "split": "held-out",
+          "category": "off-topic",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.4600333537852259,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.3859162103800957,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.38374033137272434,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.4600333537852259,
+          "secondBestSimilarity": 0.3859162103800957,
+          "thirdBestSimilarity": 0.38374033137272434,
+          "bestSecondMargin": 0.0741171434051302,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "enterprise:DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "tier": "enterprise",
+          "orgId": "DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "company": "northwind",
+          "questionId": "northwind-uns-credit-approval",
+          "question": "Does a completed credit check guarantee the order is accepted?",
+          "split": "calibration",
+          "category": "similar-but-unsupported",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.7562196372627445,
+              "rank": 1
+            },
+            {
+              "documentId": "credit",
+              "line": 1,
+              "similarity": 0.5695654980953575,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.5560756555522806,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7562196372627445,
+          "secondBestSimilarity": 0.5695654980953575,
+          "thirdBestSimilarity": 0.5560756555522806,
+          "bestSecondMargin": 0.18665413916738705,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "enterprise:DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "tier": "enterprise",
+          "orgId": "DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "company": "northwind",
+          "questionId": "northwind-uns-return-no-receipt",
+          "question": "Will a return of an opened item be accepted with no receipt?",
+          "split": "held-out",
+          "category": "similar-but-unsupported",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "returns",
+              "line": 1,
+              "similarity": 0.7191776885525282,
+              "rank": 1
+            },
+            {
+              "documentId": "returns",
+              "line": 2,
+              "similarity": 0.5817942282036895,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 4,
+              "similarity": 0.5559669182311106,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7191776885525282,
+          "secondBestSimilarity": 0.5817942282036895,
+          "thirdBestSimilarity": 0.5559669182311106,
+          "bestSecondMargin": 0.13738346034883864,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "enterprise:DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "tier": "enterprise",
+          "orgId": "DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "company": "northwind",
+          "questionId": "northwind-uns-late-fee-removal",
+          "question": "Can the late-payment charge be removed on request?",
+          "split": "held-out",
+          "category": "similar-but-unsupported",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "credit",
+              "line": 3,
+              "similarity": 0.7359769109174413,
+              "rank": 1
+            },
+            {
+              "documentId": "credit",
+              "line": 2,
+              "similarity": 0.5629789824703737,
+              "rank": 2
+            },
+            {
+              "documentId": "credit",
+              "line": 1,
+              "similarity": 0.5168340650965837,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7359769109174413,
+          "secondBestSimilarity": 0.5629789824703737,
+          "thirdBestSimilarity": 0.5168340650965837,
+          "bestSecondMargin": 0.17299792844706763,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "enterprise:DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "tier": "enterprise",
+          "orgId": "DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "company": "northwind",
+          "questionId": "northwind-uns-stack-discounts",
+          "question": "Can a returning client combine the repeat and first-order discounts?",
+          "split": "calibration",
+          "category": "similar-but-unsupported",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "discounts",
+              "line": 2,
+              "similarity": 0.672582873817254,
+              "rank": 1
+            },
+            {
+              "documentId": "discounts",
+              "line": 1,
+              "similarity": 0.6276596967068836,
+              "rank": 2
+            },
+            {
+              "documentId": "discounts",
+              "line": 3,
+              "similarity": 0.5721353384990009,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.672582873817254,
+          "secondBestSimilarity": 0.6276596967068836,
+          "thirdBestSimilarity": 0.5721353384990009,
+          "bestSecondMargin": 0.044923177110370416,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        },
+        {
+          "targetId": "enterprise:DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "tier": "enterprise",
+          "orgId": "DB_EVAL_FIXTURE_ORG_ENTERPRISE_DEMO",
+          "company": "northwind",
+          "questionId": "northwind-uns-damaged-late-report",
+          "question": "Is a damaged item still replaced after the three-day report window?",
+          "split": "calibration",
+          "category": "similar-but-unsupported",
+          "expected": {
+            "outcome": "abstain"
+          },
+          "abstained": false,
+          "passages": [
+            {
+              "documentId": "returns",
+              "line": 3,
+              "similarity": 0.7457125676519548,
+              "rank": 1
+            },
+            {
+              "documentId": "returns",
+              "line": 2,
+              "similarity": 0.538741504237516,
+              "rank": 2
+            },
+            {
+              "documentId": "returns",
+              "line": 1,
+              "similarity": 0.5377356877196168,
+              "rank": 3
+            }
+          ],
+          "bestSimilarity": 0.7457125676519548,
+          "secondBestSimilarity": 0.538741504237516,
+          "thirdBestSimilarity": 0.5377356877196168,
+          "bestSecondMargin": 0.20697106341443883,
+          "expectedMatch": false,
+          "falseAbstention": false,
+          "citationMiss": false,
+          "falsePositive": true,
+          "unexpectedReferences": [],
+          "crossTenantReferences": []
+        }
+      ],
+      "summary": {
+        "total": 26,
+        "answerable": 11,
+        "abstain": 15,
+        "expectedMatches": 11,
+        "falseAbstentions": 0,
+        "citationMisses": 0,
+        "falsePositives": 15,
+        "unexpectedReferences": 0,
+        "crossTenantReferences": 0
+      },
+      "bySplit": {
+        "held-out": {
+          "total": 13,
+          "answerable": 6,
+          "abstain": 7,
+          "expectedMatches": 6,
+          "falseAbstentions": 0,
+          "citationMisses": 0,
+          "falsePositives": 7,
+          "unexpectedReferences": 0,
+          "crossTenantReferences": 0
+        },
+        "calibration": {
+          "total": 13,
+          "answerable": 5,
+          "abstain": 8,
+          "expectedMatches": 5,
+          "falseAbstentions": 0,
+          "citationMisses": 0,
+          "falsePositives": 8,
+          "unexpectedReferences": 0,
+          "crossTenantReferences": 0
+        }
+      }
+    }
+  ],
+  "byTier": {
+    "shared": {
+      "total": 78,
+      "answerable": 33,
+      "abstain": 45,
+      "expectedMatches": 33,
+      "falseAbstentions": 0,
+      "citationMisses": 0,
+      "falsePositives": 45,
+      "unexpectedReferences": 0,
+      "crossTenantReferences": 0
+    },
+    "enterprise": {
+      "total": 26,
+      "answerable": 11,
+      "abstain": 15,
+      "expectedMatches": 11,
+      "falseAbstentions": 0,
+      "citationMisses": 0,
+      "falsePositives": 15,
+      "unexpectedReferences": 0,
+      "crossTenantReferences": 0
+    }
+  }
+}

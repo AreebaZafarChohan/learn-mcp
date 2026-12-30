@@ -1,0 +1,69 @@
+{
+  "threshold": 0.3,
+  "minimums": {
+    "foundInTop3": 10,
+    "abstention": 2
+  },
+  "questions": [
+    {
+      "companyId": "acme",
+      "question": "What discount can a new customer get on their first order?",
+      "expected": { "documentId": "discounts", "line": 1 }
+    },
+    {
+      "companyId": "acme",
+      "question": "How long do I have to return an opened item with a receipt?",
+      "expected": { "documentId": "returns", "line": 1 }
+    },
+    {
+      "companyId": "acme",
+      "question": "What are the standard credit terms?",
+      "expected": { "documentId": "credit", "line": 1 }
+    },
+    {
+      "companyId": "acme",
+      "question": "When does an order need a credit check?",
+      "expected": { "documentId": "credit", "line": 2 }
+    },
+    {
+      "companyId": "acme",
+      "question": "Are clearance items eligible for a discount?",
+      "expected": { "documentId": "discounts", "line": 4 }
+    },
+    {
+      "companyId": "acme",
+      "question": "Do you offer installation services for industrial ovens?",
+      "expected": "abstain"
+    },
+    {
+      "companyId": "northwind",
+      "question": "What discount can a new customer get on their first order?",
+      "expected": { "documentId": "discounts", "line": 1 }
+    },
+    {
+      "companyId": "northwind",
+      "question": "How long do I have to return an opened item with a receipt?",
+      "expected": { "documentId": "returns", "line": 1 }
+    },
+    {
+      "companyId": "northwind",
+      "question": "What are the standard credit terms?",
+      "expected": { "documentId": "credit", "line": 1 }
+    },
+    {
+      "companyId": "northwind",
+      "question": "When does an order need a credit check?",
+      "expected": { "documentId": "credit", "line": 2 }
+    },
+    {
+      "companyId": "northwind",
+      "question": "What fee applies to late payments?",
+      "expected": { "documentId": "credit", "line": 3 }
+    },
+    {
+      "companyId": "northwind",
+      "question": "Can I pay with cryptocurrency?",
+      "expected": "abstain"
+    }
+  ]
+}
