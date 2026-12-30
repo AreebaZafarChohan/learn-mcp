@@ -1,6 +1,10 @@
-﻿# Step 09 notes: Generative UI with MCP Apps
+﻿https://learn-mcp-step-09.areebazafar715.workers.dev/mcp
 
-Live server: https://learn-mcp-step-09.areebazafar715.workers.dev/mcp
+# Step 09 - Generative UI with MCP Apps
+
+**Deployed Worker:** https://learn-mcp-step-09.areebazafar715.workers.dev
+**MCP endpoint:** https://learn-mcp-step-09.areebazafar715.workers.dev/mcp
+
 Route: FDE Hackathon
 Hours: total 3
 Defence video: not required for this step (step 9 is not a milestone step)
