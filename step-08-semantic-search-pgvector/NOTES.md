@@ -7,7 +7,7 @@ https://learn-mcp-step-08.areebazafar715.workers.dev/mcp
 
 Route: FDE Hackathon
 Hours: in class 8 · at home 12 · total 20  (placeholder; the learner replaces these with their real hours)
-Defence video: **PENDING** (step 8 is a milestone, so a defence video link must be added before the tag is cut)
+Defence video: https://youtu.be/__uJvuA-7Dc (recorded 2027-01-01)
 
 ## What was built
 
@@ -174,7 +174,7 @@ The canonical screenshots `claude.png` and `chatgpt.png` are present in this ste
 - [x] Two companies receive only their own policy rule (limited, operator-reported client evidence; account identity not independently verified)
 - [x] A cross-company request is refused (limited, operator-reported client evidence: no cross-tenant data returned; account identity not independently verified)
 - [x] A member cannot add a policy document; an admin can in the approved test environment (limited, operator-reported client evidence; CT-7 owner replacement/read-back in disposable Org C)
-- [ ] Defence video link
+- [x] Defence video link: https://youtu.be/__uJvuA-7Dc
 - [x] Reflection written in my own words
 - [ ] `step-08-done` tag
 - [ ] Submission form completed
@@ -184,7 +184,7 @@ The canonical screenshots `claude.png` and `chatgpt.png` are present in this ste
 - Phase 8AL is complete as a project-level approval (owner-attested; not independently audited). The separate independent human-evaluation workflow is still NOT STARTED: no participants, questions, labels, sealed key or predictions exist.
 - Abstention remains unresolved (0/60 correct abstentions at 0.3). The experimental regex gate is retained as a research artifact, not wired into production (Option 2). Future work is beyond Prompt 5.
 - Remaining Claude/ChatGPT work: native Claude/ChatGPT CT-8 screenshot files are now captured and file-level verified (2026-12-29; see `CLIENT-TESTING.md`). Agent visual-content inspection was not possible in this session, and direct authenticated-email identity is not independently verified; client evidence remains limited/operator-reported. Canonical `claude.png` and `chatgpt.png` are already present.
-- Remaining work for Step 08 is the defence video, the `step-08-done` tag and the submission form. Prompt 8 remains PARTIAL overall because those submission actions are still pending; CT-8 native screenshot files are captured/file-level verified, but content was not agent-inspected and direct identity is not independently verified. Canonical screenshots and the reflection are complete; ten todo tests remain. The cross-tier suite passed 6/6 on scratch databases (2026-12-22) but is excluded from ordinary CI.
+- The defence video is recorded at https://youtu.be/__uJvuA-7Dc (2027-01-01). Remaining work for Step 08 is the `step-08-done` tag and the submission form. Prompt 8 remains PARTIAL overall because those submission actions are still pending; CT-8 native screenshot files are captured/file-level verified, but content was not agent-inspected and direct identity is not independently verified. Canonical screenshots and the reflection are complete; ten todo tests remain. The cross-tier suite passed 6/6 on scratch databases (2026-12-22) but is excluded from ordinary CI.
 
 ## Practice
 
