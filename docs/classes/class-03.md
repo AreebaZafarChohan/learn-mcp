@@ -98,6 +98,8 @@ List the cf workers secrets update commands for the needed secrets, which I run 
 
 > 💡 **Tip: test ChatGPT's sign-in on the deployed server.** ChatGPT identifies itself with a Client ID Metadata Document at `https://chatgpt.com/oauth/client.json`, which your auth server fetches. From `npm run dev` that fetch can get a bot-check page (HTTP 403) instead of the document, while the deployed Worker gets it fine. So you can try Claude locally, but test ChatGPT against your deployed `/mcp` URL.
 
+> 💡 **Tip: local testing after sign-in is on.** The MCP Inspector may now stop with an error about Dynamic Client Registration, and the tunnel link changes on every restart. **[Test Locally Once Sign-In Is On](../local-testing-with-sign-in.md)** explains why and gives the routes that work, starting with Claude Code against `http://localhost` with no tunnel.
+
 ### 🧠 AI-free challenge (20 minutes, every AI app closed)
 
 On paper, trace one tool call on your own server: from the request's token, through the user and company, to the KV key it reads.
