@@ -1,6 +1,6 @@
 ﻿# Lesson progress
 
-- Current step: Step 10 (Skills over MCP) — next to start
-- Last completed: Step 09 (Generative UI with MCP Apps) — code deployed, client-tested, NOTES/CLIENT-TESTING updated, committed/tagged/pushed by learner
-- Next action: start a new session and say "hi"; teacher will open Step 10
-- Check again later: (none)
+- Step: 11 (Per-User State with Durable Objects) — client testing done, commit pending
+- Last finished: Implementation + deploy + client tests. Draft built over messages → submitted (order ID `SO-2026-0051`) → draft cleared → `view_draft` returned `null`. Rate-limit: 22 sequential calls all succeeded (client sends them one at a time, window refills); unit test `test/user-state.test.ts` proves 20 simultaneous allowed, 21st refused with `retryAfterMs`. `NOTES.md` client evidence updated. `assets/evidence-img/` folder created.
+- Next: learner saves `claude.png` + `chatgpt.png` in step-11 folder and in `assets/evidence-img/`; fills "My decisions" + "Practice" + "Reflection" in NOTES.md (own words); then "Talk it through with your teacher"; commit/tag `step-11-done`/push in GitHub Desktop; delete abandoned first-account step-11 resources; update form.
+- Check again: no secrets in chat or committed files; NOTES.md reflection and practice answers stay learner's own words; practice page link once step is finished: https://panaversity.github.io/learn-mcp/practice/step-11.html

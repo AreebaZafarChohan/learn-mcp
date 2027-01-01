@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "description": "A closed three-question experiment comparing semantic, lexical and hybrid product lookup. It is separate from every historical evaluation dataset and is not a statistical benchmark.",
+  "provenance": "Product IDs, names and descriptions come from the repository's own product fixtures: db/migrations/0001_flat_sales_staging.sql (names), 0003_second_normal_form.sql (P-<row> IDs) and 0009_policy_retrieval.sql (descriptions). P-005, P-007 and P-008 were also observed in live product search results.",
+  "decisionCriteria": {
+    "hybridRecommendedOnlyIf": [
+      "Semantic search misses at least two of the three expected products at top 1.",
+      "Lexical search returns all three expected products at top 1.",
+      "Hybrid search returns all three expected products at top 1.",
+      "Lexical or hybrid introduces no more false matches than semantic search.",
+      "Hybrid top-1 and top-3 are not worse than semantic."
+    ],
+    "otherwise": "Hybrid is not justified by this experiment; a negative or inconclusive result keeps production find_products unchanged."
+  },
+  "products": [
+    { "productId": "P-001", "name": "Basmati Rice 5kg", "description": "A five kilogram bag of long grain basmati rice." },
+    { "productId": "P-002", "name": "Biscuits Family Pack", "description": "A family pack of sweet biscuits." },
+    { "productId": "P-003", "name": "Chili Powder 100g", "description": "Ground red chili powder, one hundred grams." },
+    { "productId": "P-004", "name": "Cooking Oil 1L", "description": "One litre of cooking oil for frying and everyday meals." },
+    { "productId": "P-005", "name": "Dish Soap 500ml", "description": "Half a litre of liquid dish soap." },
+    { "productId": "P-006", "name": "Green Tea 250g", "description": "Two hundred fifty grams of loose green tea leaves." },
+    { "productId": "P-007", "name": "Hand Wash 250ml", "description": "Two hundred fifty millilitres of hand wash." },
+    { "productId": "P-008", "name": "Laundry Detergent 1kg", "description": "One kilogram of powder laundry detergent." },
+    { "productId": "P-009", "name": "Milk Powder 400g", "description": "Four hundred grams of powdered milk." },
+    { "productId": "P-010", "name": "Mineral Water 6-pack", "description": "Six bottles of mineral water." },
+    { "productId": "P-011", "name": "Sugar 1kg", "description": "One kilogram of white granulated sugar." },
+    { "productId": "P-012", "name": "Turmeric Powder 100g", "description": "Ground turmeric powder, one hundred grams." }
+  ],
+  "questions": [
+    {
+      "id": "product-code-005-polite",
+      "question": "Do you have P-005 in stock?",
+      "productCode": "P-005",
+      "expectedProductId": "P-005",
+      "expectedName": "Dish Soap 500ml",
+      "sourceFixture": "P-005 in db/migrations/0003_second_normal_form.sql; observed in live product search",
+      "whyLexical": "The exact catalog code identifies the product; its description contains no code."
+    },
+    {
+      "id": "product-code-007-lowercase",
+      "question": "show me p-007 please!",
+      "productCode": "P-007",
+      "expectedProductId": "P-007",
+      "expectedName": "Hand Wash 250ml",
+      "sourceFixture": "P-007 in db/migrations/0003_second_normal_form.sql; observed in live product search",
+      "whyLexical": "Lowercase letters and trailing punctuation must normalize to the same code."
+    },
+    {
+      "id": "product-code-008-space",
+      "question": "Can you look up P 008?",
+      "productCode": "P-008",
+      "expectedProductId": "P-008",
+      "expectedName": "Laundry Detergent 1kg",
+      "sourceFixture": "P-008 in db/migrations/0003_second_normal_form.sql; observed in live product search",
+      "whyLexical": "A space instead of the hyphen is a common code variant once punctuation is normalized."
+    }
+  ]
+}

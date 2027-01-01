@@ -1,0 +1,11 @@
+{
+  "algorithm": "sha256",
+  "frozenOn": "2026-12-20",
+  "command": "npm run eval:evidence:blind",
+  "mode": "deterministic-test-embedder",
+  "files": {
+    "src/evidence-validation.ts": "1e8c8639c3476b8863315bd89206b32057386865de433f3caac5a4f8d40df925",
+    "src/combined-decision.ts": "579ef7786e9175d6f678763bd5c1ad96f137723a884f12a7dea91b0a041ecabc",
+    "evals/blind-evidence-retrieval.json": "395f11d29fe6d39cf24b64f179f82226aadaeeca91b1fa859059c827f14d2cea"
+  }
+}

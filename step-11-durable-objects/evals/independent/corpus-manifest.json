@@ -1,0 +1,87 @@
+{
+  "version": 2,
+  "frozenOn": "2026-12-20",
+  "supersedes": {
+    "version": 1,
+    "manifestSha256": "b76ec4d6efd1a6120a0d3156f43282e471cdedb881ab6908c74279bc4d66e67f",
+    "reason": "Metadata sanitization: replaced live shared-fixture organization IDs with symbolic environment references; policy corpus and hashes unchanged."
+  },
+  "source": "evals/policies.ts",
+  "sourceCorpusHash": "e4e55f2a852b62175052a5c56b1660e69ee8d72b08a1759b45560007f1ce61a0",
+  "hashMethod": "Per document: sha256 of lines '<1-based line>\\t<rule>' joined by '\\n'. Corpus: sha256 of JSON.stringify(EVAL_POLICIES).",
+  "lineNumbering": "One rule per line, 1-based per document. policy_passages.line is this number; no blank lines are stored.",
+  "companies": {
+    "acme": {
+      "displayName": "Acme Distribution",
+      "documents": [
+        {
+          "documentId": "discounts",
+          "ruleCount": 4,
+          "contentHash": "0f8f9cfab5042810e801e5f75e5438d8e5a58e206630e6f606be04d4bf3c04ca"
+        },
+        {
+          "documentId": "returns",
+          "ruleCount": 3,
+          "contentHash": "7bccf5dd60398e94ff8fa1be77fcb8a011c451b4de6bbdc988fc5aa6af3f76b1"
+        },
+        {
+          "documentId": "credit",
+          "ruleCount": 3,
+          "contentHash": "d2e887fdac1a2555e35219167feb8eeb291278ae8b62286789a6b896ac7ab7a4"
+        }
+      ]
+    },
+    "northwind": {
+      "displayName": "Northwind Supply",
+      "documents": [
+        {
+          "documentId": "discounts",
+          "ruleCount": 4,
+          "contentHash": "3eaa75442780262af8648bf6c0607b7799e25825f14eaf7a85060a8800fef5e5"
+        },
+        {
+          "documentId": "returns",
+          "ruleCount": 3,
+          "contentHash": "dfc26a9c279cce8c6ef83b697e45fcf136b84cd3e9165aee053e98ff57bf02a5"
+        },
+        {
+          "documentId": "credit",
+          "ruleCount": 3,
+          "contentHash": "52836cd738914849b00fd1e43638b8fc582736b00278f3948c28a24ae8136a20"
+        }
+      ]
+    }
+  },
+  "tenantFixtures": [
+    {
+      "tier": "shared",
+      "database": "neondb",
+      "organizationRef": "DB_EVAL_FIXTURE_ORG_SHARED_ACME",
+      "company": "acme"
+    },
+    {
+      "tier": "shared",
+      "database": "neondb",
+      "organizationRef": "DB_EVAL_FIXTURE_ORG_SHARED_NORTHWIND",
+      "company": "northwind"
+    },
+    {
+      "tier": "shared",
+      "database": "neondb",
+      "organization": "demo-company",
+      "company": "acme"
+    },
+    {
+      "tier": "enterprise",
+      "database": "stockroom_enterprise",
+      "organization": "demo-company",
+      "company": "northwind"
+    }
+  ],
+  "notes": [
+    "The policy corpus is the repository fixture, not a Neon snapshot. The same company rules are loaded into every tenant of that company.",
+    "Shared and enterprise fixtures use the same Acme/Northwind text but are separate tenant databases.",
+    "Shared operational fixtures use symbolic organizationRef names; real organization IDs are resolved only from local ignored configuration and are never stored in this manifest.",
+    "Product descriptions are outside this policy corpus."
+  ]
+}
