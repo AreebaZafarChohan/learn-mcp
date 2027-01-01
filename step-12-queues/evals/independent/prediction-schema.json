@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learn-mcp.example/independent/prediction-schema.json",
+  "title": "Sealed operator prediction record",
+  "description": "One system prediction, recorded before the answer key is unsealed. It must contain no expected label or reviewer material. Every returned reference names the company the prediction claims returned its row, and is validated against the frozen corpus inventory for the question's company; the claim is never trusted as ownership proof.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "questionId",
+    "systemVersion",
+    "predictedOutcome",
+    "returnedReferences",
+    "decisionReason",
+    "latencyMs",
+    "additionalInferenceCount"
+  ],
+  "properties": {
+    "version": { "const": 1 },
+    "questionId": { "type": "string", "minLength": 3 },
+    "systemVersion": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "predictedOutcome": {
+      "enum": ["supported", "insufficient", "contradicted", "not_covered", "error"]
+    },
+    "returnedReferences": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["documentId", "line", "similarity", "tenantCompanyId"],
+        "properties": {
+          "documentId": { "type": "string", "minLength": 1 },
+          "line": { "type": "integer", "minimum": 1 },
+          "similarity": { "type": "number", "minimum": -1, "maximum": 1 },
+          "tenantCompanyId": {
+            "enum": ["acme", "northwind"],
+            "description": "The company the prediction claims returned the row. Must equal the question's company. It is checked against the question but never trusted as ownership proof: the document and line must exist in that company's frozen inventory."
+          },
+          "passageText": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "description": "Optional copy of the returned passage. When supplied, it must equal the frozen rule line for the question's company, document and line after normalization; a near-identical rule from the other company does not match."
+          }
+        }
+      }
+    },
+    "decisionReason": { "type": "string", "minLength": 1, "maxLength": 1000 },
+    "latencyMs": { "type": "number", "minimum": 0 },
+    "additionalInferenceCount": { "type": "integer", "minimum": 0 }
+  }
+}
