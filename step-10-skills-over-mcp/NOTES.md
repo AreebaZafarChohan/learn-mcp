@@ -132,7 +132,7 @@ Recorded in `EVIDENCE-VERIFICATION.md` (that file still holds the original inspe
 
 ## Project defence
 
-- Video link: `[PENDING — add link to your up-to-five-minute project defence recording]`
+- Video link: https://youtu.be/d5T7dhmIMfs (recorded 2027-01-01)
 
 ## Reflection
 
