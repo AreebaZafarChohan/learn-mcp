@@ -1,6 +1,6 @@
 ﻿# Lesson progress
 
-- Step: 12 (Background Work with Queues) - complete, ready to commit
-- Last finished: Step 12 prompts 2-7 implemented and verified: migration 0011 applied on the new Neon project's `step-12` branch (`neondb` and `stockroom_enterprise`); `bulk_import_orders` + `get_import_status` tools; main and DLQ queue consumers with tenant router, D1 authority re-check, idempotent row keys and retry/ack rules; queue binding/triggers; tests PASS (1031 passed, 1 skipped); Worker deployed live at https://learn-mcp-step-12.princesschohan755.workers.dev/mcp (version `edd86c9a-5b4e-40ed-8fbd-4ff7ea1b33f4`); sample CSV tested in both Claude and ChatGPT (5 saved / 5 failed as expected); `claude.png` and `chatgpt.png` saved; `NOTES.md` complete with evidence and reflection; practice questions skipped by learner choice.
-- Next: learner commits (`step-12: background work with queues`), tags `step-12-done`, pushes in GitHub Desktop, then starts a new session for Step 13 and says `hi`.
-- Check again: no secrets in chat or tracked files; `.dev.vars`, `.env`, `.cloudflare/` stay git-ignored; final full `npm test` passed.
+- Step: 13 (Cloudflare Workflows) - complete, NOTES.md written; ready to commit, tag and push
+- Finished: step-13 Worker, Workflow, tools, tests (1048 passed, 6 skipped, 10 todo) on second account; live at https://learn-mcp-step-13.princesschohan755.workers.dev/mcp; seeded 2026 data (24 orders, 48 lines, 152,385.00 revenue); Claude and ChatGPT flows completed; `claude.png`, `chatgpt.png` and optional `retry-drill.png` saved; retry drill verified and removed, clean version `2d5db9dc-99f5-4d34-8857-a87d86d8fa49`; `NOTES.md` follows step 12 structure with live URL and reflection.
+- Next: learner fills Hours (optional) and edits reflection if desired, commits `step-13: durable sales report workflow`, tags `step-13-done`, pushes in GitHub Desktop, submits/updates form, then starts a new session for Step 14 and says `hi`.
+- Check: never commit `.env`, `.dev.vars`, `hyperdrive*.json` or secrets; `README.md` had pre-existing local changes (not touched by us); `cf` profile for this folder is `second-account`.

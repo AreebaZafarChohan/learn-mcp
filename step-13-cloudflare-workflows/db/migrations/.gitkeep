@@ -1,0 +1,2 @@
+# Keep this folder in git until the first numbered SQL file is added.
+# `npm run db:migrate` reads every *.sql file here in ascending version order.
